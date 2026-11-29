@@ -317,7 +317,7 @@ def main(argv=None):
     ap.add_argument("--engine", choices=["openjtalk", "voicevox"], default="openjtalk",
                     help="音声合成の方式。voicevox は VOICEVOX ENGINE(ずんだもん等)を HTTP で呼ぶ(要:エンジン起動)")
     ap.add_argument("--speed", type=float, default=None,
-                    help="話速。openjtalk 既定1.08(約335字/分)、voicevox は speedScale で既定1.10(1.0が標準。結果の字/分を見て調整)")
+                    help="話速。openjtalk 既定1.08(約335字/分)、voicevox は speedScale で既定1.0(VOICEVOX の標準。結果の字/分を見て調整)")
     ap.add_argument("--half-tone", type=float, default=0.0, help="ピッチ。openjtalk は半音単位、voicevox は pitchScale(0.0が標準。±0.15程度)")
     ap.add_argument("--sentence-gap", type=float, default=0.40, help="文と文の間の無音(秒)")
     ap.add_argument("--voicevox-url", default="http://127.0.0.1:50021", help="VOICEVOX ENGINE のアドレス")
@@ -339,7 +339,7 @@ def main(argv=None):
             vv.list_speakers()
             return
         if a.speed is None:
-            a.speed = 1.10
+            a.speed = 1.0
     elif a.speed is None:
         a.speed = 1.08
 

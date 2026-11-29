@@ -103,7 +103,7 @@ cd pipeline/video
   --engine voicevox --speaker-name ずんだもん --style ノーマル \
   --voice-credit "VOICEVOX:ずんだもん"
 ```
-- `--speed`(VOICEVOX の speedScale。既定 1.10)で話速、`--half-tone`(pitchScale)、`--intonation`、`--volume` を調整できる。実行後に表示される「字/分」を見て調整する(目安は 330〜350 字/分)。
+- `--speed`(VOICEVOX の speedScale。既定 1.0=VOICEVOX の標準。話速・抑揚・ピッチ・音量はすべて VOICEVOX の標準値)で話速、`--half-tone`(pitchScale)、`--intonation`、`--volume` を調整できる。実行後に表示される「字/分」を見て調整する(目安は 330〜350 字/分)。
 - 読みの確認: `python3 tts.py --engine voicevox ... --dump-kana` で、エンジンが読んだカナ列が `readings_check.txt` に出る。誤読は `readings.json` の `replace` / `user_dict`(VOICEVOX 方式では、user_dict の語は発音のカナに置き換えて渡す)に足す。
 - 台本は変えない(です・ます調のまま)。口調を「〜なのだ」にすると、事実の言い切りの強さが変わり、検証済みの文言にも影響するため。
 
