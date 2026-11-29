@@ -7,8 +7,9 @@
 
 ## 前処理(スクリプト。先に人かエージェントが実行)
 ```bash
-python3 scripts/fetch_tanshin.py {{CODE}} --years 4 --download {{WORK}}/src      # PDF と pdftotext -layout のテキスト
-python3 scripts/extract_tanshin.py {{WORK}}/src/*.txt --ixbrl --out {{WORK}}/extracted
+# PDF の発見・保存と pdftotext -layout。--download と --json は同じ呼び出しで(iXBRL 照合が保存先のファイル名で対応を取るため)
+python3 scripts/fetch_tanshin.py {{CODE}} --years 4 --download {{WORK}}/src --json {{WORK}}/src/tanshin_list.json
+python3 scripts/extract_tanshin.py {{WORK}}/src/*.txt --out {{WORK}}/extracted --list {{WORK}}/src/tanshin_list.json
 python3 scripts/fetch_price.py {{CODE}} --days 10 --json {{WORK}}/price.json
 ```
 `extracted/verified_data_draft.md` には自動抽出の値と「要確認」の空欄が入っている。

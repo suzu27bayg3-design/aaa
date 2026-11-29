@@ -1,0 +1,46 @@
+{
+  "approved": false,
+  "approver": null,
+  "endpoint": "POST https://www.googleapis.com/upload/youtube/v3/videos?part=snippet,status (resumable)",
+  "body": {
+    "snippet": {
+      "title": "【浜松ホトニクス】売上は伸びたのに、営業利益は3年前の半分。なぜ?",
+      "description": "浜松ホトニクス(6965)の2026年9月期決算を、決算短信の数字を中心に読み解きます。売上は3年前より約10%増えたのに、営業利益は約半分。何が起きたのかを確かめます。\n\n※この動画は情報提供を目的としたもので、特定の銘柄の売買を勧めるものではありません。投資の最終判断はご自身の責任でお願いします。\n※個別の売買に関するご質問にはお答えできません。\n※会社の予想は将来を保証するものではありません。\n※ナレーションは合成音声です。\n\n■ データの基準日\n・決算: 2026年11月10日公表の決算短信\n・株価: 2026年11月27日の終値(出典: Yahoo Finance。東証公式の終値とは照合していません)\n\n■ 出典(決算短信 PDF、日本取引所グループ掲載)\n・2026年9月期 https://www2.jpx.co.jp/disc/69650/140120261109569508.pdf\n・2025年9月期 https://www2.jpx.co.jp/disc/69650/140120251106589869.pdf\n・2024年9月期 https://www2.jpx.co.jp/disc/69650/140120241108515877.pdf\n\n■ 計算の注記\n・億円は百万円の値を四捨五入しています。端数処理のため、内訳の合計が一致しない場合があります。\n・事業別の利益率は、外部顧客への売上高に対するセグメント利益(本社費用を配る前)です。\n・海外売上比率は、決算短信の地域別売上高(顧客の所在地ベース)からの算出です。\n\n■ 株価指標の計算に使った値\n株価2,007.5円、1株当たり利益67.94円(2026年9月期実績)、同76.34円(会社予想)、1株当たり純資産1,118.00円、年間配当予想40円\n\n■ チャプター\n0:00 はじめに\n0:51 事業内容\n2:47 強み\n4:53 業績(営業利益はなぜ半分になったか)\n10:42 話題のテーマと決算の距離\n12:47 財務と株主還元\n15:08 株価指標\n16:17 リスク\n18:33 まとめと免責\n",
+      "tags": [
+        "浜松ホトニクス",
+        "6965",
+        "決算",
+        "決算短信",
+        "日本株",
+        "銘柄分析"
+      ],
+      "categoryId": "27",
+      "defaultLanguage": "ja",
+      "defaultAudioLanguage": "ja"
+    },
+    "status": {
+      "privacyStatus": "private",
+      "selfDeclaredMadeForKids": false
+    }
+  },
+  "files": {
+    "video": [
+      "examples/hamamatsu_6965/video/draft.mp4",
+      false
+    ],
+    "captions": [
+      "examples/hamamatsu_6965/video/captions.srt",
+      false
+    ],
+    "thumbnail": [
+      "examples/hamamatsu_6965/thumbnail.png",
+      false
+    ]
+  },
+  "then": [
+    "captions.insert(part=snippet)",
+    "thumbnails.set"
+  ],
+  "warnings": []
+}
+dry-run: API は呼んでいない

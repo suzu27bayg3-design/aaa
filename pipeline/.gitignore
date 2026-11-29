@@ -1,0 +1,11 @@
+# 認証情報(絶対にコミットしない)
+client_secret*.json
+token*.json
+*.token
+credentials*.json
+.env
+*.env
+
+# 銘柄ごとの作業フォルダ(原本PDF・下書き・動画)。video/ の中の規則は video/ の担当が決める
+/work/
+/scripts/__pycache__/

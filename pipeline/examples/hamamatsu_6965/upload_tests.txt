@@ -1,0 +1,4 @@
+## 1) 承認なしで実行(拒否されること)
+承認されていない(チェックリストの承認者・承認日時・☑公開してよい を確認)
+## 2) ダミーの認証情報でトークン更新(oauth2.googleapis.com に到達し、拒否が返ること)
+トークンの更新に失敗: RefreshError: ('invalid_client: The OAuth client was not found.', {'error': 'invalid_client', 'error_description': 'The OAuth client was not found.'})

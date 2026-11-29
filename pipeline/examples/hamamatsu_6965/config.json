@@ -1,0 +1,48 @@
+{
+  "_comment": "コピーして work/<コード>/config.json として使う。秘密情報(APIキー・トークン)はここに書かない(upload は環境変数かリポジトリ外のファイルで渡す)。",
+  "code": "6965",
+  "company": "浜松ホトニクス",
+  "fiscal_year_end_month": 9,
+  "fiscal_period": "2026年9月期",
+  "compare_base_period": "2023年9月期",
+  "tanshin_published": "2026-11-10",
+  "price_base_date": "2026-11-27",
+  "publish_date": "2026-11-29",
+  "holding_disclosure": "非開示",
+  "_holding_disclosure_values": "非開示 / 開示:保有 / 開示:非保有。非開示は制作者の判断(浜松の例)。開示する場合は台本の末尾と概要欄に書く",
+  "narration_mode": "合成",
+  "_narration_mode_values": "合成(TTS)/ 自前録音。合成なら概要欄に『ナレーションは合成音声です』を入れ、YouTube Studio の改変・合成コンテンツの申告を人が判断する",
+  "scandal_flag": false,
+  "title": "【浜松ホトニクス】売上は伸びたのに、営業利益は3年前の半分。なぜ?",
+  "work_dir": "examples/hamamatsu_6965",
+  "paths": {
+    "verified_data_json": "examples/hamamatsu_6965/extracted/verified_data.json",
+    "narration": "../hamamatsu_narration_publish_1129.md",
+    "slides_project": "../slides_hamamatsu/project",
+    "video": "examples/hamamatsu_6965/video/draft.mp4",
+    "captions": "examples/hamamatsu_6965/video/captions.srt",
+    "thumbnail": "examples/hamamatsu_6965/thumbnail.png",
+    "description": "examples/hamamatsu_6965/description.txt"
+  },
+  "upload": {
+    "privacy_status": "private",
+    "_privacy_status_note": "upload_youtube.py は private 以外を受け付けない。公開への切り替えは人が YouTube Studio で行う",
+    "category_id": "27",
+    "_category_id_note": "27 = Education(YouTube の videoCategories。地域で使えるかは videoCategories.list で確認。未検証)",
+    "default_language": "ja",
+    "default_audio_language": "ja",
+    "tags": [
+      "浜松ホトニクス",
+      "6965",
+      "決算",
+      "決算短信",
+      "日本株",
+      "銘柄分析"
+    ],
+    "self_declared_made_for_kids": false,
+    "contains_synthetic_media": true,
+    "_contains_synthetic_media_note": "videos.insert の status.containsSyntheticMedia(公式リファレンスの記載を本環境から未確認)。合成音声のみの場合の扱いも未確認。人が Studio で最終判断する",
+    "client_secret_file": "~/.config/stock-video-pipeline/client_secret.json",
+    "token_file": "~/.config/stock-video-pipeline/token.json"
+  }
+}

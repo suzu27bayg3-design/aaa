@@ -50,7 +50,7 @@ pipeline/
 ├── scripts/                  Python 3 標準ライブラリ中心の補助スクリプト(下の表)
 ├── checklists/               公開前チェックリスト(通常/不祥事の追加)、誤りの典型パターン集
 ├── templates/                台本の構成、タイトルの型、免責・概要欄
-├── examples/hamamatsu_6965/  浜松ホトニクスで実際に動かした出力
+├── examples/                 実際に動かした出力(hamamatsu_6965/、candidates_prime_sample/、other_6861_…)
 └── video/                    スライド→音声→MP4(別担当。本雛形では触らない)
 ```
 
@@ -60,17 +60,32 @@ pipeline/
 
 ## 3. スクリプトと動作確認の状況(2026-11-29 時点)
 
-| スクリプト | 状態 | 内容 |
+| スクリプト | 状態 | 内容と確認した結果 |
 |---|---|---|
-| `fetch_price.py` | **確認済み**(6965 で実行) | Yahoo chart API で日足終値。基準日=直近の取引日。User-Agent が無いと 429 になるので付けている |
-| `fetch_tanshin.py` | **確認済み**(6965 で実行) | JPX 上場会社情報サービスを POST で検索し、決算短信 PDF の URL を自動で発見(§5) |
-| `extract_tanshin.py` | **確認済み**(浜松の3短信で実行、手作業データと照合) | pdftotext のテキストから主要項目を抽出。取れない項目は空欄+「要確認」 |
-| `candidates.py` | **確認済み**(手入力CSVの数銘柄で実行) | 値動き・出来高(Yahoo)+会社別の適時開示(JPX)のキーワードで候補表。不祥事フラグ |
-| `lint_script.py` | **確認済み**(浜松の台本・スライド32枚で実行) | 評価語、未確認語、免責、丸めの混在の疑い、24px 未満のフォント |
-| `make_checklist.py` | **確認済み**(浜松の例で実行) | 承認用チェックリストの自動記入 |
-| `upload_youtube.py` | **未検証**(dry-run のみ確認) | videos.insert(private)、captions.insert、thumbnails.set。実アップロードは未実行 |
+| `fetch_price.py` | **確認済み**(6965) | Yahoo chart API の日足終値。基準日=直近の取引日(`--date` で指定日以前の直近)。6965 の 2026-11-27 終値 2,007.5円(台本の値と一致)。User-Agent が無いと 429 になるので付けている |
+| `fetch_tanshin.py`(+`jpx.py`) | **確認済み**(6965、6861) | JPX 上場会社情報サービスを POST で検索し、決算短信 PDF と iXBRL サマリーの URL を自動で発見(§5)。6965 の FY2026/2025/2024 は手作業で見つけた URL と一致。ダウンロードと `pdftotext -layout` も実行し、手作業のテキストと同一の出力 |
+| `extract_tanshin.py` | **確認済み**(浜松の短信で手作業データと照合) | 指定の3テキスト(FY2026/25/24)で、`hamamatsu_verified_data.md` から書き写した125項目と **125/125 一致**。4短信(FY2023 を追加)でも 125/125、サマリー項目は JPX の iXBRL と **120/120 一致**。別の会社(6861 キーエンス、3月期)ではサマリー60項目が iXBRL と 60/60 一致し、販管費明細・セグメント(単一セグメント)・のれん償却は「要確認」になった(推測で埋めない設計どおり) |
+| `candidates.py` | **確認済み**(手入力8銘柄、プライム先頭15銘柄) | 母集団(data_j.xlsx)、値動き・出来高(Yahoo)、会社別の適時開示(JPX)の表題のキーワードで候補表と不祥事フラグ。プライム先頭15銘柄の試行で、1銘柄に表題「特別調査委員会設置に関するお知らせ」(2026-11-26)によるフラグが立った(表題の一致だけで、内容の判断はしていない) |
+| `lint_script.py` | **確認済み**(浜松の初稿・第3稿・最終台本、スライド32枚) | 最終台本+スライドで E 0 件。初稿で「冒頭の免責なし」(E)と評価語・未確認語(W)、第3稿で切り捨ての「2,433億円」(W)を検出。第3稿の「161億円」「180億円」は、同じ丸めの値に一致する別の数字があるため**見逃した**(限界) |
+| `make_checklist.py` | **確認済み**(浜松の例) | 話者メモ 32/32 枚が台本と一致、免責・保有開示(非開示の方針どおり)・残った印・数字の一覧・尺を自動記入。不祥事フラグありの設定で追加項目 H が出ることも確認 |
+| `upload_youtube.py` | **未検証**(実アップロードは未実行) | 確認できたのは: dry-run の送信内容、承認の無いチェックリストで止まること、ダミーの認証情報で oauth2.googleapis.com から `invalid_client` が返り止まること、google-api-python-client 2.202.0 で videos.insert / captions.insert / thumbnails.set の要求を組み立てられること(送信はしていない) |
 
-実行例と出力は `examples/hamamatsu_6965/`。各スクリプトは `-h` で使い方を表示する。
+各スクリプトは `-h` で使い方を表示する。
+
+### examples/(実際に動かした出力)
+| ファイル | 生成コマンド |
+|---|---|
+| `hamamatsu_6965/price.json` | `fetch_price.py 6965 --days 10 --json …` |
+| `hamamatsu_6965/tanshin_list.json` | `fetch_tanshin.py 6965 --years 4 --download <scratch> --json …` |
+| `hamamatsu_6965/extracted/` | `extract_tanshin.py <4短信>.txt --list tanshin_list.json --compare expected_from_verified_data.json`(`compare_result.json` が照合結果) |
+| `hamamatsu_6965/extracted_3files/` | 依頼で指定された3つのテキスト(tanshin26_pdf.txt, t25.txt, t24.txt)での同じ照合 |
+| `hamamatsu_6965/expected_from_verified_data.json` | `hamamatsu_verified_data.md` の数字を手で書き写した期待値(符号は短信の△に合わせた。対象外の項目は `_out_of_scope`) |
+| `hamamatsu_6965/candidates/` | `candidates.py --codes candidates_codes.csv --days 30 --top 8` |
+| `candidates_prime_sample/` | `candidates.py --universe jpx --market プライム --max 15 --top 5 --days 30` |
+| `hamamatsu_6965/lint_final.txt` ほか | `lint_script.py` を最終台本+スライド、初稿、第3稿に |
+| `hamamatsu_6965/publish_checklist.md` | `make_checklist.py --config config.json …`(承認者欄は空のまま) |
+| `hamamatsu_6965/upload_dryrun.txt`、`upload_tests.txt` | `upload_youtube.py --dry-run`、承認なしの拒否とダミー認証の拒否 |
+| `other_6861_keyence_extract_draft.md` | 別の会社での抽出の試行(要確認が出る様子) |
 
 ### 依存
 - Python 3.10 以上(3.13 で確認)。fetch/extract/candidates/lint/make_checklist は標準ライブラリのみ。
@@ -89,7 +104,7 @@ pipeline/
 | www.jpx.co.jp | **到達可**(200) | 上場銘柄一覧 `data_j.xlsx` |
 | query1.finance.yahoo.com | **到達可**(User-Agent 必須。無いと 429) | 日足の株価 |
 | www.youtube.com | 到達可(前回セッションで確認) | 検索結果からの再生数の調査 |
-| www.googleapis.com / oauth2.googleapis.com | **到達可**(認証なしの要求に Google から JSON のエラー応答。依頼時の想定「接続不可」と異なる) | YouTube Data API、OAuth トークン。**実アップロードは未実行** |
+| www.googleapis.com / youtube.googleapis.com / oauth2.googleapis.com | **到達可**(認証なしの要求に Google から JSON のエラー応答。ダミーの認証情報には `invalid_client`。依頼時の想定「接続不可」と異なる) | YouTube Data API(クライアントライブラリの既定の送信先は youtube.googleapis.com)、OAuth トークン。**実アップロードは未実行** |
 | finnhub.io | 到達可。ただし手元のキーでは日本株(6965.T)に `You don't have access to this resource.` | 使わない |
 | www.release.tdnet.info(TDnet 適時開示閲覧) | **到達不可**(プロキシで拒否) | 市場全体の当日の開示一覧は取れない |
 | disclosure2.edinet-fsa.go.jp(EDINET) | 到達不可 | 有価証券報告書。「過去最高」「シェア」などはここが要る |
@@ -108,8 +123,10 @@ pipeline/
   3. `POST /tseHpFront/JJK010030Action.do` に `BaseJh=BaseJh&mgrCd=<5桁>&jjHisiFlg=1&sniMtGmnId=JJK010010&lstDspPg=1&dspGs=10&souKnsu=1&dspJnKbn=0&dspJnKmkNo=0` → 「基本情報」ページ(約260KB)。ここに**適時開示情報の全件**(決算情報、決定事実/発生事実、その他、縦覧書類)が、`<tr id="1101_0">` の形で、開示日・表題・PDF リンク付きで入っている(JavaScript の「さらに表示」は表示の切り替えだけで、HTML には全件ある)。
 - 6965 で、FY2026 `140120261109569508.pdf`、FY2025 `140120251106589869.pdf`、FY2024 `140120241108515877.pdf` を自動で見つけた(手作業で探した3件と一致)。2016年以降の通期・中間の短信がすべて出る。
 - ID の意味(観察からの推定。公式の仕様は**未確認**): `1401` + 提出日の前後の日付 `YYYYMMDD` + 連番。提出日と開示日が1日ずれることがある(FY2026 は ID が 20261109、開示は 2026/11/10)。**ID を作って推測するのではなく、一覧から拾う**設計にした。
-- 同じ一覧に、サマリーの iXBRL(`081220...-ixbrl.htm`)の URL もある。ファイル名の `acedjpsm`(通期)/`qcedjpsm`(四半期)/`scedjpsy`(中間)で種類が分かる。iXBRL のサマリーはタグ付きの値(`tse-ed-t:NetSales` など)なので、extract_tanshin.py は**サマリー項目を iXBRL と照合**できる(`--ixbrl`)。
+- 同じ一覧に、サマリーの iXBRL(`081220...-ixbrl.htm`)の URL もある。ファイル名の `acedjpsm`(通期)/`qcedjpsm`(四半期)/`scedjpsy`(中間)で種類が分かる。iXBRL のサマリーはタグ付きの値(`tse-ed-t:NetSales` など)なので、extract_tanshin.py は**サマリー項目を iXBRL と照合**できる(`--list` に fetch_tanshin.py の JSON を渡す)。
 - 法定開示(有価証券報告書)は一覧に表題は出るが、リンクは `javascript:void(0)`(EDINET への遷移)で、この環境では取れない。
+- 副産物: 開示一覧の表題で確かめられる事実がある。例: 浜松の台本で「未確認」としていた NKT フォトニクスの所在国は、表題「当社連結子会社によるデンマーク NKT Photonics A/S の株式の取得(子会社化)…」(2022-06-24、2024-05-31 ほか)で確認できる(会社自身の開示)。
+- 抽出の注意(浜松で実際に起きた): 過去の期の値は短信ごとに違うことがある。FY2023 の EPS は FY2023 短信で 276.56円、FY2024 短信の前期欄で 138.28円(2024年10月の株式分割の遡及)。FY2023 のセグメント値も組替えで違う。extract_tanshin.py は新しい短信の値を使い、両方を「短信の間で値が違う項目」に出す。
 
 ### 適時開示のイベント(candidates.py)
 - **会社別なら取れる**: 上の「基本情報」ページの「決定事実/発生事実」「決算情報」「その他」の表題を、キーワード(業績予想の修正、特別損失、減損、第三者委員会、不適切、調査委員会、訂正、上場廃止、監理銘柄、特別注意銘柄、公開買付け 等)で検索する。
@@ -134,7 +151,7 @@ pipeline/
 | G2 | 公開前 | 承認用チェックリスト全項目(要確認の数字、未確認、法令、尺、AI 開示) | `make_checklist.py` → `publish_checklist.md` |
 | G3 | アップロード後 | private のまま YouTube Studio で再生・字幕・概要欄・「改変または合成されたコンテンツ」の申告を確認して、人が公開に切り替える | YouTube Studio |
 
-`upload_youtube.py` は `privacyStatus` を `private` に固定し、`--i-approved <チェックリストのパス>` で、チェックリストの「承認者」欄が埋まっていないと実行しない。
+`upload_youtube.py` は `privacyStatus` を `private` に固定し、`--i-approved <チェックリストのパス>` で、チェックリストの「承認者」「承認日時」が埋まり「☑ 公開してよい」になっていないと実行しない(機械的な鍵で、なりすましを防ぐものではない。運用で守る)。
 
 ---
 
@@ -147,7 +164,8 @@ pipeline/
 | 収益化ポリシー(「不自然なコンテンツ」=旧「繰り返しの多いコンテンツ」) | 大量生産・テンプレートで変化が少ない・大量に複製しやすいコンテンツは収益化の対象外。2025年7月に名称変更。2026年7月に「汎用的・反復的」「不快・満足度が低い」「センシティブな話題(金融・法律・医療など)を扱う AI ペルソナ」の3類型に整理されたと報じられている(報道: [Tubefilter 2026-07-13](https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/)、[TechCrunch 2026-07-20](https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/)) | https://support.google.com/youtube/answer/1311392 |
 | 改変または合成されたコンテンツの開示 | 本物と見間違えうる改変・合成コンテンツは、アップロード時に申告する。明らかに非現実的なもの、軽微な編集は不要とされる | https://support.google.com/youtube/answer/14328491 |
 | 「How this content was made」の表示 | 申告に基づく表示の説明 | https://support.google.com/youtube/answer/15447836 |
-| API の videos.insert | 2020年7月28日以降に作られた**未審査の API プロジェクト**からアップロードした動画は、非公開(private)に制限される。解除には監査が必要(検索結果の抜粋。ただし REST リファレンスの別ページに逆の記述があるとの検索結果もあり、**どちらが現行か未確認**) | https://developers.google.com/youtube/v3/docs/videos/insert |
+| API の videos.insert | **記述が食い違っている。** (1) 人向けのリファレンスについて、Web 検索の抜粋では「2020年7月28日以降に作られた未審査の API プロジェクトからアップロードした動画は private に制限され、解除には監査が必要」とある(原文未閲覧)。(2) 一方、google-api-python-client 2.202.0 に同梱された Google 公式の discovery 文書(youtube v3、revision 20261104)の `VideoStatus.privacyStatus` の説明は「videos.insert で値を指定しないと public が既定。…**Videos uploaded from unverified API projects are not restricted to private viewing mode.**」(本環境で読んだ)。**どちらが現行の運用かは未確認。** いずれにしても upload_youtube.py は private を明示して送るので、公開されることはない(値を省くと public になる点に注意) | https://developers.google.com/youtube/v3/docs/videos/insert |
+| 合成コンテンツの API の項目 | 同じ discovery 文書に `VideoStatus.containsSyntheticMedia`(「Indicates if the video contains altered or synthetic media.」)がある。合成音声だけの動画で true にすべきかは未確認なので、upload_youtube.py は `--synthetic-field` を付けたときだけ送る | 同上(discovery 文書) |
 
 **このパイプラインでの扱い**
 - **合成音声**: ナレーション方式が「合成」の場合、音声だけでも「実在の人物の声に似せた」ものでなければ申告の対象かは**未確認**。安全側として、概要欄に「ナレーションは合成音声です」と書き、Studio の申告項目は人が判断する(`templates/description_disclaimer.md`)。実在の人物の声・顔を模した合成は使わない。
@@ -160,23 +178,37 @@ pipeline/
 
 ```bash
 cd /home/user/aaa/pipeline
-cp config.example.json work/6965/config.json        # 値を書き換える
-python3 scripts/fetch_tanshin.py 6965 --years 3 --download work/6965/src   # 短信PDFの発見と取得、pdftotext
-python3 scripts/extract_tanshin.py work/6965/src/*.txt --out work/6965/extracted   # データ表(要確認つき)
-python3 scripts/fetch_price.py 6965 --days 10        # 基準日の終値
-# → prompts/10〜43 をエージェントに順に渡す(各プロンプトの「入力」「出力」に従う)
-python3 scripts/lint_script.py work/6965/narration_v1.md --slides work/6965/slides/project/slides
+mkdir -p work/6965 && cp config.example.json work/6965/config.json      # 値を書き換える
+python3 scripts/candidates.py --codes my_codes.csv --out work/_candidates  # (任意)候補の選別 → prompts/00
+python3 scripts/fetch_tanshin.py 6965 --years 4 --download work/6965/src --json work/6965/src/tanshin_list.json
+python3 scripts/extract_tanshin.py work/6965/src/*.txt --out work/6965/extracted --list work/6965/src/tanshin_list.json
+python3 scripts/fetch_price.py 6965 --days 10 --json work/6965/price.json
+# → prompts/10〜43 をエージェントに順に渡す(各プロンプトの「入力」「出力」に従う)。30↔31 は誤りが無くなるまで反復
+python3 scripts/lint_script.py work/6965/narration_vN.md --data work/6965/extracted/verified_data.json \
+    --slides work/6965/slides/project/slides --css work/6965/slides/project/deck.css
+# → pipeline/video/ でスライド→音声→MP4(別担当)
 python3 scripts/make_checklist.py --config work/6965/config.json --data work/6965/extracted/verified_data.json \
     --narration work/6965/narration_final.md --slides work/6965/slides/project --out work/6965/publish_checklist.md
-# 人がチェックリストを埋めて承認者欄に署名 → 
-python3 scripts/upload_youtube.py --config work/6965/config.json --i-approved work/6965/publish_checklist.md --dry-run
+# 人がチェックリストを埋め、承認者・承認日時・☑公開してよい を書く(G2)
+python3 scripts/upload_youtube.py --config work/6965/config.json --i-approved work/6965/publish_checklist.md --chapters work/6965/chapters.txt --dry-run
+python3 scripts/upload_youtube.py --config work/6965/config.json --i-approved work/6965/publish_checklist.md --chapters work/6965/chapters.txt   # 未検証
+# → YouTube Studio で private のまま確認し、人が公開に切り替える(G3)
 ```
+
+### YouTube の認証情報の用意(未検証の手順)
+1. Google Cloud のプロジェクトで YouTube Data API v3 を有効にし、OAuth クライアント(デスクトップアプリ)を作る。
+2. 手元の PC で `google-auth-oauthlib` の `InstalledAppFlow.from_client_secrets_file(<client_secret.json>, scopes=[".../youtube.upload", ".../youtube.force-ssl"]).run_local_server()` を実行し、得た `refresh_token` を、リポジトリの外のファイル(`~/.config/stock-video-pipeline/token.json`。`client_id`・`client_secret`・`refresh_token`)か環境変数 `YT_CLIENT_ID` / `YT_CLIENT_SECRET` / `YT_REFRESH_TOKEN` に置く。
+3. `upload_youtube.py --check-token` でトークンの更新だけ試す。
+4. クォータ(videos.insert の消費単位)と、カスタムサムネイルにチャンネルの確認が要る点は、公式ページで確認する(本環境から未確認)。
 
 ---
 
 ## 9. 残る課題
 - EDINET(有価証券報告書)・企業サイトが到達不可のため、「過去最高」「シェア」「粗利率の低下理由」などは自動では確認できない。到達できる環境では 10段に有報の取得を足す。
-- extract_tanshin.py の書式対応は浜松の3短信でしか確かめていない。別の企業の短信では「要確認」が増える想定で、人(Sonnet+Opus)が補う。
-- upload_youtube.py は実アップロード未実行(認証情報なし)。
-- 市場全体の適時開示の当日一覧(TDnet)は取れない。
-- YouTube の規約原文は未閲覧。
+- extract_tanshin.py の書式対応は、日本基準の連結短信2社(浜松、キーエンス)でしか確かめていない。IFRS・米国基準の短信、単体のみの短信、販管費明細が注記にある書式、セグメント表の列見出しが本文の［事業名］と合わない書式では「要確認」が増える(推測で埋めないので、誤った値は出にくいが、人の補完が要る)。貸借対照表(のれん残高など)、地域別売上、企業結合の注記は対象外。
+- 抽出したサマリーは iXBRL と自動照合できるが、損益計算書・セグメント・CF の本表は iXBRL(XBRL の zip)を使っていない。zip は基本情報ページの `doDownload` で取れる可能性がある(未調査)。
+- lint の丸め検査は、同じ丸めの値に一致する別の数字があると見逃す。最終的には 31段の数字照合表(原本の行つき)が正。
+- upload_youtube.py は実アップロード未実行(認証情報なし)。未審査プロジェクトの private 制限は、文書の記述が食い違っていて未確認(§7)。
+- 市場全体の適時開示の当日一覧(TDnet)は取れない。candidates.py は会社別の一覧で代用するので、母集団が大きいと時間がかかる(1銘柄あたり Yahoo 約0.6秒+JPX 約2秒)。
+- YouTube の規約原文(support.google.com)は未閲覧。
+- pipeline/video/(別担当)との受け渡し(スライドのパス、captions.srt、chapters.txt、draft.mp4 の置き場所)は、config の `paths` で合わせる前提で、実際の接続は未確認。
