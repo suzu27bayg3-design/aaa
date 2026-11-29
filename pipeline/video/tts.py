@@ -98,6 +98,10 @@ class Normalizer:
         # 小数(29.5 → ニジューキューテンゴー)。VOICEVOX ではエンジンに任せる
         if self.kana_numbers:
             t = re.sub(r"(\d+)\.(\d+)", self.decimal, t)
+        else:
+            # VOICEVOX: 整数部はエンジンに任せ、小数部だけ1桁ずつカナにする(67.94円 が『ヨエン』と読まれるのを防ぐ)
+            t = re.sub(r"(\d+)\.(\d+)",
+                       lambda m: m.group(1) + "テン" + "".join(self.digit.get(c, c) for c in m.group(2)), t)
         # 記号
         t = t.replace("%", "パーセント")
         for a, b in self.symbols.items():

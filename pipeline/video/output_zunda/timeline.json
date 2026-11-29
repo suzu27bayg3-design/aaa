@@ -1,0 +1,326 @@
+{
+ "total": 1185.667,
+ "fps": 24,
+ "slides": [
+  {
+   "id": "cover",
+   "start": 0.0,
+   "end": 8.708,
+   "frames": 209,
+   "audio": 6.472,
+   "lead": 1.0,
+   "speech_start": 1.0,
+   "source": "tts"
+  },
+  {
+   "id": "hook-sales",
+   "start": 8.708,
+   "end": 22.125,
+   "frames": 322,
+   "audio": 12.592,
+   "lead": 0.3,
+   "speech_start": 9.008,
+   "source": "tts"
+  },
+  {
+   "id": "hook-profit",
+   "start": 22.125,
+   "end": 52.75,
+   "frames": 735,
+   "audio": 29.806,
+   "lead": 0.3,
+   "speech_start": 22.425,
+   "source": "tts"
+  },
+  {
+   "id": "biz-segments",
+   "start": 52.75,
+   "end": 76.458,
+   "frames": 569,
+   "audio": 22.892,
+   "lead": 0.3,
+   "speech_start": 53.05,
+   "source": "tts"
+  },
+  {
+   "id": "biz-mix",
+   "start": 76.458,
+   "end": 95.917,
+   "frames": 467,
+   "audio": 18.656,
+   "lead": 0.3,
+   "speech_start": 76.758,
+   "source": "tts"
+  },
+  {
+   "id": "biz-pmt",
+   "start": 95.917,
+   "end": 130.333,
+   "frames": 826,
+   "audio": 33.589,
+   "lead": 0.3,
+   "speech_start": 96.217,
+   "source": "tts"
+  },
+  {
+   "id": "biz-products",
+   "start": 130.333,
+   "end": 169.542,
+   "frames": 941,
+   "audio": 38.367,
+   "lead": 0.3,
+   "speech_start": 130.633,
+   "source": "tts"
+  },
+  {
+   "id": "moat-logic",
+   "start": 169.542,
+   "end": 236.292,
+   "frames": 1602,
+   "audio": 65.928,
+   "lead": 0.3,
+   "speech_start": 169.842,
+   "source": "tts"
+  },
+  {
+   "id": "moat-margins",
+   "start": 236.292,
+   "end": 279.875,
+   "frames": 1046,
+   "audio": 42.764,
+   "lead": 0.3,
+   "speech_start": 236.592,
+   "source": "tts"
+  },
+  {
+   "id": "moat-leverage",
+   "start": 279.875,
+   "end": 297.167,
+   "frames": 415,
+   "audio": 16.488,
+   "lead": 0.3,
+   "speech_start": 280.175,
+   "source": "tts"
+  },
+  {
+   "id": "perf-formula",
+   "start": 297.167,
+   "end": 324.292,
+   "frames": 651,
+   "audio": 26.288,
+   "lead": 0.3,
+   "speech_start": 297.467,
+   "source": "tts"
+  },
+  {
+   "id": "perf-waterfall",
+   "start": 324.292,
+   "end": 353.792,
+   "frames": 708,
+   "audio": 28.678,
+   "lead": 0.3,
+   "speech_start": 324.592,
+   "source": "tts"
+  },
+  {
+   "id": "perf-seg-sales",
+   "start": 353.792,
+   "end": 400.917,
+   "frames": 1131,
+   "audio": 46.324,
+   "lead": 0.3,
+   "speech_start": 354.092,
+   "source": "tts"
+  },
+  {
+   "id": "perf-gpm",
+   "start": 400.917,
+   "end": 423.917,
+   "frames": 552,
+   "audio": 22.175,
+   "lead": 0.3,
+   "speech_start": 401.217,
+   "source": "tts"
+  },
+  {
+   "id": "perf-sga",
+   "start": 423.917,
+   "end": 471.875,
+   "frames": 1151,
+   "audio": 47.154,
+   "lead": 0.3,
+   "speech_start": 424.217,
+   "source": "tts"
+  },
+  {
+   "id": "perf-fy2024",
+   "start": 471.875,
+   "end": 507.875,
+   "frames": 864,
+   "audio": 35.179,
+   "lead": 0.3,
+   "speech_start": 472.175,
+   "source": "tts"
+  },
+  {
+   "id": "perf-fy2025",
+   "start": 507.875,
+   "end": 545.208,
+   "frames": 896,
+   "audio": 36.496,
+   "lead": 0.3,
+   "speech_start": 508.175,
+   "source": "tts"
+  },
+  {
+   "id": "perf-fy2026",
+   "start": 545.208,
+   "end": 578.125,
+   "frames": 790,
+   "audio": 32.081,
+   "lead": 0.3,
+   "speech_start": 545.508,
+   "source": "tts"
+  },
+  {
+   "id": "perf-trend",
+   "start": 578.125,
+   "end": 598.417,
+   "frames": 487,
+   "audio": 19.451,
+   "lead": 0.3,
+   "speech_start": 578.425,
+   "source": "tts"
+  },
+  {
+   "id": "perf-forecast",
+   "start": 598.417,
+   "end": 637.667,
+   "frames": 942,
+   "audio": 38.416,
+   "lead": 0.3,
+   "speech_start": 598.717,
+   "source": "tts"
+  },
+  {
+   "id": "theme-table",
+   "start": 637.667,
+   "end": 712.5,
+   "frames": 1796,
+   "audio": 73.992,
+   "lead": 0.3,
+   "speech_start": 637.967,
+   "source": "tts"
+  },
+  {
+   "id": "theme-check",
+   "start": 712.5,
+   "end": 761.375,
+   "frames": 1173,
+   "audio": 48.053,
+   "lead": 0.3,
+   "speech_start": 712.8,
+   "source": "tts"
+  },
+  {
+   "id": "fin-safety",
+   "start": 761.375,
+   "end": 815.625,
+   "frames": 1302,
+   "audio": 53.413,
+   "lead": 0.3,
+   "speech_start": 761.675,
+   "source": "tts"
+  },
+  {
+   "id": "fin-return",
+   "start": 815.625,
+   "end": 830.333,
+   "frames": 353,
+   "audio": 13.908,
+   "lead": 0.3,
+   "speech_start": 815.925,
+   "source": "tts"
+  },
+  {
+   "id": "fin-roe",
+   "start": 830.333,
+   "end": 872.0,
+   "frames": 1000,
+   "audio": 40.85,
+   "lead": 0.3,
+   "speech_start": 830.633,
+   "source": "tts"
+  },
+  {
+   "id": "fin-policy",
+   "start": 872.0,
+   "end": 903.75,
+   "frames": 762,
+   "audio": 30.931,
+   "lead": 0.3,
+   "speech_start": 872.3,
+   "source": "tts"
+  },
+  {
+   "id": "val-formula",
+   "start": 903.75,
+   "end": 937.208,
+   "frames": 803,
+   "audio": 32.638,
+   "lead": 0.3,
+   "speech_start": 904.05,
+   "source": "tts"
+  },
+  {
+   "id": "val-numbers",
+   "start": 937.208,
+   "end": 986.292,
+   "frames": 1178,
+   "audio": 48.249,
+   "lead": 0.3,
+   "speech_start": 937.508,
+   "source": "tts"
+  },
+  {
+   "id": "risk-demand",
+   "start": 986.292,
+   "end": 1050.25,
+   "frames": 1535,
+   "audio": 63.126,
+   "lead": 0.3,
+   "speech_start": 986.592,
+   "source": "tts"
+  },
+  {
+   "id": "risk-laser-fx",
+   "start": 1050.25,
+   "end": 1115.0,
+   "frames": 1554,
+   "audio": 63.931,
+   "lead": 0.3,
+   "speech_start": 1050.55,
+   "source": "tts"
+  },
+  {
+   "id": "summary",
+   "start": 1115.0,
+   "end": 1152.25,
+   "frames": 894,
+   "audio": 36.416,
+   "lead": 0.3,
+   "speech_start": 1115.3,
+   "source": "tts"
+  },
+  {
+   "id": "closing",
+   "start": 1152.25,
+   "end": 1185.667,
+   "frames": 802,
+   "audio": 30.077,
+   "lead": 0.3,
+   "speech_start": 1152.55,
+   "source": "tts"
+  }
+ ]
+}
