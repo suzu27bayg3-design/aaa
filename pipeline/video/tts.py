@@ -38,12 +38,24 @@ SR = 48000
 
 
 class Normalizer:
-    def __init__(self, readings_path: Path):
+    """kana_numbers=True: OpenJTalk 用(小数・促音を pyopenjtalk のカナ読みで整える)。
+    kana_numbers=False: VOICEVOX 用(数字はエンジンに任せる。pyopenjtalk 不要)。
+    text_user_dict=True: user_dict の語を、その読み(カナ)に置換する(VOICEVOX 用。OpenJTalk は辞書を登録する)。
+    """
+
+    def __init__(self, readings_path: Path, kana_numbers: bool = True, text_user_dict: bool = False):
         self.cfg = json.loads(Path(readings_path).read_text(encoding="utf-8"))
         self.replace = sorted(self.cfg.get("replace", {}).items(), key=lambda kv: -len(kv[0]))
         self.acronyms = self.cfg.get("acronyms", {})
         self.symbols = self.cfg.get("symbols", {})
         self.digit = self.cfg.get("digit_kana", {})
+        self.kana_numbers = kana_numbers
+        self.udict = []
+        if text_user_dict:
+            self.udict = sorted(
+                ((e["surface"], e.get("pron", e["reading"])) for e in self.cfg.get("user_dict", [])),
+                key=lambda kv: -len(kv[0]),
+            )
         self._pj = None
 
     @property
@@ -80,8 +92,12 @@ class Normalizer:
         # 辞書の置換(長い表記から)
         for a, b in self.replace:
             t = t.replace(a, b)
-        # 小数(29.5 → ニジューキューテンゴー)
-        t = re.sub(r"(\d+)\.(\d+)", self.decimal, t)
+        # ユーザー辞書の語を読み(カナ)に置換(VOICEVOX 用)
+        for surface, reading in self.udict:
+            t = t.replace(surface, reading)
+        # 小数(29.5 → ニジューキューテンゴー)。VOICEVOX ではエンジンに任せる
+        if self.kana_numbers:
+            t = re.sub(r"(\d+)\.(\d+)", self.decimal, t)
         # 記号
         t = t.replace("%", "パーセント")
         for a, b in self.symbols.items():
@@ -102,6 +118,8 @@ class Normalizer:
         return t
 
     def kana(self, text: str) -> str:
+        if not self.kana_numbers:  # VOICEVOX: 読みはエンジン側。VoicevoxClient.kana() で確認する
+            return "(VOICEVOX エンジンの読みは audio_query で確認)"
         return self.pj.g2p(text, kana=True)
 
 
@@ -120,6 +138,106 @@ def install_user_dict(cfg: dict, workdir: Path) -> None:
     dic = workdir / "user.dic"
     pyopenjtalk.mecab_dict_index(str(csv), str(dic))
     pyopenjtalk.update_global_jtalk_with_user_dict(str(dic))
+
+
+# ---------------------------------------------------------------- VOICEVOX
+
+
+class VoicevoxClient:
+    """VOICEVOX ENGINE の HTTP API(既定 http://127.0.0.1:50021)を標準ライブラリだけで呼ぶ。
+
+    手順: POST /audio_query?text=...&speaker=ID → JSON(話速等を調整) → POST /synthesis?speaker=ID → WAV。
+    仕様: https://github.com/VOICEVOX/voicevox_engine (エンジン起動中は <url>/docs でも確認できる)
+    ※ この環境からは VOICEVOX を取得・起動できないため、このクラスは「未検証」(利用者のPCで確認する)。
+    """
+
+    def __init__(self, base_url: str, speaker: int | None, speaker_name: str, style: str):
+        self.base = base_url.rstrip("/")
+        self.speaker = speaker
+        self.speaker_name = speaker_name
+        self.style = style
+
+    def _req(self, path: str, params: dict | None = None, body: bytes | None = None,
+             method: str = "GET", ctype: str | None = None) -> bytes:
+        import urllib.error
+        import urllib.parse
+        import urllib.request
+        url = self.base + path
+        if params:
+            url += "?" + urllib.parse.urlencode(params)
+        req = urllib.request.Request(url, data=body, method=method)
+        if ctype:
+            req.add_header("Content-Type", ctype)
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read()
+        except urllib.error.URLError as e:
+            raise SystemExit(
+                f"VOICEVOX エンジンに接続できません({url}): {e}\n"
+                "→ VOICEVOX アプリ(またはエンジン)を起動してから、もう一度実行してください。"
+                " 既定のアドレスは http://127.0.0.1:50021 です(--voicevox-url で変更)。"
+            )
+
+    def speakers(self) -> list:
+        return json.loads(self._req("/speakers").decode("utf-8"))
+
+    def resolve_speaker(self) -> int:
+        """--speaker が無ければ、/speakers から 名前+スタイル で ID を引く(IDを決め打ちしない)。"""
+        if self.speaker is not None:
+            return self.speaker
+        for sp in self.speakers():
+            if sp.get("name") == self.speaker_name:
+                for st in sp.get("styles", []):
+                    if st.get("name") == self.style:
+                        self.speaker = int(st["id"])
+                        return self.speaker
+        names = [f"{sp['name']}:{[s['name'] for s in sp.get('styles', [])]}" for sp in self.speakers()]
+        raise SystemExit(f"話者『{self.speaker_name}』スタイル『{self.style}』が見つかりません。--list-speakers で確認してください。\n" + "\n".join(names))
+
+    def list_speakers(self) -> None:
+        for sp in self.speakers():
+            for st in sp.get("styles", []):
+                print(f"{st['id']:>4}  {sp['name']} / {st['name']}")
+
+    def query(self, text: str) -> dict:
+        sid = self.resolve_speaker()
+        raw = self._req("/audio_query", {"text": text, "speaker": sid}, body=b"", method="POST")
+        return json.loads(raw.decode("utf-8"))
+
+    @staticmethod
+    def kana(query: dict) -> str:
+        out = []
+        for ap in query.get("accent_phrases", []):
+            out.append("".join(m.get("text", "") for m in ap.get("moras", [])))
+            if ap.get("pause_mora"):
+                out.append("、")
+        return "".join(out)
+
+    def synthesize(self, text: str, speed: float, pitch: float, intonation: float, volume: float,
+                   pre_pause: float = 0.0, post_pause: float = 0.0) -> tuple[np.ndarray, str]:
+        import io
+        q = self.query(text)
+        q["speedScale"] = speed
+        q["pitchScale"] = pitch
+        q["intonationScale"] = intonation
+        q["volumeScale"] = volume
+        q["prePhonemeLength"] = pre_pause
+        q["postPhonemeLength"] = post_pause
+        q["outputSamplingRate"] = SR
+        q["outputStereo"] = False
+        raw = self._req("/synthesis", {"speaker": self.resolve_speaker()},
+                        body=json.dumps(q, ensure_ascii=False).encode("utf-8"),
+                        method="POST", ctype="application/json")
+        sr, w = wavfile.read(io.BytesIO(raw))
+        w = to_float(w) if w.dtype.kind == "f" else w.astype(np.float64) / 32768.0
+        if w.ndim > 1:
+            w = w.mean(axis=1)
+        if sr != SR:  # エンジンが指定のサンプリングレートで返さなかった場合
+            from scipy.signal import resample_poly
+            from math import gcd
+            g = gcd(SR, sr)
+            w = resample_poly(w, SR // g, sr // g)
+        return w, self.kana(q)
 
 
 # ---------------------------------------------------------------- 音声
@@ -196,13 +314,34 @@ def main(argv=None):
     ap.add_argument("--out", required=True, help="作業ディレクトリ(audio/ と durations.json を作る)")
     ap.add_argument("--readings", default=str(HERE / "readings.json"))
     ap.add_argument("--override-dir", default=str(HERE / "audio_override"))
-    ap.add_argument("--speed", type=float, default=1.08, help="話速(1.0=OpenJTalk既定。大きいほど速い。1.08で約335字/分)")
-    ap.add_argument("--half-tone", type=float, default=0.0, help="ピッチ(半音単位。+で高く)")
+    ap.add_argument("--engine", choices=["openjtalk", "voicevox"], default="openjtalk",
+                    help="音声合成の方式。voicevox は VOICEVOX ENGINE(ずんだもん等)を HTTP で呼ぶ(要:エンジン起動)")
+    ap.add_argument("--speed", type=float, default=None,
+                    help="話速。openjtalk 既定1.08(約335字/分)、voicevox は speedScale で既定1.10(1.0が標準。結果の字/分を見て調整)")
+    ap.add_argument("--half-tone", type=float, default=0.0, help="ピッチ。openjtalk は半音単位、voicevox は pitchScale(0.0が標準。±0.15程度)")
     ap.add_argument("--sentence-gap", type=float, default=0.40, help="文と文の間の無音(秒)")
+    ap.add_argument("--voicevox-url", default="http://127.0.0.1:50021", help="VOICEVOX ENGINE のアドレス")
+    ap.add_argument("--speaker", type=int, default=None, help="VOICEVOX の話者(スタイル)ID。省略時は --speaker-name/--style から /speakers で引く")
+    ap.add_argument("--speaker-name", default="ずんだもん", help="VOICEVOX の話者名(既定: ずんだもん)")
+    ap.add_argument("--style", default="ノーマル", help="VOICEVOX のスタイル名(既定: ノーマル)")
+    ap.add_argument("--intonation", type=float, default=1.0, help="VOICEVOX の抑揚(intonationScale。1.0が標準)")
+    ap.add_argument("--volume", type=float, default=1.0, help="VOICEVOX の音量(volumeScale)")
+    ap.add_argument("--list-speakers", action="store_true", help="VOICEVOX の話者とIDの一覧を出して終了")
     ap.add_argument("--ids", default="")
     ap.add_argument("--force", action="store_true", help="キャッシュを無視して合成し直す")
     ap.add_argument("--dump-kana", action="store_true", help="合成せず、正規化とカナ読みだけを出力")
     a = ap.parse_args(argv)
+
+    vv = None
+    if a.engine == "voicevox":
+        vv = VoicevoxClient(a.voicevox_url, a.speaker, a.speaker_name, a.style)
+        if a.list_speakers:
+            vv.list_speakers()
+            return
+        if a.speed is None:
+            a.speed = 1.10
+    elif a.speed is None:
+        a.speed = 1.08
 
     d = deckmod.load_deck(a.deck)
     out = Path(a.out)
@@ -210,17 +349,27 @@ def main(argv=None):
     audio_dir.mkdir(parents=True, exist_ok=True)
     override_dir = Path(a.override_dir)
 
-    norm = Normalizer(Path(a.readings))
-    install_user_dict(norm.cfg, out)
+    if vv is None:
+        norm = Normalizer(Path(a.readings))
+        install_user_dict(norm.cfg, out)
+    else:
+        norm = Normalizer(Path(a.readings), kana_numbers=False, text_user_dict=True)
+        vv.resolve_speaker()  # 話者が見つからない/接続できない場合は、ここで止まる
+        print(f"[tts] VOICEVOX: {a.speaker_name}/{a.style} → speaker id {vv.speaker}", flush=True)
 
     ids = [s for s in a.ids.split(",") if s] or d["order"]
     dur_path = out / "durations.json"
     durations = json.loads(dur_path.read_text(encoding="utf-8")) if dur_path.exists() else {}
     durations = {k: v for k, v in durations.items() if k in d["order"]}
     check_lines = []
-    settings_key = json.dumps([a.speed, a.half_tone, a.sentence_gap, norm.cfg], ensure_ascii=False, sort_keys=True)
+    settings_key = json.dumps(
+        [a.engine, a.speed, a.half_tone, a.sentence_gap, norm.cfg,
+         (vv.speaker, a.intonation, a.volume) if vv else None],
+        ensure_ascii=False, sort_keys=True)
 
-    import pyopenjtalk
+    pyopenjtalk = None
+    if vv is None:
+        import pyopenjtalk
 
     for sid in ids:
         text = deckmod.narration(d["project_dir"], sid)
@@ -242,7 +391,11 @@ def main(argv=None):
         prev = durations.get(sid)
         normed = [norm.normalize(s) for s in sents]
         for s, n in zip(sents, normed):
-            check_lines.append(f"元: {s}\n正規化: {n}\n読み: {norm.kana(n)}")
+            if vv is not None and a.dump_kana:  # VOICEVOX の読みはエンジンに聞く(audio_query)
+                reading = vv.kana(vv.query(n))
+            else:
+                reading = norm.kana(n)
+            check_lines.append(f"元: {s}\n正規化: {n}\n読み: {reading}")
         if a.dump_kana:
             continue
         if (not a.force and prev and prev.get("hash") == h and prev.get("source") == "tts" and wav_path.exists()):
@@ -251,10 +404,15 @@ def main(argv=None):
 
         parts, sent_times, t = [], [], 0.0
         for i, (s, n) in enumerate(zip(sents, normed)):
-            w, sr = pyopenjtalk.tts(n, speed=a.speed, half_tone=a.half_tone)
-            if sr != SR:
-                raise RuntimeError(f"unexpected sample rate {sr}")
-            w = trim(to_float(w))
+            if vv is not None:
+                w, kana_read = vv.synthesize(n, a.speed, a.half_tone, a.intonation, a.volume)
+                check_lines.append(f"VOICEVOXの読み: {kana_read}")
+                w = trim(w)
+            else:
+                w, sr = pyopenjtalk.tts(n, speed=a.speed, half_tone=a.half_tone)
+                if sr != SR:
+                    raise RuntimeError(f"unexpected sample rate {sr}")
+                w = trim(to_float(w))
             if i > 0:
                 g = silence(a.sentence_gap)
                 parts.append(g)
@@ -267,7 +425,8 @@ def main(argv=None):
         write_wav(wav_path, wav)
         secs = len(wav) / SR
         entry.update(seconds=round(secs, 3), source="tts", hash=h, sentences=sent_times,
-                     cpm=round(len(text) / secs * 60, 1) if secs else None)
+                     cpm=round(len(text) / secs * 60, 1) if secs else None,
+                     engine=a.engine, voice=(f"VOICEVOX:{a.speaker_name}" if vv else "Open JTalk"))
         durations[sid] = entry
         print(f"[tts] {sid}: {secs:.2f}s ({entry['cpm']} 字/分)", flush=True)
 

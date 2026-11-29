@@ -82,3 +82,34 @@ Python は環境変数 `PYTHON` で指定する(既定: `/tmp/ttsenv/bin/python`
 - **読みがおかしい**: `--dump-kana` で `readings_check.txt` を見て、`readings.json` の `replace` か `user_dict` に足す。`user_dict` のアクセントは「型/モーラ数」。
 - **映像と音声の長さが違う**: `timeline.json` の `total` と `ffprobe` の値を比べる。音声 wav が 48kHz でないとエラーにしている(差し替え音声は tts.py が変換する)。
 - **チャプターが YouTube で認識されない**: 先頭が 00:00、3 つ以上、各 10 秒以上が条件。`chapters.txt` を確認。
+
+---
+
+## ずんだもん(VOICEVOX)で音声を作る
+
+> **状態: 未検証。** この環境からは VOICEVOX を取得・起動できない(配布元に接続できない)ため、実エンジンでの動作は確認していない。
+> 確認したのは、同じ API の形(`/speakers`・`/audio_query`・`/synthesis`)を模した**擬似サーバー**に対して、話者の解決、音声の取得、長さの記録が動くことだけ。
+> **声・読み・話速の実際の聞こえ方は、あなたのPCで確認すること。**
+
+### 使うもの(あなたのPC)
+1. VOICEVOX(アプリ版でよい)をインストールして**起動**しておく。起動中は `http://127.0.0.1:50021` が音声合成の API になる(`/docs` で仕様を確認できる)。公式: https://voicevox.hiroshiba.jp/ 、エンジン: https://github.com/VOICEVOX/voicevox_engine
+2. このリポジトリを clone し、依存を入れる: `pip install numpy scipy`(VOICEVOX 方式では **pyopenjtalk は不要**)、`ffmpeg`、Node の `playwright`(`npm i playwright && npx playwright install chromium`)、日本語フォント(Noto Sans JP または Noto Sans CJK JP)。
+3. 話者IDの確認(任意): `python3 tts.py --engine voicevox --deck ../../slides_hamamatsu/project --out build/x --list-speakers`。省略時は `--speaker-name ずんだもん --style ノーマル` から ID を自動で引く(IDを決め打ちしない)。
+
+### 実行
+```bash
+cd pipeline/video
+./run_all.sh ../../slides_hamamatsu/project hamamatsu_6965 \
+  --engine voicevox --speaker-name ずんだもん --style ノーマル \
+  --voice-credit "VOICEVOX:ずんだもん"
+```
+- `--speed`(VOICEVOX の speedScale。既定 1.10)で話速、`--half-tone`(pitchScale)、`--intonation`、`--volume` を調整できる。実行後に表示される「字/分」を見て調整する(目安は 330〜350 字/分)。
+- 読みの確認: `python3 tts.py --engine voicevox ... --dump-kana` で、エンジンが読んだカナ列が `readings_check.txt` に出る。誤読は `readings.json` の `replace` / `user_dict`(VOICEVOX 方式では、user_dict の語は発音のカナに置き換えて渡す)に足す。
+- 台本は変えない(です・ます調のまま)。口調を「〜なのだ」にすると、事実の言い切りの強さが変わり、検証済みの文言にも影響するため。
+
+### クレジット(必須の想定)
+- 概要欄に `VOICEVOX:ずんだもん` を入れる(`--voice-credit` で自動)。動画の末尾にも入れるかは、**公式の利用規約を確認して決める**(報道・解説では「概要欄や末尾に『VOICEVOX:キャラクター名』」とされるが、規約の原文は未確認)。
+- 立ち絵などの画像素材を使う場合は、別の利用条件がある(未確認)。
+
+### 録音に差し替える場合との違い
+`audio_override/<id>.wav` に置いたファイルは合成より優先される(混在可)。ずんだもんの一部スライドだけ自分の声にする、といった使い方もできる。

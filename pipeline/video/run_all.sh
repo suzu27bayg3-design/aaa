@@ -8,6 +8,8 @@
 #   --work <作業ディレクトリ>     (既定: build/<slug>。frames/ audio/ durations.json を置く)
 #   --synthetic-note              概要欄に「このナレーションは合成音声です」を入れる
 #   --speed <x> --half-tone <x>   話速・ピッチ(tts.py へ)
+#   --engine voicevox [--speaker-name ずんだもん --style ノーマル | --speaker ID] [--voicevox-url URL]
+#                                 VOICEVOX ENGINE(要:起動)で合成。--voice-credit "VOICEVOX:ずんだもん" で概要欄にクレジットを入れる
 #   --crf <n>                     映像の画質(build_video.py へ。既定 24)
 #   --skip-render / --skip-tts    その段を飛ばす(作り直しの時間短縮)
 # 環境変数: PYTHON(既定: /tmp/ttsenv/bin/python があればそれ、無ければ python3)、NODE(既定: node)
@@ -19,13 +21,14 @@ DECK="$1"; SLUG="$2"; shift 2
 OUT="$HERE/output"
 if [[ $# -gt 0 && "$1" != --* ]]; then OUT="$1"; shift; fi
 CONFIG="$HERE/configs/$SLUG.json"; WORK="$HERE/build/$SLUG"
-SYN=""; TTS_ARGS=(); BUILD_ARGS=(); SKIP_RENDER=0; SKIP_TTS=0
+SYN=""; CREDIT=""; TTS_ARGS=(); BUILD_ARGS=(); SKIP_RENDER=0; SKIP_TTS=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --config) CONFIG="$2"; shift 2;;
     --work) WORK="$2"; shift 2;;
     --synthetic-note) SYN="--synthetic-note"; shift;;
-    --speed|--half-tone|--sentence-gap) TTS_ARGS+=("$1" "$2"); shift 2;;
+    --speed|--half-tone|--sentence-gap|--engine|--speaker|--speaker-name|--style|--voicevox-url|--intonation|--volume) TTS_ARGS+=("$1" "$2"); shift 2;;
+    --voice-credit) CREDIT="$2"; shift 2;;
     --crf|--fps|--lead|--tail) BUILD_ARGS+=("$1" "$2"); shift 2;;
     --skip-render) SKIP_RENDER=1; shift;;
     --skip-tts) SKIP_TTS=1; shift;;
@@ -51,7 +54,7 @@ log "3/4 動画・字幕・チャプター → $OUT"
 "$PYTHON" "$HERE/build_video.py" --deck "$DECK" --work "$WORK" --out "$OUT" --slug "$SLUG" --config "$CONFIG" ${BUILD_ARGS[@]+"${BUILD_ARGS[@]}"}
 if [[ -f "$CONFIG" ]]; then
   log "4/4 概要欄 → $OUT/description.md"
-  "$PYTHON" "$HERE/make_description.py" --config "$CONFIG" --chapters "$OUT/chapters.txt" --out "$OUT/description.md" $SYN
+  "$PYTHON" "$HERE/make_description.py" --config "$CONFIG" --chapters "$OUT/chapters.txt" --out "$OUT/description.md" $SYN ${CREDIT:+--voice-credit "$CREDIT"}
 else
   log "4/4 概要欄: 設定 $CONFIG が無いので省略"
 fi

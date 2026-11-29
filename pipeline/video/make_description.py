@@ -28,6 +28,7 @@ def main(argv=None):
     ap.add_argument("--chapters", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--synthetic-note", action="store_true", help="「このナレーションは合成音声です」を入れる")
+    ap.add_argument("--voice-credit", default="", help="音声のクレジット表記(例: VOICEVOX:ずんだもん)。概要欄に入れる")
     a = ap.parse_args(argv)
 
     c = json.loads(Path(a.config).read_text(encoding="utf-8"))
@@ -45,7 +46,9 @@ def main(argv=None):
         L += [c["intro"], ""]
     L.append("■ ご注意")
     L += [f"・{x}" for x in c["disclaimer"]]
-    if a.synthetic_note and c.get("synthetic_note"):
+    if a.voice_credit:  # VOICEVOX 等: 設定のOpen JTalk表記ではなく、使った音声のクレジットを入れる
+        L.append("・このナレーションは合成音声です")
+    elif a.synthetic_note and c.get("synthetic_note"):
         L.append(f"・{c['synthetic_note']}")
     L.append("")
     L.append("■ データの基準日")
@@ -55,6 +58,10 @@ def main(argv=None):
     L.append("■ 数字の出典(すべての数字)")
     L += [f"・{s['label']}: {s['url']}" for s in c["sources"]]
     L.append("")
+    if a.voice_credit:
+        L.append("■ クレジット")
+        L.append(f"・音声: {a.voice_credit}")
+        L.append("")
     L.append("■ 計算の注記")
     L += [f"・{x}" for x in c["notes"]]
     L.append("")
