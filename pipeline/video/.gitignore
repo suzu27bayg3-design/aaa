@@ -1,0 +1,6 @@
+work/
+output/
+audio/
+frames/
+*.wav
+*.mp4

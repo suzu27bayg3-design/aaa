@@ -1,0 +1,5 @@
+# secrets / credentials (never commit)
+*.token.json
+client_secret*.json
+token.json
+.env
