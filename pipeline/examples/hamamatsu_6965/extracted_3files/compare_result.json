@@ -1,0 +1,877 @@
+[
+ {
+  "fy": "2023年9月期",
+  "key": "net_sales",
+  "expected": 221445,
+  "got": 221445,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "net_sales_yoy",
+  "expected": 6.1,
+  "got": 6.1,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "gross_profit",
+  "expected": 120006,
+  "got": 120006,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "sga_total",
+  "expected": 63330,
+  "got": 63330,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "sga:研究開発費",
+  "expected": 12304,
+  "got": 12304,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "sga:給料",
+  "expected": 18948,
+  "got": 18948,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "sga:賞与引当金繰入額",
+  "expected": 2441,
+  "got": 2441,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "sga:減価償却費",
+  "expected": 3424,
+  "got": 3424,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "sga:支払手数料",
+  "expected": 6570,
+  "got": 6570,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "sga:その他",
+  "expected": 15361,
+  "got": 15361,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "operating_income",
+  "expected": 56676,
+  "got": 56676,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "operating_margin",
+  "expected": 25.6,
+  "got": 25.6,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "net_income_parent",
+  "expected": 42825,
+  "got": 42825,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "eps",
+  "expected": 138.28,
+  "got": 138.28,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "roe",
+  "expected": 14.3,
+  "got": 14.3,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "seg:電子管事業:external",
+  "expected": 82501,
+  "got": 82501,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "seg:光半導体事業:external",
+  "expected": 98119,
+  "got": 98119,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "seg:画像計測機器事業:external",
+  "expected": 31708,
+  "got": 31708,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "seg:レーザ事業:external",
+  "expected": 5056,
+  "got": 5056,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "seg:その他:external",
+  "expected": 4059,
+  "got": 4059,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "seg:電子管事業:profit",
+  "expected": 32959,
+  "got": 32959,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "seg:光半導体事業:profit",
+  "expected": 30438,
+  "got": 30438,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "seg:画像計測機器事業:profit",
+  "expected": 11511,
+  "got": 11511,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "seg:レーザ事業:profit",
+  "expected": 759,
+  "got": 759,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "seg:その他:profit",
+  "expected": 1343,
+  "got": 1343,
+  "ok": true
+ },
+ {
+  "fy": "2023年9月期",
+  "key": "seg:調整額:profit",
+  "expected": -20336,
+  "got": -20336,
+  "ok": true
+ },
+ {
+  "fy": "2024年9月期",
+  "key": "net_sales",
+  "expected": 203961,
+  "got": 203961,
+  "ok": true
+ },
+ {
+  "fy": "2024年9月期",
+  "key": "net_sales_yoy",
+  "expected": -7.9,
+  "got": -7.9,
+  "ok": true
+ },
+ {
+  "fy": "2024年9月期",
+  "key": "gross_profit",
+  "expected": 103884,
+  "got": 103884,
+  "ok": true
+ },
+ {
+  "fy": "2024年9月期",
+  "key": "sga_total",
+  "expected": 71766,
+  "got": 71766,
+  "ok": true
+ },
+ {
+  "fy": "2024年9月期",
+  "key": "sga:研究開発費",
+  "expected": 13551,
+  "got": 13551,
+  "ok": true
+ },
+ {
+  "fy": "2024年9月期",
+  "key": "operating_income",
+  "expected": 32118,
+  "got": 32118,
+  "ok": true
+ },
+ {
+  "fy": "2024年9月期",
+  "key": "operating_income_yoy",
+  "expected": -43.3,
+  "got": -43.3,
+  "ok": true
+ },
+ {
+  "fy": "2024年9月期",
+  "key": "operating_margin",
+  "expected": 15.7,
+  "got": 15.7,
+  "ok": true
+ },
+ {
+  "fy": "2024年9月期",
+  "key": "net_income_parent",
+  "expected": 25145,
+  "got": 25145,
+  "ok": true
+ },
+ {
+  "fy": "2024年9月期",
+  "key": "eps",
+  "expected": 81.19,
+  "got": 81.19,
+  "ok": true
+ },
+ {
+  "fy": "2024年9月期",
+  "key": "roe",
+  "expected": 7.7,
+  "got": 7.7,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "net_sales",
+  "expected": 212051,
+  "got": 212051,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "net_sales_yoy",
+  "expected": 4.0,
+  "got": 4.0,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "gross_profit",
+  "expected": 101381,
+  "got": 101381,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "sga_total",
+  "expected": 85218,
+  "got": 85218,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "sga:研究開発費",
+  "expected": 18439,
+  "got": 18439,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "operating_income",
+  "expected": 16163,
+  "got": 16163,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "operating_income_yoy",
+  "expected": -49.7,
+  "got": -49.7,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "operating_margin",
+  "expected": 7.6,
+  "got": 7.6,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "net_income_parent",
+  "expected": 14203,
+  "got": 14203,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "eps",
+  "expected": 47.32,
+  "got": 47.32,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "roe",
+  "expected": 4.4,
+  "got": 4.4,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "equity_ratio",
+  "expected": 70.7,
+  "got": 70.7,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "cf_operating",
+  "expected": 37784,
+  "got": 37784,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "cf_investing",
+  "expected": -42166,
+  "got": -42166,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "capex_tangible",
+  "expected": -35905,
+  "got": -35905,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "treasury_purchase",
+  "expected": -20001,
+  "got": -20001,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "goodwill_amortization",
+  "expected": 3465,
+  "got": 3465,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "dividend_annual",
+  "expected": 38.0,
+  "got": 38.0,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "payout_ratio",
+  "expected": 80.3,
+  "got": 80.3,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "seg:電子管事業:external",
+  "expected": 71906,
+  "got": 71906,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "seg:光半導体事業:external",
+  "expected": 79505,
+  "got": 79505,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "seg:画像計測機器事業:external",
+  "expected": 32703,
+  "got": 32703,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "seg:レーザ事業:external",
+  "expected": 22255,
+  "got": 22255,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "seg:電子管事業:profit",
+  "expected": 18953,
+  "got": 18953,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "seg:光半導体事業:profit",
+  "expected": 12583,
+  "got": 12583,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "seg:画像計測機器事業:profit",
+  "expected": 9698,
+  "got": 9698,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "seg:レーザ事業:profit",
+  "expected": -4365,
+  "got": -4365,
+  "ok": true
+ },
+ {
+  "fy": "2025年9月期",
+  "key": "seg:その他:profit",
+  "expected": 863,
+  "got": 863,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "net_sales",
+  "expected": 243360,
+  "got": 243360,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "net_sales_yoy",
+  "expected": 14.8,
+  "got": 14.8,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "gross_profit",
+  "expected": 119444,
+  "got": 119444,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "sga_total",
+  "expected": 92263,
+  "got": 92263,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "sga:研究開発費",
+  "expected": 20056,
+  "got": 20056,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "sga:給料",
+  "expected": 25175,
+  "got": 25175,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "sga:賞与引当金繰入額",
+  "expected": 5644,
+  "got": 5644,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "sga:減価償却費",
+  "expected": 6111,
+  "got": 6111,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "sga:支払手数料",
+  "expected": 7062,
+  "got": 7062,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "sga:その他",
+  "expected": 23002,
+  "got": 23002,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "operating_income",
+  "expected": 27181,
+  "got": 27181,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "operating_income_yoy",
+  "expected": 68.2,
+  "got": 68.2,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "operating_margin",
+  "expected": 11.2,
+  "got": 11.2,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "net_income_parent",
+  "expected": 19832,
+  "got": 19832,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "eps",
+  "expected": 67.94,
+  "got": 67.94,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "roe",
+  "expected": 6.2,
+  "got": 6.2,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "equity_ratio",
+  "expected": 66.8,
+  "got": 66.8,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "total_assets",
+  "expected": 482326,
+  "got": 482326,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "net_assets",
+  "expected": 323985,
+  "got": 323985,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "bps",
+  "expected": 1118.0,
+  "got": 1118.0,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "cf_operating",
+  "expected": 55378,
+  "got": 55378,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "cf_investing",
+  "expected": -18960,
+  "got": -18960,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "cf_financing",
+  "expected": -34320,
+  "got": -34320,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "cash_end",
+  "expected": 92190,
+  "got": 92190,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "capex_tangible",
+  "expected": -13773,
+  "got": -13773,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "treasury_purchase",
+  "expected": -19999,
+  "got": -19999,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "goodwill_amortization",
+  "expected": 3802,
+  "got": 3802,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "dividend_q2",
+  "expected": 19.0,
+  "got": 19.0,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "dividend_year_end",
+  "expected": 20.0,
+  "got": 20.0,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "dividend_annual",
+  "expected": 39.0,
+  "got": 39.0,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "payout_ratio",
+  "expected": 57.4,
+  "got": 57.4,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "corporate_expenses",
+  "expected": -20837,
+  "got": -20837,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "seg:電子管事業:external",
+  "expected": 81401,
+  "got": 81401,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "seg:光半導体事業:external",
+  "expected": 91976,
+  "got": 91976,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "seg:画像計測機器事業:external",
+  "expected": 36614,
+  "got": 36614,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "seg:レーザ事業:external",
+  "expected": 26027,
+  "got": 26027,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "seg:その他:external",
+  "expected": 7339,
+  "got": 7339,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "seg:電子管事業:profit",
+  "expected": 25901,
+  "got": 25901,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "seg:光半導体事業:profit",
+  "expected": 17118,
+  "got": 17118,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "seg:画像計測機器事業:profit",
+  "expected": 10665,
+  "got": 10665,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "seg:レーザ事業:profit",
+  "expected": -4600,
+  "got": -4600,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "seg:その他:profit",
+  "expected": -148,
+  "got": -148,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "seg:レーザ事業:goodwill",
+  "expected": 3540,
+  "got": 3540,
+  "ok": true
+ },
+ {
+  "fy": "2026年9月期",
+  "key": "seg:連結:goodwill",
+  "expected": 3802,
+  "got": 3802,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2026年9月期発表)",
+  "key": "fc_net_sales",
+  "expected": 270000,
+  "got": 270000,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2026年9月期発表)",
+  "key": "fc_net_sales_yoy",
+  "expected": 10.9,
+  "got": 10.9,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2026年9月期発表)",
+  "key": "fc_operating_income",
+  "expected": 32000,
+  "got": 32000,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2026年9月期発表)",
+  "key": "fc_operating_income_yoy",
+  "expected": 17.7,
+  "got": 17.7,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2026年9月期発表)",
+  "key": "fc_ordinary_income",
+  "expected": 33000,
+  "got": 33000,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2026年9月期発表)",
+  "key": "fc_ordinary_income_yoy",
+  "expected": 7.8,
+  "got": 7.8,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2026年9月期発表)",
+  "key": "fc_net_income_parent",
+  "expected": 22000,
+  "got": 22000,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2026年9月期発表)",
+  "key": "fc_net_income_parent_yoy",
+  "expected": 10.9,
+  "got": 10.9,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2026年9月期発表)",
+  "key": "fc_eps",
+  "expected": 76.34,
+  "got": 76.34,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2026年9月期発表)",
+  "key": "fx_usd",
+  "expected": 155.0,
+  "got": 155.0,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2026年9月期発表)",
+  "key": "fx_eur",
+  "expected": 175.0,
+  "got": 175.0,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2026年9月期発表)",
+  "key": "fc_dividend_q2",
+  "expected": 20.0,
+  "got": 20.0,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2026年9月期発表)",
+  "key": "fc_dividend_year_end",
+  "expected": 20.0,
+  "got": 20.0,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2026年9月期発表)",
+  "key": "fc_dividend_annual",
+  "expected": 40.0,
+  "got": 40.0,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2025年9月期発表)",
+  "key": "fc_operating_income",
+  "expected": 17200,
+  "got": 17200,
+  "ok": true
+ },
+ {
+  "fy": "forecast(2024年9月期発表)",
+  "key": "fc_operating_income",
+  "expected": 24100,
+  "got": 24100,
+  "ok": true
+ }
+]

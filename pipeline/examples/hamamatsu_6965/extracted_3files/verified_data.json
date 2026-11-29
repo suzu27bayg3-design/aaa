@@ -1,0 +1,2235 @@
+{
+ "periods": {
+  "2024年9月期": {
+   "net_sales": {
+    "v": 203961,
+    "src": "t25.txt l.22",
+    "own": false,
+    "also": {
+     "v": 203961,
+     "src": "t24.txt l.21",
+     "own": true
+    }
+   },
+   "net_sales_yoy": {
+    "v": -7.9,
+    "src": "t25.txt l.22",
+    "own": false,
+    "also": {
+     "v": -7.9,
+     "src": "t24.txt l.21",
+     "own": true
+    }
+   },
+   "operating_income": {
+    "v": 32118,
+    "src": "t25.txt l.22",
+    "own": false,
+    "also": {
+     "v": 32118,
+     "src": "t24.txt l.21",
+     "own": true
+    }
+   },
+   "operating_income_yoy": {
+    "v": -43.3,
+    "src": "t25.txt l.22",
+    "own": false,
+    "also": {
+     "v": -43.3,
+     "src": "t24.txt l.21",
+     "own": true
+    }
+   },
+   "ordinary_income": {
+    "v": 34512,
+    "src": "t25.txt l.22",
+    "own": false,
+    "also": {
+     "v": 34512,
+     "src": "t24.txt l.21",
+     "own": true
+    }
+   },
+   "ordinary_income_yoy": {
+    "v": -41.9,
+    "src": "t25.txt l.22",
+    "own": false,
+    "also": {
+     "v": -41.9,
+     "src": "t24.txt l.21",
+     "own": true
+    }
+   },
+   "net_income_parent": {
+    "v": 25145,
+    "src": "t25.txt l.22",
+    "own": false,
+    "also": {
+     "v": 25145,
+     "src": "t24.txt l.21",
+     "own": true
+    }
+   },
+   "net_income_parent_yoy": {
+    "v": -41.3,
+    "src": "t25.txt l.22",
+    "own": false,
+    "also": {
+     "v": -41.3,
+     "src": "t24.txt l.21",
+     "own": true
+    }
+   },
+   "eps": {
+    "v": 81.19,
+    "src": "t25.txt l.29",
+    "own": false,
+    "also": {
+     "v": 81.19,
+     "src": "t24.txt l.28",
+     "own": true
+    }
+   },
+   "roe": {
+    "v": 7.7,
+    "src": "t25.txt l.29",
+    "own": false,
+    "also": {
+     "v": 7.7,
+     "src": "t24.txt l.28",
+     "own": true
+    }
+   },
+   "ordinary_income_to_assets": {
+    "v": 8.2,
+    "src": "t25.txt l.29",
+    "own": false,
+    "also": {
+     "v": 8.2,
+     "src": "t24.txt l.28",
+     "own": true
+    }
+   },
+   "operating_margin": {
+    "v": 15.7,
+    "src": "t25.txt l.29",
+    "own": false,
+    "also": {
+     "v": 15.7,
+     "src": "t24.txt l.28",
+     "own": true
+    }
+   },
+   "total_assets": {
+    "v": 434634,
+    "src": "t25.txt l.38",
+    "own": false,
+    "also": {
+     "v": 434634,
+     "src": "t24.txt l.37",
+     "own": true
+    }
+   },
+   "net_assets": {
+    "v": 333011,
+    "src": "t25.txt l.38",
+    "own": false,
+    "also": {
+     "v": 333011,
+     "src": "t24.txt l.37",
+     "own": true
+    }
+   },
+   "equity_ratio": {
+    "v": 76.2,
+    "src": "t25.txt l.38",
+    "own": false,
+    "also": {
+     "v": 76.2,
+     "src": "t24.txt l.37",
+     "own": true
+    }
+   },
+   "bps": {
+    "v": 1069.64,
+    "src": "t25.txt l.38",
+    "own": false,
+    "also": {
+     "v": 1069.64,
+     "src": "t24.txt l.37",
+     "own": true
+    }
+   },
+   "cf_operating": {
+    "v": 38051,
+    "src": "t25.txt l.48",
+    "own": false,
+    "also": {
+     "v": 38051,
+     "src": "t24.txt l.47",
+     "own": true
+    }
+   },
+   "cf_investing": {
+    "v": -73699,
+    "src": "t25.txt l.48",
+    "own": false,
+    "also": {
+     "v": -73699,
+     "src": "t24.txt l.47",
+     "own": true
+    }
+   },
+   "cf_financing": {
+    "v": 12558,
+    "src": "t25.txt l.48",
+    "own": false,
+    "also": {
+     "v": 12558,
+     "src": "t24.txt l.47",
+     "own": true
+    }
+   },
+   "cash_end": {
+    "v": 92579,
+    "src": "t25.txt l.48",
+    "own": false,
+    "also": {
+     "v": 92579,
+     "src": "t24.txt l.47",
+     "own": true
+    }
+   },
+   "dividend_q2": {
+    "v": 38.0,
+    "src": "t25.txt l.54",
+    "own": false,
+    "also": {
+     "v": 38.0,
+     "src": "t24.txt l.55",
+     "own": true
+    }
+   },
+   "dividend_year_end": {
+    "v": 38.0,
+    "src": "t25.txt l.54",
+    "own": false,
+    "also": {
+     "v": 38.0,
+     "src": "t24.txt l.55",
+     "own": true
+    }
+   },
+   "dividend_annual": {
+    "v": 76.0,
+    "src": "t25.txt l.54",
+    "own": false,
+    "also": {
+     "v": 76.0,
+     "src": "t24.txt l.55",
+     "own": true
+    }
+   },
+   "dividend_total": {
+    "v": 11790,
+    "src": "t25.txt l.54",
+    "own": false,
+    "also": {
+     "v": 11790,
+     "src": "t24.txt l.55",
+     "own": true
+    }
+   },
+   "payout_ratio": {
+    "v": 46.8,
+    "src": "t25.txt l.54",
+    "own": false,
+    "also": {
+     "v": 46.8,
+     "src": "t24.txt l.55",
+     "own": true
+    }
+   },
+   "doe": {
+    "v": 3.6,
+    "src": "t25.txt l.54",
+    "own": false,
+    "also": {
+     "v": 3.6,
+     "src": "t24.txt l.55",
+     "own": true
+    }
+   },
+   "cost_of_sales": {
+    "v": 100077,
+    "src": "t25.txt l.425",
+    "own": false,
+    "also": {
+     "v": 100077,
+     "src": "t24.txt l.436",
+     "own": true
+    }
+   },
+   "gross_profit": {
+    "v": 103884,
+    "src": "t25.txt l.426",
+    "own": false,
+    "also": {
+     "v": 103884,
+     "src": "t24.txt l.437",
+     "own": true
+    }
+   },
+   "sga_total": {
+    "v": 71766,
+    "src": "t25.txt l.438",
+    "own": false,
+    "also": {
+     "v": 71766,
+     "src": "t24.txt l.449",
+     "own": true
+    }
+   },
+   "operating_income_pl": {
+    "v": 32118,
+    "src": "t25.txt l.439",
+    "own": false,
+    "also": {
+     "v": 32118,
+     "src": "t24.txt l.450",
+     "own": true
+    }
+   },
+   "sga:運賃及び荷造費": {
+    "v": 1450,
+    "src": "t25.txt l.428",
+    "own": false,
+    "also": {
+     "v": 1450,
+     "src": "t24.txt l.439",
+     "own": true
+    }
+   },
+   "sga:広告宣伝費": {
+    "v": 1621,
+    "src": "t25.txt l.429",
+    "own": false,
+    "also": {
+     "v": 1621,
+     "src": "t24.txt l.440",
+     "own": true
+    }
+   },
+   "sga:給料": {
+    "v": 22124,
+    "src": "t25.txt l.430",
+    "own": false,
+    "also": {
+     "v": 22124,
+     "src": "t24.txt l.441",
+     "own": true
+    }
+   },
+   "sga:賞与引当金繰入額": {
+    "v": 2340,
+    "src": "t25.txt l.431",
+    "own": false,
+    "also": {
+     "v": 2340,
+     "src": "t24.txt l.442",
+     "own": true
+    }
+   },
+   "sga:退職給付費用": {
+    "v": 1337,
+    "src": "t25.txt l.432",
+    "own": false,
+    "also": {
+     "v": 1337,
+     "src": "t24.txt l.443",
+     "own": true
+    }
+   },
+   "sga:減価償却費": {
+    "v": 3989,
+    "src": "t25.txt l.433",
+    "own": false,
+    "also": {
+     "v": 3989,
+     "src": "t24.txt l.444",
+     "own": true
+    }
+   },
+   "sga:支払手数料": {
+    "v": 7248,
+    "src": "t25.txt l.434",
+    "own": false,
+    "also": {
+     "v": 7248,
+     "src": "t24.txt l.445",
+     "own": true
+    }
+   },
+   "sga:研究開発費": {
+    "v": 13551,
+    "src": "t25.txt l.435",
+    "own": false,
+    "also": {
+     "v": 13551,
+     "src": "t24.txt l.446",
+     "own": true
+    }
+   },
+   "sga:貸倒引当金繰入額": {
+    "v": 207,
+    "src": "t25.txt l.436",
+    "own": false,
+    "also": {
+     "v": 207,
+     "src": "t24.txt l.447",
+     "own": true
+    }
+   },
+   "sga:その他": {
+    "v": 17896,
+    "src": "t25.txt l.437",
+    "own": false,
+    "also": {
+     "v": 17896,
+     "src": "t24.txt l.448",
+     "own": true
+    }
+   },
+   "depreciation_cf": {
+    "v": 16718,
+    "src": "t25.txt l.675",
+    "own": false,
+    "also": {
+     "v": 16718,
+     "src": "t24.txt l.693",
+     "own": true
+    }
+   },
+   "goodwill_amortization": {
+    "v": 1042,
+    "src": "t25.txt l.676",
+    "own": false,
+    "also": {
+     "v": 1042,
+     "src": "t24.txt l.694",
+     "own": true
+    }
+   },
+   "capex_tangible": {
+    "v": -28238,
+    "src": "t25.txt l.701",
+    "own": false,
+    "also": {
+     "v": -28238,
+     "src": "t24.txt l.718",
+     "own": true
+    }
+   },
+   "capex_intangible": {
+    "v": -1272,
+    "src": "t25.txt l.703",
+    "own": false,
+    "also": {
+     "v": -1272,
+     "src": "t24.txt l.720",
+     "own": true
+    }
+   },
+   "dividends_paid": {
+    "v": -11795,
+    "src": "t25.txt l.714",
+    "own": false,
+    "also": {
+     "v": -11795,
+     "src": "t24.txt l.730",
+     "own": true
+    }
+   },
+   "seg:電子管事業:external": {
+    "v": 77679,
+    "src": "t25.txt l.863",
+    "own": false,
+    "also": {
+     "v": 77679,
+     "src": "t24.txt l.932",
+     "own": true
+    }
+   },
+   "seg:光半導体事業:external": {
+    "v": 78191,
+    "src": "t25.txt l.863",
+    "own": false,
+    "also": {
+     "v": 78191,
+     "src": "t24.txt l.932",
+     "own": true
+    }
+   },
+   "seg:画像計測機器事業:external": {
+    "v": 32746,
+    "src": "t25.txt l.863",
+    "own": false,
+    "also": {
+     "v": 32746,
+     "src": "t24.txt l.932",
+     "own": true
+    }
+   },
+   "seg:レーザ事業:external": {
+    "v": 10716,
+    "src": "t25.txt l.863",
+    "own": false,
+    "also": {
+     "v": 10716,
+     "src": "t24.txt l.932",
+     "own": true
+    }
+   },
+   "seg:その他:external": {
+    "v": 4627,
+    "src": "t25.txt l.863",
+    "own": false,
+    "also": {
+     "v": 4627,
+     "src": "t24.txt l.932",
+     "own": true
+    }
+   },
+   "seg:連結:external": {
+    "v": 203961,
+    "src": "t25.txt l.863",
+    "own": false,
+    "also": {
+     "v": 203961,
+     "src": "t24.txt l.932",
+     "own": true
+    }
+   },
+   "seg:電子管事業:profit": {
+    "v": 23818,
+    "src": "t25.txt l.871",
+    "own": false,
+    "also": {
+     "v": 23818,
+     "src": "t24.txt l.940",
+     "own": true
+    }
+   },
+   "seg:光半導体事業:profit": {
+    "v": 17894,
+    "src": "t25.txt l.871",
+    "own": false,
+    "also": {
+     "v": 17894,
+     "src": "t24.txt l.940",
+     "own": true
+    }
+   },
+   "seg:画像計測機器事業:profit": {
+    "v": 10420,
+    "src": "t25.txt l.871",
+    "own": false,
+    "also": {
+     "v": 10420,
+     "src": "t24.txt l.940",
+     "own": true
+    }
+   },
+   "seg:レーザ事業:profit": {
+    "v": -204,
+    "src": "t25.txt l.871",
+    "own": false,
+    "also": {
+     "v": -204,
+     "src": "t24.txt l.940",
+     "own": true
+    }
+   },
+   "seg:その他:profit": {
+    "v": 1129,
+    "src": "t25.txt l.871",
+    "own": false,
+    "also": {
+     "v": 1129,
+     "src": "t24.txt l.940",
+     "own": true
+    }
+   },
+   "seg:調整額:profit": {
+    "v": -20940,
+    "src": "t25.txt l.871",
+    "own": false,
+    "also": {
+     "v": -20940,
+     "src": "t24.txt l.940",
+     "own": true
+    }
+   },
+   "seg:連結:profit": {
+    "v": 32118,
+    "src": "t25.txt l.871",
+    "own": false,
+    "also": {
+     "v": 32118,
+     "src": "t24.txt l.940",
+     "own": true
+    }
+   },
+   "seg:電子管事業:goodwill": {
+    "v": 208,
+    "src": "t25.txt l.879",
+    "own": false,
+    "also": {
+     "v": 208,
+     "src": "t24.txt l.947",
+     "own": true
+    }
+   },
+   "seg:画像計測機器事業:goodwill": {
+    "v": 44,
+    "src": "t25.txt l.879",
+    "own": false,
+    "also": {
+     "v": 44,
+     "src": "t24.txt l.947",
+     "own": true
+    }
+   },
+   "seg:レーザ事業:goodwill": {
+    "v": 789,
+    "src": "t25.txt l.879",
+    "own": false,
+    "also": {
+     "v": 789,
+     "src": "t24.txt l.947",
+     "own": true
+    }
+   },
+   "seg:連結:goodwill": {
+    "v": 1042,
+    "src": "t25.txt l.879",
+    "own": false,
+    "also": {
+     "v": 1042,
+     "src": "t24.txt l.947",
+     "own": true
+    }
+   },
+   "corporate_expenses": {
+    "v": -20122,
+    "src": "t25.txt l.886",
+    "own": false,
+    "also": {
+     "v": -20122,
+     "src": "t24.txt l.954",
+     "own": true
+    }
+   },
+   "treasury_purchase": {
+    "v": 0,
+    "src": "t25.txt l.713",
+    "own": false
+   }
+  },
+  "2023年9月期": {
+   "net_sales": {
+    "v": 221445,
+    "src": "t24.txt l.22",
+    "own": false
+   },
+   "net_sales_yoy": {
+    "v": 6.1,
+    "src": "t24.txt l.22",
+    "own": false
+   },
+   "operating_income": {
+    "v": 56676,
+    "src": "t24.txt l.22",
+    "own": false
+   },
+   "operating_income_yoy": {
+    "v": -0.5,
+    "src": "t24.txt l.22",
+    "own": false
+   },
+   "ordinary_income": {
+    "v": 59415,
+    "src": "t24.txt l.22",
+    "own": false
+   },
+   "ordinary_income_yoy": {
+    "v": 0.9,
+    "src": "t24.txt l.22",
+    "own": false
+   },
+   "net_income_parent": {
+    "v": 42825,
+    "src": "t24.txt l.22",
+    "own": false
+   },
+   "net_income_parent_yoy": {
+    "v": 3.7,
+    "src": "t24.txt l.22",
+    "own": false
+   },
+   "eps": {
+    "v": 138.28,
+    "src": "t24.txt l.29",
+    "own": false
+   },
+   "roe": {
+    "v": 14.3,
+    "src": "t24.txt l.29",
+    "own": false
+   },
+   "ordinary_income_to_assets": {
+    "v": 15.5,
+    "src": "t24.txt l.29",
+    "own": false
+   },
+   "operating_margin": {
+    "v": 25.6,
+    "src": "t24.txt l.29",
+    "own": false
+   },
+   "total_assets": {
+    "v": 402921,
+    "src": "t24.txt l.38",
+    "own": false
+   },
+   "net_assets": {
+    "v": 320059,
+    "src": "t24.txt l.38",
+    "own": false
+   },
+   "equity_ratio": {
+    "v": 79.1,
+    "src": "t24.txt l.38",
+    "own": false
+   },
+   "bps": {
+    "v": 1028.87,
+    "src": "t24.txt l.38",
+    "own": false
+   },
+   "cf_operating": {
+    "v": 34253,
+    "src": "t24.txt l.48",
+    "own": false
+   },
+   "cf_investing": {
+    "v": -32897,
+    "src": "t24.txt l.48",
+    "own": false
+   },
+   "cf_financing": {
+    "v": -11913,
+    "src": "t24.txt l.48",
+    "own": false
+   },
+   "cash_end": {
+    "v": 114419,
+    "src": "t24.txt l.48",
+    "own": false
+   },
+   "dividend_q2": {
+    "v": 38.0,
+    "src": "t24.txt l.54",
+    "own": false
+   },
+   "dividend_year_end": {
+    "v": 38.0,
+    "src": "t24.txt l.54",
+    "own": false
+   },
+   "dividend_annual": {
+    "v": 76.0,
+    "src": "t24.txt l.54",
+    "own": false
+   },
+   "dividend_total": {
+    "v": 11789,
+    "src": "t24.txt l.54",
+    "own": false
+   },
+   "payout_ratio": {
+    "v": 27.5,
+    "src": "t24.txt l.54",
+    "own": false
+   },
+   "doe": {
+    "v": 3.9,
+    "src": "t24.txt l.54",
+    "own": false
+   },
+   "cost_of_sales": {
+    "v": 101439,
+    "src": "t24.txt l.436",
+    "own": false
+   },
+   "gross_profit": {
+    "v": 120006,
+    "src": "t24.txt l.437",
+    "own": false
+   },
+   "sga_total": {
+    "v": 63330,
+    "src": "t24.txt l.449",
+    "own": false
+   },
+   "operating_income_pl": {
+    "v": 56676,
+    "src": "t24.txt l.450",
+    "own": false
+   },
+   "sga:運賃及び荷造費": {
+    "v": 1814,
+    "src": "t24.txt l.439",
+    "own": false
+   },
+   "sga:広告宣伝費": {
+    "v": 1277,
+    "src": "t24.txt l.440",
+    "own": false
+   },
+   "sga:給料": {
+    "v": 18948,
+    "src": "t24.txt l.441",
+    "own": false
+   },
+   "sga:賞与引当金繰入額": {
+    "v": 2441,
+    "src": "t24.txt l.442",
+    "own": false
+   },
+   "sga:退職給付費用": {
+    "v": 1158,
+    "src": "t24.txt l.443",
+    "own": false
+   },
+   "sga:減価償却費": {
+    "v": 3424,
+    "src": "t24.txt l.444",
+    "own": false
+   },
+   "sga:支払手数料": {
+    "v": 6570,
+    "src": "t24.txt l.445",
+    "own": false
+   },
+   "sga:研究開発費": {
+    "v": 12304,
+    "src": "t24.txt l.446",
+    "own": false
+   },
+   "sga:貸倒引当金繰入額": {
+    "v": 27,
+    "src": "t24.txt l.447",
+    "own": false
+   },
+   "sga:その他": {
+    "v": 15361,
+    "src": "t24.txt l.448",
+    "own": false
+   },
+   "depreciation_cf": {
+    "v": 14524,
+    "src": "t24.txt l.693",
+    "own": false
+   },
+   "goodwill_amortization": {
+    "v": 237,
+    "src": "t24.txt l.694",
+    "own": false
+   },
+   "capex_tangible": {
+    "v": -29551,
+    "src": "t24.txt l.718",
+    "own": false
+   },
+   "capex_intangible": {
+    "v": -870,
+    "src": "t24.txt l.720",
+    "own": false
+   },
+   "dividends_paid": {
+    "v": -12080,
+    "src": "t24.txt l.730",
+    "own": false
+   },
+   "seg:電子管事業:external": {
+    "v": 82501,
+    "src": "t24.txt l.871",
+    "own": false
+   },
+   "seg:光半導体事業:external": {
+    "v": 98119,
+    "src": "t24.txt l.871",
+    "own": false
+   },
+   "seg:画像計測機器事業:external": {
+    "v": 31708,
+    "src": "t24.txt l.871",
+    "own": false
+   },
+   "seg:レーザ事業:external": {
+    "v": 5056,
+    "src": "t24.txt l.871",
+    "own": false
+   },
+   "seg:その他:external": {
+    "v": 4059,
+    "src": "t24.txt l.871",
+    "own": false
+   },
+   "seg:連結:external": {
+    "v": 221445,
+    "src": "t24.txt l.871",
+    "own": false
+   },
+   "seg:電子管事業:profit": {
+    "v": 32959,
+    "src": "t24.txt l.878",
+    "own": false
+   },
+   "seg:光半導体事業:profit": {
+    "v": 30438,
+    "src": "t24.txt l.878",
+    "own": false
+   },
+   "seg:画像計測機器事業:profit": {
+    "v": 11511,
+    "src": "t24.txt l.878",
+    "own": false
+   },
+   "seg:レーザ事業:profit": {
+    "v": 759,
+    "src": "t24.txt l.878",
+    "own": false
+   },
+   "seg:その他:profit": {
+    "v": 1343,
+    "src": "t24.txt l.878",
+    "own": false
+   },
+   "seg:調整額:profit": {
+    "v": -20336,
+    "src": "t24.txt l.878",
+    "own": false
+   },
+   "seg:連結:profit": {
+    "v": 56676,
+    "src": "t24.txt l.878",
+    "own": false
+   },
+   "seg:電子管事業:goodwill": {
+    "v": 192,
+    "src": "t24.txt l.884",
+    "own": false
+   },
+   "seg:画像計測機器事業:goodwill": {
+    "v": 44,
+    "src": "t24.txt l.884",
+    "own": false
+   },
+   "seg:連結:goodwill": {
+    "v": 237,
+    "src": "t24.txt l.884",
+    "own": false
+   },
+   "corporate_expenses": {
+    "v": -18851,
+    "src": "t24.txt l.891",
+    "own": false
+   }
+  },
+  "forecast(2024年9月期発表)": {
+   "fc_dividend_q2": {
+    "v": 19.0,
+    "src": "t24.txt l.56",
+    "own": true
+   },
+   "fc_dividend_year_end": {
+    "v": 19.0,
+    "src": "t24.txt l.56",
+    "own": true
+   },
+   "fc_dividend_annual": {
+    "v": 38.0,
+    "src": "t24.txt l.56",
+    "own": true
+   },
+   "fc_payout_ratio": {
+    "v": 65.2,
+    "src": "t24.txt l.56",
+    "own": true
+   },
+   "fc_net_sales": {
+    "v": 218900,
+    "src": "t24.txt l.68",
+    "own": true
+   },
+   "fc_net_sales_yoy": {
+    "v": 7.3,
+    "src": "t24.txt l.68",
+    "own": true
+   },
+   "fc_operating_income": {
+    "v": 24100,
+    "src": "t24.txt l.68",
+    "own": true
+   },
+   "fc_operating_income_yoy": {
+    "v": -25.0,
+    "src": "t24.txt l.68",
+    "own": true
+   },
+   "fc_ordinary_income": {
+    "v": 26570,
+    "src": "t24.txt l.68",
+    "own": true
+   },
+   "fc_ordinary_income_yoy": {
+    "v": -23.0,
+    "src": "t24.txt l.68",
+    "own": true
+   },
+   "fc_net_income_parent": {
+    "v": 18050,
+    "src": "t24.txt l.68",
+    "own": true
+   },
+   "fc_net_income_parent_yoy": {
+    "v": -28.2,
+    "src": "t24.txt l.68",
+    "own": true
+   },
+   "fc_eps": {
+    "v": 58.27,
+    "src": "t24.txt l.68",
+    "own": true
+   },
+   "fx_usd": {
+    "v": 145.0,
+    "src": "t24.txt l.274",
+    "own": true
+   },
+   "fx_eur": {
+    "v": 155.0,
+    "src": "t24.txt l.274",
+    "own": true
+   }
+  },
+  "2025年9月期": {
+   "net_sales": {
+    "v": 212051,
+    "src": "tanshin26_pdf.txt l.22",
+    "own": false,
+    "also": {
+     "v": 212051,
+     "src": "t25.txt l.21",
+     "own": true
+    }
+   },
+   "net_sales_yoy": {
+    "v": 4.0,
+    "src": "tanshin26_pdf.txt l.22",
+    "own": false,
+    "also": {
+     "v": 4.0,
+     "src": "t25.txt l.21",
+     "own": true
+    }
+   },
+   "operating_income": {
+    "v": 16163,
+    "src": "tanshin26_pdf.txt l.22",
+    "own": false,
+    "also": {
+     "v": 16163,
+     "src": "t25.txt l.21",
+     "own": true
+    }
+   },
+   "operating_income_yoy": {
+    "v": -49.7,
+    "src": "tanshin26_pdf.txt l.22",
+    "own": false,
+    "also": {
+     "v": -49.7,
+     "src": "t25.txt l.21",
+     "own": true
+    }
+   },
+   "ordinary_income": {
+    "v": 18802,
+    "src": "tanshin26_pdf.txt l.22",
+    "own": false,
+    "also": {
+     "v": 18802,
+     "src": "t25.txt l.21",
+     "own": true
+    }
+   },
+   "ordinary_income_yoy": {
+    "v": -45.5,
+    "src": "tanshin26_pdf.txt l.22",
+    "own": false,
+    "also": {
+     "v": -45.5,
+     "src": "t25.txt l.21",
+     "own": true
+    }
+   },
+   "net_income_parent": {
+    "v": 14203,
+    "src": "tanshin26_pdf.txt l.22",
+    "own": false,
+    "also": {
+     "v": 14203,
+     "src": "t25.txt l.21",
+     "own": true
+    }
+   },
+   "net_income_parent_yoy": {
+    "v": -43.5,
+    "src": "tanshin26_pdf.txt l.22",
+    "own": false,
+    "also": {
+     "v": -43.5,
+     "src": "t25.txt l.21",
+     "own": true
+    }
+   },
+   "eps": {
+    "v": 47.32,
+    "src": "tanshin26_pdf.txt l.29",
+    "own": false,
+    "also": {
+     "v": 47.32,
+     "src": "t25.txt l.28",
+     "own": true
+    }
+   },
+   "roe": {
+    "v": 4.4,
+    "src": "tanshin26_pdf.txt l.29",
+    "own": false,
+    "also": {
+     "v": 4.4,
+     "src": "t25.txt l.28",
+     "own": true
+    }
+   },
+   "ordinary_income_to_assets": {
+    "v": 4.2,
+    "src": "tanshin26_pdf.txt l.29",
+    "own": false,
+    "also": {
+     "v": 4.2,
+     "src": "t25.txt l.28",
+     "own": true
+    }
+   },
+   "operating_margin": {
+    "v": 7.6,
+    "src": "tanshin26_pdf.txt l.29",
+    "own": false,
+    "also": {
+     "v": 7.6,
+     "src": "t25.txt l.28",
+     "own": true
+    }
+   },
+   "total_assets": {
+    "v": 455008,
+    "src": "tanshin26_pdf.txt l.36",
+    "own": false,
+    "also": {
+     "v": 455008,
+     "src": "t25.txt l.37",
+     "own": true
+    }
+   },
+   "net_assets": {
+    "v": 323455,
+    "src": "tanshin26_pdf.txt l.36",
+    "own": false,
+    "also": {
+     "v": 323455,
+     "src": "t25.txt l.37",
+     "own": true
+    }
+   },
+   "equity_ratio": {
+    "v": 70.7,
+    "src": "tanshin26_pdf.txt l.36",
+    "own": false,
+    "also": {
+     "v": 70.7,
+     "src": "t25.txt l.37",
+     "own": true
+    }
+   },
+   "bps": {
+    "v": 1076.18,
+    "src": "tanshin26_pdf.txt l.36",
+    "own": false,
+    "also": {
+     "v": 1076.18,
+     "src": "t25.txt l.37",
+     "own": true
+    }
+   },
+   "cf_operating": {
+    "v": 37784,
+    "src": "tanshin26_pdf.txt l.44",
+    "own": false,
+    "also": {
+     "v": 37784,
+     "src": "t25.txt l.47",
+     "own": true
+    }
+   },
+   "cf_investing": {
+    "v": -42166,
+    "src": "tanshin26_pdf.txt l.44",
+    "own": false,
+    "also": {
+     "v": -42166,
+     "src": "t25.txt l.47",
+     "own": true
+    }
+   },
+   "cf_financing": {
+    "v": -2843,
+    "src": "tanshin26_pdf.txt l.44",
+    "own": false,
+    "also": {
+     "v": -2843,
+     "src": "t25.txt l.47",
+     "own": true
+    }
+   },
+   "cash_end": {
+    "v": 86037,
+    "src": "tanshin26_pdf.txt l.44",
+    "own": false,
+    "also": {
+     "v": 86037,
+     "src": "t25.txt l.47",
+     "own": true
+    }
+   },
+   "dividend_q2": {
+    "v": 19.0,
+    "src": "tanshin26_pdf.txt l.50",
+    "own": false,
+    "also": {
+     "v": 19.0,
+     "src": "t25.txt l.55",
+     "own": true
+    }
+   },
+   "dividend_year_end": {
+    "v": 19.0,
+    "src": "tanshin26_pdf.txt l.50",
+    "own": false,
+    "also": {
+     "v": 19.0,
+     "src": "t25.txt l.55",
+     "own": true
+    }
+   },
+   "dividend_annual": {
+    "v": 38.0,
+    "src": "tanshin26_pdf.txt l.50",
+    "own": false,
+    "also": {
+     "v": 38.0,
+     "src": "t25.txt l.55",
+     "own": true
+    }
+   },
+   "dividend_total": {
+    "v": 11373,
+    "src": "tanshin26_pdf.txt l.50",
+    "own": false,
+    "also": {
+     "v": 11373,
+     "src": "t25.txt l.55",
+     "own": true
+    }
+   },
+   "payout_ratio": {
+    "v": 80.3,
+    "src": "tanshin26_pdf.txt l.50",
+    "own": false,
+    "also": {
+     "v": 80.3,
+     "src": "t25.txt l.55",
+     "own": true
+    }
+   },
+   "doe": {
+    "v": 3.5,
+    "src": "tanshin26_pdf.txt l.50",
+    "own": false,
+    "also": {
+     "v": 3.5,
+     "src": "t25.txt l.55",
+     "own": true
+    }
+   },
+   "cost_of_sales": {
+    "v": 110669,
+    "src": "tanshin26_pdf.txt l.408",
+    "own": false,
+    "also": {
+     "v": 110669,
+     "src": "t25.txt l.425",
+     "own": true
+    }
+   },
+   "gross_profit": {
+    "v": 101381,
+    "src": "tanshin26_pdf.txt l.409",
+    "own": false,
+    "also": {
+     "v": 101381,
+     "src": "t25.txt l.426",
+     "own": true
+    }
+   },
+   "sga_total": {
+    "v": 85218,
+    "src": "tanshin26_pdf.txt l.421",
+    "own": false,
+    "also": {
+     "v": 85218,
+     "src": "t25.txt l.438",
+     "own": true
+    }
+   },
+   "operating_income_pl": {
+    "v": 16163,
+    "src": "tanshin26_pdf.txt l.422",
+    "own": false,
+    "also": {
+     "v": 16163,
+     "src": "t25.txt l.439",
+     "own": true
+    }
+   },
+   "sga:運賃及び荷造費": {
+    "v": 1683,
+    "src": "tanshin26_pdf.txt l.411",
+    "own": false,
+    "also": {
+     "v": 1683,
+     "src": "t25.txt l.428",
+     "own": true
+    }
+   },
+   "sga:広告宣伝費": {
+    "v": 1531,
+    "src": "tanshin26_pdf.txt l.412",
+    "own": false,
+    "also": {
+     "v": 1531,
+     "src": "t25.txt l.429",
+     "own": true
+    }
+   },
+   "sga:給料": {
+    "v": 23385,
+    "src": "tanshin26_pdf.txt l.413",
+    "own": false,
+    "also": {
+     "v": 23385,
+     "src": "t25.txt l.430",
+     "own": true
+    }
+   },
+   "sga:賞与引当金繰入額": {
+    "v": 4563,
+    "src": "tanshin26_pdf.txt l.414",
+    "own": false,
+    "also": {
+     "v": 4563,
+     "src": "t25.txt l.431",
+     "own": true
+    }
+   },
+   "sga:退職給付費用": {
+    "v": 1566,
+    "src": "tanshin26_pdf.txt l.415",
+    "own": false,
+    "also": {
+     "v": 1566,
+     "src": "t25.txt l.432",
+     "own": true
+    }
+   },
+   "sga:減価償却費": {
+    "v": 5730,
+    "src": "tanshin26_pdf.txt l.416",
+    "own": false,
+    "also": {
+     "v": 5730,
+     "src": "t25.txt l.433",
+     "own": true
+    }
+   },
+   "sga:支払手数料": {
+    "v": 6800,
+    "src": "tanshin26_pdf.txt l.417",
+    "own": false,
+    "also": {
+     "v": 6800,
+     "src": "t25.txt l.434",
+     "own": true
+    }
+   },
+   "sga:研究開発費": {
+    "v": 18439,
+    "src": "tanshin26_pdf.txt l.418",
+    "own": false,
+    "also": {
+     "v": 18439,
+     "src": "t25.txt l.435",
+     "own": true
+    }
+   },
+   "sga:貸倒引当金繰入額": {
+    "v": 41,
+    "src": "tanshin26_pdf.txt l.419",
+    "own": false,
+    "also": {
+     "v": 41,
+     "src": "t25.txt l.436",
+     "own": true
+    }
+   },
+   "sga:その他": {
+    "v": 21475,
+    "src": "tanshin26_pdf.txt l.420",
+    "own": false,
+    "also": {
+     "v": 21475,
+     "src": "t25.txt l.437",
+     "own": true
+    }
+   },
+   "depreciation_cf": {
+    "v": 18892,
+    "src": "tanshin26_pdf.txt l.661",
+    "own": false,
+    "also": {
+     "v": 18892,
+     "src": "t25.txt l.675",
+     "own": true
+    }
+   },
+   "goodwill_amortization": {
+    "v": 3465,
+    "src": "tanshin26_pdf.txt l.662",
+    "own": false,
+    "also": {
+     "v": 3465,
+     "src": "t25.txt l.676",
+     "own": true
+    }
+   },
+   "capex_tangible": {
+    "v": -35905,
+    "src": "tanshin26_pdf.txt l.687",
+    "own": false,
+    "also": {
+     "v": -35905,
+     "src": "t25.txt l.701",
+     "own": true
+    }
+   },
+   "capex_intangible": {
+    "v": -1317,
+    "src": "tanshin26_pdf.txt l.689",
+    "own": false,
+    "also": {
+     "v": -1317,
+     "src": "t25.txt l.703",
+     "own": true
+    }
+   },
+   "treasury_purchase": {
+    "v": -20001,
+    "src": "tanshin26_pdf.txt l.700",
+    "own": false,
+    "also": {
+     "v": -20001,
+     "src": "t25.txt l.713",
+     "own": true
+    }
+   },
+   "dividends_paid": {
+    "v": -11566,
+    "src": "tanshin26_pdf.txt l.701",
+    "own": false,
+    "also": {
+     "v": -11566,
+     "src": "t25.txt l.714",
+     "own": true
+    }
+   },
+   "seg:電子管事業:external": {
+    "v": 71906,
+    "src": "tanshin26_pdf.txt l.785",
+    "own": false,
+    "also": {
+     "v": 71906,
+     "src": "t25.txt l.927",
+     "own": true
+    }
+   },
+   "seg:光半導体事業:external": {
+    "v": 79505,
+    "src": "tanshin26_pdf.txt l.785",
+    "own": false,
+    "also": {
+     "v": 79505,
+     "src": "t25.txt l.927",
+     "own": true
+    }
+   },
+   "seg:画像計測機器事業:external": {
+    "v": 32703,
+    "src": "tanshin26_pdf.txt l.785",
+    "own": false,
+    "also": {
+     "v": 32703,
+     "src": "t25.txt l.927",
+     "own": true
+    }
+   },
+   "seg:レーザ事業:external": {
+    "v": 22255,
+    "src": "tanshin26_pdf.txt l.785",
+    "own": false,
+    "also": {
+     "v": 22255,
+     "src": "t25.txt l.927",
+     "own": true
+    }
+   },
+   "seg:その他:external": {
+    "v": 5679,
+    "src": "tanshin26_pdf.txt l.785",
+    "own": false,
+    "also": {
+     "v": 5679,
+     "src": "t25.txt l.927",
+     "own": true
+    }
+   },
+   "seg:連結:external": {
+    "v": 212051,
+    "src": "tanshin26_pdf.txt l.785",
+    "own": false,
+    "also": {
+     "v": 212051,
+     "src": "t25.txt l.927",
+     "own": true
+    }
+   },
+   "seg:電子管事業:profit": {
+    "v": 18953,
+    "src": "tanshin26_pdf.txt l.793",
+    "own": false,
+    "also": {
+     "v": 18953,
+     "src": "t25.txt l.935",
+     "own": true
+    }
+   },
+   "seg:光半導体事業:profit": {
+    "v": 12583,
+    "src": "tanshin26_pdf.txt l.793",
+    "own": false,
+    "also": {
+     "v": 12583,
+     "src": "t25.txt l.935",
+     "own": true
+    }
+   },
+   "seg:画像計測機器事業:profit": {
+    "v": 9698,
+    "src": "tanshin26_pdf.txt l.793",
+    "own": false,
+    "also": {
+     "v": 9698,
+     "src": "t25.txt l.935",
+     "own": true
+    }
+   },
+   "seg:レーザ事業:profit": {
+    "v": -4365,
+    "src": "tanshin26_pdf.txt l.793",
+    "own": false,
+    "also": {
+     "v": -4365,
+     "src": "t25.txt l.935",
+     "own": true
+    }
+   },
+   "seg:その他:profit": {
+    "v": 863,
+    "src": "tanshin26_pdf.txt l.793",
+    "own": false,
+    "also": {
+     "v": 863,
+     "src": "t25.txt l.935",
+     "own": true
+    }
+   },
+   "seg:調整額:profit": {
+    "v": -21569,
+    "src": "tanshin26_pdf.txt l.793",
+    "own": false,
+    "also": {
+     "v": -21569,
+     "src": "t25.txt l.935",
+     "own": true
+    }
+   },
+   "seg:連結:profit": {
+    "v": 16163,
+    "src": "tanshin26_pdf.txt l.793",
+    "own": false,
+    "also": {
+     "v": 16163,
+     "src": "t25.txt l.935",
+     "own": true
+    }
+   },
+   "seg:電子管事業:goodwill": {
+    "v": 230,
+    "src": "tanshin26_pdf.txt l.801",
+    "own": false,
+    "also": {
+     "v": 230,
+     "src": "t25.txt l.942",
+     "own": true
+    }
+   },
+   "seg:画像計測機器事業:goodwill": {
+    "v": 44,
+    "src": "tanshin26_pdf.txt l.801",
+    "own": false,
+    "also": {
+     "v": 44,
+     "src": "t25.txt l.942",
+     "own": true
+    }
+   },
+   "seg:レーザ事業:goodwill": {
+    "v": 3190,
+    "src": "tanshin26_pdf.txt l.801",
+    "own": false,
+    "also": {
+     "v": 3190,
+     "src": "t25.txt l.942",
+     "own": true
+    }
+   },
+   "seg:連結:goodwill": {
+    "v": 3465,
+    "src": "tanshin26_pdf.txt l.801",
+    "own": false,
+    "also": {
+     "v": 3465,
+     "src": "t25.txt l.942",
+     "own": true
+    }
+   },
+   "corporate_expenses": {
+    "v": -20050,
+    "src": "tanshin26_pdf.txt l.808",
+    "own": false,
+    "also": {
+     "v": -20050,
+     "src": "t25.txt l.949",
+     "own": true
+    }
+   }
+  },
+  "forecast(2025年9月期発表)": {
+   "fc_dividend_q2": {
+    "v": 19.0,
+    "src": "t25.txt l.56",
+    "own": true
+   },
+   "fc_dividend_year_end": {
+    "v": 19.0,
+    "src": "t25.txt l.56",
+    "own": true
+   },
+   "fc_dividend_annual": {
+    "v": 38.0,
+    "src": "t25.txt l.56",
+    "own": true
+   },
+   "fc_payout_ratio": {
+    "v": 79.4,
+    "src": "t25.txt l.56",
+    "own": true
+   },
+   "fc_net_sales": {
+    "v": 222000,
+    "src": "t25.txt l.67",
+    "own": true
+   },
+   "fc_net_sales_yoy": {
+    "v": 4.7,
+    "src": "t25.txt l.67",
+    "own": true
+   },
+   "fc_operating_income": {
+    "v": 17200,
+    "src": "t25.txt l.67",
+    "own": true
+   },
+   "fc_operating_income_yoy": {
+    "v": 6.4,
+    "src": "t25.txt l.67",
+    "own": true
+   },
+   "fc_ordinary_income": {
+    "v": 20200,
+    "src": "t25.txt l.67",
+    "own": true
+   },
+   "fc_ordinary_income_yoy": {
+    "v": 7.4,
+    "src": "t25.txt l.67",
+    "own": true
+   },
+   "fc_net_income_parent": {
+    "v": 14300,
+    "src": "t25.txt l.67",
+    "own": true
+   },
+   "fc_net_income_parent_yoy": {
+    "v": 0.7,
+    "src": "t25.txt l.67",
+    "own": true
+   },
+   "fc_eps": {
+    "v": 47.86,
+    "src": "t25.txt l.67",
+    "own": true
+   },
+   "fx_usd": {
+    "v": 148.0,
+    "src": "t25.txt l.268",
+    "own": true
+   },
+   "fx_eur": {
+    "v": 170.0,
+    "src": "t25.txt l.268",
+    "own": true
+   }
+  },
+  "2026年9月期": {
+   "net_sales": {
+    "v": 243360,
+    "src": "tanshin26_pdf.txt l.21",
+    "own": true
+   },
+   "net_sales_yoy": {
+    "v": 14.8,
+    "src": "tanshin26_pdf.txt l.21",
+    "own": true
+   },
+   "operating_income": {
+    "v": 27181,
+    "src": "tanshin26_pdf.txt l.21",
+    "own": true
+   },
+   "operating_income_yoy": {
+    "v": 68.2,
+    "src": "tanshin26_pdf.txt l.21",
+    "own": true
+   },
+   "ordinary_income": {
+    "v": 30612,
+    "src": "tanshin26_pdf.txt l.21",
+    "own": true
+   },
+   "ordinary_income_yoy": {
+    "v": 62.8,
+    "src": "tanshin26_pdf.txt l.21",
+    "own": true
+   },
+   "net_income_parent": {
+    "v": 19832,
+    "src": "tanshin26_pdf.txt l.21",
+    "own": true
+   },
+   "net_income_parent_yoy": {
+    "v": 39.6,
+    "src": "tanshin26_pdf.txt l.21",
+    "own": true
+   },
+   "eps": {
+    "v": 67.94,
+    "src": "tanshin26_pdf.txt l.28",
+    "own": true
+   },
+   "roe": {
+    "v": 6.2,
+    "src": "tanshin26_pdf.txt l.28",
+    "own": true
+   },
+   "ordinary_income_to_assets": {
+    "v": 6.5,
+    "src": "tanshin26_pdf.txt l.28",
+    "own": true
+   },
+   "operating_margin": {
+    "v": 11.2,
+    "src": "tanshin26_pdf.txt l.28",
+    "own": true
+   },
+   "total_assets": {
+    "v": 482326,
+    "src": "tanshin26_pdf.txt l.35",
+    "own": true
+   },
+   "net_assets": {
+    "v": 323985,
+    "src": "tanshin26_pdf.txt l.35",
+    "own": true
+   },
+   "equity_ratio": {
+    "v": 66.8,
+    "src": "tanshin26_pdf.txt l.35",
+    "own": true
+   },
+   "bps": {
+    "v": 1118.0,
+    "src": "tanshin26_pdf.txt l.35",
+    "own": true
+   },
+   "cf_operating": {
+    "v": 55378,
+    "src": "tanshin26_pdf.txt l.43",
+    "own": true
+   },
+   "cf_investing": {
+    "v": -18960,
+    "src": "tanshin26_pdf.txt l.43",
+    "own": true
+   },
+   "cf_financing": {
+    "v": -34320,
+    "src": "tanshin26_pdf.txt l.43",
+    "own": true
+   },
+   "cash_end": {
+    "v": 92190,
+    "src": "tanshin26_pdf.txt l.43",
+    "own": true
+   },
+   "dividend_q2": {
+    "v": 19.0,
+    "src": "tanshin26_pdf.txt l.51",
+    "own": true
+   },
+   "dividend_year_end": {
+    "v": 20.0,
+    "src": "tanshin26_pdf.txt l.51",
+    "own": true
+   },
+   "dividend_annual": {
+    "v": 39.0,
+    "src": "tanshin26_pdf.txt l.51",
+    "own": true
+   },
+   "dividend_total": {
+    "v": 11317,
+    "src": "tanshin26_pdf.txt l.51",
+    "own": true
+   },
+   "payout_ratio": {
+    "v": 57.4,
+    "src": "tanshin26_pdf.txt l.51",
+    "own": true
+   },
+   "doe": {
+    "v": 3.5,
+    "src": "tanshin26_pdf.txt l.51",
+    "own": true
+   },
+   "cost_of_sales": {
+    "v": 123915,
+    "src": "tanshin26_pdf.txt l.408",
+    "own": true
+   },
+   "gross_profit": {
+    "v": 119444,
+    "src": "tanshin26_pdf.txt l.409",
+    "own": true
+   },
+   "sga_total": {
+    "v": 92263,
+    "src": "tanshin26_pdf.txt l.421",
+    "own": true
+   },
+   "operating_income_pl": {
+    "v": 27181,
+    "src": "tanshin26_pdf.txt l.422",
+    "own": true
+   },
+   "sga:運賃及び荷造費": {
+    "v": 2015,
+    "src": "tanshin26_pdf.txt l.411",
+    "own": true
+   },
+   "sga:広告宣伝費": {
+    "v": 1452,
+    "src": "tanshin26_pdf.txt l.412",
+    "own": true
+   },
+   "sga:給料": {
+    "v": 25175,
+    "src": "tanshin26_pdf.txt l.413",
+    "own": true
+   },
+   "sga:賞与引当金繰入額": {
+    "v": 5644,
+    "src": "tanshin26_pdf.txt l.414",
+    "own": true
+   },
+   "sga:退職給付費用": {
+    "v": 1541,
+    "src": "tanshin26_pdf.txt l.415",
+    "own": true
+   },
+   "sga:減価償却費": {
+    "v": 6111,
+    "src": "tanshin26_pdf.txt l.416",
+    "own": true
+   },
+   "sga:支払手数料": {
+    "v": 7062,
+    "src": "tanshin26_pdf.txt l.417",
+    "own": true
+   },
+   "sga:研究開発費": {
+    "v": 20056,
+    "src": "tanshin26_pdf.txt l.418",
+    "own": true
+   },
+   "sga:貸倒引当金繰入額": {
+    "v": 200,
+    "src": "tanshin26_pdf.txt l.419",
+    "own": true
+   },
+   "sga:その他": {
+    "v": 23002,
+    "src": "tanshin26_pdf.txt l.420",
+    "own": true
+   },
+   "depreciation_cf": {
+    "v": 20756,
+    "src": "tanshin26_pdf.txt l.661",
+    "own": true
+   },
+   "goodwill_amortization": {
+    "v": 3802,
+    "src": "tanshin26_pdf.txt l.662",
+    "own": true
+   },
+   "capex_tangible": {
+    "v": -13773,
+    "src": "tanshin26_pdf.txt l.687",
+    "own": true
+   },
+   "capex_intangible": {
+    "v": -1708,
+    "src": "tanshin26_pdf.txt l.689",
+    "own": true
+   },
+   "treasury_purchase": {
+    "v": -19999,
+    "src": "tanshin26_pdf.txt l.700",
+    "own": true
+   },
+   "dividends_paid": {
+    "v": -11237,
+    "src": "tanshin26_pdf.txt l.701",
+    "own": true
+   },
+   "seg:電子管事業:external": {
+    "v": 81401,
+    "src": "tanshin26_pdf.txt l.849",
+    "own": true
+   },
+   "seg:光半導体事業:external": {
+    "v": 91976,
+    "src": "tanshin26_pdf.txt l.849",
+    "own": true
+   },
+   "seg:画像計測機器事業:external": {
+    "v": 36614,
+    "src": "tanshin26_pdf.txt l.849",
+    "own": true
+   },
+   "seg:レーザ事業:external": {
+    "v": 26027,
+    "src": "tanshin26_pdf.txt l.849",
+    "own": true
+   },
+   "seg:その他:external": {
+    "v": 7339,
+    "src": "tanshin26_pdf.txt l.849",
+    "own": true
+   },
+   "seg:連結:external": {
+    "v": 243360,
+    "src": "tanshin26_pdf.txt l.849",
+    "own": true
+   },
+   "seg:電子管事業:profit": {
+    "v": 25901,
+    "src": "tanshin26_pdf.txt l.857",
+    "own": true
+   },
+   "seg:光半導体事業:profit": {
+    "v": 17118,
+    "src": "tanshin26_pdf.txt l.857",
+    "own": true
+   },
+   "seg:画像計測機器事業:profit": {
+    "v": 10665,
+    "src": "tanshin26_pdf.txt l.857",
+    "own": true
+   },
+   "seg:レーザ事業:profit": {
+    "v": -4600,
+    "src": "tanshin26_pdf.txt l.857",
+    "own": true
+   },
+   "seg:その他:profit": {
+    "v": -148,
+    "src": "tanshin26_pdf.txt l.857",
+    "own": true
+   },
+   "seg:調整額:profit": {
+    "v": -21755,
+    "src": "tanshin26_pdf.txt l.857",
+    "own": true
+   },
+   "seg:連結:profit": {
+    "v": 27181,
+    "src": "tanshin26_pdf.txt l.857",
+    "own": true
+   },
+   "seg:電子管事業:goodwill": {
+    "v": 218,
+    "src": "tanshin26_pdf.txt l.864",
+    "own": true
+   },
+   "seg:画像計測機器事業:goodwill": {
+    "v": 44,
+    "src": "tanshin26_pdf.txt l.864",
+    "own": true
+   },
+   "seg:レーザ事業:goodwill": {
+    "v": 3540,
+    "src": "tanshin26_pdf.txt l.864",
+    "own": true
+   },
+   "seg:連結:goodwill": {
+    "v": 3802,
+    "src": "tanshin26_pdf.txt l.864",
+    "own": true
+   },
+   "corporate_expenses": {
+    "v": -20837,
+    "src": "tanshin26_pdf.txt l.871",
+    "own": true
+   }
+  },
+  "forecast(2026年9月期発表)": {
+   "fc_dividend_q2": {
+    "v": 20.0,
+    "src": "tanshin26_pdf.txt l.52",
+    "own": true
+   },
+   "fc_dividend_year_end": {
+    "v": 20.0,
+    "src": "tanshin26_pdf.txt l.52",
+    "own": true
+   },
+   "fc_dividend_annual": {
+    "v": 40.0,
+    "src": "tanshin26_pdf.txt l.52",
+    "own": true
+   },
+   "fc_payout_ratio": {
+    "v": 52.4,
+    "src": "tanshin26_pdf.txt l.52",
+    "own": true
+   },
+   "fc_net_sales": {
+    "v": 270000,
+    "src": "tanshin26_pdf.txt l.60",
+    "own": true
+   },
+   "fc_net_sales_yoy": {
+    "v": 10.9,
+    "src": "tanshin26_pdf.txt l.60",
+    "own": true
+   },
+   "fc_operating_income": {
+    "v": 32000,
+    "src": "tanshin26_pdf.txt l.60",
+    "own": true
+   },
+   "fc_operating_income_yoy": {
+    "v": 17.7,
+    "src": "tanshin26_pdf.txt l.60",
+    "own": true
+   },
+   "fc_ordinary_income": {
+    "v": 33000,
+    "src": "tanshin26_pdf.txt l.60",
+    "own": true
+   },
+   "fc_ordinary_income_yoy": {
+    "v": 7.8,
+    "src": "tanshin26_pdf.txt l.60",
+    "own": true
+   },
+   "fc_net_income_parent": {
+    "v": 22000,
+    "src": "tanshin26_pdf.txt l.60",
+    "own": true
+   },
+   "fc_net_income_parent_yoy": {
+    "v": 10.9,
+    "src": "tanshin26_pdf.txt l.60",
+    "own": true
+   },
+   "fc_eps": {
+    "v": 76.34,
+    "src": "tanshin26_pdf.txt l.60",
+    "own": true
+   },
+   "fx_usd": {
+    "v": 155.0,
+    "src": "tanshin26_pdf.txt l.247",
+    "own": true
+   },
+   "fx_eur": {
+    "v": 175.0,
+    "src": "tanshin26_pdf.txt l.247",
+    "own": true
+   }
+  }
+ },
+ "conflicts": [],
+ "issues": {
+  "tanshin26_pdf.txt": [],
+  "t25.txt": [],
+  "t24.txt": []
+ },
+ "factors": {
+  "2026年9月期": {
+   "全体": {
+    "text": "当連結会計年度におけるわが国経済は、不安定な中東情勢や各国の産業政策の変化など、世界経済の先行きに対する不透明感が残る一方で、生成ＡＩ（人工知能）需要の拡大を背景に、ＡＩデータセンターを中心としたインフラ投資が高水準で推移し、全体としては底堅い成長が維持された中で推移いたしました。このような状況におきまして、当社グループは、財務・非財務の両輪で企業価値を向上させるための変革に部署の垣根を越えて取り組むとともに、競争力の維持・向上に必要な設備投資を継続するほか、当社独自の光技術を活かした研究・製品開発を推進することで、売上高、利益の確保に努力してまいりました。当連結会計年度の業績につきましては、売上高は243,360百万円と前期に比べ31,308百万円（14.8％）の増加となりました。また、利益面につきましては、営業利益は27,181百万円と前期に比べ11,017百万円（68.2％）の増加、経常利益は30,612百万円と前期に比べ11,809百万円（62.8％）の増加、親会社株主に帰属する当期純利益は19,832百万円と前期に比べ5,628百万円（39.6％）の増加となり、増収増益となりました。セグメントの経営成績は、次のとおりであります。",
+    "src": "tanshin26_pdf.txt l.146-157"
+   },
+   "電子管事業": {
+    "text": "光電子増倍管、イメージ機器及び光源は、データセンター向けを中心とした半導体需要の拡大を受け、半導体製造・検査装置向け光電子増倍管及びキセノンランプの売上げが増加しました。また、データセンター向け基板検査需要の増加により、非破壊検査装置向けマイクロフォーカスＸ線源の売上げも増加いたしました。この結果、電子管事業といたしましては、売上高は81,401百万円（前期比13.2％増）、営業利益は25,901百万円（前期比36.7％増）となりました。",
+    "src": "tanshin26_pdf.txt l.160-164"
+   },
+   "光半導体事業": {
+    "text": "光半導体素子は、新興国でのＸ線ＣＴの需要拡大を背景にシリコンフォトダイオードの売上げが増加したほか、データセンター向けを中心とした半導体需要の拡大を受け、半導体製造・検査装置向けのイメージセンサの売上げが増加しました。また、産業用ロボット等の制御などＦＡ（ファクトリーオートメーション）分野におけるフォトダイオードの売上げが増加しました。この結果、光半導体事業といたしましては、売上高は91,976百万円（前期比15.7％増）、営業利益は17,118百万円（前期比36.0％増）となりました。",
+    "src": "tanshin26_pdf.txt l.166-171"
+   },
+   "画像計測機器事業": {
+    "text": "画像処理・計測装置は、半導体故障解析装置が、市場要求に沿った高い操作性・機能性を評価され売上げが好調に推移したほか、欧州での堅調な需要拡大を背景に遠隔病理診断に用いられる病理デジタルスライドスキャナの売上げが増加いたしました。この結果、画像計測機器事業といたしましては、売上高は36,614百万円（前期比12.0％増）、営業利益は10,665百万円（前期比10.0％増）となりました。",
+    "src": "tanshin26_pdf.txt l.173-177"
+   },
+   "レーザ事業": {
+    "text": "レーザ関連製品では、活況なデータセンター向けの設備投資に伴い、メモリやＳｉフォトニクスデバイスなどを高速・高品位に切断するステルスダイシングエンジンの売上げが堅調に推移したほか、量子コンピュータの開発加速に伴い、量子コンピュータ向けの単一周波数ファイバーレーザの売上げが増加しました。この結果、レーザ事業といたしましては、売上高は26,027百万円（前期比16.9％増）、営業損失は4,600百万円（前期営業損失4,365百万円）となりました。",
+    "src": "tanshin26_pdf.txt l.179-183"
+   },
+   "その他事業": {
+    "text": "子会社の㈱磐田グランドホテルが営むホテル事業及び子会社の北京浜松光子技術股份有限公司の独自製品に係る事業を含んでおります。当セグメント（その他）の売上高は7,339百万円(前期比29.2％増)、営業損失は148百万円(前期営業利益863百万円)となりました。",
+    "src": "tanshin26_pdf.txt l.185-188"
+   }
+  },
+  "2025年9月期": {
+   "全体": {
+    "text": "当連結会計年度におけるわが国経済は、世界的なインフレが継続するなか、個人消費や企業における設備投資、人的資本への投資などが下支えとなり、緩やかな成長を維持いたしました。一方で、米国の相互関税を巡る動向や各国の産業政策の転換、地政学リスクの高まりなど、依然として先行きが不透明な状況のなかで推移いたしました。このような状況におきまして、当社グループは、財務・非財務の両輪で企業価値を向上させるための変革に部署の垣根を越えて取り組むとともに、競争力の維持・向上に必要な設備投資を継続するほか、当社独自の光技術を活かした研究・製品開発を推進することで、売上高、利益の確保に努力してまいりました。当連結会計年度の業績につきましては、売上高は212,051百万円と前期に比べ8,089百万円（4.0％）の増加となりました。また、利益面につきましては、営業利益は16,163百万円と前期に比べ15,954百万円（49.7％）の減少、経常利益は18,802百万円と前期に比べ15,709百万円（45.5％）の減少、親会社株主に帰属する当期純利益は14,203百万円と前期に比べ10,941百万円（43.5％）の減少となり、増収減益となりました。セグメントの経営成績は、次のとおりであります。",
+    "src": "t25.txt l.165-176"
+   },
+   "電子管事業": {
+    "text": "光電子増倍管、イメージ機器及び光源は、分析分野において、様々な業界における製品の品質と安全性に関する厳格な規制要件などによる分析技術への需要の高まりにより、液体クロマトグラフなどの分析装置向け重水素ランプの売上げが増加したものの、医用・バイオ分野において、米国立衛生研究所（ＮＩＨ）の予算削減による投資の減少により、細胞などを分析する検体検査装置向け光電子増倍管の売上げが減少いたしました。また、産業分野において、ＥＶ（電気自動車）市場の停滞により、リチウムイオン電池の非破壊検査装置向けマイクロフォーカスＸ線源の売上げが減少いたしました。この結果、電子管事業といたしましては、売上高は71,906百万円（前期比7.4％減）、営業利益は18,953百万円（前期比20.4％減）となりました。",
+    "src": "t25.txt l.179-186"
+   },
+   "光半導体事業": {
+    "text": "光半導体素子は、医用・バイオ分野において、中国市場での価格競争、欧米における金利高などの影響もありＸ線ＣＴ向けのシリコンフォトダイオード及び、歯科用診断装置向けのフラットパネルセンサの売上げが減少したものの、産業分野において、生成ＡＩ（人工知能）及びデータセンター向けの高性能な半導体の需要に牽引され半導体製造・検査装置向けのイメージセンサの売上げが増加いたしました。この結果、光半導体事業といたしましては、売上高は79,505百万円（前期比1.7％増）、営業利益は12,583百万円（前期比29.7％減）となりました。",
+    "src": "t25.txt l.188-193"
+   },
+   "画像計測機器事業": {
+    "text": "画像処理・計測装置は、産業分野において、生成ＡＩ向けなどの高性能な半導体への投資拡大の影響により、半導体故障解析装置の売上げが増加いたしました。また、医用・バイオ分野では、販売チャネルの拡充により対応地域が拡大したこともあり、遠隔病理診断に用いられる病理デジタルスライドスキャナの売上げが堅調に推移いたしました。一方で、バイオ分野において、予算削減等の影響により、デジタルカメラの需要が減少いたしました。この結果、画像計測機器事業といたしましては、売上高は32,703百万円（前期比0.1％減）、営業利益は9,698百万円（前期比6.9％減）となりました。",
+    "src": "t25.txt l.195-200"
+   },
+   "レーザ事業": {
+    "text": "レーザ関連製品では、生成ＡＩ向けの好調な設備投資に伴い、シリコンウエハを高速・高品位に切断するステルスダイシングエンジンの売上げが増加したものの、買収によるのれんの償却など費用も増加いたしました。この結果、レーザ事業といたしましては、売上高は22,255百万円（前期比107.7％増）、営業損失は4,365百万円（前期営業損失204百万円）となりました。",
+    "src": "t25.txt l.202-205"
+   },
+   "その他事業": {
+    "text": "子会社の㈱磐田グランドホテルが営むホテル事業及び子会社の北京浜松光子技術股份有限公司の独自製品に係る事業を含んでおります。当セグメント（その他）の売上高は5,679百万円(前期比22.7％増)、営業利益は863百万円(前期比23.6％減)となりました。",
+    "src": "t25.txt l.207-210"
+   }
+  },
+  "2024年9月期": {
+   "全体": {
+    "text": "当連結会計年度におけるわが国経済は、雇用・所得環境の改善や各種経済政策の効果もあり、緩やかな回復傾向にあるものの、欧米における高金利・通貨高の継続や中国経済の先行き懸念など、依然として見通しは不透明な状況のなかで推移いたしました。このような状況におきまして、当社グループは、財務・非財務の両輪で企業価値を向上させるための変革に部署の垣根を越えて取り組むとともに、競争力の維持・向上に必要な設備投資を継続するほか、当社独自の光技術をいかした研究・製品開発を推進することで、売上高、利益の確保に努力してまいりました。当連結会計年度の業績につきましては、売上高は203,961百万円と前期に比べ17,483百万円（7.9％）の減少となりました。また、利益面につきましては、営業利益は32,118百万円と前期に比べ24,558百万円（43.3％）の減少、経常利益は34,512百万円と前期に比べ24,903百万円（41.9％）の減少、親会社株主に帰属する当期純利益は25,145百万円と前期に比べ17,679百万円（41.3％）の減少となり、減収減益となりました。セグメントの経営成績は、次のとおりであります。なお、第１四半期連結会計期間より報告セグメントの区分を変更しております。また、第３四半期連結会計期間より、従来「その他」の区分に含まれていた「レーザ」セグメントについて報告セグメントとして記載する方法に変更しております。詳細は、「３．連結財務諸表及び主な注記 （５）連結財務諸表に関する注記事項（セグメント情報等の注記）」に記載のとおりであります。当該変更に伴い、以下の前期比較については、前期数値を変更後のセグメント区分に組み替えた数値で比較分析しております。",
+    "src": "t24.txt l.168-184"
+   },
+   "電子管事業": {
+    "text": "光電子増倍管、イメージ機器及び光源は、学術分野におきまして、高エネルギー物理学実験向けの光電子増倍管の売上げが増加したものの、産業分野におきまして、非破壊検査装置向けのマイクロフォーカスＸ線源の売上げが、ＥＶ（電気自動車）市場の停滞に伴い、車載用バッテリー検査や基板検査用などにより減少いたしました。また、半導体製造検査装置向けの光電子増倍管の売上げが減少いたしました。この結果、電子管事業といたしましては、売上高は77,679百万円（前期比5.8％減）、営業利益は23,818百万円（前期比27.7％減）となりました。",
+    "src": "t24.txt l.188-193"
+   },
+   "光半導体事業": {
+    "text": "光半導体素子は、学術分野におきまして、高エネルギー物理学実験向けのフォトダイオードアレイなどの光半導体センサの売上げが、欧州におけるプロジェクトからの継続的な受注により増加したものの、医用分野におきまして、Ｘ線ＣＴ向けのシリコンフォトダイオードの売上げが前年までの部材不足を背景とした受注増加の反動により減少いたしました。また、歯科用診断装置向けのフラットパネルセンサの売上げが、海外における競合メーカーの台頭による価格競争の影響を受け減少いたしました。この結果、光半導体事業といたしましては、売上高は78,191百万円（前期比20.3％減）、営業利益は17,894百万円（前期比41.2％減）となりました。",
+    "src": "t24.txt l.195-201"
+   },
+   "画像計測機器事業": {
+    "text": "画像処理・計測装置は、検体検査装置向けのボードカメラの売上げが減少したものの、病理デジタルスライドスキャナの売上げが、医療機器承認の取得により、国内での需要の高まりを受け増加いたしました。また、新薬の開発等に用いられるＦＤＳＳ（ドラッグスクリーニングシステム）の売上げが堅調に推移いたしました。この結果、画像計測機器事業といたしましては、売上高は32,746百万円（前期比3.3％増）、営業利益は10,420百万円（前期比9.5％減）となりました。",
+    "src": "t24.txt l.203-207"
+   },
+   "レーザ事業": {
+    "text": "レーザ関連製品では、生成ＡＩ（人工知能）向けの好調な設備投資に伴い、シリコンウエハを高速・高品位に切断するステルスダイシングエンジンの売上げが増加いたしました。この結果、レーザ事業といたしましては、売上高は10,716百万円（前期比111.9％増）、営業利益は△204百万円（前期比126.9％減）となりました。",
+    "src": "t24.txt l.209-212"
+   },
+   "その他事業": {
+    "text": "子会社の㈱磐田グランドホテルが営むホテル事業及び子会社の北京浜松光子技術股份有限公司の独自製品に係る事業を含んでおります。当セグメント（その他）の売上高は4,627百万円(前期比14.0％増)、営業利益は1,129百万円(前期比15.9％減)となりました。",
+    "src": "t24.txt l.214-217"
+   }
+  }
+ },
+ "ixbrl_check": []
+}

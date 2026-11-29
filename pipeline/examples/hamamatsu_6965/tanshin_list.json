@@ -1,0 +1,63 @@
+{
+  "company": {
+    "code5": "69650",
+    "name": "浜松ホトニクス",
+    "market": "プライム",
+    "industry": "電気機器",
+    "fiscal_month": "9月"
+  },
+  "tanshin": [
+    {
+      "category": "1101",
+      "category_name": "決算情報",
+      "date": "2026-11-10",
+      "title": "2026年９月期 決算短信〔日本基準〕（連結）",
+      "pdf": "https://www2.jpx.co.jp/disc/69650/140120261109569508.pdf",
+      "ixbrl_summary": "https://www2.jpx.co.jp/disc/69650/081220261109569508_tse-acedjpsm-69650-20261110369650-ixbrl.htm",
+      "kind": "annual",
+      "fiscal_period": "2026年9月期",
+      "local_pdf": "/tmp/claude-0/-home-user-aaa/8f7db5b8-5a69-55d2-b941-b1906915517c/scratchpad/pl/src6965/140120261109569508.pdf",
+      "local_txt": "/tmp/claude-0/-home-user-aaa/8f7db5b8-5a69-55d2-b941-b1906915517c/scratchpad/pl/src6965/140120261109569508.txt",
+      "bytes": 372818
+    },
+    {
+      "category": "1101",
+      "category_name": "決算情報",
+      "date": "2025-11-07",
+      "title": "2025年９月期 決算短信〔日本基準〕（連結）",
+      "pdf": "https://www2.jpx.co.jp/disc/69650/140120251106589869.pdf",
+      "ixbrl_summary": "https://www2.jpx.co.jp/disc/69650/081220251106589869_tse-acedjpsm-69650-20251107369650-ixbrl.htm",
+      "kind": "annual",
+      "fiscal_period": "2025年9月期",
+      "local_pdf": "/tmp/claude-0/-home-user-aaa/8f7db5b8-5a69-55d2-b941-b1906915517c/scratchpad/pl/src6965/140120251106589869.pdf",
+      "local_txt": "/tmp/claude-0/-home-user-aaa/8f7db5b8-5a69-55d2-b941-b1906915517c/scratchpad/pl/src6965/140120251106589869.txt",
+      "bytes": 396111
+    },
+    {
+      "category": "1101",
+      "category_name": "決算情報",
+      "date": "2024-11-08",
+      "title": "2024年9月期 決算短信〔日本基準〕（連結）",
+      "pdf": "https://www2.jpx.co.jp/disc/69650/140120241108515877.pdf",
+      "ixbrl_summary": "https://www2.jpx.co.jp/disc/69650/081220241108515877_tse-acedjpsm-69650-20241108369650-ixbrl.htm",
+      "kind": "annual",
+      "fiscal_period": "2024年9月期",
+      "local_pdf": "/tmp/claude-0/-home-user-aaa/8f7db5b8-5a69-55d2-b941-b1906915517c/scratchpad/pl/src6965/140120241108515877.pdf",
+      "local_txt": "/tmp/claude-0/-home-user-aaa/8f7db5b8-5a69-55d2-b941-b1906915517c/scratchpad/pl/src6965/140120241108515877.txt",
+      "bytes": 423102
+    },
+    {
+      "category": "1101",
+      "category_name": "決算情報",
+      "date": "2023-11-10",
+      "title": "2023年9月期 決算短信〔日本基準〕（連結）",
+      "pdf": "https://www2.jpx.co.jp/disc/69650/140120231109584053.pdf",
+      "ixbrl_summary": "https://www2.jpx.co.jp/disc/69650/081220231109584053_tse-acedjpsm-69650-20231110369650-ixbrl.htm",
+      "kind": "annual",
+      "fiscal_period": "2023年9月期",
+      "local_pdf": "/tmp/claude-0/-home-user-aaa/8f7db5b8-5a69-55d2-b941-b1906915517c/scratchpad/pl/src6965/140120231109584053.pdf",
+      "local_txt": "/tmp/claude-0/-home-user-aaa/8f7db5b8-5a69-55d2-b941-b1906915517c/scratchpad/pl/src6965/140120231109584053.txt",
+      "bytes": 388698
+    }
+  ]
+}
