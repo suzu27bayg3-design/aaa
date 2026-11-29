@@ -1,6 +1,6 @@
-work/
 output/
-audio/
-frames/
-*.wav
-*.mp4
+build/
+audio_override/*
+!audio_override/README.txt
+__pycache__/
+*.pyc
