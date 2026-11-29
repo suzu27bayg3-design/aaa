@@ -80,7 +80,7 @@ class Aerial:
                 nx, ny = -(path[i + 1][1] - path[i][1]), path[i + 1][0] - path[i][0]
                 nl = math.hypot(nx, ny) or 1
                 X, Y = self.scr(b, x + off * spread * nx / nl, y + off * spread * ny / nl)
-                r = size - j * 0.7
+                r = max(0.5, size - j * 0.7)
                 c = 1 - j / 7
                 d.ellipse((X - r, Y - r, X + r, Y + r), fill=tuple(int(v * c) for v in color))
         return self.glow(im, lay)
