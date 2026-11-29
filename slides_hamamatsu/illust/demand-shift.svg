@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<!-- 需要の偏り(アイコン調): 医用(十字)とEV(電池と車)は下向き、半導体(チップ)は上向き -->
+<rect x="0" y="0" width="800" height="500" rx="24" fill="#111B2E"/>
+<!-- 3つの台 -->
+<g fill="#1B2A44">
+<rect x="40" y="60" width="226" height="380" rx="16"/>
+<rect x="287" y="60" width="226" height="380" rx="16"/>
+<rect x="534" y="60" width="226" height="380" rx="16"/>
+</g>
+<!-- 医療: 十字 -->
+<path d="M128 110 H178 V152 H220 V202 H178 V244 H128 V202 H86 V152 H128 Z" fill="#E8E4DB" stroke="#A9B4C4" stroke-width="3" stroke-linejoin="round"/>
+
+<!-- EV: 車と電池 -->
+<path d="M318 220 L318 196 Q320 184 334 182 L354 156 Q360 148 372 148 L424 148 Q436 148 444 158 L462 182 Q482 184 484 198 L484 220 Z" fill="#6F7F96" stroke="#A9B4C4" stroke-width="3" stroke-linejoin="round"/>
+<path d="M362 180 L374 162 L398 162 L398 180 Z M410 162 L430 162 L442 180 L410 180 Z" fill="#1B2A44"/>
+<circle cx="350" cy="222" r="15" fill="#1B2A44" stroke="#A9B4C4" stroke-width="4"/>
+<circle cx="452" cy="222" r="15" fill="#1B2A44" stroke="#A9B4C4" stroke-width="4"/>
+<rect x="420" y="88" width="64" height="40" rx="6" fill="#2A3B57" stroke="#A9B4C4" stroke-width="3"/>
+<rect x="484" y="100" width="7" height="16" rx="2" fill="#A9B4C4"/>
+<rect x="428" y="96" width="16" height="24" rx="2" fill="#C8611E"/>
+<path d="M462 92 L452 110 L460 110 L454 124 L470 104 L462 104 L468 92 Z" fill="#F2A93B"/>
+<!-- 半導体: チップ -->
+<g stroke="#A9B4C4" stroke-width="5" stroke-linecap="round">
+<path d="M612 112 V98 M636 112 V98 M660 112 V98 M684 112 V98"/>
+<path d="M612 236 V250 M636 236 V250 M660 236 V250 M684 236 V250"/>
+<path d="M586 138 H572 M586 162 H572 M586 186 H572 M586 210 H572"/>
+<path d="M710 138 H724 M710 162 H724 M710 186 H724 M710 210 H724"/>
+</g>
+<rect x="586" y="112" width="124" height="124" rx="10" fill="#2A3B57" stroke="#A9B4C4" stroke-width="3"/>
+<rect x="614" y="140" width="68" height="68" rx="4" fill="#1F5FA8"/>
+<!-- 下がる矢印(医療・EV) -->
+<g fill="#C8611E">
+<path d="M135 290 H171 V360 H196 L153 414 L110 360 H135 Z"/>
+<path d="M382 290 H418 V360 H443 L400 414 L357 360 H382 Z"/>
+</g>
+<!-- 上がる矢印(半導体) -->
+<path d="M629 414 H665 V344 H690 L647 290 L604 344 H629 Z" fill="#1F5FA8" stroke="#A9B4C4" stroke-width="3" stroke-linejoin="round"/>
+</svg>

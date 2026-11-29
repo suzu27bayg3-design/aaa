@@ -4,23 +4,119 @@
 <h2 class="title">リスク①〜③ 費用と需要</h2>
 </div>
 <div class="body body-spread">
-<!-- grid-3 card inner 453px (24px 18 chars). tallest card ≈ 376px. chip row ≈ 45px -->
+<!-- grid-3 card inner 453px. slot 220px tall. card1 ≈ 40+220+16+58+16+80+16+67+40 = 553. chip row 45. total ≈ 630 / 645 -->
 <div class="grid-3">
 <div class="card enter">
-<p class="val t-up">1</p>
-<h3 class="card-title-lg">費用の先行</h3>
+<svg style="width:180px; height:180px; align-self:center; margin-bottom:39px" width="500" height="500" viewBox="0 0 500 500" aria-label="階段状に増える費用と、上から押されて縮んだ利益の棒">
+<rect x="0" y="0" width="500" height="500" rx="24" fill="#111B2E"/>
+<line x1="40" y1="420" x2="460" y2="420" stroke="#A9B4C4" stroke-width="3" stroke-linecap="round"/>
+<g fill="#C8611E">
+<rect x="56" y="330" width="52" height="90" rx="4"/>
+<rect x="116" y="290" width="52" height="130" rx="4"/>
+<rect x="176" y="240" width="52" height="180" rx="4"/>
+<rect x="236" y="180" width="52" height="240" rx="4"/>
+</g>
+<path d="M64 300 L250 140" stroke="#A9B4C4" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M266 126 L238 132 L254 152 Z" fill="#A9B4C4"/>
+<rect x="350" y="240" width="72" height="180" rx="4" fill="none" stroke="#A9B4C4" stroke-width="3" stroke-dasharray="8 7"/>
+<rect x="350" y="330" width="72" height="90" rx="4" fill="#1F5FA8" stroke="#A9B4C4" stroke-width="2"/>
+<path d="M368 120 L404 120 L404 230 L426 230 L386 290 L346 230 L368 230 Z" fill="#C8611E" opacity="0.85"/>
+<g stroke="#A9B4C4" stroke-width="3" stroke-linecap="round">
+<line x1="336" y1="312" x2="324" y2="300"/>
+<line x1="436" y1="312" x2="448" y2="300"/>
+</g>
+</svg>
+<div class="row-tight items-center" style="gap:16px"><p class="val t-up">1</p><h3 class="card-title-lg">費用の先行</h3></div>
 <div class="num-row"><p class="num t-down">+289</p><p class="unit t-down">億円</p></div>
 <p class="small">販管費の3年間の増加。<br>利益に結びつくかが鍵</p>
 </div>
 <div class="card enter d1">
-<p class="val t-up">2</p>
-<h3 class="card-title-lg">需要の偏り</h3>
-<p class="small">2025年9月期: 米国の<br>研究予算の削減、EV市場の<br>停滞、中国での価格競争</p>
+<!-- demand-shift 288×180 (scale 0.36): panels centered at x 55 / 144 / 233; labels 90px wide. labels pinned under each panel. other cards' svgs get margin-bottom 39 so headings line up -->
+<div style="position:relative; width:288px; height:219px; align-self:center">
+<svg class="pin" style="left:0px; top:0px; width:288px; height:180px" width="800" height="500" viewBox="0 0 800 500" aria-label="医用とEVの需要が下がり、半導体の需要が上がっていることを示すアイコン">
+<rect x="0" y="0" width="800" height="500" rx="24" fill="#111B2E"/>
+<g fill="#1B2A44">
+<rect x="40" y="60" width="226" height="380" rx="16"/>
+<rect x="287" y="60" width="226" height="380" rx="16"/>
+<rect x="534" y="60" width="226" height="380" rx="16"/>
+</g>
+<path d="M128 110 H178 V152 H220 V202 H178 V244 H128 V202 H86 V152 H128 Z" fill="#E8E4DB" stroke="#A9B4C4" stroke-width="3" stroke-linejoin="round"/>
+
+<path d="M318 220 L318 196 Q320 184 334 182 L354 156 Q360 148 372 148 L424 148 Q436 148 444 158 L462 182 Q482 184 484 198 L484 220 Z" fill="#6F7F96" stroke="#A9B4C4" stroke-width="3" stroke-linejoin="round"/>
+<path d="M362 180 L374 162 L398 162 L398 180 Z M410 162 L430 162 L442 180 L410 180 Z" fill="#1B2A44"/>
+<circle cx="350" cy="222" r="15" fill="#1B2A44" stroke="#A9B4C4" stroke-width="4"/>
+<circle cx="452" cy="222" r="15" fill="#1B2A44" stroke="#A9B4C4" stroke-width="4"/>
+<rect x="420" y="88" width="64" height="40" rx="6" fill="#2A3B57" stroke="#A9B4C4" stroke-width="3"/>
+<rect x="484" y="100" width="7" height="16" rx="2" fill="#A9B4C4"/>
+<rect x="428" y="96" width="16" height="24" rx="2" fill="#C8611E"/>
+<path d="M462 92 L452 110 L460 110 L454 124 L470 104 L462 104 L468 92 Z" fill="#F2A93B"/>
+<g stroke="#A9B4C4" stroke-width="5" stroke-linecap="round">
+<path d="M612 112 V98 M636 112 V98 M660 112 V98 M684 112 V98"/>
+<path d="M612 236 V250 M636 236 V250 M660 236 V250 M684 236 V250"/>
+<path d="M586 138 H572 M586 162 H572 M586 186 H572 M586 210 H572"/>
+<path d="M710 138 H724 M710 162 H724 M710 186 H724 M710 210 H724"/>
+</g>
+<rect x="586" y="112" width="124" height="124" rx="10" fill="#2A3B57" stroke="#A9B4C4" stroke-width="3"/>
+<rect x="614" y="140" width="68" height="68" rx="4" fill="#1F5FA8"/>
+<g fill="#C8611E">
+<path d="M135 290 H171 V360 H196 L153 414 L110 360 H135 Z"/>
+<path d="M382 290 H418 V360 H443 L400 414 L357 360 H382 Z"/>
+</g>
+<path d="M629 414 H665 V344 H690 L647 290 L604 344 H629 Z" fill="#1F5FA8" stroke="#A9B4C4" stroke-width="3" stroke-linejoin="round"/>
+</svg>
+<p class="label center pin" style="left:10px; top:188px; width:90px">医用</p>
+<p class="label center pin" style="left:99px; top:188px; width:90px">EV</p>
+<p class="label center pin" style="left:188px; top:188px; width:90px">半導体</p>
+</div>
+<div class="row-tight items-center" style="gap:16px"><p class="val t-up">2</p><h3 class="card-title-lg">需要の偏り</h3></div>
+<p class="small">2025年9月期: 米国の研究予算の削減、<br>EV市場の停滞、中国での価格競争</p>
 </div>
 <div class="card enter d2">
-<p class="val t-up">3</p>
-<h3 class="card-title-lg">半導体への依存</h3>
-<p class="small">今期の回復の中心は<br>データセンター向け。<br>2024年9月期は半導体製造・<br>検査装置向けの光電子<br>増倍管が減少</p>
+<svg style="width:288px; height:180px; align-self:center; margin-bottom:39px" width="800" height="500" viewBox="0 0 800 500" aria-label="データセンターのサーバーラックと、大きなAIチップのイメージ">
+<rect x="0" y="0" width="800" height="500" rx="24" fill="#111B2E"/>
+<line x1="40" y1="460" x2="480" y2="460" stroke="#6F7F96" stroke-width="3" stroke-linecap="round"/>
+<rect x="56" y="40" width="190" height="420" rx="12" fill="#2A3B57" stroke="#A9B4C4" stroke-width="3"/>
+<g fill="#1B2A44" stroke="#6F7F96" stroke-width="2">
+<rect x="72" y="58" width="158" height="38" rx="4"/><rect x="72" y="106" width="158" height="38" rx="4"/><rect x="72" y="154" width="158" height="38" rx="4"/><rect x="72" y="202" width="158" height="38" rx="4"/>
+<rect x="72" y="250" width="158" height="38" rx="4"/><rect x="72" y="298" width="158" height="38" rx="4"/><rect x="72" y="346" width="158" height="38" rx="4"/><rect x="72" y="394" width="158" height="38" rx="4"/>
+</g>
+<rect x="266" y="40" width="190" height="420" rx="12" fill="#2A3B57" stroke="#A9B4C4" stroke-width="3"/>
+<g fill="#1B2A44" stroke="#6F7F96" stroke-width="2">
+<rect x="282" y="58" width="158" height="38" rx="4"/><rect x="282" y="106" width="158" height="38" rx="4"/><rect x="282" y="154" width="158" height="38" rx="4"/><rect x="282" y="202" width="158" height="38" rx="4"/>
+<rect x="282" y="250" width="158" height="38" rx="4"/><rect x="282" y="298" width="158" height="38" rx="4"/><rect x="282" y="346" width="158" height="38" rx="4"/><rect x="282" y="394" width="158" height="38" rx="4"/>
+</g>
+<g stroke="#6F7F96" stroke-width="3" stroke-linecap="round">
+<path d="M150 77 H214 M150 125 H214 M150 173 H214 M150 221 H214 M150 269 H214 M150 317 H214 M150 365 H214 M150 413 H214"/>
+<path d="M360 77 H424 M360 125 H424 M360 173 H424 M360 221 H424 M360 269 H424 M360 317 H424 M360 365 H424 M360 413 H424"/>
+</g>
+<g fill="#F2A93B">
+<circle cx="92" cy="77" r="5"/><circle cx="92" cy="125" r="5"/><circle cx="92" cy="173" r="5"/><circle cx="92" cy="269" r="5"/><circle cx="92" cy="317" r="5"/><circle cx="92" cy="413" r="5"/>
+<circle cx="302" cy="77" r="5"/><circle cx="302" cy="173" r="5"/><circle cx="302" cy="221" r="5"/><circle cx="302" cy="269" r="5"/><circle cx="302" cy="365" r="5"/><circle cx="302" cy="413" r="5"/>
+</g>
+<g fill="#A9B4C4">
+<circle cx="110" cy="77" r="4"/><circle cx="110" cy="125" r="4"/><circle cx="110" cy="173" r="4"/><circle cx="110" cy="221" r="4"/><circle cx="110" cy="269" r="4"/><circle cx="110" cy="317" r="4"/><circle cx="110" cy="365" r="4"/><circle cx="110" cy="413" r="4"/>
+<circle cx="320" cy="77" r="4"/><circle cx="320" cy="125" r="4"/><circle cx="320" cy="173" r="4"/><circle cx="320" cy="221" r="4"/><circle cx="320" cy="269" r="4"/><circle cx="320" cy="317" r="4"/><circle cx="320" cy="365" r="4"/><circle cx="320" cy="413" r="4"/>
+</g>
+<path d="M440 221 L512 160 M440 240 L512 340" stroke="#6F7F96" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+<g stroke="#A9B4C4" stroke-width="4" stroke-linecap="round">
+<path d="M546 120 V106 M574 120 V106 M602 120 V106 M630 120 V106 M658 120 V106 M686 120 V106 M714 120 V106"/>
+<path d="M546 380 V394 M574 380 V394 M602 380 V394 M630 380 V394 M658 380 V394 M686 380 V394 M714 380 V394"/>
+<path d="M500 166 H486 M500 194 H486 M500 222 H486 M500 250 H486 M500 278 H486 M500 306 H486 M500 334 H486"/>
+<path d="M760 166 H774 M760 194 H774 M760 222 H774 M760 250 H774 M760 278 H774 M760 306 H774 M760 334 H774"/>
+</g>
+<rect x="500" y="120" width="260" height="260" rx="16" fill="#2A3B57" stroke="#A9B4C4" stroke-width="3"/>
+<g fill="#6F7F96">
+<rect x="516" y="168" width="28" height="70" rx="4"/><rect x="516" y="262" width="28" height="70" rx="4"/>
+<rect x="716" y="168" width="28" height="70" rx="4"/><rect x="716" y="262" width="28" height="70" rx="4"/>
+</g>
+<rect x="556" y="176" width="148" height="148" rx="6" fill="#1F5FA8" stroke="#A9B4C4" stroke-width="2"/>
+<g stroke="#111B2E" stroke-width="3" opacity="0.5">
+<path d="M630 184 V316 M564 250 H696"/>
+</g>
+<rect x="612" y="232" width="36" height="36" rx="4" fill="#F2A93B"/>
+</svg>
+<div class="row-tight items-center" style="gap:16px"><p class="val t-up">3</p><h3 class="card-title-lg">半導体への依存</h3></div>
+<p class="small">回復の中心はデータセンター向け。<br>2024年9月期は半導体製造・検査<br>装置向けの光電子増倍管が減少</p>
 </div>
 </div>
 <div class="row-tight items-center enter d3">
@@ -33,5 +129,6 @@
 </div>
 </div>
 <p class="footer">出典: 浜松ホトニクス 決算短信(2024年9月期〜2026年9月期)</p>
+<p class="note pin" style="right:280px; bottom:64px; line-height:24px; white-space:nowrap">イラストは一般的な構造のイメージ</p>
 <aside>最後に、リスクを5つ挙げます。第一に、費用の先行です。販管費は、3年で289億円増えました。この費用が、利益に結びつくかどうかが、鍵になります。第二に、需要の偏りです。2025年9月期には、米国の研究予算の削減や、EV市場の停滞、中国での価格競争で、売上が減った分野がありました。需要が、特定の分野や政策に左右される面がある、ということです。第三に、半導体、特にデータセンター向けの需要への依存です。今期の回復を支えた需要の中心は、これです。実際、2024年9月期には、半導体製造・検査装置向けの光電子増倍管の売上げが減った、と短信に書かれています。市況が変われば、回復の勢いも変わります。</aside>
 </section>

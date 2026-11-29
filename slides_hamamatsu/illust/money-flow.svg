@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<!-- お金の流れ(アイコン調): 営業CF(コインの山)→ 設備(建物)/配当(人へ)/自己株式の取得(株券を買い戻し、会社に戻る) -->
+<rect x="0" y="0" width="800" height="500" rx="24" fill="#111B2E"/>
+<!-- コインの山 -->
+<g stroke="#111B2E" stroke-width="3">
+<rect x="70" y="300" width="120" height="26" fill="#F2A93B"/><ellipse cx="130" cy="326" rx="60" ry="16" fill="#F2A93B"/><ellipse cx="130" cy="300" rx="60" ry="16" fill="#F2A93B"/>
+<rect x="70" y="270" width="120" height="30" fill="#F2A93B" stroke="none"/><ellipse cx="130" cy="300" rx="60" ry="16" fill="none"/><ellipse cx="130" cy="270" rx="60" ry="16" fill="#F2A93B"/>
+<rect x="70" y="240" width="120" height="30" fill="#F2A93B" stroke="none"/><ellipse cx="130" cy="270" rx="60" ry="16" fill="none"/><ellipse cx="130" cy="240" rx="60" ry="16" fill="#F2A93B"/>
+<rect x="70" y="210" width="120" height="30" fill="#F2A93B" stroke="none"/><ellipse cx="130" cy="240" rx="60" ry="16" fill="none"/><ellipse cx="130" cy="210" rx="60" ry="16" fill="#F2A93B"/>
+<rect x="70" y="180" width="120" height="30" fill="#F2A93B" stroke="none"/><ellipse cx="130" cy="210" rx="60" ry="16" fill="none"/><ellipse cx="130" cy="180" rx="60" ry="16" fill="#F2A93B"/>
+</g>
+<line x1="70" y1="180" x2="70" y2="326" stroke="#111B2E" stroke-width="3"/>
+<line x1="190" y1="180" x2="190" y2="326" stroke="#111B2E" stroke-width="3"/>
+<ellipse cx="130" cy="180" rx="34" ry="8" fill="none" stroke="#111B2E" stroke-width="3" opacity="0.4"/>
+<!-- 3方向に分かれる矢印 -->
+<g fill="none" stroke="#A9B4C4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M214 250 L290 250"/>
+<path d="M290 250 C350 250 360 110 450 110"/>
+<path d="M290 250 L450 250"/>
+<path d="M290 250 C350 250 360 390 450 390"/>
+</g>
+<g fill="#A9B4C4">
+<path d="M474 110 L448 96 L448 124 Z"/>
+<path d="M474 250 L448 236 L448 264 Z"/>
+<path d="M474 390 L448 376 L448 404 Z"/>
+</g>
+<!-- 上: 設備(建物) -->
+<path d="M500 160 L500 96 L536 72 L536 96 L572 72 L572 96 L608 72 L608 160 Z" fill="#2A3B57" stroke="#A9B4C4" stroke-width="3" stroke-linejoin="round"/>
+<rect x="608" y="50" width="22" height="110" rx="3" fill="#6F7F96" stroke="#A9B4C4" stroke-width="3"/>
+<g fill="#F2A93B"><rect x="514" y="112" width="24" height="18" rx="2"/><rect x="566" y="112" width="24" height="18" rx="2"/></g>
+<rect x="540" y="136" width="22" height="24" rx="2" fill="#1F5FA8"/>
+<!-- 中: 配当(コインが人へ) -->
+<circle cx="560" cy="212" r="22" fill="#A9B4C4"/>
+<path d="M522 296 L522 274 Q522 242 560 242 Q598 242 598 274 L598 296 Z" fill="#A9B4C4"/>
+<g stroke="#111B2E" stroke-width="2">
+<ellipse cx="646" cy="274" rx="22" ry="7" fill="#F2A93B"/>
+<ellipse cx="646" cy="262" rx="22" ry="7" fill="#F2A93B"/>
+<ellipse cx="646" cy="250" rx="22" ry="7" fill="#F2A93B"/>
+</g>
+<!-- 下: 自己株式の取得(株券を買い戻す) -->
+<path d="M500 346 L584 346 L604 366 L604 444 L500 444 Z" fill="#E8E4DB" stroke="#A9B4C4" stroke-width="3" stroke-linejoin="round"/>
+<path d="M584 346 L584 366 L604 366" fill="none" stroke="#A9B4C4" stroke-width="3" stroke-linejoin="round"/>
+<g stroke="#6F7F96" stroke-width="4" stroke-linecap="round"><path d="M516 372 H566 M516 390 H586 M516 408 H560"/></g>
+<circle cx="578" cy="422" r="12" fill="none" stroke="#C8611E" stroke-width="4"/>
+<!-- 株券が会社に戻る -->
+<path d="M620 420 C700 420 720 480 400 480 C200 480 130 420 130 356" fill="none" stroke="#F2A93B" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 10"/>
+<path d="M130 342 L118 366 L142 366 Z" fill="#F2A93B"/>
+</svg>

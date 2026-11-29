@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+<!-- シリコンフォトダイオード(概念図): パッケージ上面+受光面、下にpn接合の簡略断面 -->
+<rect x="0" y="0" width="500" height="500" rx="24" fill="#111B2E"/>
+<!-- リード -->
+<g stroke="#A9B4C4" stroke-width="6" stroke-linecap="round">
+<line x1="170" y1="296" x2="170" y2="336"/>
+<line x1="280" y1="296" x2="280" y2="336"/>
+</g>
+<!-- パッケージ -->
+<rect x="110" y="56" width="230" height="240" rx="16" fill="#2A3B57" stroke="#A9B4C4" stroke-width="3"/>
+<rect x="128" y="74" width="194" height="204" rx="8" fill="#1B2A44"/>
+<!-- チップ -->
+<rect x="152" y="100" width="146" height="146" rx="6" fill="#1F5FA8" stroke="#A9B4C4" stroke-width="2"/>
+<!-- 受光面 -->
+<rect x="170" y="118" width="110" height="110" rx="4" fill="#F2A93B" opacity="0.3"/>
+<rect x="170" y="118" width="110" height="110" rx="4" fill="none" stroke="#F2A93B" stroke-width="3"/>
+<!-- 電極パッドとワイヤ -->
+<rect x="156" y="232" width="12" height="10" rx="2" fill="#A9B4C4"/>
+<path d="M162 236 Q150 262 170 270" fill="none" stroke="#A9B4C4" stroke-width="2"/>
+<rect x="162" y="266" width="16" height="8" rx="2" fill="#6F7F96"/>
+<path d="M286 238 Q296 262 280 270" fill="none" stroke="#A9B4C4" stroke-width="2"/>
+<rect x="272" y="266" width="16" height="8" rx="2" fill="#6F7F96"/>
+<!-- 入射光 -->
+<g stroke="#F2A93B" stroke-width="5" stroke-linecap="round">
+<line x1="452" y1="26" x2="300" y2="140"/>
+<line x1="470" y1="78" x2="306" y2="182"/>
+<line x1="470" y1="134" x2="306" y2="222"/>
+</g>
+<g fill="#F2A93B">
+<path d="M288 149 L296 128 L310 146 Z"/>
+<path d="M294 190 L300 168 L314 186 Z"/>
+<path d="M294 229 L298 207 L314 223 Z"/>
+</g>
+<!-- 断面への引き出し -->
+<line x1="225" y1="340" x2="225" y2="366" stroke="#6F7F96" stroke-width="2" stroke-dasharray="4 5"/>
+<!-- 簡略断面: p層 / 空乏層 / n層 / 裏面電極 -->
+<rect x="36" y="366" width="428" height="112" rx="16" fill="#1B2A44"/>
+<rect x="72" y="400" width="356" height="12" fill="#C8611E"/>
+<rect x="72" y="412" width="356" height="10" fill="#F4F2ED" opacity="0.45"/>
+<rect x="72" y="422" width="356" height="34" fill="#1F5FA8"/>
+<rect x="72" y="456" width="356" height="8" fill="#A9B4C4"/>
+<rect x="72" y="392" width="40" height="8" rx="2" fill="#A9B4C4"/>
+<rect x="388" y="392" width="40" height="8" rx="2" fill="#A9B4C4"/>
+<g stroke="#F2A93B" stroke-width="4" stroke-linecap="round">
+<line x1="190" y1="374" x2="200" y2="404"/>
+<line x1="245" y1="374" x2="255" y2="404"/>
+<line x1="300" y1="374" x2="310" y2="404"/>
+</g>
+<!-- 光で生まれる電子と正孔 -->
+<circle cx="214" cy="430" r="5" fill="#F4F2ED"/>
+<circle cx="214" cy="406" r="5" fill="none" stroke="#F4F2ED" stroke-width="2"/>
+<circle cx="324" cy="432" r="5" fill="#F4F2ED"/>
+<circle cx="324" cy="406" r="5" fill="none" stroke="#F4F2ED" stroke-width="2"/>
+</svg>

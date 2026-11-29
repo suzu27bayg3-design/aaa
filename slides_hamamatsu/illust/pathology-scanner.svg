@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<!-- 病理デジタルスライドスキャナ(概念図): スライドガラス→スキャナ本体→モニターに細胞の画像 -->
+<rect x="0" y="0" width="800" height="500" rx="24" fill="#111B2E"/>
+<!-- 机 -->
+<line x1="40" y1="420" x2="760" y2="420" stroke="#6F7F96" stroke-width="3" stroke-linecap="round"/>
+<!-- スライドガラスと標本 -->
+<rect x="96" y="70" width="210" height="58" rx="4" fill="#E8E4DB" fill-opacity="0.55" stroke="#A9B4C4" stroke-width="3"/>
+<rect x="99" y="73" width="44" height="52" rx="2" fill="#6F7F96"/>
+<path d="M176 84 Q204 74 236 86 Q272 92 270 104 Q266 120 232 118 Q206 124 184 114 Q164 104 176 84 Z" fill="#C8611E" opacity="0.8"/>
+<circle cx="204" cy="98" r="5" fill="#1F5FA8"/><circle cx="232" cy="104" r="5" fill="#1F5FA8"/><circle cx="250" cy="96" r="4" fill="#1F5FA8"/>
+<!-- 差し込む向き -->
+<path d="M200 140 L200 188" stroke="#A9B4C4" stroke-width="4" stroke-linecap="round"/>
+<path d="M200 202 L190 184 L210 184 Z" fill="#A9B4C4"/>
+<!-- スキャナ本体 -->
+<rect x="60" y="214" width="290" height="206" rx="20" fill="#2A3B57" stroke="#A9B4C4" stroke-width="3"/>
+<rect x="96" y="240" width="210" height="16" rx="4" fill="#111B2E" stroke="#6F7F96" stroke-width="2"/>
+<rect x="84" y="284" width="242" height="108" rx="10" fill="#1B2A44"/>
+<!-- 内部: 対物レンズと照明 -->
+<rect x="190" y="292" width="30" height="38" rx="4" fill="#6F7F96"/>
+<path d="M194 330 L216 330 L210 344 L200 344 Z" fill="#A9B4C4"/>
+<rect x="134" y="356" width="142" height="8" rx="2" fill="#E8E4DB" opacity="0.5"/>
+<path d="M199 344 L211 344 L216 356 L194 356 Z" fill="#F2A93B" opacity="0.8"/>
+<circle cx="316" cy="236" r="6" fill="#F2A93B"/>
+<!-- ケーブル -->
+<path d="M350 380 C420 380 450 400 520 400" fill="none" stroke="#6F7F96" stroke-width="4" stroke-linecap="round"/>
+<!-- モニター -->
+<path d="M584 330 L616 330 L622 404 L578 404 Z" fill="#6F7F96"/>
+<rect x="520" y="404" width="160" height="16" rx="6" fill="#6F7F96"/>
+<rect x="420" y="70" width="360" height="262" rx="16" fill="#1B2A44" stroke="#A9B4C4" stroke-width="3"/>
+<rect x="440" y="90" width="320" height="222" rx="6" fill="#E8E4DB"/>
+<!-- 画面: 細胞の丸い模様 -->
+<g fill="#C8611E" opacity="0.35">
+<circle cx="488" cy="138" r="32"/><circle cx="560" cy="124" r="28"/><circle cx="630" cy="146" r="34"/><circle cx="704" cy="128" r="30"/>
+<circle cx="520" cy="206" r="34"/><circle cx="596" cy="214" r="30"/><circle cx="672" cy="208" r="32"/><circle cx="736" cy="214" r="22"/>
+<circle cx="476" cy="270" r="28"/><circle cx="552" cy="280" r="30"/><circle cx="628" cy="276" r="28"/><circle cx="706" cy="276" r="32"/>
+</g>
+<g fill="#1F5FA8">
+<circle cx="490" cy="140" r="11"/><circle cx="562" cy="122" r="10"/><circle cx="628" cy="150" r="12"/><circle cx="702" cy="126" r="10"/>
+<circle cx="522" cy="204" r="12"/><circle cx="594" cy="216" r="10"/><circle cx="674" cy="206" r="11"/><circle cx="736" cy="214" r="8"/>
+<circle cx="478" cy="268" r="10"/><circle cx="550" cy="282" r="11"/><circle cx="630" cy="274" r="10"/><circle cx="704" cy="278" r="12"/>
+</g>
+</svg>

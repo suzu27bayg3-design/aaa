@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<!-- 半導体の故障解析(概念図): 対物レンズでチップを見下ろし、不良箇所の微弱な発光(ホットスポット)を捉える -->
+<defs>
+<radialGradient id="fa-glow" cx="430" cy="328" r="70" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#F2A93B" stop-opacity="0.85"/>
+<stop offset="1" stop-color="#F2A93B" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="fa-glow2" cx="160" cy="132" r="44" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#F2A93B" stop-opacity="0.9"/>
+<stop offset="1" stop-color="#F2A93B" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="fa-ray" x1="0" y1="1" x2="0" y2="0">
+<stop offset="0" stop-color="#F2A93B" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#F2A93B" stop-opacity="0.08"/>
+</linearGradient>
+</defs>
+<rect x="0" y="0" width="800" height="500" rx="24" fill="#111B2E"/>
+<!-- カメラと対物レンズ -->
+<rect x="380" y="14" width="100" height="26" rx="6" fill="#2A3B57" stroke="#A9B4C4" stroke-width="3"/>
+<rect x="370" y="40" width="120" height="120" rx="8" fill="#6F7F96" stroke="#A9B4C4" stroke-width="3"/>
+<rect x="370" y="118" width="120" height="14" fill="#1F5FA8"/>
+<path d="M380 160 L480 160 L455 216 L405 216 Z" fill="#2A3B57" stroke="#A9B4C4" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="430" cy="216" rx="26" ry="6" fill="#F4F2ED" opacity="0.6"/>
+<!-- 発光がレンズへ -->
+<path d="M424 326 L436 326 L456 222 L404 222 Z" fill="url(#fa-ray)"/>
+<!-- チップ(断面) -->
+<g fill="#6F7F96">
+<circle cx="200" cy="414" r="10"/><circle cx="250" cy="414" r="10"/><circle cx="300" cy="414" r="10"/><circle cx="350" cy="414" r="10"/><circle cx="400" cy="414" r="10"/><circle cx="450" cy="414" r="10"/><circle cx="500" cy="414" r="10"/><circle cx="550" cy="414" r="10"/><circle cx="600" cy="414" r="10"/><circle cx="650" cy="414" r="10"/>
+</g>
+<rect x="160" y="372" width="530" height="32" rx="6" fill="#2A3B57" stroke="#A9B4C4" stroke-width="3"/>
+<rect x="200" y="328" width="450" height="44" rx="4" fill="#1F5FA8" stroke="#A9B4C4" stroke-width="2"/>
+<g fill="#A9B4C4" opacity="0.55">
+<rect x="214" y="334" width="40" height="6"/><rect x="270" y="334" width="60" height="6"/><rect x="346" y="334" width="40" height="6"/><rect x="460" y="334" width="70" height="6"/><rect x="546" y="334" width="40" height="6"/><rect x="600" y="334" width="36" height="6"/>
+</g>
+<!-- ホットスポット -->
+<circle cx="430" cy="328" r="70" fill="url(#fa-glow)"/>
+<circle cx="430" cy="330" r="8" fill="#F2A93B"/>
+<!-- 観察画像(上面) -->
+<line x1="370" y1="26" x2="274" y2="70" stroke="#6F7F96" stroke-width="2" stroke-dasharray="5 6"/>
+<rect x="40" y="40" width="234" height="190" rx="16" fill="#1B2A44" stroke="#A9B4C4" stroke-width="3"/>
+<rect x="66" y="62" width="182" height="146" rx="4" fill="#2A3B57"/>
+<g stroke="#6F7F96" stroke-width="3" fill="none" stroke-linecap="round">
+<path d="M82 84 H230 M82 112 H130 V190 M150 112 H230 M150 140 V190 M182 140 H230 M182 168 H230 M82 150 H112"/>
+</g>
+<circle cx="160" cy="132" r="44" fill="url(#fa-glow2)"/>
+<circle cx="160" cy="132" r="7" fill="#F2A93B"/>
+</svg>
