@@ -1,6 +1,6 @@
 # YouTube投稿用情報: ショート版(浜松ホトニクス 決算)
 
-- 動画: `pipeline/short/build/hamamatsu_6965_short.mp4`(縦型 1080×1920、約56秒、1.9MB、ずんだもん・VOICEVOX標準設定)
+- 動画: `pipeline/short/build/hamamatsu_6965_short.mp4`(縦型 1080×1920、約50秒、1.8MB、ずんだもん・VOICEVOX 話速1.15倍)
 - 字幕: 同フォルダの `hamamatsu_6965_short.srt`(画面にも字幕を焼き込み済み)
 - 本編: https://www.youtube.com/watch?v=wiU_LP8isqo (約20分)
 - 方針: 本編の「なぜ?」の答えだけを、数字と因果で示す。売買を促す語・断定・煽りは使わない。免責を画面に常時表示。保有の有無は非開示。
@@ -72,7 +72,7 @@
 | 項目 | 推奨 |
 |---|---|
 | 公開範囲 | まず「非公開」で上げ、確認後に公開(または予約公開) |
-| 長さ・形式 | 約56秒、縦型(1080×1920)。ショートの長さの上限は60秒以内が一般的(最大3分に拡大との報道があるが、公式の原文は未確認) |
+| 長さ・形式 | 約50秒、縦型(1080×1920)。ショートの長さの上限は60秒以内が一般的(最大3分に拡大との報道があるが、公式の原文は未確認) |
 | 子ども向け | いいえ |
 | 改変・合成コンテンツ | ずんだもんはキャラクターの声のため「いいえ」になる可能性が高い。質問の文言を読んで、正直に回答する([YouTubeの案内](https://blog.youtube/intl/ja-jp/news-and-events/2024_03_disclosing-ai-generated-conten/)) |
 | 本編との関連づけ | 概要欄のリンクと固定コメント。関連動画の設定は、Studioの機能があれば使う(未確認) |
@@ -92,4 +92,4 @@ node render_short.js scenes_hamamatsu_6965.json build/frames          # 画面
 python3 make_short.py scenes_hamamatsu_6965.json --out build --no-ffmpeg   # 音声(VOICEVOXを起動しておく)
 python3 make_short.py scenes_hamamatsu_6965.json --out build --skip-render --skip-tts   # 動画(エンジンを止めてから)
 ```
-- 話速は `--speed`(標準1.0)。自前録音は `build/audio_override/<場面id>.wav`。
+- 話速は `--speed`(VOICEVOXの標準は1.0。今回は1.15)。自前録音は `build/audio_override/<場面id>.wav`。
