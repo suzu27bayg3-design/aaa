@@ -46,6 +46,26 @@ def srt_time(t: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
+def make_sfx(kind: str) -> np.ndarray:
+    """控えめな効果音を合成する(ナレーションの邪魔にならないよう小さめ)。pop=弾む音、slam=叩きつける音、whoosh=場面切り替え。"""
+    rng = np.random.default_rng(7)
+    if kind == "pop":
+        x = np.arange(int(0.14 * SR)) / SR
+        f = 300 + 700 * np.exp(-x * 14)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 26) * 0.30
+    if kind == "slam":
+        x = np.arange(int(0.34 * SR)) / SR
+        low = np.sin(2 * np.pi * np.cumsum(55 + 90 * np.exp(-x * 22)) / SR) * np.exp(-x * 11)
+        click = rng.standard_normal(len(x)) * np.exp(-x * 70) * 0.35
+        return (low * 0.5 + click) * 0.8
+    from scipy.signal import butter, sosfilt
+    n = int(0.36 * SR)
+    noise = rng.standard_normal(n)
+    y = sosfilt(butter(2, [600, 5500], btype="band", fs=SR, output="sos"), noise)
+    env = np.sin(np.pi * np.arange(n) / n) ** 2
+    return y * env * 0.10
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("scenes")
@@ -60,6 +80,8 @@ def main():
     ap.add_argument("--crf", type=int, default=22)
     ap.add_argument("--skip-render", action="store_true")
     ap.add_argument("--skip-tts", action="store_true")
+    ap.add_argument("--anim", action="store_true", help="動きのある版(字幕なし・30fps・効果音つき)。scenes は *_anim.json を使う")
+    ap.add_argument("--no-sfx", action="store_true", help="効果音を入れない")
     ap.add_argument("--no-ffmpeg", action="store_true", help="音声合成までで止める(エンジンを止めてから --skip-tts で再実行)")
     a = ap.parse_args()
 
@@ -109,8 +131,10 @@ def main():
         print("[make_short] 音声合成まで完了(--no-ffmpeg)")
         return
 
-    # ---- タイムライン(場面の長さは 1/24 秒の整数倍にそろえ、音声は無音で同じ長さに埋める)
+    # ---- タイムライン(場面の長さは 1/fps 秒の整数倍にそろえ、音声は無音で同じ長さに埋める)
+    fps = 30 if a.anim else FPS
     t = 0.0
+    nfs = []
     parts, concat, srt, timeline = [], [], [], []
     for i, sc in enumerate(meta["scenes"], 1):
         sid = sc["id"]
@@ -118,8 +142,9 @@ def main():
         w = w.astype(np.float64) / 32768.0
         assert sr_ == SR, sr_
         need = pre + len(w) / SR + post
-        nframes = math.ceil(need * FPS)
-        dur_s = nframes / FPS
+        nframes = math.ceil(need * fps)
+        dur_s = nframes / fps
+        nfs.append(nframes)
         pad_tail = int(round(dur_s * SR)) - int(round(pre * SR)) - len(w)
         parts += [np.zeros(int(round(pre * SR))), w, np.zeros(max(pad_tail, 0))]
         concat.append(f"file '{(frames / (sid + '.png')).resolve()}'\nduration {dur_s:.6f}")
@@ -134,12 +159,32 @@ def main():
     (out / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False, indent=1), encoding="utf-8")
 
     mp4 = out / f"{meta['slug']}.mp4"
+    if a.anim:
+        tl = {"fps": fps, "scenes": [{"id": x["id"], "start": x["start"], "dur": round(x["end"] - x["start"], 6), "frames": nfs[j]}
+                                      for j, x in enumerate(timeline)]}
+        (out / "timeline_anim.json").write_text(json.dumps(tl, ensure_ascii=False), encoding="utf-8")
+        silent, fxp = out / "silent.mp4", out / "fx.json"
+        run(["node", HERE / "render_short_anim.js", a.scenes, out / "timeline_anim.json", silent, fxp])
+        mix = full.copy()
+        if not a.no_sfx:
+            for e in json.loads(fxp.read_text(encoding="utf-8"))["events"]:
+                s_ = make_sfx(e["type"])
+                i0 = int(round(e["t"] * SR))
+                seg = mix[i0:i0 + len(s_)]
+                mix[i0:i0 + len(seg)] = seg + s_[:len(seg)]
+        tts.write_wav(out / "narration_mix.wav", mix)
+        run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning", "-i", silent, "-i", out / "narration_mix.wav",
+             "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "1", "-shortest", "-movflags", "+faststart", mp4])
+        total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4],
+                                     capture_output=True, text=True, check=True).stdout.strip())
+        print(f"[make_short] {mp4}  {total:.2f}s  ({mp4.stat().st_size/1e6:.1f}MB)  fps={fps} 字幕なし・効果音{'なし' if a.no_sfx else 'あり'}")
+        return
     run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "warning", "-f", "concat", "-safe", "0",
          "-i", out / "frames_concat.txt", "-i", out / "narration_full.wav",
-         "-vf", f"fps={FPS},scale=1080:1920:flags=lanczos,format=yuv420p",
-         "-c:v", "libx264", "-preset", "medium", "-tune", "stillimage", "-crf", str(a.crf), "-g", "240", "-r", str(FPS),
+         "-vf", f"fps={fps},scale=1080:1920:flags=lanczos,format=yuv420p",
+         "-c:v", "libx264", "-preset", "medium", "-tune", "stillimage", "-crf", str(a.crf), "-g", "240", "-r", str(fps),
          "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "1", "-movflags", "+faststart",
-         "-frames:v", str(int(round(t * FPS))), mp4])
+         "-frames:v", str(int(round(t * fps))), mp4])
     total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4],
                                  capture_output=True, text=True, check=True).stdout.strip())
     print(f"[make_short] {mp4}  {total:.2f}s  ({mp4.stat().st_size/1e6:.1f}MB)  計算上の長さ {t:.2f}s")
