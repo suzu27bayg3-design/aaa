@@ -89,6 +89,68 @@ def music(seconds, sr=48000, bpm=92, seed=1):
     return out / max(1e-6, np.abs(out).max()) * 0.5
 
 
+def _reverb(x, sr, mix=0.35):
+    """かんたんな残響（いくつかの遅れた音を重ねる）"""
+    y = x.copy()
+    for d, g in ((0.031, 0.5), (0.047, 0.42), (0.071, 0.36), (0.113, 0.3), (0.167, 0.24), (0.241, 0.18)):
+        k = int(d * sr)
+        tail = np.zeros_like(x)
+        tail[k:] = x[:-k] * g
+        y += _lp(tail, 8)
+    return x * (1 - mix) + y * mix
+
+
+def calm(seconds, sr=48000, bpm=76, seed=3):
+    """心地よいBGM：やわらかいピアノ風のアルペジオ＋あたたかいパッド＋低いベース。ドラムなし。
+    コードは王道進行（Fmaj7 → G6 → Em7 → Am9）。ゆっくり鳴らして残響をつける"""
+    rng = np.random.default_rng(seed)
+    n = int(seconds * sr)
+    out = np.zeros(n)
+    beat = 60 / bpm
+    bar = beat * 4
+    c4 = 261.63
+    prog = [(5, [0, 4, 7, 11]), (7, [0, 4, 7, 9]), (4, [0, 3, 7, 10]), (9, [0, 3, 7, 14])]
+    for b in range(int(seconds / bar) + 2):
+        root, iv = prog[b % 4]
+        s = int(b * bar * sr)
+        if s >= n:
+            break
+        # パッド（ゆっくりふくらんで消える）
+        L = min(int(bar * 1.3 * sr), n - s)
+        t = np.arange(L) / sr
+        e = np.sin(np.pi * np.clip(t / (bar * 1.3), 0, 1)) ** 1.5
+        for k in iv:
+            f = c4 / 2 * 2 ** ((root + k) / 12)
+            det = 1 + 0.002 * (k % 3 - 1)
+            out[s:s + L] += 0.03 * e * (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * det * t + 1.0))
+        # ベース（1拍目と3拍目、やさしく）
+        fb = c4 / 4 * 2 ** ((root % 12) / 12)
+        for q in (0, 2):
+            s2 = int((b * bar + q * beat) * sr)
+            L2 = min(int(beat * 1.8 * sr), n - s2)
+            if L2 > 0:
+                t2 = np.arange(L2) / sr
+                out[s2:s2 + L2] += 0.09 * np.sin(2 * np.pi * fb * t2) * np.minimum(1, t2 / 0.03) * np.exp(-t2 / 0.9)
+        # ピアノ風のアルペジオ（8分音符、上がって下がる）
+        notes = [iv[0], iv[1], iv[2], iv[3], iv[2] + 12, iv[3], iv[2], iv[1]]
+        for j, k in enumerate(notes):
+            if rng.random() < 0.12:
+                continue
+            f = c4 * 2 ** ((root + k) / 12)
+            s3 = int((b * bar + j * beat / 2) * sr)
+            L3 = min(int(1.2 * sr), n - s3)
+            if L3 <= 0:
+                continue
+            t3 = np.arange(L3) / sr
+            tone = np.sin(2 * np.pi * f * t3) + 0.35 * np.sin(4 * np.pi * f * t3) * np.exp(-t3 * 4) + 0.1 * np.sin(6 * np.pi * f * t3) * np.exp(-t3 * 8)
+            vel = 0.05 + 0.015 * rng.random()
+            out[s3:s3 + L3] += vel * tone * np.minimum(1, t3 / 0.004) * np.exp(-t3 / 0.55)
+    out = _reverb(out, sr, 0.4)
+    t = np.arange(n) / sr
+    out *= np.clip(np.minimum(t / 1.0, (seconds - t) / 1.5), 0, 1)
+    return out / max(1e-6, np.abs(out).max()) * 0.5
+
+
 def sfx(kind, sr=48000, seed=0):
     rng = np.random.default_rng(seed)
     if kind == "whoosh":

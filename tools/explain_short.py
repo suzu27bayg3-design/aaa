@@ -137,7 +137,7 @@ def main():
         acc = np.cumsum([0] + w[:-1]) / sum(w)
         marks.append([0.05 + speech * x for x in acc])
 
-    music = EA.music(total, L.SR) * 0.55
+    music = (EA.music if getattr(cfg, "MUSIC", "calm") == "lofi" else EA.calm)(total, L.SR) * 0.6
     vo = np.zeros_like(music)
     for v, st in zip(voices, starts):
         s0 = int(st * L.SR)
