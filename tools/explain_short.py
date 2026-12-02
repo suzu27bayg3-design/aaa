@@ -61,6 +61,11 @@ def caption(chunks, y=300, size=100, maxw=980):
                 cur += ch
     if cur:
         lines.append(cur)
+    for i in range(len(lines) - 1, 0, -1):  # 行頭に句読点が来ないように（ぶら下げ）
+        while lines[i] and lines[i][0] in "。、！？!?）」":
+            lines[i - 1] += lines[i][0]
+            lines[i] = lines[i][1:]
+    lines = [x for x in lines if x]
     lh = size * 1.22
     for i, s in enumerate(lines):
         d.text((SW / 2, y + i * lh), s, font=f, fill=YEL, anchor="mm", stroke_width=14, stroke_fill=EDGE)
