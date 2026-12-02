@@ -31,6 +31,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import longform as L  # noqa: E402
 import travel_short as TS  # noqa: E402
+import explain_audio as EA  # noqa: E402
 
 SW, SH = 1080, 1920
 FPS = 15
@@ -136,7 +137,7 @@ def main():
         acc = np.cumsum([0] + w[:-1]) / sum(w)
         marks.append([0.05 + speech * x for x in acc])
 
-    music = L.base.bgm(total) * 0.75
+    music = EA.music(total, L.SR) * 0.55
     vo = np.zeros_like(music)
     for v, st in zip(voices, starts):
         s0 = int(st * L.SR)
@@ -144,7 +145,23 @@ def main():
     env = np.convolve(np.abs(vo), np.ones(int(0.05 * L.SR)) / int(0.05 * L.SR), "same")
     act = np.convolve((env > 0.01).astype(float), np.ones(int(0.25 * L.SR)) / int(0.25 * L.SR), "same")
     music *= 1 - 0.6 * np.clip(act * 1.5, 0, 1)
-    mix = np.clip((vo * 0.95 + music) / max(1.0, np.abs(vo * 0.95 + music).max() / 0.95), -1, 1)
+    # 効果音：場面の頭に whoosh、字幕の言葉が出るたびに tick。台本の sfx=[(chunk番号, 種類), ...] で足せる
+    fx = np.zeros_like(music)
+
+    def put(kind, at, gain=1.0):
+        w = EA.sfx(kind, L.SR, seed=int(at * 100)) * gain
+        s0 = int(at * L.SR)
+        if 0 <= s0 < len(fx):
+            fx[s0:s0 + len(w)] += w[: len(fx) - s0]
+    for n, (s, st) in enumerate(zip(sc, starts)):
+        if n > 0:
+            put("whoosh", st - 0.12, 0.8)
+        for i, m in enumerate(marks[n][1:], 1):
+            put("tick", st + m, 0.6)
+        for i, kind in s.get("sfx", []):
+            put(kind, st + (marks[n][i] if isinstance(i, int) else float(i[1:])))
+    mix = vo * 0.95 + music + fx * 0.8
+    mix = np.clip(mix / max(1.0, np.abs(mix).max() / 0.95), -1, 1)
     wav = os.path.join(tempfile.mkdtemp(), "mix.wav")
     with wave.open(wav, "wb") as w:
         w.setnchannels(1)
