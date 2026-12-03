@@ -39,8 +39,10 @@ GAP = 0.15
 YEL, EDGE = (255, 214, 60), (70, 20, 10)
 
 
-def caption(chunks, y=300, size=100, maxw=980):
-    """画面上部の大きな字幕（黄色＋こげ茶のふち）。chunk の切れ目で折り返す（長すぎる chunk だけ文字で折る）"""
+def caption(chunks, y=300, size=100, maxw=980, shown=None):
+    """画面上部の大きな字幕（黄色＋こげ茶のふち）。chunk の切れ目で折り返す（長すぎる chunk だけ文字で折る）
+    shown を渡すと、文全体で行の位置を先に決めてから、はじめの shown 個の chunk だけを描く
+    （言葉が増えても、すでに出ている文字の位置が動かない）"""
     lay = Image.new("RGBA", (SW, SH))
     d = ImageDraw.Draw(lay)
     f = L.jp(size)
@@ -68,8 +70,17 @@ def caption(chunks, y=300, size=100, maxw=980):
             lines[i] = lines[i][1:]
     lines = [x for x in lines if x]
     lh = size * 1.22
+    if shown is None:
+        n_chars = sum(len(x) for x in lines)
+    else:
+        n_chars = len("".join(chunks[:shown]))
     for i, s in enumerate(lines):
-        d.text((SW / 2, y + i * lh), s, font=f, fill=YEL, anchor="mm", stroke_width=14, stroke_fill=EDGE)
+        if n_chars <= 0:
+            break
+        part = s[:n_chars]
+        n_chars -= len(s)
+        x0 = SW / 2 - d.textlength(s, font=f) / 2  # 行の左はしは、行が全部出たときの位置で固定
+        d.text((x0, y + i * lh), part, font=f, fill=YEL, anchor="lm", stroke_width=14, stroke_fill=EDGE)
     return lay
 
 
@@ -188,7 +199,7 @@ def main():
         key = (n, shown)
         if key not in cache:
             cache.clear()
-            cache[key] = caption(s["chunks"][:max(1, shown)], y=s.get("cap_y", 300))
+            cache[key] = caption(s["chunks"], y=s.get("cap_y", 300), shown=max(1, shown))
         frame.alpha_composite(cache[key])
         ImageDraw.Draw(frame).rectangle((0, SH - 12, SW * t / total, SH), fill=YEL)
         if cover is None and n == 0 and shown == len(s["chunks"]):
