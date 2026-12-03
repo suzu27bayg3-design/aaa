@@ -170,7 +170,21 @@ def end(t, lt, dur):
     return lay
 
 
-DRAW = {"hook": hook, "tear": tear, "sphere": sphere, "push": push, "bun": bun, "grow": grow,
+def speed(t, lt, dur):
+    """いちばん大きな雨つぶの落ちる速さ：メーターが 0→時速36km、横を車が走る"""
+    lay, d = _layer()
+    _rain(d, t, 110)
+    k = D.ease(lt / 1.6)
+    D.meter(lay, (540, 1060), 300, k, f"{int(36 * k)}", "km/h（秒速約10m）", (90, 175, 255))
+    d = ImageDraw.Draw(lay)
+    x = -420 + ((lt * 520) % (SW + 520))
+    D.car(d, x, 1640, 380)
+    for i in range(4):
+        d.line((x - 30 - 40 * i, 1560 + 20 * i, x - 120 - 40 * i, 1560 + 20 * i), fill=(255, 255, 255, 140), width=5)
+    return lay
+
+
+DRAW = {"speed": speed, "hook": hook, "tear": tear, "sphere": sphere, "push": push, "bun": bun, "grow": grow,
         "chute": chute, "split": split, "end": end}
 
 SCENES = [
@@ -178,7 +192,10 @@ SCENES = [
     dict(chunks=["雨つぶって", "しずくの形を", "想像しがち", "だけど、"], draw="tear"),
     dict(chunks=["じつは", "小さな雨つぶは", "ほぼ", "まん丸。"], draw="sphere"),
     dict(chunks=["大きくなると", "落ちるときに", "下から", "空気に押されて、"], draw="push"),
-    dict(chunks=["ハンバーガーの", "パンのような形に", "つぶれるんだ。"], draw="bun"),
+    dict(chunks=["大きな雨つぶは", "秒速約10メートル。", "町を走る車くらいの", "速さで落ちてくる。"],
+         read="おおきな、あまつぶは、びょうそく、やく、じゅうメートル。まちを、はしる、くるまくらいの、はやさで、おちてくる。",
+         draw="speed", sfx=[(1, "ding")]),
+    dict(chunks=["だから", "ハンバーガーの", "パンのような形に", "つぶれるんだ。"], draw="bun"),
     dict(chunks=["さらに", "半径4.5ミリを", "こえると、"], read="さらに、はんけい、よんてんごミリを、こえると、", draw="grow"),
     dict(chunks=["パラシュートの", "ように", "ふくらんで、"], draw="chute"),
     dict(chunks=["バラバラに", "ちぎれて", "しまう。"], draw="split"),
@@ -193,6 +210,7 @@ META = dict(
     alt_titles=["雨つぶはしずく型じゃない！？ #shorts #科学", "雨つぶの大きさの限界 #shorts #雑学"],
     lead="雨つぶは、しずくの形ではありません。そして、ある大きさをこえると、自分でちぎれてしまいます。",
     points=["半径1mmより小さい雨つぶは、ほぼまん丸",
+            "大きな雨つぶは秒速約10m（時速約36km）で落ちる。町を走る車くらいの速さ（NASA GPM）",
             "大きくなると、落ちるときの空気の抵抗で下がつぶれ、ハンバーガーのパンのような形になる",
             "半径約4.5mmをこえると、パラシュートのような形にゆがみ、ちぎれて小さな雨つぶに分かれる"],
     principle=("水には、表面をできるだけ小さくしようとする力（表面張力）があり、小さな雨つぶはこの力で球になります。"
@@ -201,11 +219,13 @@ META = dict(
                "そのため、雨つぶの大きさには上限があります。"),
     sources=[("USGS Water Science School「Raindrops are Different Shapes」", "https://www.usgs.gov/water-science-school/science/are-raindrops-shaped-teardrops"),
              ("USGS「Raindrop shape determined by drop size and air resistance」", "https://www.usgs.gov/media/images/raindrop-shape-determined-drop-size-and-air-resistance"),
+             ("NASA GPM「How fast do raindrops fall?」", "https://gpm.nasa.gov/resources/faq/how-fast-do-raindrops-fall"),
              ("NASA GPM「The Shape of a Raindrop」", "https://gpm.nasa.gov/resources/students-and-educators/the-shape-of-a-raindrop")],
     tags=["雨つぶ", "雨粒", "雨", "表面張力", "空気抵抗", "しずく", "科学", "雑学", "ふしぎな科学", "気象", "shorts"],
     hashtags=["#科学", "#雑学", "#雨", "#shorts"],
     pinned="じゃあ、ひょう（雹）はなぜ大きくなれるの？答えがわかる人はコメントで！",
     notes=["新しい解説ショートの型（参考：ゆっくり数学系の解説ショート）の1本目。イラストはコードで描いた平らな絵。",
            "4.5mmは USGS の値で、直径ではなく半径。NASA は「4mm以上で分かれる」としており、直径の値と考えられる。",
-           "表面張力の話は説明欄の原理だけで述べた。"],
+           "表面張力の話は説明欄の原理だけで述べた。",
+           "落ちる速さは NASA GPM の「いちばん大きな雨つぶで秒速約10m」。時速36kmは 10m/s×3.6 の計算。"],
 )

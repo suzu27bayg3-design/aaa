@@ -208,3 +208,34 @@ def sea_bg(seed=5):
         ImageDraw.Draw(img).polygon(pts, fill=col)
     img.alpha_composite(radial((SW, SH), (0, 0, 0, 0), (0, 0, 0, 120), 2.2))
     return img
+
+
+def meter(lay, c, r, k, value_text, unit, color=(255, 120, 60)):
+    """メーター：k（0→1）で針が回り、真ん中に大きな数字。数字の場面で使う"""
+    d = ImageDraw.Draw(lay)
+    x, y = c
+    d.arc((x - r, y - r, x + r, y + r), 150, 390, fill=(255, 255, 255, 80), width=int(r * 0.14))
+    d.arc((x - r, y - r, x + r, y + r), 150, 150 + 240 * k, fill=color, width=int(r * 0.14))
+    for i in range(9):
+        a = math.radians(150 + 30 * i)
+        d.line((x + r * 0.78 * math.cos(a), y + r * 0.78 * math.sin(a), x + r * 0.9 * math.cos(a), y + r * 0.9 * math.sin(a)),
+               fill=(255, 255, 255, 160), width=5)
+    a = math.radians(150 + 240 * k)
+    d.line((x, y, x + r * 0.72 * math.cos(a), y + r * 0.72 * math.sin(a)), fill=(255, 255, 255), width=10)
+    d.ellipse((x - 16, y - 16, x + 16, y + 16), fill=(255, 255, 255))
+    num = Image.new("RGBA", lay.size)
+    label(ImageDraw.Draw(num), (x, y + r * 0.62), value_text, int(r * 0.42), (255, 240, 200), stroke=10, edge=(150, 60, 10))
+    label(ImageDraw.Draw(num), (x, y + r * 0.95), unit, int(r * 0.2), (230, 235, 255), stroke=6)
+    lay.alpha_composite(glow(num, 10))
+
+
+def car(d, x, y, w, color=(230, 80, 70)):
+    """横向きの車（長さ w）"""
+    h = w * 0.32
+    d.rounded_rectangle((x, y - h * 0.55, x + w, y), int(h * 0.2), fill=color)
+    d.polygon([(x + w * 0.2, y - h * 0.55), (x + w * 0.33, y - h), (x + w * 0.68, y - h), (x + w * 0.82, y - h * 0.55)], fill=color)
+    d.polygon([(x + w * 0.27, y - h * 0.58), (x + w * 0.36, y - h * 0.92), (x + w * 0.49, y - h * 0.92), (x + w * 0.49, y - h * 0.58)], fill=(170, 210, 240))
+    d.polygon([(x + w * 0.53, y - h * 0.58), (x + w * 0.53, y - h * 0.92), (x + w * 0.65, y - h * 0.92), (x + w * 0.75, y - h * 0.58)], fill=(170, 210, 240))
+    for wx in (0.22, 0.78):
+        d.ellipse((x + w * wx - h * 0.25, y - h * 0.25, x + w * wx + h * 0.25, y + h * 0.25), fill=(30, 30, 36))
+        d.ellipse((x + w * wx - h * 0.11, y - h * 0.11, x + w * wx + h * 0.11, y + h * 0.11), fill=(180, 180, 190))

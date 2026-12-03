@@ -1,4 +1,4 @@
-# 日本列島は今も動いている！？地震で5m動いた半島（29秒）
+# 日本列島は今も動いている！？地震で5m動いた半島（31秒）
 - 動画: `short.mp4`（1080×1920 縦長）/ 表紙候補: `cover.png`
 - 作り直し: `python3 tools/explain_short.py explain_shorts/japan_moves/episode.py`
 
@@ -57,3 +57,4 @@ https://www.gsi.go.jp/kanshi/h23touhoku_10years.html
 - プレートの断面図は、しくみを説明するための模式的なイラスト（大きさの比は正確ではない）。
 - 地図は GSHHG 海岸線データ（LGPL）から作った日本地図。
 - 震災の被害の映像は使っていない。
+- 車の長さ約4.5mは一般的な乗用車の目安（比べるためのたとえ）。

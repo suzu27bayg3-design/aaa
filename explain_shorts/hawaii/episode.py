@@ -155,6 +155,28 @@ def phone(t, lt, dur):
 _SEC = None
 
 
+def field(t, lt, dur):
+    """1000年で約100m＝サッカー場の長さくらい。年数のカウンターと、ピッチの上を島が進む"""
+    lay, d = _layer()
+    k = D.ease(lt / 2.0)
+    fx0, fx1, fy0, fy1 = 90, 990, 1150, 1600
+    pitch = Image.new("RGBA", (SW, SH))
+    p = ImageDraw.Draw(pitch)
+    for i in range(10):
+        p.rectangle((fx0 + i * 90, fy0, fx0 + i * 90 + 90, fy1), fill=(60, 140, 70) if i % 2 else (70, 155, 80))
+    p.rectangle((fx0, fy0, fx1, fy1), outline=(240, 250, 240), width=6)
+    p.line((540, fy0, 540, fy1), fill=(240, 250, 240), width=5)
+    p.ellipse((540 - 70, 1375 - 70, 540 + 70, 1375 + 70), outline=(240, 250, 240), width=5)
+    lay.alpha_composite(D.shadow(pitch, 0, 16, 20, 150))
+    d = ImageDraw.Draw(lay)
+    ix = fx1 - (fx1 - fx0) * k
+    g = D.radial((120, 84), (170, 210, 120), (70, 120, 60), 1.3)
+    lay.alpha_composite(g, (int(ix - 60), 1375 - 42))
+    D.label(d, (540, 1000), f"{int(1000 * k)}年で 約{int(100 * k)}m", 110, YEL)
+    D.label(d, (540, 1700), "サッカー場の長さ（約105m）くらい", 56, (230, 235, 255))
+    return lay
+
+
 def _section():
     """断面の静止部分：海・プレート（岩の質感）・マントル（赤いグラデーション）"""
     global _SEC
@@ -242,7 +264,7 @@ def _down(f, dy=230):
 
 hook, plate, trench = _down(hook), _down(plate, 270), _down(trench)
 
-DRAW = {"hook": hook, "plate": plate, "phone": phone, "hotspot": hotspot, "trench": trench, "end": end}
+DRAW = {"field": field, "hook": hook, "plate": plate, "phone": phone, "hotspot": hotspot, "trench": trench, "end": end}
 
 SCENES = [
     dict(chunks=["ハワイって", "じつは日本に", "近づいてるって", "知ってた？"], draw="hook", sfx=[(3, "pop")]),
@@ -250,6 +272,8 @@ SCENES = [
          read="ハワイは、たいへいようプレートに、のって、ねんに、やく、じゅっセンチ、ほくせいへ、うごいている。",
          draw="plate", sfx=[(3, "ding")]),
     dict(chunks=["1年で", "スマホの長さより", "少し短いくらい。"], draw="phone", sfx=[(1, "pop")]),
+    dict(chunks=["1000年なら", "約100メートル。", "サッカー場の", "長さくらいだ。"],
+         read="せんねんなら、やく、ひゃくメートル。サッカーじょうの、ながさくらいだ。", draw="field", sfx=[(1, "ding")]),
     dict(chunks=["島が一列なのは、", "マグマのわき口の上を", "プレートが", "動いた跡。"], draw="hotspot",
          sfx=[(2, "rumble")]),
     dict(chunks=["でも", "日本に着く前に", "海溝で", "地球の中へ", "沈んでいく。"], draw="trench", sfx=[(2, "boom")]),
@@ -282,5 +306,6 @@ META = dict(
     notes=["速さは USGS の「年に約10cm」。資料により約7〜10cmなどの幅がある。",
            "「スマホの長さより少し短い」は約10cmのたとえ（一般的なスマホは約15cm）。",
            "6000万年は、ハワイ〜日本の距離約6000kmを年10cmで割った単純な計算。実際には海溝で沈み込むので日本には着かない。",
-           "地図と断面は模式的なイラスト（位置や大きさは正確ではない）。"],
+           "地図と断面は模式的なイラスト（位置や大きさは正確ではない）。",
+           "1000年で約100mは 10cm×1000 の計算。サッカー場の長さは国際試合で約105m。"],
 )

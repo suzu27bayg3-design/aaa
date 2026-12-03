@@ -1,4 +1,4 @@
-# ハワイは日本に近づいている！？年に10cm動く島（23秒）
+# ハワイは日本に近づいている！？年に10cm動く島（26秒）
 - 動画: `short.mp4`（1080×1920 縦長）/ 表紙候補: `cover.png`
 - 作り直し: `python3 tools/explain_short.py explain_shorts/hawaii/episode.py`
 
@@ -54,3 +54,4 @@ https://www.jma.go.jp/jma/kishou/know/jishin/nceq/nihonchishima.html
 - 「スマホの長さより少し短い」は約10cmのたとえ（一般的なスマホは約15cm）。
 - 6000万年は、ハワイ〜日本の距離約6000kmを年10cmで割った単純な計算。実際には海溝で沈み込むので日本には着かない。
 - 地図と断面は模式的なイラスト（位置や大きさは正確ではない）。
+- 1000年で約100mは 10cm×1000 の計算。サッカー場の長さは国際試合で約105m。

@@ -153,7 +153,26 @@ def end(t, lt, dur):
     return lay
 
 
-DRAW = {"japan": japan, "plates": plates, "strain": strain, "snap": snap, "oshika": oshika, "sink": sink, "end": end}
+def cars(t, lt, dur):
+    """約5.3m は、車（約4.5m）1台分より長い。矢印が伸び、車と並べて比べる"""
+    lay, d = _layer()
+    k = D.ease(lt / 1.2)
+    y = 1250
+    x0 = 120
+    L = 840  # 5.3m を 840px に
+    d.rectangle((60, y + 60, SW - 60, y + 80), fill=(90, 100, 120))
+    D.car(d, x0, y + 50, L * 4.5 / 5.3, (240, 90, 80))
+    D.label(d, (x0 + L * 4.5 / 5.3 / 2, y + 140), "車 約4.5m", 52, (230, 235, 255))
+    arr = Image.new("RGBA", (SW, SH))
+    D.arrow(ImageDraw.Draw(arr), (x0, y - 230), (x0 + L * k, y - 230), YEL, 30)
+    lay.alpha_composite(D.glow(arr, 12))
+    d = ImageDraw.Draw(lay)
+    D.label(d, (540, y - 360), f"約{5.3 * k:.1f}m", 140, YEL)
+    D.label(d, (540, 1650), "一瞬で 車1台分より長く", 64, (255, 255, 255))
+    return lay
+
+
+DRAW = {"cars": cars, "japan": japan, "plates": plates, "strain": strain, "snap": snap, "oshika": oshika, "sink": sink, "end": end}
 
 SCENES = [
     dict(chunks=["日本列島って", "じつは", "今も", "動いてるって", "知ってた？"], draw="japan", sfx=[(0, "rumble"), (4, "pop")]),
@@ -163,6 +182,7 @@ SCENES = [
     dict(chunks=["2011年の地震では", "宮城県の", "牡鹿半島が", "東へ約5.3メートルも", "動いた。"], sfx=[(3, "ding")],
          read="にせんじゅういちねんの、じしんでは、みやぎけんの、おしかはんとうが、ひがしへ、やく、ごてんさんメートルも、うごいた。",
          draw="oshika"),
+    dict(chunks=["一瞬で", "車1台分より", "長い距離だ。"], read="いっしゅんで、くるま、いちだいぶんより、ながい、きょりだ。", draw="cars", sfx=[(1, "ding")]),
     dict(chunks=["さらに", "約1.2メートル", "しずんだんだ。"], read="さらに、やく、いってんにメートル、しずんだんだ。", draw="sink", sfx=[(1, "ding")]),
     dict(chunks=["日本列島の動きは", "全国の", "電子基準点で", "いつも", "はかられているんだ。"], sfx=[(0, "pop")],
          read="にほんれっとうの、うごきは、ぜんこくの、でんしきじゅんてんで、いつも、はかられているんだ。", draw="end"),
@@ -195,5 +215,6 @@ META = dict(
            "プレートの速さは、気象庁の「1年あたり数cm」に合わせ、具体的な数字は言っていない。",
            "プレートの断面図は、しくみを説明するための模式的なイラスト（大きさの比は正確ではない）。",
            "地図は GSHHG 海岸線データ（LGPL）から作った日本地図。",
-           "震災の被害の映像は使っていない。"],
+           "震災の被害の映像は使っていない。",
+           "車の長さ約4.5mは一般的な乗用車の目安（比べるためのたとえ）。"],
 )
