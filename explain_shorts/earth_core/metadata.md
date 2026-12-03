@@ -1,4 +1,4 @@
-# 地球の中心は何℃？答えは太陽の表面なみ（22秒）
+# 地球の中心は何℃？答えは太陽の表面なみ（29秒）
 - 動画: `short.mp4`（1080×1920 縦長）/ 表紙候補: `cover.png`
 - 作り直し: `python3 tools/explain_short.py explain_shorts/earth_core/episode.py`
 
@@ -20,6 +20,7 @@
 ・人が掘った最も深い穴は、ロシアのコラ半島の約12km。地球の中心まではおよそ6400km
 ・地球の内部は、地震の波の伝わり方（速さや曲がり方）から調べている
 ・中心の内核は固体の鉄。とても高い圧力のため、熱くても固まっている
+・中心の圧力は約360万気圧（約364GPa）。1cm²あたり約3700トンの重さがかかるのと同じ
 
 【しくみ】物は、圧力が高いほど、とけにくくなります。地球の中心には、上にある岩や鉄の重さで、地上の数百万倍の圧力がかかっているため、約6000℃でも鉄は固体のままです。その外側の外核は、圧力が少し低いので液体になっています。地震の波には、液体を通れない種類の波（S波）があり、その波が地球の反対側に届かない場所があることなどから、地球の中に液体の層があることがわかりました。
 
@@ -28,6 +29,8 @@ Anzellini et al. (2013) Melting of Iron at Earth's Inner Core Boundary, Science 
 https://doi.org/10.1126/science.1233514
 ESRF「Earth's center is 1000 degrees hotter than previously thought」
 https://www.esrf.fr/news/general/Earth-Center-Hotter
+JAMSTEC（地球中心の超高圧・超高温の再現実験、364万気圧）
+https://www.jamstec.go.jp/e/about/press_release/archive/2010/20100405.pdf
 ScienceDaily（2013年4月25日）
 https://sciencedaily.com/releases/2013/04/130425142355.htm
 Guinness World Records「Deepest penetration into the Earth's crust」
@@ -54,3 +57,5 @@ https://www.guinnessworldrecords.com/world-records/66177-deepest-penetration-int
 - 太陽の表面は約5500℃（約5800K）。「ほぼ同じ」と言った。
 - 最深の穴は 12,262m（資料により 12,261m）。
 - 断面図は模式的なイラスト（層の厚さの比はおおまか）。
+- 中心の圧力は JAMSTEC の再現実験の値（364万気圧＝364GPa）。内核の境界は約330GPa。
+- 1cm²に約3700トンは、364GPa×1cm²を重さに直した計算（364×10⁹Pa×10⁻⁴m²÷9.8≒3.7×10⁶kg）。
