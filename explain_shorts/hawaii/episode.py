@@ -21,12 +21,12 @@ _H = os.path.dirname(os.path.abspath(__file__))
 LAVA = Image.open(os.path.join(_H, "photos", "pahoehoe.jpg")).convert("RGB")
 OCEAN, OCEAN2, LAND, ISLE, RED, YEL, MAG = (30, 80, 140), (24, 60, 110), (120, 170, 90), (110, 150, 80), (240, 70, 60), (255, 214, 60), (255, 120, 40)
 JP = (230, 820)   # 地図上の日本
-HI = (860, 1330)  # 地図上のハワイ
+HI = (880, 1450)  # 地図上のハワイ
 TRENCH = [(330, 700), (360, 820), (380, 960), (370, 1060)]
 
 
 def BG():
-    return D.sky_bg((18, 40, 66), (8, 16, 28))
+    return D.sea_bg()
 
 
 def _layer():
@@ -34,105 +34,203 @@ def _layer():
     return lay, ImageDraw.Draw(lay)
 
 
-def _ocean(d):
-    d.rounded_rectangle((60, 560, 1020, 1580), 40, fill=OCEAN)
-    # 日本（ゆるい弓形）
-    d.line([(200, 640), (240, 720), (250, 820), (230, 920), (190, 1000), (150, 1060)], fill=LAND, width=46, joint="curve")
-    d.line(TRENCH, fill=OCEAN2, width=20, joint="curve")
-    D.label(d, (250, 1130), "日本", 56)
+import numpy as np  # noqa: E402
+import longform as L  # noqa: E402
+
+JPMAP = Image.open(os.path.join(L.ROOT, "assets", "maps", "japan.png")).convert("RGBA")
+PANEL = (60, 600, 1020, 1640)  # 地図の枠
+_BASE = None
 
 
-def _isle(d, p, r=26):
-    d.ellipse((p[0] - r, p[1] - r * 0.7, p[0] + r, p[1] + r * 0.7), fill=ISLE)
+def _base():
+    """海底を上から見た地図：深さのグラデーション＋ざらっとした質感＋海溝の暗い帯＋日本（GSHHG の海岸線）"""
+    global _BASE
+    if _BASE is not None:
+        return _BASE
+    w, h = PANEL[2] - PANEL[0], PANEL[3] - PANEL[1]
+    yy, xx = np.mgrid[0:h, 0:w]
+    depth = 0.55 + 0.45 * (xx / w)  # 東ほど深い青
+    col = np.array([20, 70, 130.]) * (1 - depth[..., None] * 0.4) + np.array([10, 30, 70.]) * depth[..., None] * 0.4
+    tex = np.array(D.noise_tex((w, h), (0, 0, 0), amp=10, scale=8, seed=3))[..., 0].astype(float)
+    col += (tex - tex.mean())[..., None] * 0.6
+    # 海溝：日本の東の暗い帯（曲線からの距離で暗くする）
+    tx = 300 + 40 * np.sin((yy / h) * 2.2)
+    dist = np.abs(xx - tx)
+    col *= (1 - 0.55 * np.exp(-(dist / 22) ** 2))[..., None]
+    img = Image.fromarray(np.clip(col, 0, 255).astype(np.uint8)).convert("RGBA")
+    # 日本（地図画像から陸だけを取り出して左上へ）
+    jp = JPMAP.copy()
+    arr = np.array(jp).astype(int)
+    land = (arr[..., 1] > arr[..., 2] + 20) & (arr[..., 3] > 0)
+    a = np.zeros(arr.shape, np.uint8)
+    a[land] = (110, 175, 90, 255)
+    jl = Image.fromarray(a, "RGBA").crop((300, 0, 1400, 1300)).resize((380, 450), Image.LANCZOS)
+    img.alpha_composite(D.shadow(jl, 6, 8, 8, 120), (-60, 0))
+    m = Image.new("L", (w, h))
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), 40, fill=255)
+    img.putalpha(m)
+    frame = Image.new("RGBA", (SW, SH))
+    frame.alpha_composite(D.shadow(img, 0, 16, 24, 160), (PANEL[0], PANEL[1]))
+    ImageDraw.Draw(frame).rounded_rectangle(PANEL, 40, outline=(180, 220, 255, 120), width=4)
+    _BASE = frame
+    return frame
 
 
-def _chain(d, shift=0.0):
-    """ハワイの島々と、その北西に続く古い島（海山）"""
+def _isles(lay, shift=0.0, glow_k=0.0):
+    """ハワイの島々（右下ほど新しく大きい）。立体感のある島と、北西へ続く海山"""
+    isl = Image.new("RGBA", (SW, SH))
+    d = ImageDraw.Draw(isl)
     for i in range(7):
-        x = HI[0] - 70 * i - shift
-        y = HI[1] - 55 * i - shift * 0.8
-        r = 30 - i * 3
-        if x > 300:
-            if i < 4:
-                _isle(d, (x, y), r)
-            else:
-                d.ellipse((x - r, y - r * 0.6, x + r, y + r * 0.6), outline=(120, 170, 210), width=4)
+        x = HI[0] - 75 * i - shift
+        y = HI[1] - 60 * i - shift * 0.8
+        r = 34 - i * 3.5
+        if x < 330:
+            continue
+        if i < 4:
+            g = D.radial((int(2 * r), int(1.4 * r)), (170, 210, 120), (70, 120, 60), 1.3)
+            isl.alpha_composite(g, (int(x - r), int(y - 0.7 * r)))
+            d.ellipse((x - r - 6, y - 0.7 * r - 6, x + r + 6, y + 0.7 * r + 6), outline=(200, 240, 230, 160), width=3)
+        else:
+            d.ellipse((x - r, y - r * 0.6, x + r, y + r * 0.6), outline=(140, 190, 230, 200), width=4)
+    lay.alpha_composite(D.shadow(isl, 4, 6, 6, 120))
+    if glow_k:
+        h = D.radial((260, 260), (255, 140, 60, int(160 * glow_k)), (255, 90, 30, 0), 1.0)
+        lay.alpha_composite(h, (HI[0] - 130, HI[1] - 130))
 
 
 def hook(t, lt, dur):
     lay, d = _layer()
-    _ocean(d)
-    _chain(d)
+    lay.alpha_composite(_base())
+    _isles(lay, glow_k=0.6 + 0.4 * math.sin(t * 3))
     k = D.ease(lt / 1.5)
-    D.arrow(d, (HI[0] - 60, HI[1] - 50), (HI[0] - 60 - 320 * k, HI[1] - 50 - 260 * k), RED, 26)
-    D.label(d, (HI[0] + 20, HI[1] + 110), "ハワイ", 60)
+    arr = Image.new("RGBA", (SW, SH))
+    D.arrow(ImageDraw.Draw(arr), (HI[0] - 70, HI[1] - 60), (HI[0] - 70 - 330 * k, HI[1] - 60 - 270 * k), RED, 26)
+    lay.alpha_composite(D.glow(arr, 12))
+    d = ImageDraw.Draw(lay)
+    D.label(d, (HI[0], HI[1] + 110), "ハワイ", 60)
+    D.label(d, (210, 1120), "日本", 56)
     return lay
 
 
 def plate(t, lt, dur):
     lay, d = _layer()
-    _ocean(d)
-    for i in range(8):  # プレートの動き（流れる縞）
-        u = (t * 0.15 + i / 8) % 1
-        x0, y0 = 1000 - 620 * u, 1600 - 520 * u
-        d.line((x0, y0, x0 - 60, y0 - 50), fill=(70, 120, 180), width=10)
-    _chain(d, shift=20 * math.sin(t))
-    D.label(d, (540, 1470), "太平洋プレート", 60, (200, 225, 255))
-    D.label(d, (540, 1590), f"年に約{min(10, int(10 * D.ease(lt / 1.5)) + 1)}cm", 96, YEL)
+    lay.alpha_composite(_base())
+    fl = Image.new("RGBA", (SW, SH))
+    f = ImageDraw.Draw(fl)
+    for i in range(14):  # プレートの動き（光る粒が北西へ流れる）
+        u = (t * 0.12 + i / 14) % 1
+        x0, y0 = 1000 - 640 * u + 40 * math.sin(i), 1600 - 560 * u + 30 * math.cos(i * 2)
+        f.line((x0, y0, x0 - 40, y0 - 34), fill=(170, 220, 255, int(220 * math.sin(math.pi * u))), width=6)
+    lay.alpha_composite(D.glow(fl, 8))
+    _isles(lay, shift=15 * math.sin(t))
+    d = ImageDraw.Draw(lay)
+    D.label(d, (720, 1290), "太平洋プレート", 52, (200, 230, 255))
+    D.label(d, (330, 1180), f"年に約{min(10, int(10 * D.ease(lt / 1.5)) + 1)}cm", 110, YEL)
     return lay
 
 
 def phone(t, lt, dur):
-    lay, d = _layer()
+    lay, d = D.hires()
     k = D.pop(lt / 0.6)
-    h = 300 * k  # スマホの絵（長さ約15cm と 10cm の目盛り）
-    d.rounded_rectangle((420, 1100 - h, 660, 1100 + h), 40, fill=(40, 50, 70), outline=(220, 230, 240), width=8)
-    d.rounded_rectangle((440, 1100 - h + 40, 640, 1100 + h - 40), 20, fill=(70, 120, 180))
-    y0, y1 = 1100 + h, 1100 + h - 400 * D.ease((lt - 0.4) / 1.2)
-    D.ruler(d, 330, y1, y0, "10cm")
+    S = D.SS
+    cx, cy, h, w = 540 * S, 1150 * S, 330 * k * S, 165 * S
+    if h > 10:
+        body = Image.new("RGBA", lay.size)
+        b = ImageDraw.Draw(body)
+        b.rounded_rectangle((cx - w, cy - h, cx + w, cy + h), 70, fill=(30, 36, 50), outline=(210, 220, 235), width=10)
+        b.rounded_rectangle((cx - w + 22, cy - h + 70, cx + w - 22, cy + h - 70), 36, fill=(60, 120, 190))
+        scr = D.radial((int(2 * w), int(2 * h)), (130, 200, 255), (40, 90, 160), 1.0)
+        b.rounded_rectangle((cx - w + 22, cy - h + 70, cx + w - 22, cy + h - 70), 36, fill=None)
+        body.alpha_composite(scr.resize((int(2 * w - 44), int(2 * h - 140))), (int(cx - w + 22), int(cy - h + 70)))
+        lay.alpha_composite(D.shadow(body, 20, 30, 30, 160))
+    lay = D.down(lay)
+    d = ImageDraw.Draw(lay)
+    y0 = 1150 + 330 * k
+    y1 = y0 - 440 * D.ease((lt - 0.4) / 1.2)
+    D.ruler(d, 300, y1, y0, "10cm")
+    D.label(d, (540, 1610), "スマホ（約15cm）", 52, (220, 235, 255))
     return lay
+
+
+_SEC = None
+
+
+def _section():
+    """断面の静止部分：海・プレート（岩の質感）・マントル（赤いグラデーション）"""
+    global _SEC
+    if _SEC is not None:
+        return _SEC
+    img = Image.new("RGBA", (SW, SH))
+    sea = D.radial((SW * 2, 400), (40, 120, 190, 220), (20, 60, 120, 220), 1.0).crop((SW // 2, 200, SW // 2 + SW, 400))
+    img.alpha_composite(sea, (0, 1000))
+    plate = D.noise_tex((SW, 110), (90, 80, 70), amp=16, scale=6, seed=4)
+    img.alpha_composite(plate, (0, 1200))
+    a = np.linspace(0, 1, 420)[:, None, None]
+    mant = (np.array([170, 70, 30.]) * (1 - a) + np.array([90, 25, 15.]) * a).repeat(SW, 1)
+    tex = np.array(D.noise_tex((SW, 420), (0, 0, 0), amp=12, scale=10, seed=6))[..., :1].astype(float)
+    mant = np.clip(mant + (tex - tex.mean()), 0, 255)
+    img.alpha_composite(Image.fromarray(mant.astype(np.uint8)).convert("RGBA"), (0, 1310))
+    _SEC = img
+    return img
 
 
 def hotspot(t, lt, dur):
     lay, d = _layer()
-    # 断面：下にホットスポット（動かない）、上をプレートが左へ動き、島が順にできる
-    d.rectangle((0, 1150, SW, 1240), fill=OCEAN2)
-    d.rectangle((0, 1240, SW, 1700), fill=(110, 50, 30))
+    lay.alpha_composite(_section())
     hx = 760
-    for r, a in ((140, 60), (90, 110), (50, 200)):
-        d.ellipse((hx - r, 1620 - r, hx + r, 1620 + r), fill=(255, 120, 40, a))
-    d.line((hx, 1600, hx, 1240), fill=MAG, width=18)
+    plume = Image.new("RGBA", (SW, SH))
+    p = ImageDraw.Draw(plume)
+    for k2 in range(6):
+        y = 1700 - k2 * 70 - (t * 60) % 70
+        r = 70 - k2 * 6
+        p.ellipse((hx - r, y - r, hx + r, y + r), fill=(255, 150, 50, 160))
+    p.rectangle((hx - 18, 1300, hx + 18, 1700), fill=(255, 170, 70, 230))
+    lay.alpha_composite(D.glow(plume, 26))
     shift = (lt / dur) * 300
+    vol = Image.new("RGBA", (SW, SH))
+    v = ImageDraw.Draw(vol)
     for i in range(5):
         x = hx - i * 170 - shift % 170
-        hgt = max(20, 200 - i * 45)
-        d.polygon([(x - 90, 1150), (x, 1150 - hgt), (x + 90, 1150)], fill=ISLE if i < 3 else (90, 120, 100))
-    D.arrow(d, (900, 1200), (620, 1200), (255, 255, 255), 18)
-    D.label(d, (hx, 1760), "ホットスポット", 60, MAG)
+        hgt = max(30, 230 - i * 50)
+        col = (110, 150, 80) if i < 3 else (80, 100, 90)
+        v.polygon([(x - 110, 1200), (x - 20, 1200 - hgt), (x + 20, 1200 - hgt), (x + 110, 1200)], fill=col)
+        v.polygon([(x - 20, 1200 - hgt), (x + 20, 1200 - hgt), (x + 110, 1200), (x + 40, 1200)], fill=tuple(int(c * 0.75) for c in col))
+        if i == 0:
+            v.ellipse((x - 18, 1200 - hgt - 10, x + 18, 1200 - hgt + 10), fill=(255, 140, 50))
+    lay.alpha_composite(D.shadow(vol, 6, 8, 8, 110))
+    arr = Image.new("RGBA", (SW, SH))
+    D.arrow(ImageDraw.Draw(arr), (980, 1255), (640, 1255), (255, 255, 255), 16)
+    lay.alpha_composite(D.glow(arr, 8))
+    d = ImageDraw.Draw(lay)
+    D.label(d, (hx, 1790), "ホットスポット（動かない）", 54, (255, 190, 110))
+    D.label(d, (300, 1255), "プレート", 48, (240, 240, 240))
     return lay
 
 
 def trench(t, lt, dur):
     lay, d = _layer()
-    _ocean(d)
+    lay.alpha_composite(_base())
     k = D.ease(lt / dur)
-    _chain(d, shift=360 * k)
-    d.line(TRENCH, fill=(10, 25, 50), width=30, joint="curve")
-    D.label(d, (450, 1220), "海溝", 60, (200, 225, 255))
-    D.arrow(d, (640, 980), (430, 860), RED, 26)
+    _isles(lay, shift=360 * k)
+    d = ImageDraw.Draw(lay)
+    D.label(d, (470, 1260), "海溝", 60, (200, 230, 255))
+    arr = Image.new("RGBA", (SW, SH))
+    D.arrow(ImageDraw.Draw(arr), (660, 1000), (420, 880), RED, 26)
+    lay.alpha_composite(D.glow(arr, 12))
+    D.label(d, (210, 1120), "日本", 56)
     return lay
 
 
 def end(t, lt, dur):
     lay, d = _layer()
-    D.window(lay, LAVA, (540, 1100), 360, lt / 0.6)
+    D.window(lay, LAVA, (540, 1100), 380, lt / 0.6)
     d = ImageDraw.Draw(lay)
-    D.label(d, (540, 1560), "6000km ÷ 10cm/年 ＝ 約6000万年", 54, YEL)
+    D.label(d, (540, 1580), "6000km ÷ 10cm/年 ＝ 約6000万年", 54, YEL)
     D.label(d, (540, SH - 60), "写真: USGS Hawaiian Volcano Observatory / Public domain / Wikimedia Commons", 22, (230, 230, 230), stroke=3)
     return lay
 
 
-def _down(f, dy=200):
+def _down(f, dy=230):
     """地図の場面は字幕と重ならないよう、絵全体を下へずらす"""
     def g(t, lt, dur):
         lay = f(t, lt, dur)
@@ -142,7 +240,7 @@ def _down(f, dy=200):
     return g
 
 
-hook, plate, trench = _down(hook), _down(plate, 240), _down(trench)
+hook, plate, trench = _down(hook), _down(plate, 270), _down(trench)
 
 DRAW = {"hook": hook, "plate": plate, "phone": phone, "hotspot": hotspot, "trench": trench, "end": end}
 

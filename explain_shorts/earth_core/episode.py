@@ -9,6 +9,8 @@
 """
 import math
 import os
+
+import numpy as np
 import sys
 
 from PIL import Image, ImageDraw
@@ -20,13 +22,13 @@ SW, SH = 1080, 1920
 SPEAKER = "M"
 _H = os.path.dirname(os.path.abspath(__file__))
 EARTH = Image.open(os.path.join(_H, "photos", "earth.jpg")).convert("RGB")
-C = (540, 1320)
-R = 360
+C = (540, 1250)
+R = 430
 CRUST, MANTLE, OUTER, INNER, YEL, RED = (110, 160, 90), (200, 90, 40), (250, 160, 50), (255, 235, 150), (255, 214, 60), (240, 70, 60)
 
 
 def BG():
-    return D.sky_bg((16, 22, 44), (6, 8, 18))
+    return D.space_bg()
 
 
 def _layer():
@@ -34,72 +36,166 @@ def _layer():
     return lay, ImageDraw.Draw(lay)
 
 
-def _earth(d, glow=0.0, cut=1.0):
-    """地球の断面（右下4分の1を切り取った絵）"""
-    for r, c in ((R, CRUST), (R * 0.97, MANTLE), (R * 0.55, OUTER), (R * 0.19, INNER)):
-        d.ellipse((C[0] - r, C[1] - r, C[0] + r, C[1] + r), fill=c)
+def _disc(img, r):
+    """img を半径 r の円に切り抜く"""
+    m = Image.new("L", (2 * r, 2 * r))
+    ImageDraw.Draw(m).ellipse((0, 0, 2 * r - 1, 2 * r - 1), fill=255)
+    out = img.resize((2 * r, 2 * r), Image.LANCZOS).convert("RGBA")
+    out.putalpha(m)
+    return out
+
+
+_GLOBE = None
+_CUT = {}
+
+
+def _globe(r):
+    """宇宙から見た地球の写真を丸く切り抜き、左上から光が当たるように陰をつける"""
+    global _GLOBE
+    if _GLOBE is None or _GLOBE.width != 2 * r:
+        w, h = EARTH.size
+        s = int(min(w, h) * 0.9)
+        g = _disc(EARTH.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2)), r)
+        yy, xx = np.mgrid[0:2 * r, 0:2 * r]
+        sh = np.clip(np.hypot(xx - r * 0.7, yy - r * 0.7) / (r * 1.6), 0, 1)
+        a = np.array(g).astype(float)
+        a[..., :3] *= (1 - 0.6 * sh ** 2)[..., None]
+        _GLOBE = Image.fromarray(a.astype(np.uint8), "RGBA")
+    return _GLOBE
+
+
+def _cutaway(r, open_k=1.0):
+    """地球の右下4分の1を切り取って、中の層（地殻・マントル・外核・内核）を見せる。質感とグラデーションつき"""
+    key = (r, round(open_k, 2))
+    if key in _CUT:
+        return _CUT[key]
+    S2 = 2 * r
+    inside = Image.new("RGBA", (S2, S2))
+    for rr, inner, outer, seed in ((r, (200, 80, 30), (120, 30, 15), 1), (int(r * 0.55), (255, 190, 70), (230, 110, 30), 2),
+                                   (int(r * 0.19), (255, 255, 230), (255, 220, 120), 3)):
+        tex = D.noise_tex((2 * rr, 2 * rr), (0, 0, 0), amp=14, scale=5, seed=seed)
+        grad = D.radial((2 * rr, 2 * rr), inner, outer, 1.4)
+        arr = np.clip(np.array(grad).astype(float) + np.array(tex).astype(float)[..., :3].mean(2, keepdims=True).repeat(4, 2) * 0, 0, 255)
+        layer = Image.fromarray(arr.astype(np.uint8), "RGBA")
+        n = np.array(tex).astype(float)[..., 0] - 0
+        layer_arr = np.array(layer).astype(float)
+        layer_arr[..., :3] = np.clip(layer_arr[..., :3] + (n[..., None] - n.mean()) * 1.0, 0, 255)
+        layer = Image.fromarray(layer_arr.astype(np.uint8), "RGBA")
+        inside.alpha_composite(_disc(layer, rr), (r - rr, r - rr))
+    # 地殻のうすい線
+    ImageDraw.Draw(inside).ellipse((4, 4, S2 - 4, S2 - 4), outline=(90, 130, 80), width=10)
+    # 切り口のマスク（右下の扇形）
+    m = Image.new("L", (S2, S2))
+    ImageDraw.Draw(m).pieslice((0, 0, S2 - 1, S2 - 1), 0, 90 * open_k, fill=255)
+    out = _globe(r).copy()
+    cut = inside.copy()
+    cut.putalpha(Image.fromarray(np.minimum(np.array(cut)[..., 3], np.array(m))))
+    out.alpha_composite(cut)
+    # 切り口のふちに明るい線
+    d = ImageDraw.Draw(out)
+    if open_k > 0:
+        d.line((r, r, S2, r), fill=(255, 230, 190), width=3)
+        a = math.radians(90 * open_k)
+        d.line((r, r, r + r * math.cos(a), r + r * math.sin(a)), fill=(255, 230, 190), width=3)
+    _CUT[key] = out
+    return out
+
+
+def _place_earth(lay, open_k=1.0, glow=0.0):
+    e = _cutaway(R, open_k)
+    halo = D.radial((2 * R + 160, 2 * R + 160), (90, 160, 255, 90), (90, 160, 255, 0), 1.0)
+    lay.alpha_composite(halo, (C[0] - R - 80, C[1] - R - 80))
+    lay.alpha_composite(e, (C[0] - R, C[1] - R))
     if glow:
-        for k in range(4):
-            rr = R * 0.19 * (1.2 + 0.25 * k + 0.1 * math.sin(glow * 5))
-            d.ellipse((C[0] - rr, C[1] - rr, C[0] + rr, C[1] + rr), outline=(255, 250, 200), width=max(2, 6 - k))
+        g = D.radial((int(R * 0.9), int(R * 0.9)), (255, 250, 200, int(130 + 60 * math.sin(glow * 4))), (255, 200, 80, 0), 1.0)
+        lay.alpha_composite(g, (C[0] - g.width // 2, C[1] - g.height // 2))
+
+
+def _earth(d, glow=0.0, cut=1.0):
+    pass
 
 
 def hook(t, lt, dur):
     lay, d = _layer()
-    _earth(d, glow=t)
-    D.label(d, C, "？℃", 120, (60, 30, 10), stroke=0)
+    _place_earth(lay, open_k=D.ease(lt / 1.2), glow=t)
+    d = ImageDraw.Draw(lay)
+    D.label(d, (C[0] + R * 0.38, C[1] + R * 0.38), "？℃", 110, (255, 255, 255), stroke=10, edge=(120, 40, 10))
     return lay
 
 
 def answer(t, lt, dur):
     lay, d = _layer()
-    _earth(d, glow=t)
+    _place_earth(lay, glow=t)
     k = D.ease(lt / 1.6)
-    D.label(d, C, f"約{int(6000 * k)}℃", 96, (60, 30, 10), stroke=0)
-    # 太陽（右上）
-    sx, sy = 900, 860
-    for rr, a in ((150, 50), (120, 90), (95, 255)):
-        d.ellipse((sx - rr, sy - rr, sx + rr, sy + rr), fill=(255, 190, 60, a))
-    D.label(d, (sx, sy + 200), "太陽の表面", 52, (255, 220, 140))
+    # 太陽（右上）：まぶしい光の輪と、ざらっとした表面
+    sx, sy, sr = 880, 820, 110
+    lay.alpha_composite(D.radial((sr * 5, sr * 5), (255, 200, 80, 170), (255, 120, 20, 0), 0.8), (sx - sr * 5 // 2, sy - sr * 5 // 2))
+    sun = D.radial((2 * sr, 2 * sr), (255, 250, 210), (255, 150, 40), 1.6)
+    tex = D.noise_tex((2 * sr, 2 * sr), (0, 0, 0), amp=10, scale=4, seed=9)
+    sa = np.array(sun).astype(float)
+    sa[..., :3] = np.clip(sa[..., :3] + (np.array(tex)[..., :1].astype(float) - 128) * 0.5, 0, 255)
+    lay.alpha_composite(_disc(Image.fromarray(sa.astype(np.uint8), "RGBA"), sr), (sx - sr, sy - sr))
+    d = ImageDraw.Draw(lay)
+    D.label(d, (sx, sy + 170), "太陽の表面", 52, (255, 230, 160))
+    D.label(d, (C[0] + R * 0.4, C[1] + R * 0.42), f"約{int(6000 * k)}℃", 92, (255, 255, 255), stroke=10, edge=(140, 50, 10))
     return lay
 
 
 def hole(t, lt, dur):
     lay, d = _layer()
-    _earth(d)
+    _place_earth(lay)
+    d = ImageDraw.Draw(lay)
     k = D.ease(lt / 1.5)
     # 12km の穴は、半径6400kmの地球だと ほんの点
     depth = R * 12 / 6400
     d.line((C[0], C[1] - R, C[0], C[1] - R + max(2, depth) ), fill=(255, 255, 255), width=6)
     zx, zy = C[0], C[1] - R
     # 拡大の丸
-    D.label(d, (C[0], C[1] + R + 90), f"いちばん深い穴 約{12 * k:.0f}km", 64, YEL)
-    D.label(d, (C[0], C[1] + R + 180), "中心までは 約6400km", 60)
+    D.label(d, (C[0], C[1] + R + 70), f"いちばん深い穴 約{12 * k:.0f}km", 64, YEL)
+    D.label(d, (C[0], C[1] + R + 150), "中心までは 約6400km", 60)
     D.arrow(d, (zx + 160, zy + 120), (zx + 12, zy + 8), YEL, 14)
     return lay
 
 
 def quake(t, lt, dur):
+    """切り口の中を、地震の波（光る線）が曲がりながら進む"""
     lay, d = _layer()
-    _earth(d)
-    sx, sy = C[0] - R * 0.7, C[1] - R * 0.7  # 震源
-    for i in range(4):
-        ph = ((lt * 0.5) + i / 4) % 1
-        rr = 40 + ph * R * 1.5
-        d.arc((sx - rr, sy - rr, sx + rr, sy + rr), 0, 90, fill=(255, 255, 255, int(255 * (1 - ph))), width=8)
-    d.ellipse((sx - 18, sy - 18, sx + 18, sy + 18), fill=RED)
+    _place_earth(lay)
+    wave = Image.new("RGBA", (SW, SH))
+    w = ImageDraw.Draw(wave)
+    a0 = math.radians(8)
+    ex, ey = C[0] + R * math.cos(a0), C[1] + R * math.sin(a0)  # 震源（切り口の右端の地表）
+    for j, a1 in enumerate((40, 55, 70, 84)):
+        a1 = math.radians(a1)
+        tx, ty = C[0] + R * math.cos(a1) * 0.98, C[1] + R * math.sin(a1) * 0.98
+        mx, my = (ex + tx) / 2, (ey + ty) / 2
+        bx, by = C[0] + (mx - C[0]) * (0.55 - 0.05 * j), C[1] + (my - C[1]) * (0.55 - 0.05 * j)  # 内側へふくらむ
+        pts = [((1 - u) ** 2 * ex + 2 * (1 - u) * u * bx + u * u * tx, (1 - u) ** 2 * ey + 2 * (1 - u) * u * by + u * u * ty) for u in np.linspace(0, 1, 60)]
+        w.line(pts, fill=(255, 255, 255, 70), width=4)
+        head = ((lt * 0.6 + j * 0.12) % 1.0) * 59
+        i0 = int(head)
+        seg = pts[max(0, i0 - 10):i0 + 1]
+        if len(seg) > 1:
+            w.line(seg, fill=(180, 230, 255, 255), width=10)
+    lay.alpha_composite(D.glow(wave, 10))
+    d = ImageDraw.Draw(lay)
+    for k2 in range(3):
+        rr = 18 + 40 * ((lt * 1.5 + k2 / 3) % 1)
+        d.ellipse((ex - rr, ey - rr, ex + rr, ey + rr), outline=(255, 90, 70), width=5)
+    d.ellipse((ex - 14, ey - 14, ex + 14, ey + 14), fill=RED)
     D.label(d, (C[0], C[1] + R + 110), "地震の波で調べる", 64, YEL)
     return lay
 
 
 def iron(t, lt, dur):
     lay, d = _layer()
-    _earth(d, glow=t)
+    _place_earth(lay, glow=t)
+    d = ImageDraw.Draw(lay)
     k = D.ease(lt / 1.0)
     for i in range(12):  # 外から内へ押す矢印（圧力）
         a = 2 * math.pi * i / 12
         r0, r1 = R * 0.5, R * (0.5 - 0.22 * k)
-        D.arrow(d, (C[0] + r0 * math.cos(a), C[1] + r0 * math.sin(a)), (C[0] + r1 * math.cos(a), C[1] + r1 * math.sin(a)), (255, 255, 255), 10)
+        D.arrow(d, (C[0] + r0 * math.cos(a), C[1] + r0 * math.sin(a)), (C[0] + r1 * math.cos(a), C[1] + r1 * math.sin(a)), (255, 240, 200), 12)
     D.label(d, (C[0], C[1] + R + 110), "ものすごい圧力で 固体の鉄", 60, YEL)
     return lay
 
