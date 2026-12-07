@@ -163,7 +163,7 @@ def end(t, lt, dur):
 DRAW = {"column": column, "hook": hook, "jet": jet, "deep": deep, "shallow": shallow, "car": car, "end": end}
 
 SCENES = [
-    dict(chunks=["津波は沖で、", "時速800キロ！？"], read="つなみは、おきで、じそく、はっぴゃくキロ！？", draw="hook", sfx=[(1, "ding")]),
+    dict(chunks=["津波は沖で、", "時速800キロ。"], read="つなみは、おきで、じそく、はっぴゃくキロ。", draw="hook", sfx=[(1, "ding")]),
     dict(chunks=["新幹線の", "約2.7倍、", "ジェット機", "並みの速さ。"],
          read="しんかんせんの、やく、にてんななばい、ジェットき、なみの、はやさ。", draw="jet", sfx=[(1, "ding")]),
     dict(chunks=["津波は", "海の底から海面まで、", "水ぜんぶが動く波。"],
@@ -180,8 +180,8 @@ PHOTOS = [dict(artist="Karl Baron", license="CC BY 2.0",
                page="https://commons.wikimedia.org/wiki/File:Tsunami_escape_route_to_Zuiganji_in_Japan.jpg")]
 
 META = dict(
-    title="津波は沖でジェット機並みの速さ！？時速800km #shorts #科学 #津波",
-    alt_titles=["津波の速さは水深で決まる！ #shorts #科学", "津波が新幹線の2.7倍で来る理由 #shorts #雑学"],
+    title="津波の速さは水深で決まる｜沖では時速800km #shorts #防災 #科学",
+    alt_titles=["津波は沖でどれくらいの速さ？避難が大切な理由 #shorts #防災", "津波の速さのしくみ｜水深と速さの関係 #shorts #科学"],
     lead="津波の速さは水深で決まります。水深5000mの沖では時速約800km、浅くなると遅くなり、そのぶん波が高くなります。",
     points=["津波の速さは √（重力加速度×水深）。深い海ほど速い",
             "水深5000mで時速約800km、500mで約250km、100mで約110km、10mで約36km（気象庁）",
@@ -195,10 +195,10 @@ META = dict(
              ("気象庁 津波フラッグ リーフレット（水深ごとの速さ）", "https://www.jma.go.jp/jma/kishou/books/tsunami_flag/leaflet_tsunami_flag.pdf"),
              ("静岡県「津波の速さ」（計算式の例）", "https://www.pref.shizuoka.jp/bosaikinkyu/sonae/1040807/1030065.html"),
              ("写真: Tsunami escape route to Zuiganji in Japan.jpg / Karl Baron / CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Tsunami_escape_route_to_Zuiganji_in_Japan.jpg")],
-    tags=["津波", "津波の速さ", "水深", "ジェット機", "新幹線", "防災", "科学", "雑学", "ふしぎな科学", "地震", "shorts"],
-    hashtags=["#科学", "#津波", "#雑学", "#shorts"],
-    pinned="じゃあ、人が掘った一番深い穴は、何メートルか知ってる？答えがわかる人はコメントで！",
-    notes=["数字は気象庁の資料にある値。気象庁のはれるんライブラリーは太平洋を通る津波を「時速約720km」としており、水深で値が変わるので動画では水深を明示した。",
+    tags=["津波", "津波の速さ", "水深", "ジェット機", "新幹線", "防災", "科学", "ふしぎな科学", "地震", "避難", "shorts"],
+    hashtags=["#防災", "#津波", "#科学", "#shorts"],
+    pinned="津波警報が出たら、すぐ高い所へ避難しましょう。次回は、人が掘った一番深い穴の話です。",
+    notes=["タイトルは災害の話なので、驚きをあおる「！？」や「雑学」を使わず、防災の言い方にした。","数字は気象庁の資料にある値。気象庁のはれるんライブラリーは太平洋を通る津波を「時速約720km」としており、水深で値が変わるので動画では水深を明示した。",
            "計算：√(9.8×5000)=221m/秒=約796km/時→約800km/時。√(9.8×10)=9.9m/秒=約35.6km/時→約36km/時。800÷300≒2.7倍。",
            "「ジェット機に匹敵」は気象庁の説明。",
            "写真は日本の津波避難の標識（宮城・瑞巌寺への避難路）。"],
