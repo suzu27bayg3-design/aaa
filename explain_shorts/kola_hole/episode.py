@@ -114,6 +114,38 @@ def width(t, lt, dur):
     return lay
 
 
+def how(t, lt, dur):
+    """どう掘ったか：泥水の流れで先端の刃だけを回す／軽いアルミの管"""
+    lay, d = _layer()
+    g = 1000
+    d.rectangle((0, g, SW, SH), fill=SOIL)
+    d.rectangle((0, g - 10, SW, g + 12), fill=(70, 130, 80))
+    d.polygon([(440, g - 10), (540, g - 260), (640, g - 10)], outline=(220, 225, 235), width=10)  # やぐら
+    k = D.ease(lt / 1.2)
+    yb = g + 40 + 700 * k
+    d.rectangle((505, g, 575, yb), fill=(15, 12, 10))             # 穴
+    d.rectangle((530, g - 200, 550, yb), fill=(190, 195, 205))    # 管（アルミ）
+    # 泥水：管の中を下へ、外側を上へ
+    for i in range(4):
+        ph = (t * 0.9 + i * 0.25) % 1
+        y = g + 60 + ph * (yb - g - 120)
+        d.polygon([(535, y + 26), (545, y + 26), (540, y + 44)], fill=(90, 175, 255))
+        y2 = yb - 40 - ph * (yb - g - 120)
+        for x in (517, 563):
+            d.polygon([(x - 6, y2 + 14), (x + 6, y2 + 14), (x, y2 - 8)], fill=(170, 130, 90))
+    # 先端の刃（回る）
+    c = (540, yb + 30)
+    for i in range(6):
+        a = t * 8 + i * math.pi / 3
+        d.line((c[0], c[1], c[0] + 40 * math.cos(a), c[1] + 40 * math.sin(a)), fill=YEL, width=10)
+    if lt > 1.0:
+        D.label(d, (265, g + 240), "泥水の流れで", 50, (140, 200, 255))
+        D.label(d, (265, g + 305), "先端の刃だけ回す", 50, YEL)
+        D.label(d, (840, g + 420), "軽いアルミの管", 50, (220, 225, 235))
+        D.label(d, (265, g + 640), "石油用の装置を使った", 44, (230, 235, 245))
+    return lay
+
+
 def center(t, lt, dur):
     """地球の中心までは、まだ約6,360km"""
     lay, d = _layer()
@@ -153,13 +185,15 @@ def end(t, lt, dur):
     return lay
 
 
-DRAW = {"width": width, "center": center, "hook": hook, "compare": compare, "earth": earth, "heat": heat, "end": end}
+DRAW = {"how": how, "width": width, "center": center, "hook": hook, "compare": compare, "earth": earth, "heat": heat, "end": end}
 
 SCENES = [
     dict(chunks=["人が掘った", "いちばん深い穴は", "12,262メートル。"],
          read="ひとが、ほった、いちばん、ふかい、あなは、いちまんにせんにひゃくろくじゅうにメートル。", draw="hook", sfx=[(2, "ding")]),
     dict(chunks=["しかも", "穴の幅は", "たった23センチ。"],
          read="しかも、あなの、はばは、たった、にじゅうさんセンチ。", draw="width"),
+    dict(chunks=["石油用の装置で、", "泥水の流れで", "先端の刃を回して", "掘ったという。"],
+         read="せきゆようの、そうちで、どろみずの、ながれで、せんたんの、はを、まわして、ほったという。", draw="how", sfx=[(2, "pop")]),
     dict(chunks=["エベレストより", "深く、", "スカイツリーの", "約19倍。"],
          read="エベレストより、ふかく、スカイツリーの、やく、じゅうきゅうばい。", draw="compare", sfx=[(3, "ding")]),
     dict(chunks=["でも地球の", "半径の", "わずか約0.2%。"],
@@ -182,11 +216,13 @@ META = dict(
     points=["コラ半島超深度掘削坑（SG-3）は1989年に12,262mに達し、今も人が掘った最も深い地点。穴の直径は約23cm",
             "エベレスト（8,849m）より深く、東京スカイツリー（634m）の約19倍",
             "地球の半径は約6,371kmなので、12.262km÷6,371km≒0.19%。ほんの表面",
-            "地下の温度は予想の約100℃を大きく上回り、底で約180℃。高温は深く掘る大きな壁になったとされる"],
+            "地下の温度は予想の約100℃を大きく上回り、底で約180℃。高温は深く掘る大きな壁になったとされる",
+            "掘り方：石油井戸用の掘削装置（ウラルマシュ4E）で1970年に開始。泥水の流れで先端の刃だけを回し、軽いアルミの管で吊り下げて掘ったとされる"],
     principle=("地球の内部は、深くなるほど温度と圧力が上がります。地下の温度は、一般に1km深くなるごとに20〜30℃ほど上がるとされ、"
                "深さ12kmでは100℃を大きく超えます。さらに高温になると、ドリルの金属や岩の性質が変わって、掘り進めるのが難しくなります。"
                "人類が掘れた深さは、地球の半径のごく一部にすぎず、地球の中心は約6,371km先にあります。"),
-    sources=[("Kola Superdeep Borehole（英語版ウィキペディア：深さ・直径・温度）", "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole"),
+    sources=[("Alaska Science Forum「World's deepest hole」（泥水の流れで刃だけを回す方法）", "https://www.gi.alaska.edu/alaska-science-forum/worlds-deepest-hole"),
+             ("Kola Superdeep Borehole（英語版ウィキペディア：深さ・直径・温度）", "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole"),
              ("NASA Earth Fact Sheet（地球の平均半径 6371km）", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"),
              ("エベレストの標高は8848.86メートル、中国とネパールが共同発表（CNN）", "https://www.cnn.co.jp/fringe/35163548.html"),
              ("東京スカイツリー公式（高さ634m）", "https://www.tokyo-skytree.jp/"),
@@ -198,5 +234,6 @@ META = dict(
            "掘削を止めた理由・時期は資料でばらつく（1992〜1995年など）。動画では「高温も大きな壁になったという」とだけ言い、年は言っていない。",
            "計算：12262÷634≒19.3倍→約19倍。12.262÷6371≒0.19%→約0.2%。",
            "「1kmで20〜30℃」は一般的な地温勾配の目安。場所によって差が大きい。",
+           "掘り方は Alaska Science Forum と英語版ウィキペディアの記述（泥水の流れで刃だけを回す、軽いアルミ管、ウラルマシュ4E）。ターボドリルという正式名や刃の太さは確認できていないので言っていない。",
            "写真の蓋には「12262」と刻まれている。"],
 )
