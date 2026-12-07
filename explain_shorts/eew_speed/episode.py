@@ -232,6 +232,9 @@ SCENES = [
          read="しんげんちかくの、ゆれを、さきに、とらえて、しらせる、しくみなんだ。", draw="end"),
 ]
 
+THUMB = dict(photo="photos/seis.jpg", dark=0.35, top=["地震のゆれは"], big=["新幹線の", "約50倍！？"],
+             bottom=["緊急地震速報は", "なぜ先に届く？"], credit="写真: Alexdarek / CC BY-SA 4.0 / Wikimedia Commons")
+
 PHOTOS = [dict(artist="Alexdarek", license="CC BY-SA 4.0",
                page="https://commons.wikimedia.org/wiki/File:Seismograph_sensor.jpg")]
 

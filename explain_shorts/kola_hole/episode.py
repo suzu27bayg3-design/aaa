@@ -206,6 +206,9 @@ SCENES = [
          read="よそうを、こえる、こうおんも、おおきな、かべに、なったという。", draw="end"),
 ]
 
+THUMB = dict(photo="photos/kola1.jpg", dark=0.25, top=["人が掘った一番深い穴"], big=["12,262m", "でも地球の0.2%"],
+             bottom=["エベレストより深い"], credit="写真: Alexander Novikov / CC BY-SA 4.0 / Wikimedia Commons")
+
 PHOTOS = [dict(artist="Alexander Novikov", license="CC BY-SA 4.0",
                page="https://commons.wikimedia.org/wiki/File:Kolskaya-sverhglubokaya-001.jpg")]
 

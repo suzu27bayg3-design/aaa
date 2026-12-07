@@ -176,6 +176,9 @@ SCENES = [
     dict(chunks=["だから、", "警報が出たら", "すぐ", "高い所へ。"], read="だから、けいほうが、でたら、すぐ、たかいところへ。", draw="end"),
 ]
 
+THUMB = dict(photo="photos/sign.jpg", dark=0.3, top=["津波の速さは"], big=["沖では", "時速800km"],
+             bottom=["水深で決まる", "警報が出たらすぐ高台へ"], credit="写真: Karl Baron / CC BY 2.0 / Wikimedia Commons")
+
 PHOTOS = [dict(artist="Karl Baron", license="CC BY 2.0",
                page="https://commons.wikimedia.org/wiki/File:Tsunami_escape_route_to_Zuiganji_in_Japan.jpg")]
 

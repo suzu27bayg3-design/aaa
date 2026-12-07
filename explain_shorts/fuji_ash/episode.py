@@ -212,6 +212,9 @@ SCENES = [
          read="とおくの、かざんでも、はいの、そなえが、ひつようなんだ。", draw="end"),
 ]
 
+THUMB = dict(photo="photos/Mount_Fuji_20120203_a.jpg", focus=0.42, top=["富士山が噴火したら"], big=["0.5ミリで", "電車が止まる"],
+             bottom=["東京まで灰は来る？"], credit="写真: Batholith / パブリックドメイン / Wikimedia Commons")
+
 PHOTOS = [dict(artist="Alpsdake", license="CC BY-SA 4.0",
                page="https://commons.wikimedia.org/wiki/File:Hoei_Crater_s4_-_cropped.jpg")]
 

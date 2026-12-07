@@ -4,7 +4,7 @@
 使い方:
   bash tools/voicevox_engine.sh
   python3 tools/explain_short.py explain_shorts/raindrop/episode.py
-  → 同じフォルダに short.mp4 / cover.png / metadata.md
+  → 同じフォルダに short.mp4 / cover.png / thumb.png（サムネ・台本に THUMB があるとき）/ metadata.md
 
 台本（episode.py）:
   SCENES = [dict(chunks=["どうして", "雨つぶは", ...], read=None, draw="名前"), ...]
@@ -210,6 +210,9 @@ def main():
         raise SystemExit("ffmpeg failed")
     (cover or frame).convert("RGB").save(os.path.join(here, "cover.png"))
     write_metadata(cfg, here, total)
+    if hasattr(cfg, "THUMB"):
+        import make_thumb
+        print("wrote", make_thumb.make(cfg.THUMB, here))
     print("wrote", out, f"{total:.1f}s")
 
 
