@@ -49,6 +49,7 @@ def pos(lat, lon):
 
 TOKYO = (35.7, 139.7)
 ANTI = (-35.7, -40.3)
+COAST = (-33.7, -53.4)   # ブラジル南端付近の海岸（概算）
 
 
 def BG():
@@ -126,6 +127,42 @@ def result(t, lt, dur):
     return lay
 
 
+def near(t, lt, dur):
+    """いちばん近い陸地（ブラジル南端の海岸）まで約1,200km（数字の場面）"""
+    lay, d = _layer()
+    k = D.ease(lt / 1.6)
+    ph = (t * 1.2) % 1
+    pa, pc = pos(*ANTI), pos(*COAST)
+    d.line((pa[0], pa[1], pc[0], pc[1]), fill=(255, 255, 255, 200), width=5)
+    _pin(d, pc, (120, 220, 160), 12, 0, "ブラジル南端", -60)
+    _pin(d, pa, (255, 200, 40), 20, ph, None)
+    D.label(d, (pa[0] + 150, pa[1] + 40), "真裏", 44, (255, 255, 255))
+    num = Image.new("RGBA", (SW, SH))
+    nd = ImageDraw.Draw(num)
+    D.label(nd, (540, 740), f"約{int(1200 * k):,}", 220, (255, 240, 200), stroke=14, edge=(150, 60, 10))
+    D.label(nd, (540, 880), "キロメートル沖", 56, (255, 240, 200), stroke=10, edge=(150, 60, 10))
+    lay.alpha_composite(D.glow(num, 12))
+    return lay
+
+
+def ratio(t, lt, dur):
+    """陸地のうち、真裏も陸地なのは約15%（数字の場面）"""
+    lay, d = _layer(False)
+    k = D.ease(lt / 1.6)
+    num = Image.new("RGBA", (SW, SH))
+    nd = ImageDraw.Draw(num)
+    D.label(nd, (540, 840), f"約{int(15 * k)}％", 250, (255, 240, 200), stroke=14, edge=(150, 60, 10))
+    D.label(nd, (540, 1050), "陸地のうち、真裏も陸地", 56, (255, 240, 200), stroke=10, edge=(150, 60, 10))
+    lay.alpha_composite(D.glow(num, 12))
+    d = ImageDraw.Draw(lay)
+    x0, x1, y = 90, 990, 1300
+    d.rounded_rectangle((x0, y, x1, y + 120), 24, fill=(70, 130, 220))
+    d.rounded_rectangle((x0, y, x0 + (x1 - x0) * 0.15 * k, y + 120), 24, fill=(255, 200, 40))
+    D.label(d, (x0, y + 190), "黄：真裏も陸地", 48, (255, 214, 60), anchor="lm")
+    D.label(d, (x0, y + 270), "青：真裏は海（約85％）", 48, (160, 200, 255), anchor="lm")
+    return lay
+
+
 def dist(t, lt, dur, hold=False):
     """数字の場面：地球の半周は約2万km。飛行機22時間、新幹線67時間"""
     lay, d = _layer(False)
@@ -149,19 +186,21 @@ def end(t, lt, dur):
     D.window(lay, EARTH, (540, 1150), 340, lt / 0.6)
     d = ImageDraw.Draw(lay)
     D.label(d, (540, 1560), "日本の真裏は、ほとんどが海", 54, YEL)
-    D.label(d, (540, SH - 60), "写真: NASA / Apollo 17 / パブリックドメイン / Wikimedia Commons　地図: BlankMap-World.svg（パブリックドメイン）", 22, (230, 230, 230), stroke=3)
+    D.label(d, (540, SH - 60), "写真: NASA/Apollo 17（PD） 地図: BlankMap-World.svg（PD） / Wikimedia Commons", 24, (230, 230, 230), stroke=3)
     return lay
 
 
-DRAW = {"dist2": lambda t, lt, dur: dist(t, lt, dur, True), "hook": hook, "lat": lat, "lon": lon, "result": result, "dist": dist, "end": end}
+DRAW = {"dist2": lambda t, lt, dur: dist(t, lt, dur, True), "hook": hook, "lat": lat, "lon": lon, "result": result, "dist": dist, "near": near, "ratio": ratio, "end": end}
 
 SCENES = [
     dict(chunks=["日本の真裏は、", "ブラジルだと", "思われがち。"], read="にほんの、まうらは、ブラジルだと、おもわれがち。", draw="hook"),
     dict(chunks=["真裏の求め方は、", "緯度の北と南を", "入れかえる。"], read="まうらの、もとめかたは、いどの、きたと、みなみを、いれかえる。", draw="lat", sfx=[(2, "pop")]),
     dict(chunks=["経度は、", "180度ずらす。"], read="けいどは、ひゃくはちじゅうど、ずらす。", draw="lon", sfx=[(1, "ding")]),
     dict(chunks=["たどり着くのは、", "南大西洋の", "海の上。"], read="たどりつくのは、みなみたいせいようの、うみの、うえ。", draw="result", sfx=[(2, "ding")]),
+    dict(chunks=["いちばん近い陸地は、", "ブラジル南部の海岸。", "そこから約1200キロ沖。"], read="いちばん、ちかい、りくちは、ブラジルなんぶの、かいがん。そこから、やく、せんにひゃくキロ、おき。", draw="near", sfx=[(2, "ding")]),
     dict(chunks=["距離は、", "地球の半周で", "約2万キロ。"], read="きょりは、ちきゅうの、はんしゅうで、やく、にまんキロ。", draw="dist", sfx=[(2, "ding")]),
     dict(chunks=["飛行機で約22時間、", "新幹線なら", "約67時間。"], read="ひこうきで、やく、にじゅうにじかん、しんかんせんなら、やく、ろくじゅうななじかん。", draw="dist2"),
+    dict(chunks=["世界の陸地のうち、", "真裏も陸地なのは、", "約15％だけ。"], read="せかいの、りくちのうち、まうらも、りくちなのは、やく、じゅうごパーセント、だけ。", draw="ratio", sfx=[(2, "ding")]),
     dict(chunks=["日本の真裏は、", "ほとんどが", "海なんだ。"], read="にほんの、まうらは、ほとんどが、うみなんだ。", draw="end"),
 ]
 
@@ -177,7 +216,9 @@ META = dict(
     title="日本の真裏はブラジルじゃない？東京の裏側は南大西洋の海 #shorts #科学 #地学",
     alt_titles=["日本の真裏はどこ？地球の反対側の求め方 #shorts #科学", "東京の真裏は海！？対蹠点のしくみ #shorts #地学"],
     lead="「日本の裏側はブラジル」とよく言われますが、東京の真裏は、南大西洋の海の上です。",
-    points=["真裏（対蹠点）は、緯度の北と南を入れかえ、経度を180度ずらした場所",
+    points=["真裏（対蹠点）の最も近い陸地は、ブラジル南部の海岸から約1,200km沖（概算）",
+            "陸地のうち、真裏も陸地なのは約15％（資料により幅あり）",
+            "真裏（対蹠点）は、緯度の北と南を入れかえ、経度を180度ずらした場所",
             "東京（北緯約35.7度、東経約139.7度）の対蹠点は、南緯約35.7度、西経約40.3度の南大西洋の海上",
             "日本の対蹠域は、大部分が南大西洋の海。陸地はブラジルやパラグアイのごく一部にかかる程度",
             "地球の半周は約2万km。時速900kmの飛行機で約22時間、時速300kmの新幹線なら約67時間"],
@@ -186,7 +227,10 @@ META = dict(
                "地球の陸地は、北半球の中緯度に偏っているため、ほとんどの陸地の真裏は海になります。"
                "「日本の裏側がブラジル」というのは、地図上で南米が日本の反対側にあるように見えるための思いこみで、"
                "実際は南米より東の南大西洋にあたります。"),
-    sources=[("Antipodes of Japan（日本の対蹠点）", "https://www.geodatos.net/en/antipodes/japan"),
+    sources=[("Antipodes（Wikipedia）の「陸地の約15％が対蹠点も陸地」", "https://en.wikipedia.org/wiki/Antipodes"),
+             ("WorldAtlas「What Is An Antipode In Geography?」", "https://worldatlas.com/articles/what-is-an-antipode-in-geography.html"),
+             ("Antipodal location of continents and oceans（Geological Magazine）", "https://cambridge.org/core/journals/geological-magazine/article/antipodal-location-of-continents-and-oceans/C4FD89FB9F557CD468D0B406FEAB21D4"),
+             ("Antipodes of Japan（日本の対蹠点）", "https://www.geodatos.net/en/antipodes/japan"),
              ("Gizmodo Japan「地球の裏側はブラジルだと思ってません？ 対蹠地MAPでチェック」", "https://www.gizmodo.jp/article/post_665412/"),
              ("Antipodes（Wikipedia）", "https://en.wikipedia.org/wiki/Antipodes"),
              ("写真: The Earth seen from Apollo 17.jpg / NASA / パブリックドメイン", "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"),
@@ -194,7 +238,9 @@ META = dict(
     tags=["日本の真裏", "地球の裏側", "対蹠点", "ブラジル", "南大西洋", "緯度経度", "地球", "科学", "ふしぎな科学", "地学", "shorts"],
     hashtags=["#科学", "#地学", "#地球", "#shorts"],
     pinned="じゃあ、日本でいちばん古い石は、何億年前のものか知ってる？答えがわかる人はコメントで！",
-    notes=["東京の座標は北緯35.7度・東経139.7度とした。国土地理院の資料は見つからず、確認は民間サイトによる（座標の計算は自分でも確かめた）。",
+    notes=["「最も近い陸地は約1,200km」は、対蹠点（南緯35.7度・西経40.3度）からブラジル南端の海岸（南緯約33.7度・西経約53.4度）までを自分で計算した概算。出典のある数値ではない。",
+           "「陸地の約15％だけ」は Wikipedia と WorldAtlas の記述（約15％、地球表面の約4.4％）。3％とする推計もあり、資料により幅がある。",
+           "東京の座標は北緯35.7度・東経139.7度とした。国土地理院の資料は見つからず、確認は民間サイトによる（座標の計算は自分でも確かめた）。",
            "日本の北の端・南の端では真裏の場所が変わる。動画では「東京の真裏」と言っている（動画の最後は「日本の真裏はほとんど海」）。",
            "計算：π×6371km＝約20,015km。÷900＝約22時間、÷300＝約67時間（休みなし・直線の目安）。",
            "地図はロビンソン図法の白地図（BlankMap-World.svg）に、緯度経度から位置を計算して印をつけた。"],
