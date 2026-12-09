@@ -11,8 +11,10 @@ import math
 import os
 import random
 import sys
+from functools import lru_cache
 
-from PIL import Image, ImageDraw
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
 import explain_draw as D  # noqa: E402
@@ -21,6 +23,7 @@ SW, SH = 1080, 1920
 SPEAKER = "M"
 _H = os.path.dirname(os.path.abspath(__file__))
 MUSEUM = Image.open(os.path.join(_H, "photos", "museum.jpg")).convert("RGB")
+GNEISS = Image.open(os.path.join(_H, "photos", "gneiss.jpg")).convert("RGB")
 HISUI = Image.open(os.path.join(_H, "photos", "hisui.jpg")).convert("RGB")
 YEL = (255, 214, 60)
 ROCK = (150, 130, 120)
@@ -44,73 +47,174 @@ def _num(lay, xy, text, size, unit=None, uy=0):
     lay.alpha_composite(D.glow(num, 12))
 
 
-def _stone(d, c, r, col=ROCK):
-    x, y = c
-    pts = [(x + r * math.cos(a) * (0.85 + 0.15 * math.sin(3 * a + 1)), y + r * math.sin(a) * (0.7 + 0.12 * math.cos(2 * a)))
-           for a in [i * math.pi / 8 for i in range(16)]]
-    d.polygon(pts, fill=col, outline=(235, 225, 215))
-    for dx, dy in ((-0.3, -0.2), (0.25, 0.1), (-0.1, 0.3)):
-        d.line((x + r * dx - 12, y + r * dy, x + r * dx + 14, y + r * dy - 4), fill=(110, 95, 90), width=5)
+# ---------- 実写写真を大きく使う部品 ----------
+@lru_cache(maxsize=16)
+def _blur_bg(key):
+    im = {"gneiss": GNEISS, "hisui": HISUI, "museum": MUSEUM}[key]
+    s = max(SW / im.width, SH / im.height)
+    b = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
+    x, y = (b.width - SW) // 2, (b.height - SH) // 2
+    b = b.crop((x, y, x + SW, y + SH)).filter(ImageFilter.GaussianBlur(28))
+    return Image.eval(b, lambda v: int(v * 0.35)).convert("RGBA")
+
+
+def _photo(key, lt, dur, cy=1180, z0=1.0, z1=1.1, h_max=980):
+    """写真を横幅いっぱいに置く（ゆっくりズーム）。後ろは同じ写真をぼかして暗くしたもの"""
+    im = {"gneiss": GNEISS, "hisui": HISUI, "museum": MUSEUM}[key]
+    lay = _blur_bg(key).copy()
+    z = z0 + (z1 - z0) * min(1, lt / max(dur, 0.1))
+    w = SW
+    h = int(w * im.height / im.width)
+    h = min(h, h_max)
+    src = im
+    if int(SW * im.height / im.width) > h_max:      # 縦に長い写真は上下を切る
+        ch = int(im.width * h_max / SW)
+        top = (im.height - ch) // 2
+        src = im.crop((0, top, im.width, top + ch))
+    zw, zh = int(w * z), int(h * z)
+    big = src.resize((zw, zh), Image.LANCZOS)
+    x0, y0 = (zw - w) // 2, (zh - h) // 2
+    fg = big.crop((x0, y0, x0 + w, y0 + h)).convert("RGBA")
+    lay.alpha_composite(fg, (0, cy - h // 2))
+    return lay
+
+
+def _credit(lay, text):
+    d = ImageDraw.Draw(lay)
+    D.label(d, (540, SH - 60), text, 24, (230, 230, 230), stroke=3)
+
+
+@lru_cache(maxsize=64)
+def _tex(base, seed, amp, scale):
+    return D.noise_tex((SW, SH), base, amp, scale, seed).convert("RGBA")
+
+
+def _poly_tex(lay, pts, base, seed, amp=14, scale=5):
+    """質感つきの多角形（岩・地層）。ふちに明るい線を引いて立体感を出す"""
+    m = Image.new("L", (SW, SH), 0)
+    ImageDraw.Draw(m).polygon(pts, fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(1.5))
+    lay.paste(_tex(base, seed, amp, scale), (0, 0), m)
+
+
+@lru_cache(maxsize=16)
+def _stone_img(r):
+    """写真（片麻岩）を丸い石の形に切り抜いたもの"""
+    S = 4 * r
+    w, h = GNEISS.size
+    c = GNEISS.crop((w // 2 - 300, h // 2 - 300, w // 2 + 300, h // 2 + 300)).resize((S, S), Image.LANCZOS).convert("RGBA")
+    m = Image.new("L", (S, S), 0)
+    pts = [(S / 2 + S * 0.46 * math.cos(a) * (0.9 + 0.1 * math.sin(3 * a + 1)),
+            S / 2 + S * 0.38 * math.sin(a) * (0.9 + 0.1 * math.cos(2 * a))) for a in [i * math.pi / 12 for i in range(24)]]
+    ImageDraw.Draw(m).polygon(pts, fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(2))
+    c.putalpha(m)
+    sh = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    sh.putalpha(m.point(lambda v: v * 0.5))
+    return c, sh.filter(ImageFilter.GaussianBlur(r * 0.25))
+
+
+def _stone(lay, cx, cy, r):
+    c, sh = _stone_img(r)
+    S = c.width
+    lay.alpha_composite(sh, (int(cx - S / 2 + r * 0.2), int(cy - S / 2 + r * 0.35)))
+    lay.alpha_composite(c, (int(cx - S / 2), int(cy - S / 2)))
+
+
+def _water(lay, y0, t):
+    """海水：深さで暗くなるグラデーションと、ゆれる光の筋"""
+    g = Image.new("RGBA", (SW, SH - y0))
+    arr = np.zeros((SH - y0, SW, 4), np.uint8)
+    f = np.linspace(0, 1, SH - y0)[:, None]
+    arr[..., 0] = (30 - 22 * f)
+    arr[..., 1] = (110 - 85 * f)
+    arr[..., 2] = (170 - 110 * f)
+    arr[..., 3] = 235
+    g = Image.fromarray(arr, "RGBA")
+    lay.alpha_composite(g, (0, y0))
+    rays = Image.new("RGBA", (SW, SH))
+    rd = ImageDraw.Draw(rays)
+    for i in range(9):
+        x = 60 + i * 130 + 25 * math.sin(t * 0.9 + i)
+        rd.polygon([(x, y0), (x + 50, y0), (x + 150, y0 + 460), (x + 60, y0 + 460)], fill=(200, 235, 255, 22))
+    lay.alpha_composite(rays.filter(ImageFilter.GaussianBlur(14)))
+    ImageDraw.Draw(lay).line((0, y0, SW, y0), fill=(220, 240, 255, 255), width=3)
 
 
 def hook(t, lt, dur):
-    """数字の場面1：20億年が最初からカウントアップ"""
-    lay, d = _layer()
+    """数字の場面1：20億年が最初からカウントアップ（背景は片麻岩の実写）"""
+    lay = _photo("gneiss", lt, dur, cy=1300, h_max=900)
     k = D.ease(lt / 1.5)
-    _num(lay, (540, 880), f"{20 * k:.0f}億年", 240)
-    d = ImageDraw.Draw(lay)
-    _stone(d, (540, 1400), 280 + 10 * math.sin(t * 2))
+    _num(lay, (540, 840), f"{20 * k:.0f}億年", 240)
+    _credit(lay, "参考: カナダ産の片麻岩 / Mike Beauregard / CC BY 2.0 / Wikimedia Commons")
     return lay
 
 
 def river(t, lt, dur):
-    lay, d = _layer()
-    D.window(lay, HISUI, (540, 1180), 360, lt / 0.6)
+    lay = _photo("hisui", lt, dur, cy=1210, h_max=900)
     d = ImageDraw.Draw(lay)
-    D.label(d, (540, 1600), "岐阜県・飛騨川（飛水峡）", 52, YEL)
-    D.label(d, (540, 1680), "1970年、川底で見つかった", 44, (230, 235, 245))
-    D.label(d, (540, SH - 60), "写真: そらみみ / CC BY-SA 3.0 / Wikimedia Commons", 24, (230, 230, 230), stroke=3)
+    D.label(d, (540, 1720), "岐阜県・飛騨川（飛水峡）", 54, YEL)
+    D.label(d, (540, 1790), "1970年、川底で見つかった", 46, (240, 244, 250))
+    _credit(lay, "写真: そらみみ / CC BY-SA 3.0 / Wikimedia Commons")
     return lay
 
 
 def travel(t, lt, dur):
-    """大陸で生まれた岩が、川と海底の谷で運ばれ、海溝のそばで日本に付け加わる"""
+    """大陸の岩が削られた石が、川から海へ運ばれていく"""
     lay, d = _layer()
-    d.rectangle((0, 1300, SW, SH), fill=(40, 90, 160))                        # 海
-    d.polygon([(0, 1300), (0, 1000), (340, 1000), (480, 1300)], fill=(120, 100, 80))   # 大陸
-    d.polygon([(780, 1300), (1080, 1300), (1080, 1180), (900, 1180)], fill=(150, 130, 100))  # 日本列島（付加体）
-    D.label(d, (160, 940), "大陸", 52, (255, 255, 255))
-    D.label(d, (930, 1120), "日本列島", 52, (255, 255, 255))
-    D.label(d, (640, 1790), "海溝", 44, (200, 215, 235))
-    p = D.ease(lt / (dur * 0.9))
-    x = 250 + 560 * p
-    y = 1090 + 120 * min(1, p * 1.5) + (440 * max(0, p - 0.6) / 0.4 if p > 0.6 else 0) * 0.55
-    _stone(d, (x, y), 52)
-    D.arrow(d, (300, 1560), (700, 1560), (255, 255, 255), 20)
+    # 大陸（右上がり）と川、海
+    _water(lay, 1330, t)
+    _poly_tex(lay, [(0, 1050), (360, 1050), (470, 1330), (560, 1420), (0, 1420)], (118, 96, 78), 2, 16, 5)
+    _poly_tex(lay, [(0, 1050), (360, 1050), (372, 1070), (0, 1070)], (92, 120, 70), 3, 12, 5)   # 草地
+    _poly_tex(lay, [(300, 1700), (1080, 1560), (1080, 1920), (0, 1920), (0, 1760)], (150, 128, 98), 5, 16, 4)   # 海底の堆積物
+    d = ImageDraw.Draw(lay)
+    D.label(d, (160, 990), "大陸", 56, (255, 255, 255))
+    p = D.ease(lt / (dur * 0.92))
+    pts = [(250, 1050), (420, 1260), (520, 1480), (760, 1630), (900, 1640)]
+    seg = p * (len(pts) - 1)
+    i = min(int(seg), len(pts) - 2)
+    f = seg - i
+    x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f
+    y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f
+    _stone(lay, x, y - 10, 42)
     return lay
 
 
 def plate(t, lt, dur):
-    """海のプレートが沈みこむとき、海底の石や泥がはがされて大陸のふちに付け加わる（付加）"""
+    """海のプレートが大陸の下へ沈みこみ、海底の石や泥がはがされて付け加わる（付加）"""
     lay, d = _layer()
     k = D.ease(lt / (dur * 0.85))
-    d.rectangle((0, 1250, SW, SH), fill=(40, 90, 160))
-    d.polygon([(0, 1540), (520, 1540), (1080, 1830), (1080, 1920), (520, 1650), (0, 1650)], fill=(70, 70, 95))
-    d.polygon([(520, 1540), (1080, 1830), (1080, 1250), (640, 1250)], fill=(120, 100, 80))
-    d.polygon([(520, 1540), (520 - 220 * k, 1540), (520, 1540 - 130 * k)], fill=(155, 135, 105))
+    _water(lay, 1250, t)
+    _poly_tex(lay, [(520, 1560), (1080, 1840), (1080, 1180), (640, 1180)], (112, 92, 76), 7, 16, 5)   # 大陸
+    _poly_tex(lay, [(0, 1560), (520, 1560), (1080, 1840), (1080, 1920), (520, 1660), (0, 1660)], (66, 68, 92), 8, 12, 4)  # 海のプレート
+    _poly_tex(lay, [(0, 1560), (520, 1560), (520, 1540), (0, 1540)], (160, 138, 104), 9, 18, 4)   # 海底の堆積物
+    wedge = [(520, 1560), (520 - 230 * k, 1560), (520 - 110 * k, 1560 - 80 * k), (520, 1560 - 140 * k)]
+    _poly_tex(lay, wedge, (170, 146, 108), 10, 20, 4)
     for i in range(3):
-        px = (60 + 460 * ((k * 1.6 + i / 3) % 1))
-        _stone(d, (px, 1508), 26)
-    D.arrow(d, (120, 1730), (440, 1730), (255, 255, 255), 18)
-    D.label(d, (260, 1790), "海のプレート", 44, (230, 235, 245))
-    D.label(d, (860, 1420), "大陸", 52, (255, 255, 255))
-    D.label(d, (300, 1350), "石や泥が", 44, YEL)
-    D.label(d, (300, 1405), "付け加わる", 44, YEL)
+        px = 60 + 440 * ((k * 1.6 + i / 3) % 1)
+        _stone(lay, px, 1522, 24)
+    d = ImageDraw.Draw(lay)
+    D.arrow(d, (120, 1760), (440, 1760), (255, 255, 255), 18)
+    D.label(d, (260, 1820), "海のプレート", 44, (235, 240, 250))
+    D.label(d, (870, 1400), "大陸", 56, (255, 255, 255))
+    D.label(d, (270, 1380), "石や泥が", 46, YEL)
+    D.label(d, (270, 1436), "付け加わる", 46, YEL)
     return lay
 
 
+@lru_cache(maxsize=8)
+def _sphere(col):
+    s = 96
+    im = D.radial((s, s), tuple(min(255, c + 90) for c in col) + (255,), tuple(int(c * 0.45) for c in col) + (255,), 0.9)
+    m = Image.new("L", (s, s), 0)
+    ImageDraw.Draw(m).ellipse((2, 2, s - 3, s - 3), fill=255)
+    out = im.convert("RGBA")
+    out.putalpha(m.filter(ImageFilter.GaussianBlur(1)))
+    return out
+
+
 def halflife(t, lt, dur):
-    """数字の場面：ウラン238の半減期は約45億年"""
+    """数字の場面：ウラン238の半減期は約45億年（原子を球で表現）"""
     lay, d = _layer()
     k = D.ease(lt / 1.5)
     _num(lay, (540, 860), f"約{45 * k:.0f}億年", 220)
@@ -119,7 +223,8 @@ def halflife(t, lt, dur):
     ch = lt > 1.5
     for i in range(20):
         x, y = 150 + (i % 10) * 85, 1280 + (i // 10) * 95
-        d.ellipse((x - 32, y - 32, x + 32, y + 32), fill=(255, 150, 60) if (ch and i % 2 == 1) else (90, 175, 255))
+        sp = _sphere((255, 150, 60) if (ch and i % 2 == 1) else (70, 150, 255))
+        lay.alpha_composite(sp.resize((70, 70), Image.LANCZOS), (x - 35, y - 35))
     D.label(d, (540, 1560), "もとの原子が、半分に", 48, YEL)
     return lay
 
@@ -143,27 +248,27 @@ def calendar(t, lt, dur):
 
 
 def decay(t, lt, dur):
-    """放射性同位体が一定の割合で変わっていく"""
+    """放射性同位体が一定の割合で変わっていく（球で表現）"""
     lay, d = _layer()
     r = random.Random(11)
-    n = 60
-    pts = [(r.uniform(160, 920), r.uniform(1000, 1600), r.random()) for _ in range(n)]
+    n = 50
+    pts = [(r.uniform(170, 910), r.uniform(1010, 1590), r.random()) for _ in range(n)]
     k = D.ease(lt / (dur * 0.9))
     for x, y, v in pts:
         changed = v < 0.5 * k * 2
-        col = (255, 150, 60) if changed else (90, 175, 255)
-        d.ellipse((x - 20, y - 20, x + 20, y + 20), fill=col)
+        sp = _sphere((255, 150, 60) if changed else (70, 150, 255))
+        lay.alpha_composite(sp.resize((56, 56), Image.LANCZOS), (int(x - 28), int(y - 28)))
+    d = ImageDraw.Draw(lay)
     D.label(d, (300, 1700), "もとの原子", 46, (90, 175, 255))
     D.label(d, (780, 1700), "変わった原子", 46, (255, 150, 60))
     return lay
 
 
 def end(t, lt, dur):
-    lay, d = _layer()
-    D.window(lay, MUSEUM, (540, 1180), 360, lt / 0.6)
+    lay = _photo("museum", lt, dur, cy=1200, h_max=900)
     d = ImageDraw.Draw(lay)
-    D.label(d, (540, 1600), "岐阜県七宗町の「日本最古の石博物館」", 46, YEL)
-    D.label(d, (540, SH - 60), "写真: そらみみ / CC BY-SA 4.0 / Wikimedia Commons", 24, (230, 230, 230), stroke=3)
+    D.label(d, (540, 1720), "岐阜県七宗町の「日本最古の石博物館」", 48, YEL)
+    _credit(lay, "写真: そらみみ / CC BY-SA 4.0 / Wikimedia Commons")
     return lay
 
 
@@ -184,7 +289,9 @@ SCENES = [
 THUMB = dict(photo="photos/hisui.jpg", dark=0.3, top=["日本でいちばん古い石は"], big=["約20億年前", "岐阜の川底で発見"],
              bottom=["でも生まれは日本じゃない"], credit="写真: そらみみ / CC BY-SA 3.0 / Wikimedia Commons")
 
-PHOTOS = [dict(artist="そらみみ", license="CC BY-SA 3.0",
+PHOTOS = [dict(artist="Mike Beauregard（参考：カナダのAcasta片麻岩）", license="CC BY 2.0",
+               page="https://commons.wikimedia.org/wiki/File:4,030,000,000_Years_Acasta_Gneiss.jpg"),
+          dict(artist="そらみみ", license="CC BY-SA 3.0",
                page="https://commons.wikimedia.org/wiki/File:Hisuikyo_Valley_near_Hichiso_Precambrian_Museum_1.jpg"),
           dict(artist="そらみみ", license="CC BY-SA 4.0",
                page="https://commons.wikimedia.org/wiki/File:Entrance_of_Hichiso_Precambrian_Museum.jpg")]

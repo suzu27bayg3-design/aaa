@@ -38,6 +38,7 @@ https://commons.wikimedia.org/wiki/File:Hisuikyo_Valley_near_Hichiso_Precambrian
 https://commons.wikimedia.org/wiki/File:Entrance_of_Hichiso_Precambrian_Museum.jpg
 
 写真（Wikimedia Commons）:
+・Mike Beauregard（参考：カナダのAcasta片麻岩）（CC BY 2.0）https://commons.wikimedia.org/wiki/File:4,030,000,000_Years_Acasta_Gneiss.jpg
 ・そらみみ（CC BY-SA 3.0）https://commons.wikimedia.org/wiki/File:Hisuikyo_Valley_near_Hichiso_Precambrian_Museum_1.jpg
 ・そらみみ（CC BY-SA 4.0）https://commons.wikimedia.org/wiki/File:Entrance_of_Hichiso_Precambrian_Museum.jpg
 

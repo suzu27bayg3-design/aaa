@@ -22,28 +22,19 @@ SW, SH = 1080, 1920
 SPEAKER = "M"
 _H = os.path.dirname(os.path.abspath(__file__))
 EARTH = Image.open(os.path.join(_H, "photos", "earth.jpg")).convert("RGB")
-_W = Image.open(os.path.join(_H, "photos", "world.png")).convert("RGBA")
+_W = Image.open(os.path.join(_H, "photos", "blue.jpg")).convert("RGBA")   # NASA Visible Earth（等距円筒図法）
 YEL = (255, 214, 60)
 
-# ロビンソン図法（BlankMap-World.svg）の位置あわせ
-_X = [1.0, 0.9986, 0.9954, 0.99, 0.9822, 0.973, 0.96, 0.9427, 0.9216, 0.8962, 0.8679, 0.835, 0.7986, 0.7597, 0.7186, 0.6732, 0.6213, 0.5722, 0.5322]
-_Y = [0.0, 0.062, 0.124, 0.186, 0.248, 0.31, 0.372, 0.434, 0.4958, 0.5571, 0.6176, 0.6769, 0.7346, 0.7903, 0.8435, 0.8936, 0.9394, 0.9761, 1.0]
 MAPW = 1020                                  # 画面上の地図の幅
 MAPH = int(MAPW * _W.height / _W.width)
-MAPX0, MAPY0 = (SW - MAPW) // 2, 1000       # 地図の左上
+MAPX0, MAPY0 = (SW - MAPW) // 2, 1040       # 地図の左上
 _MAP = _W.resize((MAPW, MAPH), Image.LANCZOS)
 
 
-def _interp(tab, lat):
-    a = min(abs(lat), 90) / 5
-    i = min(17, int(a))
-    return tab[i] + (tab[i + 1] - tab[i]) * (a - i)
-
-
 def pos(lat, lon):
-    """緯度・経度 → 画面の座標"""
-    x = MAPX0 + MAPW / 2 + (lon / 180) * (MAPW / 2) * _interp(_X, lat)
-    y = MAPY0 + MAPH / 2 - math.copysign(_interp(_Y, lat), lat) * (MAPH / 2)
+    """緯度・経度 → 画面の座標（等距円筒図法：経度・緯度に比例）"""
+    x = MAPX0 + (lon + 180) / 360 * MAPW
+    y = MAPY0 + (90 - lat) / 180 * MAPH
     return x, y
 
 
@@ -59,8 +50,8 @@ def BG():
 def _layer(map_on=True, dim=0):
     lay = Image.new("RGBA", (SW, SH))
     if map_on:
-        panel = Image.new("RGBA", (MAPW + 20, MAPH + 20), (190, 215, 245, 255))
-        lay.alpha_composite(panel, (MAPX0 - 10, MAPY0 - 10))
+        panel = Image.new("RGBA", (MAPW + 8, MAPH + 8), (255, 255, 255, 255))
+        lay.alpha_composite(panel, (MAPX0 - 4, MAPY0 - 4))
         lay.alpha_composite(_MAP, (MAPX0, MAPY0))
     return lay, ImageDraw.Draw(lay)
 
@@ -139,8 +130,8 @@ def near(t, lt, dur):
     D.label(d, (pa[0] + 150, pa[1] + 40), "真裏", 44, (255, 255, 255))
     num = Image.new("RGBA", (SW, SH))
     nd = ImageDraw.Draw(num)
-    D.label(nd, (540, 740), f"約{int(1200 * k):,}", 220, (255, 240, 200), stroke=14, edge=(150, 60, 10))
-    D.label(nd, (540, 880), "キロメートル沖", 56, (255, 240, 200), stroke=10, edge=(150, 60, 10))
+    D.label(nd, (540, 830), f"約{int(1200 * k):,}", 200, (255, 240, 200), stroke=14, edge=(150, 60, 10))
+    D.label(nd, (540, 962), "キロメートル沖", 50, (255, 240, 200), stroke=10, edge=(150, 60, 10))
     lay.alpha_composite(D.glow(num, 12))
     return lay
 
@@ -186,7 +177,7 @@ def end(t, lt, dur):
     D.window(lay, EARTH, (540, 1150), 340, lt / 0.6)
     d = ImageDraw.Draw(lay)
     D.label(d, (540, 1560), "日本の真裏は、ほとんどが海", 54, YEL)
-    D.label(d, (540, SH - 60), "写真: NASA/Apollo 17（PD） 地図: BlankMap-World.svg（PD） / Wikimedia Commons", 24, (230, 230, 230), stroke=3)
+    D.label(d, (540, SH - 60), "写真: NASA/Apollo 17（PD） 地図: NASA（PD） / Wikimedia Commons", 24, (230, 230, 230), stroke=3)
     return lay
 
 
@@ -209,8 +200,8 @@ THUMB = dict(photo="photos/earth.jpg", dark=0.2, top=["日本の真裏は"], big
 
 PHOTOS = [dict(artist="NASA/Apollo 17 crew", license="Public domain",
                page="https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"),
-          dict(artist="Wikimedia Commons（BlankMap-World.svg）", license="Public domain",
-               page="https://commons.wikimedia.org/wiki/File:BlankMap-World.svg")]
+          dict(artist="NASA Earth Observatory（Visible Earth）", license="Public domain",
+               page="https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans.jpg")]
 
 META = dict(
     title="日本の真裏はブラジルじゃない？東京の裏側は南大西洋の海 #shorts #科学 #地学",
@@ -234,7 +225,7 @@ META = dict(
              ("Gizmodo Japan「地球の裏側はブラジルだと思ってません？ 対蹠地MAPでチェック」", "https://www.gizmodo.jp/article/post_665412/"),
              ("Antipodes（Wikipedia）", "https://en.wikipedia.org/wiki/Antipodes"),
              ("写真: The Earth seen from Apollo 17.jpg / NASA / パブリックドメイン", "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"),
-             ("地図: BlankMap-World.svg（パブリックドメイン）", "https://commons.wikimedia.org/wiki/File:BlankMap-World.svg")],
+             ("地図: NASA Visible Earth（PD）", "https://commons.wikimedia.org/wiki/File:BlankMap-World.svg")],
     tags=["日本の真裏", "地球の裏側", "対蹠点", "ブラジル", "南大西洋", "緯度経度", "地球", "科学", "ふしぎな科学", "地学", "shorts"],
     hashtags=["#科学", "#地学", "#地球", "#shorts"],
     pinned="じゃあ、日本でいちばん古い石は、何億年前のものか知ってる？答えがわかる人はコメントで！",
@@ -243,5 +234,5 @@ META = dict(
            "東京の座標は北緯35.7度・東経139.7度とした。国土地理院の資料は見つからず、確認は民間サイトによる（座標の計算は自分でも確かめた）。",
            "日本の北の端・南の端では真裏の場所が変わる。動画では「東京の真裏」と言っている（動画の最後は「日本の真裏はほとんど海」）。",
            "計算：π×6371km＝約20,015km。÷900＝約22時間、÷300＝約67時間（休みなし・直線の目安）。",
-           "地図はロビンソン図法の白地図（BlankMap-World.svg）に、緯度経度から位置を計算して印をつけた。"],
+           "地図はNASAの衛星画像（等距円筒図法）に、緯度経度から位置を計算して印をつけた。"],
 )

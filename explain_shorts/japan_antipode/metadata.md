@@ -40,12 +40,12 @@ Antipodes（Wikipedia）
 https://en.wikipedia.org/wiki/Antipodes
 写真: The Earth seen from Apollo 17.jpg / NASA / パブリックドメイン
 https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg
-地図: BlankMap-World.svg（パブリックドメイン）
+地図: NASA Visible Earth（PD）
 https://commons.wikimedia.org/wiki/File:BlankMap-World.svg
 
 写真（Wikimedia Commons）:
 ・NASA/Apollo 17 crew（Public domain）https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg
-・Wikimedia Commons（BlankMap-World.svg）（Public domain）https://commons.wikimedia.org/wiki/File:BlankMap-World.svg
+・NASA Earth Observatory（Visible Earth）（Public domain）https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans.jpg
 
 音声: VOICEVOX:四国めたん
 
@@ -66,4 +66,4 @@ https://commons.wikimedia.org/wiki/File:BlankMap-World.svg
 - 東京の座標は北緯35.7度・東経139.7度とした。国土地理院の資料は見つからず、確認は民間サイトによる（座標の計算は自分でも確かめた）。
 - 日本の北の端・南の端では真裏の場所が変わる。動画では「東京の真裏」と言っている（動画の最後は「日本の真裏はほとんど海」）。
 - 計算：π×6371km＝約20,015km。÷900＝約22時間、÷300＝約67時間（休みなし・直線の目安）。
-- 地図はロビンソン図法の白地図（BlankMap-World.svg）に、緯度経度から位置を計算して印をつけた。
+- 地図はNASAの衛星画像（等距円筒図法）に、緯度経度から位置を計算して印をつけた。
