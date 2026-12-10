@@ -51,3 +51,7 @@
 - 背景や主役は、自由ライセンスの実写写真（岩・地形・川・建物）や、NASAなどの衛星画像・実データの画像（例：Commons の「Whole world - land and oceans.jpg」）を大きく使う。ゆっくりズームさせる。
 - 平らな色ぬりのイラスト（四角・丸・棒グラフだけ）を主役にしない。図が必要なときも、質感（noise_tex）・影・グラデーション・写真の切り抜きを使って実物らしくする。原子などは立体的な球にする。
 - 実写が見つからないものは、似た別の実物の写真を「参考写真」と明記して使う（嘘にならないように）。
+
+## 地図が主役の動画に使う素材（実写感の目安：地図を全面に敷き、ゆっくりズーム・色で強調）
+- 日本の地形＋海底地形（海溝まで見える）: `assets/japan_relief_map.jpg`（Eric Gaba / CC BY-SA 4.0 / Wikimedia Commons。https://commons.wikimedia.org/wiki/File:Japan_relief_location_map.jpg ）。緯度経度の目盛りが画像にあるので、東経125〜152°・北緯22〜47°の範囲で位置を合わせる。クレジットを画面と説明欄に必ず出す。
+- 世界全体の衛星画像: NASA Visible Earth（パブリックドメイン）。https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans.jpg （Blue Marble 2002 の最大版は、縮小版の取得が失敗するので使わない）。
