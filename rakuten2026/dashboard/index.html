@@ -1,0 +1,433 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.rk { display: flex; flex-direction: column; gap: var(--cds-gap-lg); font-variant-numeric: tabular-nums; }
+.rk h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.rk h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.rk-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; }
+.rk-lead { font-size: var(--cds-font-size-body); margin: var(--cds-gap-sm) 0 0; line-height: 1.7; }
+.rk-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+.rk-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.rk-tile .rk-k { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.rk-tile .rk-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.2; margin-top: var(--cds-gap-xs); }
+.rk-tile .rk-n { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: var(--cds-gap-xs); }
+.rk-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+.rk-chart { position: relative; min-height: 260px; }
+.rk-chart svg { display: block; width: 100%; overflow: visible; }
+.rk-chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); }
+.rk-chart .rk-lbl { fill: var(--color-fg); }
+.rk-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+.rk-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cds-gap-sm); }
+.rk-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+.rk-tw { overflow-x: auto; }
+.rk-t { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
+.rk-t th, .rk-t td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.rk-t th:first-child, .rk-t td:first-child { text-align: left; position: sticky; left: 0; background: var(--color-panel); }
+.rk-t th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); cursor: pointer; }
+.rk-t tr.rk-me td { font-weight: var(--cds-font-weight-medium); }
+.rk-good { color: var(--color-ok); }
+.rk-bad { color: var(--color-bad); }
+.rk details { font-size: var(--cds-font-size-body); }
+.rk details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.rk dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--cds-gap-xs) var(--cds-gap-md); margin: var(--cds-gap-sm) 0; }
+.rk dt { font-weight: var(--cds-font-weight-medium); }
+.rk dd { margin: 0; color: var(--color-fg-muted); }
+</style>
+
+<div class="rk">
+  <header id="top">
+    <h1>東北楽天ゴールデンイーグルス 2026 セイバーメトリクス分析</h1>
+    <p class="rk-sub">NPB公式記録(2026年 全日程終了)をもとに算出。比較対象はパ・リーグ6球団。</p>
+    <p class="rk-lead" id="lead">楽天は <b data-draw="leadW" data-source="teams" data-field="勝" data-where="球団=楽天">—</b> 勝 <b data-draw="leadL" data-source="teams" data-field="敗" data-where="球団=楽天">—</b> 敗でパ・リーグ <b data-draw="leadRank" data-source="ranks" data-field="順位" data-where="球団=楽天">—</b> 位。得点 <b data-draw="leadR" data-source="teams" data-field="得点" data-where="球団=楽天">—</b> はリーグ <b data-draw="leadRR" data-source="ranks" data-field="得点順位" data-where="球団=楽天">—</b> 位(多い順)、失点 <b data-draw="leadRA" data-source="teams" data-field="失点" data-where="球団=楽天">—</b> は <b data-draw="leadRAR" data-source="ranks" data-field="失点順位" data-where="球団=楽天">—</b> 位(少ない順)。得失点から見込まれる勝数は <b data-draw="leadPy" data-source="ranks" data-field="期待勝数" data-where="球団=楽天">—</b> 勝で、実際の勝数との差は <b data-draw="leadDiff" data-source="ranks" data-field="実際との差" data-where="球団=楽天">—</b> 勝。負け越しの主因は投手陣より打線の得点力不足にある。</p>
+  </header>
+
+  <section class="rk-tiles" id="tiles">
+    <div class="rk-card rk-tile" id="tile-wrc" data-embeddable>
+      <div class="rk-k">チーム wRC+(打撃)</div>
+      <div class="rk-v dash-skeleton" data-draw="tWrc" data-source="teams" data-field="wRCplus" data-where="球団=楽天">—</div>
+      <div class="rk-n">100 = リーグ平均。パ・リーグ <span data-draw="tWrcR" data-source="ranks" data-field="wRC順位" data-where="球団=楽天">—</span> 位</div>
+    </div>
+    <div class="rk-card rk-tile" id="tile-iso" data-embeddable>
+      <div class="rk-k">チーム ISO(長打力)</div>
+      <div class="rk-v dash-skeleton" data-draw="tIso" data-source="teams" data-field="ISO" data-where="球団=楽天">—</div>
+      <div class="rk-n">リーグ平均 <span data-draw="lgIso" data-source="league" data-field="リーグISO" data-row="0">—</span></div>
+    </div>
+    <div class="rk-card rk-tile" id="tile-hr" data-embeddable>
+      <div class="rk-k">チーム本塁打</div>
+      <div class="rk-v dash-skeleton" data-draw="tHr" data-source="teams" data-field="本塁打" data-where="球団=楽天">—</div>
+      <div class="rk-n">ソフトバンクは <span data-draw="tHrSb" data-source="teams" data-field="本塁打" data-where="球団=ソフトバンク">—</span> 本</div>
+    </div>
+    <div class="rk-card rk-tile" id="tile-fip" data-embeddable>
+      <div class="rk-k">チーム FIP(投手の守備無関係指標)</div>
+      <div class="rk-v dash-skeleton" data-draw="tFip" data-source="teams" data-field="FIP" data-where="球団=楽天">—</div>
+      <div class="rk-n">防御率 <span data-draw="tEra" data-source="teams" data-field="防御率" data-where="球団=楽天">—</span>/FIP順位 <span data-draw="tFipR" data-source="ranks" data-field="FIP順位" data-where="球団=楽天">—</span> 位</div>
+    </div>
+    <div class="rk-card rk-tile" id="tile-kp" data-embeddable>
+      <div class="rk-k">投手 K%(奪三振率)</div>
+      <div class="rk-v dash-skeleton" data-draw="tKp" data-source="teams" data-field="投手K率" data-where="球団=楽天">—</div>
+      <div class="rk-n">リーグ平均 <span data-draw="lgK" data-source="league" data-field="リーグK率" data-row="0">—</span>%</div>
+    </div>
+  </section>
+
+  <section class="rk-card" id="team-compare" data-embeddable>
+    <div class="rk-row">
+      <h2>パ・リーグ6球団の比較</h2>
+      <select class="dash-select" id="teamMetric" aria-label="比較する指標">
+        <option value="wRCplus">wRC+(打撃総合)</option>
+        <option value="得点">得点</option>
+        <option value="OPS">OPS</option>
+        <option value="ISO">ISO(長打力)</option>
+        <option value="BB率">BB%(四球率)</option>
+        <option value="K率">K%(三振率・打者)</option>
+        <option value="盗塁">盗塁</option>
+        <option value="失点">失点</option>
+        <option value="防御率">防御率</option>
+        <option value="FIP">FIP</option>
+        <option value="投手K率">K%(投手)</option>
+        <option value="WHIP">WHIP</option>
+      </select>
+    </div>
+    <div class="rk-chart" data-draw="teamBars" data-source="teams" style="min-height:230px"></div>
+    <p class="rk-note">楽天を強調表示。失点・防御率・FIP・WHIP・打者K% は低いほど良い指標。</p>
+  </section>
+
+  <div class="rk-grid2">
+    <section class="rk-card" id="bat-wrc" data-embeddable>
+      <h2>打者 wRC+(100打席以上)</h2>
+      <p class="rk-sub">リーグ平均の打者を100とした得点創出力。縦線が平均。</p>
+      <div class="rk-chart" data-draw="wrcBars" data-source="bat"></div>
+    </section>
+    <section class="rk-card" id="bat-iso-k" data-embeddable>
+      <h2>打者タイプ:三振率と長打力(100打席以上)</h2>
+      <p class="rk-sub">右上=長打型だが三振が多い、左上=理想。破線はリーグ平均。</p>
+      <div class="rk-chart" data-draw="isoK" data-source="bat league"></div>
+    </section>
+  </div>
+
+  <div class="rk-grid2">
+    <section class="rk-card" id="pit-era-fip" data-embeddable>
+      <h2>投手 防御率 と FIP(20回以上)</h2>
+      <p class="rk-sub">斜線より上=防御率がFIPより悪い(守備・運に足を引っ張られた可能性)。</p>
+      <div class="rk-chart" data-draw="eraFip" data-source="pit"></div>
+    </section>
+    <section class="rk-card" id="pit-kbb" data-embeddable>
+      <h2>投手 K-BB%(20回以上)</h2>
+      <p class="rk-sub">三振率−四球率。投手の実力を最も安定して表す指標の一つ。</p>
+      <div class="rk-chart" data-draw="kbbBars" data-source="pit"></div>
+    </section>
+  </div>
+
+  <section class="rk-card" id="bat-table">
+    <div class="rk-row">
+      <h2>打者 個人成績と指標</h2>
+      <select class="dash-select" id="batMin" aria-label="最低打席">
+        <option value="100">100打席以上</option>
+        <option value="30">30打席以上</option>
+        <option value="1">全員</option>
+      </select>
+    </div>
+    <div class="rk-tw">
+      <table class="rk-t" data-source="bat" data-row-key="選手">
+        <thead><tr>
+          <th data-field="選手" data-sort="選手">選手</th><th data-field="打" data-sort="打">打</th><th data-field="打席" data-sort="打席">打席</th>
+          <th data-field="打率" data-sort="打率">打率</th><th data-field="出塁率" data-sort="出塁率">出塁率</th><th data-field="長打率" data-sort="長打率">長打率</th>
+          <th data-field="OPS" data-sort="OPS">OPS</th><th data-field="本塁打" data-sort="本塁打">本塁打</th><th data-field="ISO" data-sort="ISO">ISO</th>
+          <th data-field="BABIP" data-sort="BABIP">BABIP</th><th data-field="K率" data-sort="K率">K%</th><th data-field="BB率" data-sort="BB率">BB%</th>
+          <th data-field="wOBA" data-sort="wOBA">wOBA</th><th data-field="wRCplus" data-sort="wRCplus">wRC+</th><th data-field="wRAA" data-sort="wRAA">wRAA</th>
+          <th data-field="盗塁" data-sort="盗塁">盗塁</th><th data-field="盗塁刺" data-sort="盗塁刺">盗塁刺</th><th data-field="OPS_2025" data-sort="OPS_2025">OPS 2025</th>
+        </tr></thead>
+        <tbody data-draw="batRows"></tbody>
+      </table>
+    </div>
+    <p class="rk-note">見出しをクリックで並べ替え。BABIP がリーグ平均(.289)から大きく外れる打者は、翌年に打率が平均方向へ戻りやすい。</p>
+  </section>
+
+  <section class="rk-card" id="pit-table">
+    <div class="rk-row">
+      <h2>投手 個人成績と指標</h2>
+      <select class="dash-select" id="pitMin" aria-label="最低投球回">
+        <option value="20">20回以上</option>
+        <option value="5">5回以上</option>
+        <option value="0">全員</option>
+      </select>
+    </div>
+    <div class="rk-tw">
+      <table class="rk-t" data-source="pit" data-row-key="選手">
+        <thead><tr>
+          <th data-field="選手" data-sort="選手">選手</th><th data-field="役割" data-sort="役割">役割</th><th data-field="登板" data-sort="登板">登板</th>
+          <th data-field="投球回" data-sort="投球回_数値">投球回</th><th data-field="勝" data-sort="勝">勝</th><th data-field="敗" data-sort="敗">敗</th>
+          <th data-field="S" data-sort="S">S</th><th data-field="H" data-sort="H">H</th><th data-field="防御率" data-sort="防御率">防御率</th>
+          <th data-field="FIP" data-sort="FIP">FIP</th><th data-field="K率" data-sort="K率">K%</th><th data-field="BB率" data-sort="BB率">BB%</th>
+          <th data-field="K-BB率" data-sort="K-BB率">K-BB%</th><th data-field="HR9" data-sort="HR9">HR/9</th><th data-field="WHIP" data-sort="WHIP">WHIP</th>
+          <th data-field="BABIP" data-sort="BABIP">BABIP</th><th data-field="LOB率" data-sort="LOB率">LOB%</th><th data-field="FIP_2025" data-sort="FIP_2025">FIP 2025</th>
+        </tr></thead>
+        <tbody data-draw="pitRows"></tbody>
+      </table>
+    </div>
+    <p class="rk-note">LOB%(残塁率)が極端に低い投手(例:60%未満)は、走者を出した後の失点が運に左右されている可能性がある。</p>
+  </section>
+
+  <details id="notes">
+    <summary>指標の定義・基礎原理・注意点</summary>
+    <dl>
+      <dt>wOBA</dt><dd>出塁の種類ごとに「得点への価値」(線形加重)を掛けて足し、打席で割った値。単打より二塁打、二塁打より本塁打を重く数える。本ページは MLB 由来の得点価値(四球0.55・死球0.57・単打0.70・二塁打1.00・三塁打1.27・本塁打1.65、アウト比)を使い、リーグwOBAがリーグ出塁率と一致するよう係数(wOBAスケール)を掛けて NPB 用に調整した近似値。</dd>
+      <dt>wRAA / wRC+</dt><dd>wRAA =(wOBA − リーグwOBA)÷ wOBAスケール × 打席。平均的打者と比べて何点多く生んだか。wRC+ はそれをリーグ平均=100 に換算したもの。球場補正(パークファクター)はかけていない。</dd>
+      <dt>ISO / IsoD</dt><dd>ISO = 長打率 − 打率(純粋な長打力)。IsoD = 出塁率 − 打率(選球眼)。</dd>
+      <dt>BABIP</dt><dd>本塁打以外のフェアゾーンに飛んだ打球が安打になった割合。(安打−本塁打)÷(打数−三振−本塁打+犠飛)。打者は能力の影響もあるが、投手は運と守備の影響が大きく、平均(約.290)へ戻りやすい。</dd>
+      <dt>FIP</dt><dd>守備の影響を受けない三振・四死球・本塁打だけで投手を評価する防御率型の指標。(13×被本塁打 + 3×(与四球+与死球) − 2×奪三振)÷ 投球回 + 定数。定数はリーグ防御率と一致するよう算出(2026 パ・リーグ 2.77)。</dd>
+      <dt>K% / BB% / K-BB%</dt><dd>打席(対戦打者)あたりの三振・四球の割合。率で見るので投球回や打席数の違いに左右されにくい。</dd>
+      <dt>LOB%</dt><dd>出した走者を還さなかった割合の推定。(被安打+与四球+与死球−失点)÷(被安打+与四球+与死球−1.4×被本塁打)。</dd>
+      <dt>期待勝数(ピタゴラス勝率)</dt><dd>得点^1.83 ÷(得点^1.83 + 失点^1.83)× 勝敗数。得失点差から見た「本来の実力」の勝数で、実際との差は接戦の運などを表す。</dd>
+      <dt>バレル率について</dt><dd>バレル率・打球速度・打球角度は球団や商用データ会社が持つ弾道計測データが必要で、NPB公式記録には含まれないため本ページでは算出していない。代わりに ISO と本塁打率で長打力を評価している。</dd>
+      <dt>2025年との比較</dt><dd>2025年の FIP は 2026年のリーグ定数で計算した近似値。</dd>
+    </dl>
+  </details>
+</div>
+
+<script>
+window.rk = (function () {
+  const fmt3 = (v) => v == null ? '—' : d3.format('.3f')(v).replace(/^0\./, '.');
+  const fmt2 = (v) => v == null ? '—' : d3.format('.2f')(v);
+  const signed = (v, f) => (v > 0 ? '+' : v < 0 ? '−' : '±') + f(Math.abs(v));
+  function tip(el) {
+    let t = el.querySelector(':scope > .rk-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'rk-tip'; t.hidden = true; el.appendChild(t); }
+    return {
+      show(ev, lines) {
+        t.replaceChildren(...lines.map((s, i) => { const d = document.createElement('div'); d.textContent = s; if (i === 0) d.style.fontWeight = '600'; return d; }));
+        t.hidden = false;
+        const r = el.getBoundingClientRect();
+        let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+        const w = t.offsetWidth, h = t.offsetHeight;
+        if (x + w > r.width) x = Math.max(0, ev.clientX - r.left - w - 12);
+        if (y + h > r.height) y = Math.max(0, ev.clientY - r.top - h - 12);
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+      },
+      hide() { t.hidden = true; }
+    };
+  }
+  function failed(el, s) {
+    if (s.status === 'error') { el.textContent = 'データを読み込めませんでした。'; return true; }
+    if (s.status !== 'ok') { el.textContent = '—'; return true; }
+    return false;
+  }
+  function svg(el, w, h, label) {
+    el.replaceChildren();
+    return d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h).attr('role', 'img').attr('aria-label', label);
+  }
+  function textW(svgSel, strs) {
+    const g = svgSel.append('g'); let m = 0;
+    strs.forEach((s) => { const t = g.append('text').text(s); m = Math.max(m, t.node().getComputedTextLength()); });
+    g.remove(); return m;
+  }
+  const LOWER_BETTER = new Set(['失点', '防御率', 'FIP', 'WHIP', 'K率']);
+  return { fmt3, fmt2, signed, tip, failed, svg, textW, LOWER_BETTER, sort: {} };
+})();
+
+dash.calc('ranks', {
+  title: '順位と期待勝数',
+  description: '6球団の勝率順位、得点・失点・wRC+・FIPの順位、得失点から見たピタゴラス期待勝数(指数1.83)。',
+  inputs: ['teams'],
+  fn: (teams) => {
+    const rank = (key, asc) => {
+      const s = teams.slice().sort((a, b) => asc ? a[key] - b[key] : b[key] - a[key]);
+      return (t) => s.findIndex((x) => x.球団 === t.球団) + 1;
+    };
+    const r1 = rank('勝率', false), r2 = rank('得点', false), r3 = rank('失点', true), r4 = rank('wRCplus', false), r5 = rank('FIP', true);
+    return teams.map((t) => {
+      const rs = Math.pow(+t.得点, 1.83), ra = Math.pow(+t.失点, 1.83);
+      const p = rs / (rs + ra), g = +t.勝 + +t.敗;
+      return { 球団: t.球団, 順位: r1(t), 得点順位: r2(t), 失点順位: r3(t), wRC順位: r4(t), FIP順位: r5(t),
+               期待勝率: Math.round(p * 1000) / 1000, 期待勝数: Math.round(p * g * 10) / 10,
+               実際との差: Math.round((+t.勝 - p * g) * 10) / 10 };
+    });
+  }
+});
+
+// ---- 見出し文と数値タイル ----
+(function () {
+  const one = (name, src, key, val, f) => dash.draw(name, (el) => {
+    const s = dash.data(src);
+    el.classList.remove('dash-skeleton');
+    if (s.status !== 'ok') { el.textContent = '—'; return; }
+    const row = key ? s.data.find((r) => r.球団 === key) : s.data[0];
+    el.textContent = row && row[val] != null ? f(row[val]) : '—';
+  });
+  const n = (v) => String(v);
+  one('leadW', 'teams', '楽天', '勝', n); one('leadL', 'teams', '楽天', '敗', n);
+  one('leadRank', 'ranks', '楽天', '順位', n); one('leadR', 'teams', '楽天', '得点', n);
+  one('leadRR', 'ranks', '楽天', '得点順位', n); one('leadRA', 'teams', '楽天', '失点', n);
+  one('leadRAR', 'ranks', '楽天', '失点順位', n);
+  one('leadPy', 'ranks', '楽天', '期待勝数', (v) => v.toFixed(1));
+  one('leadDiff', 'ranks', '楽天', '実際との差', (v) => rk.signed(v, (x) => x.toFixed(1)));
+  one('tWrc', 'teams', '楽天', 'wRCplus', n); one('tWrcR', 'ranks', '楽天', 'wRC順位', n);
+  one('tIso', 'teams', '楽天', 'ISO', rk.fmt3); one('lgIso', 'league', null, 'リーグISO', rk.fmt3);
+  one('tHr', 'teams', '楽天', '本塁打', n); one('tHrSb', 'teams', 'ソフトバンク', '本塁打', n);
+  one('tFip', 'teams', '楽天', 'FIP', rk.fmt2); one('tEra', 'teams', '楽天', '防御率', rk.fmt2);
+  one('tFipR', 'ranks', '楽天', 'FIP順位', n);
+  one('tKp', 'teams', '楽天', '投手K率', (v) => v.toFixed(1) + '%'); one('lgK', 'league', null, 'リーグK率', (v) => v.toFixed(1));
+})();
+
+// ---- 球団比較バー ----
+document.querySelectorAll('#teamMetric').forEach((s) => s.addEventListener('change', () => dash.draw('teamBars')));
+dash.draw('teamBars', (el) => {
+  const s = dash.data('teams');
+  if (rk.failed(el, s)) return;
+  const sel = document.querySelector('#teamMetric');
+  const key = sel ? sel.value : 'wRCplus';
+  const label = sel ? sel.options[sel.selectedIndex].text : key;
+  const low = rk.LOWER_BETTER.has(key);
+  const rows = s.data.slice().sort((a, b) => low ? a[key] - b[key] : b[key] - a[key]);
+  const fmt = (v) => ['OPS', 'ISO'].includes(key) ? rk.fmt3(v) : ['防御率', 'FIP', 'WHIP'].includes(key) ? rk.fmt2(v) : key.includes('率') ? v.toFixed(1) + '%' : String(v);
+  const W = Math.max(280, el.clientWidth), bh = 28, H = rows.length * bh + 8;
+  const g = rk.svg(el, W, H, `パ・リーグ6球団の${label}比較`);
+  const lw = rk.textW(g, rows.map((r) => r.球団)) + 10;
+  const vw = rk.textW(g, rows.map((r) => fmt(r[key]))) + 8;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r[key])]).range([0, W - lw - vw]);
+  const tt = rk.tip(el);
+  const row = g.selectAll('g.r').data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * bh + 4})`);
+  row.append('text').attr('class', 'rk-lbl').attr('x', lw - 8).attr('y', bh / 2).attr('dy', '.35em').attr('text-anchor', 'end').text((d) => d.球団);
+  row.append('rect').attr('x', lw).attr('y', 4).attr('height', bh - 10).attr('width', (d) => Math.max(1, x(d[key]))).attr('rx', 2)
+    .style('fill', (d) => d.球団 === '楽天' ? dash.colors[0] : 'var(--cds-chart-muted)')
+    .on('pointermove', (ev, d) => tt.show(ev, [d.球団, `${label}: ${fmt(d[key])}`, `${d.勝}勝${d.敗}敗`])).on('pointerleave', tt.hide);
+  row.append('text').attr('class', 'rk-lbl').attr('x', (d) => lw + x(d[key]) + 4).attr('y', bh / 2).attr('dy', '.35em').text((d) => fmt(d[key]));
+});
+
+// ---- 打者 wRC+ ----
+dash.draw('wrcBars', (el) => {
+  const s = dash.data('bat');
+  if (rk.failed(el, s)) return;
+  const rows = s.data.filter((r) => r.打席 >= 100).sort((a, b) => b.wRCplus - a.wRCplus);
+  const W = Math.max(280, el.clientWidth), bh = 22, H = rows.length * bh + 24;
+  const g = rk.svg(el, W, H, '楽天打者のwRC+(100打席以上)');
+  const lw = rk.textW(g, rows.map((r) => r.選手)) + 10;
+  const x = d3.scaleLinear().domain([0, Math.max(150, d3.max(rows, (r) => r.wRCplus))]).range([lw, W - 36]);
+  const tt = rk.tip(el);
+  g.append('line').attr('x1', x(100)).attr('x2', x(100)).attr('y1', 0).attr('y2', H - 18).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
+  g.append('text').attr('x', x(100)).attr('y', H - 4).attr('text-anchor', 'middle').text('平均100');
+  const row = g.selectAll('g.r').data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * bh})`);
+  row.append('text').attr('class', 'rk-lbl').attr('x', lw - 8).attr('y', bh / 2).attr('dy', '.35em').attr('text-anchor', 'end').text((d) => d.選手);
+  row.append('rect').attr('x', lw).attr('y', 3).attr('height', bh - 6).attr('rx', 2).attr('width', (d) => Math.max(1, x(d.wRCplus) - lw))
+    .style('fill', (d) => d.wRCplus >= 100 ? dash.colors[0] : 'var(--cds-chart-muted)')
+    .on('pointermove', (ev, d) => tt.show(ev, [d.選手, `wRC+ ${d.wRCplus}  wOBA ${rk.fmt3(d.wOBA)}`, `打席 ${d.打席}  OPS ${rk.fmt3(d.OPS)}  本塁打 ${d.本塁打}`, `wRAA ${rk.signed(d.wRAA, (v) => v.toFixed(1))} 点`])).on('pointerleave', tt.hide);
+  row.append('text').attr('class', 'rk-lbl').attr('x', (d) => x(d.wRCplus) + 4).attr('y', bh / 2).attr('dy', '.35em').text((d) => d.wRCplus);
+});
+
+// ---- 打者 K% × ISO ----
+dash.draw('isoK', (el) => {
+  const s = dash.data('bat'), L = dash.data('league');
+  if (rk.failed(el, s) || rk.failed(el, L)) return;
+  const lg = L.data[0];
+  const rows = s.data.filter((r) => r.打席 >= 100);
+  const W = Math.max(280, el.clientWidth), H = 300, m = { l: 44, r: 16, t: 12, b: 36 };
+  const g = rk.svg(el, W, H, '楽天打者の三振率と長打力の散布図');
+  const x = d3.scaleLinear().domain([0, Math.max(40, d3.max(rows, (r) => r.K率) + 2)]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, Math.max(0.28, d3.max(rows, (r) => r.ISO) + 0.02)]).range([H - m.b, m.t]);
+  const r = d3.scaleSqrt().domain([0, d3.max(rows, (d) => d.打席)]).range([0, 10]);
+  g.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 80))).tickFormat((v) => v + '%'));
+  g.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(rk.fmt3));
+  g.selectAll('.domain, .tick line').style('stroke', 'var(--cds-chart-axis)');
+  g.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('K%(三振率)→');
+  g.append('text').attr('x', m.l + 4).attr('y', m.t + 8).text('↑ ISO(長打力)');
+  g.append('line').attr('x1', x(lg.リーグK率)).attr('x2', x(lg.リーグK率)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
+  g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(lg.リーグISO)).attr('y2', y(lg.リーグISO)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
+  const tt = rk.tip(el);
+  g.selectAll('circle').data(rows).join('circle').attr('cx', (d) => x(d.K率)).attr('cy', (d) => y(d.ISO)).attr('r', (d) => Math.max(3, r(d.打席)))
+    .style('fill', dash.colors[0]).style('fill-opacity', 0.7)
+    .on('pointermove', (ev, d) => tt.show(ev, [d.選手, `K% ${d.K率}%  BB% ${d.BB率}%`, `ISO ${rk.fmt3(d.ISO)}  本塁打 ${d.本塁打}`, `打席 ${d.打席}`])).on('pointerleave', tt.hide);
+  g.selectAll('text.n').data(rows.filter((d) => d.打席 >= 250 || d.ISO >= 0.15)).join('text').attr('class', 'n rk-lbl')
+    .attr('x', (d) => x(d.K率) + 8).attr('y', (d) => y(d.ISO)).attr('dy', '.35em').text((d) => d.選手.split(' ')[0]);
+});
+
+// ---- 投手 防御率 × FIP ----
+dash.draw('eraFip', (el) => {
+  const s = dash.data('pit');
+  if (rk.failed(el, s)) return;
+  const rows = s.data.filter((r) => r.投球回_数値 >= 20 && r.防御率 != null);
+  const W = Math.max(280, el.clientWidth), H = 300, m = { l: 40, r: 16, t: 12, b: 36 };
+  const g = rk.svg(el, W, H, '楽天投手の防御率とFIPの散布図');
+  const hi = Math.ceil(Math.max(d3.max(rows, (d) => d.防御率), d3.max(rows, (d) => d.FIP)) + 0.3);
+  const x = d3.scaleLinear().domain([1, hi]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([1, hi]).range([H - m.b, m.t]);
+  g.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 70))));
+  g.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6));
+  g.selectAll('.domain, .tick line').style('stroke', 'var(--cds-chart-axis)');
+  g.append('line').attr('x1', x(1)).attr('y1', y(1)).attr('x2', x(hi)).attr('y2', y(hi)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
+  g.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('FIP →');
+  g.append('text').attr('x', m.l + 4).attr('y', m.t + 8).text('↑ 防御率');
+  const tt = rk.tip(el);
+  g.selectAll('circle').data(rows).join('circle').attr('cx', (d) => x(d.FIP)).attr('cy', (d) => y(d.防御率)).attr('r', 5)
+    .style('fill', (d) => d.役割 === '先発' ? dash.colors[0] : dash.colors[1]).style('fill-opacity', 0.8)
+    .on('pointermove', (ev, d) => tt.show(ev, [`${d.選手}(${d.役割})`, `防御率 ${rk.fmt2(d.防御率)}  FIP ${rk.fmt2(d.FIP)}`, `投球回 ${d.投球回}  K-BB% ${d['K-BB率']}%`, `BABIP ${rk.fmt3(d.BABIP)}  LOB% ${d.LOB率}%`])).on('pointerleave', tt.hide);
+  g.selectAll('text.n').data(rows.filter((d) => Math.abs(d.防御率マイナスFIP) >= 0.6 || d.投球回_数値 >= 100)).join('text').attr('class', 'n rk-lbl')
+    .attr('x', (d) => x(d.FIP) + 8).attr('y', (d) => y(d.防御率)).attr('dy', '.35em').text((d) => d.選手.split(' ')[0]);
+  const lg = g.append('g').attr('transform', `translate(${W - m.r - 110},${H - m.b - 40})`);
+  [['先発', dash.colors[0]], ['救援', dash.colors[1]]].forEach(([t, c], i) => {
+    lg.append('circle').attr('cx', 6).attr('cy', i * 16).attr('r', 5).style('fill', c);
+    lg.append('text').attr('x', 16).attr('y', i * 16).attr('dy', '.35em').text(t);
+  });
+});
+
+// ---- 投手 K-BB% ----
+dash.draw('kbbBars', (el) => {
+  const s = dash.data('pit');
+  if (rk.failed(el, s)) return;
+  const rows = s.data.filter((r) => r.投球回_数値 >= 20).sort((a, b) => b['K-BB率'] - a['K-BB率']);
+  const W = Math.max(280, el.clientWidth), bh = 20, H = rows.length * bh + 8;
+  const g = rk.svg(el, W, H, '楽天投手のK-BB%(20回以上)');
+  const lw = rk.textW(g, rows.map((r) => r.選手)) + 10;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r['K-BB率'])]).range([lw, W - 44]);
+  const tt = rk.tip(el);
+  const row = g.selectAll('g.r').data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * bh + 4})`);
+  row.append('text').attr('class', 'rk-lbl').attr('x', lw - 8).attr('y', bh / 2).attr('dy', '.35em').attr('text-anchor', 'end').text((d) => d.選手);
+  row.append('rect').attr('x', lw).attr('y', 3).attr('height', bh - 6).attr('rx', 2).attr('width', (d) => Math.max(1, x(Math.max(0, d['K-BB率'])) - lw))
+    .style('fill', (d) => d.役割 === '先発' ? dash.colors[0] : dash.colors[1])
+    .on('pointermove', (ev, d) => tt.show(ev, [`${d.選手}(${d.役割})`, `K% ${d.K率}%  BB% ${d.BB率}%`, `K-BB% ${d['K-BB率']}%`])).on('pointerleave', tt.hide);
+  row.append('text').attr('class', 'rk-lbl').attr('x', (d) => x(Math.max(0, d['K-BB率'])) + 4).attr('y', bh / 2).attr('dy', '.35em').text((d) => d['K-BB率'] + '%');
+});
+
+// ---- 表 ----
+(function () {
+  const cols = {
+    bat: ['選手', '打', '打席', '打率', '出塁率', '長打率', 'OPS', '本塁打', 'ISO', 'BABIP', 'K率', 'BB率', 'wOBA', 'wRCplus', 'wRAA', '盗塁', '盗塁刺', 'OPS_2025'],
+    pit: ['選手', '役割', '登板', '投球回', '勝', '敗', 'S', 'H', '防御率', 'FIP', 'K率', 'BB率', 'K-BB率', 'HR9', 'WHIP', 'BABIP', 'LOB率', 'FIP_2025']
+  };
+  const f3 = new Set(['打率', '出塁率', '長打率', 'OPS', 'ISO', 'BABIP', 'wOBA']);
+  const f2 = new Set(['防御率', 'FIP', 'HR9', 'WHIP', 'FIP_2025']);
+  const fmt = (k, v) => v == null ? '—' : f3.has(k) || k === 'OPS_2025' ? rk.fmt3(v) : f2.has(k) ? rk.fmt2(v) : k === 'wRAA' ? rk.signed(v, (x) => x.toFixed(1)) : String(v);
+  rk.sort.bat = { key: '打席', desc: true }; rk.sort.pit = { key: '投球回_数値', desc: true };
+  function table(name, src, minSel, minKey) {
+    document.querySelectorAll(minSel).forEach((s) => s.addEventListener('change', () => dash.draw(name)));
+    document.querySelectorAll(`table[data-source="${src}"] th[data-sort]`).forEach((th) => th.addEventListener('click', () => {
+      const k = th.getAttribute('data-sort'), st = rk.sort[src];
+      rk.sort[src] = { key: k, desc: st.key === k ? !st.desc : k !== '選手' };
+      dash.draw(name);
+    }));
+    dash.draw(name, (tb) => {
+      const s = dash.data(src);
+      if (s.status !== 'ok') { tb.replaceChildren(); return; }
+      const selEl = document.querySelector(minSel);
+      const min = selEl ? +selEl.value : 0;
+      const st = rk.sort[src];
+      const rows = s.data.filter((r) => +r[minKey] >= min && (min > 0 || +r[minKey] > 0 || src === 'pit')).slice().sort((a, b) => {
+        const va = a[st.key], vb = b[st.key];
+        if (va == null) return 1; if (vb == null) return -1;
+        const c = typeof va === 'string' ? va.localeCompare(vb, 'ja') : va - vb;
+        return st.desc ? -c : c;
+      });
+      tb.replaceChildren(...rows.map((r) => {
+        const tr = document.createElement('tr');
+        cols[src].forEach((k) => {
+          const td = document.createElement('td'); td.textContent = fmt(k, r[k]);
+          if (src === 'bat' && k === 'wRCplus') td.className = r[k] >= 115 ? 'rk-good' : r[k] < 80 ? 'rk-bad' : '';
+          if (src === 'pit' && k === 'FIP' && r[k] != null) td.className = r[k] <= 3.0 ? 'rk-good' : r[k] >= 4.2 ? 'rk-bad' : '';
+          tr.appendChild(td);
+        });
+        return tr;
+      }));
+    });
+  }
+  table('batRows', 'bat', '#batMin', '打席');
+  table('pitRows', 'pit', '#pitMin', '投球回_数値');
+})();
+</script>
