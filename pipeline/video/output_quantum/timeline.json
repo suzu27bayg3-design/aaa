@@ -1,0 +1,296 @@
+{
+ "total": 537.333,
+ "fps": 24,
+ "slides": [
+  {
+   "id": "cover",
+   "start": 0.0,
+   "end": 14.125,
+   "frames": 339,
+   "audio": 11.903,
+   "lead": 1.0,
+   "speech_start": 1.0,
+   "source": "tts"
+  },
+  {
+   "id": "qd-two-uses",
+   "start": 14.125,
+   "end": 31.75,
+   "frames": 423,
+   "audio": 16.799,
+   "lead": 0.3,
+   "speech_start": 14.425,
+   "source": "tts"
+  },
+  {
+   "id": "bit-qubit",
+   "start": 31.75,
+   "end": 46.875,
+   "frames": 363,
+   "audio": 14.304,
+   "lead": 0.3,
+   "speech_start": 32.05,
+   "source": "tts"
+  },
+  {
+   "id": "spin-levels",
+   "start": 46.875,
+   "end": 62.0,
+   "frames": 363,
+   "audio": 14.306,
+   "lead": 0.3,
+   "speech_start": 47.175,
+   "source": "tts"
+  },
+  {
+   "id": "spin-history",
+   "start": 62.0,
+   "end": 85.417,
+   "frames": 562,
+   "audio": 22.615,
+   "lead": 0.3,
+   "speech_start": 62.3,
+   "source": "tts"
+  },
+  {
+   "id": "qd-section",
+   "start": 85.417,
+   "end": 101.417,
+   "frames": 384,
+   "audio": 15.185,
+   "lead": 0.3,
+   "speech_start": 85.717,
+   "source": "tts"
+  },
+  {
+   "id": "qd-size",
+   "start": 101.417,
+   "end": 109.417,
+   "frames": 192,
+   "audio": 7.19,
+   "lead": 0.3,
+   "speech_start": 101.717,
+   "source": "tts"
+  },
+  {
+   "id": "qd-exchange",
+   "start": 109.417,
+   "end": 123.625,
+   "frames": 341,
+   "audio": 13.385,
+   "lead": 0.3,
+   "speech_start": 109.717,
+   "source": "tts"
+  },
+  {
+   "id": "op-rabi",
+   "start": 123.625,
+   "end": 139.875,
+   "frames": 390,
+   "audio": 15.415,
+   "lead": 0.3,
+   "speech_start": 123.925,
+   "source": "tts"
+  },
+  {
+   "id": "op-drive",
+   "start": 139.875,
+   "end": 163.125,
+   "frames": 558,
+   "audio": 22.412,
+   "lead": 0.3,
+   "speech_start": 140.175,
+   "source": "tts"
+  },
+  {
+   "id": "op-readout",
+   "start": 163.125,
+   "end": 178.792,
+   "frames": 376,
+   "audio": 14.831,
+   "lead": 0.3,
+   "speech_start": 163.425,
+   "source": "tts"
+  },
+  {
+   "id": "si-t2star",
+   "start": 178.792,
+   "end": 204.0,
+   "frames": 605,
+   "audio": 24.368,
+   "lead": 0.3,
+   "speech_start": 179.092,
+   "source": "tts"
+  },
+  {
+   "id": "si-isotope",
+   "start": 204.0,
+   "end": 215.417,
+   "frames": 274,
+   "audio": 10.58,
+   "lead": 0.3,
+   "speech_start": 204.3,
+   "source": "tts"
+  },
+  {
+   "id": "si-compare",
+   "start": 215.417,
+   "end": 227.917,
+   "frames": 300,
+   "audio": 11.697,
+   "lead": 0.3,
+   "speech_start": 215.717,
+   "source": "tts"
+  },
+  {
+   "id": "si-fab",
+   "start": 227.917,
+   "end": 244.917,
+   "frames": 408,
+   "audio": 16.165,
+   "lead": 0.3,
+   "speech_start": 228.217,
+   "source": "tts"
+  },
+  {
+   "id": "fid-gate",
+   "start": 244.917,
+   "end": 264.375,
+   "frames": 467,
+   "audio": 18.651,
+   "lead": 0.3,
+   "speech_start": 245.217,
+   "source": "tts"
+  },
+  {
+   "id": "fid-qec",
+   "start": 264.375,
+   "end": 292.667,
+   "frames": 679,
+   "audio": 27.465,
+   "lead": 0.3,
+   "speech_start": 264.675,
+   "source": "tts"
+  },
+  {
+   "id": "fid-caveat",
+   "start": 292.667,
+   "end": 310.708,
+   "frames": 433,
+   "audio": 17.201,
+   "lead": 0.3,
+   "speech_start": 292.967,
+   "source": "tts"
+  },
+  {
+   "id": "fid-scale",
+   "start": 310.708,
+   "end": 333.917,
+   "frames": 557,
+   "audio": 22.382,
+   "lead": 0.3,
+   "speech_start": 311.008,
+   "source": "tts"
+  },
+  {
+   "id": "cold-stages",
+   "start": 333.917,
+   "end": 368.625,
+   "frames": 833,
+   "audio": 33.891,
+   "lead": 0.3,
+   "speech_start": 334.217,
+   "source": "tts"
+  },
+  {
+   "id": "cold-cmos",
+   "start": 368.625,
+   "end": 387.792,
+   "frames": 460,
+   "audio": 18.358,
+   "lead": 0.3,
+   "speech_start": 368.925,
+   "source": "tts"
+  },
+  {
+   "id": "news-timeline",
+   "start": 387.792,
+   "end": 404.958,
+   "frames": 412,
+   "audio": 16.335,
+   "lead": 0.3,
+   "speech_start": 388.092,
+   "source": "tts"
+  },
+  {
+   "id": "news-nedo",
+   "start": 404.958,
+   "end": 442.125,
+   "frames": 892,
+   "audio": 36.356,
+   "lead": 0.3,
+   "speech_start": 405.258,
+   "source": "tts"
+  },
+  {
+   "id": "cmp-methods",
+   "start": 442.125,
+   "end": 463.542,
+   "frames": 514,
+   "audio": 20.576,
+   "lead": 0.3,
+   "speech_start": 442.425,
+   "source": "tts"
+  },
+  {
+   "id": "cmp-silicon",
+   "start": 463.542,
+   "end": 475.792,
+   "frames": 294,
+   "audio": 11.43,
+   "lead": 0.3,
+   "speech_start": 463.842,
+   "source": "tts"
+  },
+  {
+   "id": "sum-points",
+   "start": 475.792,
+   "end": 490.333,
+   "frames": 349,
+   "audio": 13.719,
+   "lead": 0.3,
+   "speech_start": 476.092,
+   "source": "tts"
+  },
+  {
+   "id": "quiz-1",
+   "start": 490.333,
+   "end": 505.833,
+   "frames": 372,
+   "audio": 14.691,
+   "lead": 0.3,
+   "speech_start": 490.633,
+   "source": "tts"
+  },
+  {
+   "id": "quiz-2",
+   "start": 505.833,
+   "end": 516.458,
+   "frames": 255,
+   "audio": 9.801,
+   "lead": 0.3,
+   "speech_start": 506.133,
+   "source": "tts"
+  },
+  {
+   "id": "disclaimer",
+   "start": 516.458,
+   "end": 537.333,
+   "frames": 501,
+   "audio": 17.559,
+   "lead": 0.3,
+   "speech_start": 516.758,
+   "source": "tts"
+  }
+ ]
+}

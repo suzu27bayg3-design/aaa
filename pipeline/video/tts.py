@@ -330,6 +330,10 @@ def main(argv=None):
     ap.add_argument("--style", default="ノーマル", help="VOICEVOX のスタイル名(既定: ノーマル)")
     ap.add_argument("--intonation", type=float, default=1.0, help="VOICEVOX の抑揚(intonationScale。1.0が標準)")
     ap.add_argument("--volume", type=float, default=1.0, help="VOICEVOX の音量(volumeScale)")
+    ap.add_argument("--dialogue", action="store_true",
+                    help="aside が 'M: ...'/'Z: ...' の掛け合いのとき、行頭の記号で声を切り替える(voicevox のみ)。Z=--speaker-name、M=--speaker-name-m")
+    ap.add_argument("--speaker-name-m", default="四国めたん", help="--dialogue の M の話者名")
+    ap.add_argument("--style-m", default="ノーマル", help="--dialogue の M のスタイル名")
     ap.add_argument("--list-speakers", action="store_true", help="VOICEVOX の話者とIDの一覧を出して終了")
     ap.add_argument("--ids", default="")
     ap.add_argument("--force", action="store_true", help="キャッシュを無視して合成し直す")
@@ -337,6 +341,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     vv = None
+    vvm = None
     if a.engine == "voicevox":
         vv = VoicevoxClient(a.voicevox_url, a.speaker, a.speaker_name, a.style)
         if a.list_speakers:
@@ -358,6 +363,11 @@ def main(argv=None):
         install_user_dict(norm.cfg, out)
     else:
         norm = Normalizer(Path(a.readings), kana_numbers=False, text_user_dict=True)
+        vvm = None
+        if a.dialogue:
+            vvm = VoicevoxClient(a.voicevox_url, None, a.speaker_name_m, a.style_m)
+            vvm.resolve_speaker()
+            print(f"[tts] dialogue: M={a.speaker_name_m}/{a.style_m} → {vvm.speaker}", flush=True)
         vv.resolve_speaker()  # 話者が見つからない/接続できない場合は、ここで止まる
         print(f"[tts] VOICEVOX: {a.speaker_name}/{a.style} → speaker id {vv.speaker}", flush=True)
 
@@ -368,7 +378,7 @@ def main(argv=None):
     check_lines = []
     settings_key = json.dumps(
         [a.engine, a.speed, a.half_tone, a.sentence_gap, norm.cfg,
-         (vv.speaker, a.intonation, a.volume) if vv else None],
+         (vv.speaker, a.intonation, a.volume, vvm.speaker if vvm else None) if vv else None],
         ensure_ascii=False, sort_keys=True)
 
     pyopenjtalk = None
@@ -376,8 +386,17 @@ def main(argv=None):
         import pyopenjtalk
 
     for sid in ids:
-        text = deckmod.narration(d["project_dir"], sid)
-        sents = deckmod.split_sentences(text)
+        spks: list[str] = []
+        if vvm is not None:
+            sents = []
+            for spk, utt in deckmod.utterances(d["project_dir"], sid):
+                for s in deckmod.split_sentences(utt):
+                    sents.append(s)
+                    spks.append(spk)
+            text = "".join(sents)
+        else:
+            text = deckmod.narration(d["project_dir"], sid)
+            sents = deckmod.split_sentences(text)
         wav_path = audio_dir / f"{sid}.wav"
         check_lines.append(f"## {sid}")
         entry = {"text": text, "chars": len(text)}
@@ -409,7 +428,8 @@ def main(argv=None):
         parts, sent_times, t = [], [], 0.0
         for i, (s, n) in enumerate(zip(sents, normed)):
             if vv is not None:
-                w, kana_read = vv.synthesize(n, a.speed, a.half_tone, a.intonation, a.volume)
+                cl = vvm if (vvm is not None and spks[i] == "M") else vv
+                w, kana_read = cl.synthesize(n, a.speed, a.half_tone, a.intonation, a.volume)
                 check_lines.append(f"VOICEVOXの読み: {kana_read}")
                 w = trim(w)
             else:

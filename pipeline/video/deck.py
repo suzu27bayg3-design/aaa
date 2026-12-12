@@ -61,6 +61,28 @@ def narration(project_dir: Path, sid: str) -> str:
     return t
 
 
+def utterances(project_dir: Path, sid: str) -> list[tuple[str, str]]:
+    """対話形式の aside('M: ...' / 'Z: ...' の行頭)を (話者記号, 発話) の一覧にする。記号が無い行は直前の話者に続ける。"""
+    src = slide_html(project_dir, sid)
+    asides = re.findall(r"<aside\b[^>]*>(.*?)</aside>", src, flags=re.S)
+    if not asides:
+        return []
+    t = re.sub(r"<[^>]+>", "", re.sub(r"<br\s*/?>", "\n", asides[-1]))
+    out: list[tuple[str, str]] = []
+    for line in html.unescape(t).splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        m = re.match(r"^([A-Za-z])\s*[:：]\s*(.*)$", line)
+        if m:
+            out.append((m.group(1).upper(), re.sub(r"\s+", "", m.group(2))))
+        elif out:
+            out[-1] = (out[-1][0], out[-1][1] + re.sub(r"\s+", "", line))
+        else:
+            out.append(("Z", re.sub(r"\s+", "", line)))  # 記号の無い行頭は解説役(Z)
+    return out
+
+
 def slide_title(project_dir: Path, sid: str) -> str:
     src = slide_html(project_dir, sid)
     for pat in (r'<h[12][^>]*class="[^"]*(?:title|display)[^"]*"[^>]*>(.*?)</h[12]>', r"<h[12][^>]*>(.*?)</h[12]>"):

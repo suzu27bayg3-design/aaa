@@ -27,9 +27,10 @@ while [[ $# -gt 0 ]]; do
     --config) CONFIG="$2"; shift 2;;
     --work) WORK="$2"; shift 2;;
     --synthetic-note) SYN="--synthetic-note"; shift;;
-    --speed|--half-tone|--sentence-gap|--engine|--speaker|--speaker-name|--style|--voicevox-url|--intonation|--volume) TTS_ARGS+=("$1" "$2"); shift 2;;
+    --speed|--half-tone|--sentence-gap|--engine|--speaker|--speaker-name|--style|--voicevox-url|--intonation|--volume|--speaker-name-m|--style-m) TTS_ARGS+=("$1" "$2"); shift 2;;
     --voice-credit) CREDIT="$2"; shift 2;;
     --crf|--fps|--lead|--tail) BUILD_ARGS+=("$1" "$2"); shift 2;;
+    --dialogue) TTS_ARGS+=("--dialogue"); shift;;
     --skip-render) SKIP_RENDER=1; shift;;
     --skip-tts) SKIP_TTS=1; shift;;
     *) echo "unknown option: $1" >&2; exit 2;;
