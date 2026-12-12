@@ -1,0 +1,316 @@
+{
+ "total": 690.708,
+ "fps": 24,
+ "slides": [
+  {
+   "id": "cover",
+   "start": 0.0,
+   "end": 13.5,
+   "frames": 324,
+   "audio": 11.261,
+   "lead": 1.0,
+   "speech_start": 1.0,
+   "source": "tts"
+  },
+  {
+   "id": "chandelier",
+   "start": 13.5,
+   "end": 28.75,
+   "frames": 366,
+   "audio": 14.435,
+   "lead": 0.3,
+   "speech_start": 13.8,
+   "source": "tts"
+  },
+  {
+   "id": "three-questions",
+   "start": 28.75,
+   "end": 40.875,
+   "frames": 291,
+   "audio": 11.325,
+   "lead": 0.3,
+   "speech_start": 29.05,
+   "source": "tts"
+  },
+  {
+   "id": "kelvin",
+   "start": 40.875,
+   "end": 56.167,
+   "frames": 367,
+   "audio": 14.457,
+   "lead": 0.3,
+   "speech_start": 41.175,
+   "source": "tts"
+  },
+  {
+   "id": "ladder",
+   "start": 56.167,
+   "end": 79.375,
+   "frames": 557,
+   "audio": 22.393,
+   "lead": 0.3,
+   "speech_start": 56.467,
+   "source": "tts"
+  },
+  {
+   "id": "colder-than-space",
+   "start": 79.375,
+   "end": 96.917,
+   "frames": 421,
+   "audio": 16.722,
+   "lead": 0.3,
+   "speech_start": 79.675,
+   "source": "tts"
+  },
+  {
+   "id": "stairs",
+   "start": 96.917,
+   "end": 116.958,
+   "frames": 481,
+   "audio": 19.214,
+   "lead": 0.3,
+   "speech_start": 97.217,
+   "source": "tts"
+  },
+  {
+   "id": "step-vs-shake",
+   "start": 116.958,
+   "end": 142.667,
+   "frames": 617,
+   "audio": 24.888,
+   "lead": 0.3,
+   "speech_start": 117.258,
+   "source": "tts"
+  },
+  {
+   "id": "thermal-rate",
+   "start": 142.667,
+   "end": 167.167,
+   "frames": 588,
+   "audio": 23.699,
+   "lead": 0.3,
+   "speech_start": 142.967,
+   "source": "tts"
+  },
+  {
+   "id": "fridge-stages",
+   "start": 167.167,
+   "end": 186.875,
+   "frames": 473,
+   "audio": 18.899,
+   "lead": 0.3,
+   "speech_start": 167.467,
+   "source": "tts"
+  },
+  {
+   "id": "compress-expand",
+   "start": 186.875,
+   "end": 204.417,
+   "frames": 421,
+   "audio": 16.728,
+   "lead": 0.3,
+   "speech_start": 187.175,
+   "source": "tts"
+  },
+  {
+   "id": "regenerator",
+   "start": 204.417,
+   "end": 233.333,
+   "frames": 694,
+   "audio": 28.113,
+   "lead": 0.3,
+   "speech_start": 204.717,
+   "source": "tts"
+  },
+  {
+   "id": "pulse-tube-merit",
+   "start": 233.333,
+   "end": 252.75,
+   "frames": 466,
+   "audio": 18.575,
+   "lead": 0.3,
+   "speech_start": 233.633,
+   "source": "tts"
+  },
+  {
+   "id": "two-helium",
+   "start": 252.75,
+   "end": 271.208,
+   "frames": 443,
+   "audio": 17.621,
+   "lead": 0.3,
+   "speech_start": 253.05,
+   "source": "tts"
+  },
+  {
+   "id": "phase-separation",
+   "start": 271.208,
+   "end": 288.667,
+   "frames": 419,
+   "audio": 16.627,
+   "lead": 0.3,
+   "speech_start": 271.508,
+   "source": "tts"
+  },
+  {
+   "id": "six-point-six",
+   "start": 288.667,
+   "end": 300.5,
+   "frames": 284,
+   "audio": 11.019,
+   "lead": 0.3,
+   "speech_start": 288.967,
+   "source": "tts"
+  },
+  {
+   "id": "absorb-heat",
+   "start": 300.5,
+   "end": 328.083,
+   "frames": 662,
+   "audio": 26.775,
+   "lead": 0.3,
+   "speech_start": 300.8,
+   "source": "tts"
+  },
+  {
+   "id": "mixing-still",
+   "start": 328.083,
+   "end": 343.208,
+   "frames": 363,
+   "audio": 14.307,
+   "lead": 0.3,
+   "speech_start": 328.383,
+   "source": "tts"
+  },
+  {
+   "id": "circulation",
+   "start": 343.208,
+   "end": 365.875,
+   "frames": 544,
+   "audio": 21.842,
+   "lead": 0.3,
+   "speech_start": 343.508,
+   "source": "tts"
+  },
+  {
+   "id": "heat-exchanger",
+   "start": 365.875,
+   "end": 399.458,
+   "frames": 806,
+   "audio": 32.744,
+   "lead": 0.3,
+   "speech_start": 366.175,
+   "source": "tts"
+  },
+  {
+   "id": "cooling-power",
+   "start": 399.458,
+   "end": 418.833,
+   "frames": 465,
+   "audio": 18.554,
+   "lead": 0.3,
+   "speech_start": 399.758,
+   "source": "tts"
+  },
+  {
+   "id": "heat-pump",
+   "start": 418.833,
+   "end": 441.875,
+   "frames": 553,
+   "audio": 22.235,
+   "lead": 0.3,
+   "speech_start": 419.133,
+   "source": "tts"
+  },
+  {
+   "id": "wiring-heat",
+   "start": 441.875,
+   "end": 463.708,
+   "frames": 524,
+   "audio": 21.03,
+   "lead": 0.3,
+   "speech_start": 442.175,
+   "source": "tts"
+  },
+  {
+   "id": "scale-up",
+   "start": 463.708,
+   "end": 493.083,
+   "frames": 705,
+   "audio": 28.571,
+   "lead": 0.3,
+   "speech_start": 464.008,
+   "source": "tts"
+  },
+  {
+   "id": "he3-supply",
+   "start": 493.083,
+   "end": 518.083,
+   "frames": 600,
+   "audio": 24.183,
+   "lead": 0.3,
+   "speech_start": 493.383,
+   "source": "tts"
+  },
+  {
+   "id": "moon-he3",
+   "start": 518.083,
+   "end": 546.833,
+   "frames": 690,
+   "audio": 27.912,
+   "lead": 0.3,
+   "speech_start": 518.383,
+   "source": "tts"
+  },
+  {
+   "id": "he4-supply",
+   "start": 546.833,
+   "end": 580.292,
+   "frames": 803,
+   "audio": 32.625,
+   "lead": 0.3,
+   "speech_start": 547.133,
+   "source": "tts"
+  },
+  {
+   "id": "adiabatic",
+   "start": 580.292,
+   "end": 603.208,
+   "frames": 550,
+   "audio": 22.085,
+   "lead": 0.3,
+   "speech_start": 580.592,
+   "source": "tts"
+  },
+  {
+   "id": "continuous-adr",
+   "start": 603.208,
+   "end": 621.625,
+   "frames": 442,
+   "audio": 17.602,
+   "lead": 0.3,
+   "speech_start": 603.508,
+   "source": "tts"
+  },
+  {
+   "id": "si-link",
+   "start": 621.625,
+   "end": 652.375,
+   "frames": 738,
+   "audio": 29.928,
+   "lead": 0.3,
+   "speech_start": 621.925,
+   "source": "tts"
+  },
+  {
+   "id": "summary",
+   "start": 652.375,
+   "end": 690.708,
+   "frames": 920,
+   "audio": 34.996,
+   "lead": 0.3,
+   "speech_start": 652.675,
+   "source": "tts"
+  }
+ ]
+}

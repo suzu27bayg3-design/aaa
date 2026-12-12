@@ -1,0 +1,560 @@
+{
+ "cover": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "イラストは一般的な構造のイメージ",
+    1021
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": null,
+  "contentBottom": 1021,
+  "gaps": []
+ },
+ "chandelier": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 877,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "three-questions": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 738,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "kelvin": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 727,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "ladder": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 896,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "colder-than-space": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 704,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "stairs": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 817,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "step-vs-shake": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 808,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "thermal-rate": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 822,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "fridge-stages": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 877,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "compress-expand": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 807,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "regenerator": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 807,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "pulse-tube-merit": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 721,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "two-helium": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 796,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "phase-separation": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 818,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "six-point-six": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 806,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "absorb-heat": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 827,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "mixing-still": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 812,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "circulation": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 802,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "heat-exchanger": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 835,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "cooling-power": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 866,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "heat-pump": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 786,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "wiring-heat": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [
+   [
+    "熱を落とす",
+    22
+   ],
+   [
+    "熱を落とす",
+    22
+   ],
+   [
+    "熱を落とす",
+    22
+   ],
+   [
+    "熱を落とす",
+    22
+   ]
+  ],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 863,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "scale-up": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 804,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "he3-supply": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 747,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "moon-he3": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 877,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "he4-supply": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [
+   [
+    "出典: USGS 2026(天然ガスから採取)、EE Tim",
+    128,
+    1542,
+    128,
+    1528
+   ]
+  ],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 756,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "adiabatic": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [
+   [
+    "熱を通さない",
+    22
+   ]
+  ],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 860,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "continuous-adr": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 886,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "si-link": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "scroll row items-center",
+    6
+   ],
+   [
+    "scroll row items-center",
+    6
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 738,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "summary": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 818,
+  "gaps": [
+   24,
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ }
+}

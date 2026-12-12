@@ -1,0 +1,50 @@
+{
+ "chandelier": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 877,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "phase-separation": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 818,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "wiring-heat": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 863,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ }
+}

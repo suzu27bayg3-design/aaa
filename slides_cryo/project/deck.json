@@ -1,0 +1,98 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-12T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "量子コンピュータを冷やす技術",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "chandelier",
+    "three-questions",
+    "kelvin",
+    "ladder",
+    "colder-than-space",
+    "stairs",
+    "step-vs-shake",
+    "thermal-rate",
+    "fridge-stages",
+    "compress-expand",
+    "regenerator",
+    "pulse-tube-merit",
+    "two-helium",
+    "phase-separation",
+    "six-point-six",
+    "absorb-heat",
+    "mixing-still",
+    "circulation",
+    "heat-exchanger",
+    "cooling-power",
+    "heat-pump",
+    "wiring-heat",
+    "scale-up",
+    "he3-supply",
+    "moon-he3",
+    "he4-supply",
+    "adiabatic",
+    "continuous-adr",
+    "si-link",
+    "summary"
+  ],
+  "sections": {
+    "s1": {
+      "description": "前回からのつながり、今日の問い",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "温度のものさし",
+      "start": "kelvin"
+    },
+    "s3": {
+      "description": "なぜ冷やすのか",
+      "start": "stairs"
+    },
+    "s4": {
+      "description": "ガスで冷やす 4K冷凍機",
+      "start": "fridge-stages"
+    },
+    "s5": {
+      "description": "希釈冷凍機の原理",
+      "start": "two-helium"
+    },
+    "s6": {
+      "description": "冷やす力と配線の壁",
+      "start": "cooling-power"
+    },
+    "s7": {
+      "description": "ヘリウム3とヘリウム4",
+      "start": "he3-supply"
+    },
+    "s8": {
+      "description": "冷やし方の新しい道",
+      "start": "adiabatic"
+    },
+    "s9": {
+      "description": "まとめ",
+      "start": "summary"
+    }
+  },
+  "faces": {
+    "noto-sans-jp": {
+      "family": "Noto Sans JP",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
