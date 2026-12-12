@@ -1,5 +1,5 @@
 {
- "cold-stages": {
+ "world-map": {
   "overflowRight": [],
   "overflowBottom": [],
   "smallFont": [],
@@ -8,8 +8,11 @@
    169,
    226
   ],
-  "contentBottom": 888,
-  "gaps": [],
+  "contentBottom": 843,
+  "gaps": [
+   16,
+   16
+  ],
   "body": [
    274,
    920

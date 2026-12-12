@@ -1,5 +1,5 @@
 {
- "total": 578.0,
+ "total": 615.833,
  "fps": 24,
  "slides": [
   {
@@ -243,63 +243,73 @@
    "source": "tts"
   },
   {
-   "id": "cmp-methods",
+   "id": "world-map",
    "start": 479.042,
-   "end": 500.458,
-   "frames": 514,
-   "audio": 20.576,
+   "end": 516.875,
+   "frames": 908,
+   "audio": 37.031,
    "lead": 0.3,
    "speech_start": 479.342,
    "source": "tts"
   },
   {
+   "id": "cmp-methods",
+   "start": 516.875,
+   "end": 538.292,
+   "frames": 514,
+   "audio": 20.576,
+   "lead": 0.3,
+   "speech_start": 517.175,
+   "source": "tts"
+  },
+  {
    "id": "cmp-silicon",
-   "start": 500.458,
-   "end": 512.708,
+   "start": 538.292,
+   "end": 550.542,
    "frames": 294,
    "audio": 11.43,
    "lead": 0.3,
-   "speech_start": 500.758,
+   "speech_start": 538.592,
    "source": "tts"
   },
   {
    "id": "sum-points",
-   "start": 512.708,
-   "end": 527.25,
+   "start": 550.542,
+   "end": 565.083,
    "frames": 349,
    "audio": 13.719,
    "lead": 0.3,
-   "speech_start": 513.008,
+   "speech_start": 550.842,
    "source": "tts"
   },
   {
    "id": "quiz-1",
-   "start": 527.25,
-   "end": 542.625,
+   "start": 565.083,
+   "end": 580.458,
    "frames": 369,
    "audio": 14.575,
    "lead": 0.3,
-   "speech_start": 527.55,
+   "speech_start": 565.383,
    "source": "tts"
   },
   {
    "id": "quiz-2",
-   "start": 542.625,
-   "end": 556.333,
+   "start": 580.458,
+   "end": 594.167,
    "frames": 329,
    "audio": 12.893,
    "lead": 0.3,
-   "speech_start": 542.925,
+   "speech_start": 580.758,
    "source": "tts"
   },
   {
    "id": "disclaimer",
-   "start": 556.333,
-   "end": 578.0,
+   "start": 594.167,
+   "end": 615.833,
    "frames": 520,
    "audio": 18.349,
    "lead": 0.3,
-   "speech_start": 556.633,
+   "speech_start": 594.467,
    "source": "tts"
   }
  ]
