@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" aria-label="左: 室温の制御装置から冷凍機の中の量子ビットまで、たくさんの配線が必要。右: 制御チップを冷凍機の3ケルビンの段に置くと、室温から引き込む配線を減らせる">
+<rect x="60" y="0" width="340" height="70" rx="10" fill="#6F7F96"/>
+<rect x="600" y="0" width="340" height="70" rx="10" fill="#6F7F96"/>
+<rect x="40" y="110" width="380" height="480" rx="16" fill="#FBFAF7" stroke="#6F7F96" stroke-width="3"/>
+<rect x="580" y="110" width="380" height="480" rx="16" fill="#FBFAF7" stroke="#6F7F96" stroke-width="3"/>
+<g fill="#9FB7D6"><rect x="70" y="250" width="320" height="16" rx="4"/><rect x="610" y="250" width="320" height="16" rx="4"/><rect x="110" y="480" width="240" height="16" rx="4"/><rect x="650" y="480" width="240" height="16" rx="4"/></g>
+<g stroke="#C8611E" stroke-width="3"><path d="M120 70 L200 520"/><path d="M140 70 L210 520"/><path d="M160 70 L220 520"/><path d="M180 70 L225 520"/><path d="M200 70 L230 520"/><path d="M220 70 L235 520"/><path d="M240 70 L240 520"/><path d="M260 70 L245 520"/><path d="M280 70 L250 520"/><path d="M300 70 L255 520"/><path d="M320 70 L260 520"/><path d="M340 70 L270 520"/></g>
+<g stroke="#C8611E" stroke-width="3"><path d="M750 70 V214"/><path d="M770 70 V214"/><path d="M790 70 V214"/></g>
+<rect x="710" y="214" width="120" height="70" rx="8" fill="#1F5FA8"/>
+<g stroke="#1F5FA8" stroke-width="3"><path d="M730 284 L750 520"/><path d="M745 284 L758 520"/><path d="M760 284 L765 520"/><path d="M775 284 L772 520"/><path d="M790 284 L780 520"/><path d="M805 284 L788 520"/></g>
+<rect x="190" y="520" width="80" height="44" rx="4" fill="#111B2E"/>
+<rect x="730" y="520" width="80" height="44" rx="4" fill="#111B2E"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1664" height="600" viewBox="0 0 1664 600" aria-label="左: 普通のビットは0か1のどちらか。中央: 量子ビットは球の上の矢印で表され、北極の0と南極の1の間を向ける(重ね合わせ)。右: 測定すると0か1のどちらかの結果しか出ない">
+<rect x="40" y="200" width="160" height="160" rx="16" fill="#1F5FA8"/>
+<rect x="250" y="200" width="160" height="160" rx="16" fill="#FBFAF7" stroke="#6F7F96" stroke-width="3" stroke-dasharray="10 8"/>
+<circle cx="830" cy="320" r="200" fill="#DCE4EE" stroke="#111B2E" stroke-width="3"/>
+<ellipse cx="830" cy="320" rx="200" ry="56" fill="none" stroke="#6F7F96" stroke-width="2" stroke-dasharray="8 8"/>
+<path d="M830 120 V520" stroke="#6F7F96" stroke-width="2" stroke-dasharray="8 8"/>
+<circle cx="830" cy="120" r="10" fill="#111B2E"/>
+<circle cx="830" cy="520" r="10" fill="#111B2E"/>
+<path d="M830 320 L948 214" stroke="#1F5FA8" stroke-width="10" stroke-linecap="round"/>
+<path d="M934 196 L976 190 L962 230 Z" fill="#1F5FA8"/>
+<circle cx="830" cy="320" r="9" fill="#1F5FA8"/>
+<path d="M480 280 H560" stroke="#6F7F96" stroke-width="10"/>
+<path d="M556 260 L590 280 L556 300 Z" fill="#6F7F96"/>
+<path d="M1080 320 H1190" stroke="#6F7F96" stroke-width="10"/>
+<path d="M1186 298 L1224 320 L1186 342 Z" fill="#6F7F96"/>
+<rect x="1250" y="245" width="140" height="150" rx="16" fill="#FBFAF7" stroke="#111B2E" stroke-width="3"/>
+<rect x="1514" y="245" width="140" height="150" rx="16" fill="#FBFAF7" stroke="#111B2E" stroke-width="3"/>
+</svg>

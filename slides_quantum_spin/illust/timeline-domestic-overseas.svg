@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1664" height="610" viewBox="0 0 1664 610" aria-label="シリコンスピン量子ビットの主な成果の年表。上が国内、下が海外。1997年 ロスとディビンチェンツォの提案。2017年 理研がシリコン28でT2*約20マイクロ秒。2022年 理研が2量子ビット99.5%、QuTechが99.65%。2024年 インテルが300ミリで12量子ドット配列、ディアラックとimecが300ミリ工場で作製、2024年度 日立がimecの300ミリで4×4配列。2026年7月 NEDOの採択で日立とインテル。2026年10月 理研が1本の制御線で5量子ビットを同時操作">
+<path d="M0 300 H1650" stroke="#111B2E" stroke-width="4"/>
+<g stroke="#6F7F96" stroke-width="3"><path d="M530 270 V300"/><path d="M870 270 V330"/><path d="M1190 270 V330"/><path d="M1510 270 V300"/><path d="M170 300 V330"/></g>
+<g fill="#111B2E"><circle cx="170" cy="300" r="12"/><circle cx="530" cy="300" r="12"/><circle cx="870" cy="300" r="12"/><circle cx="1190" cy="300" r="12"/><circle cx="1510" cy="300" r="12"/></g>
+<g fill="#FBFAF7" stroke="#D3CDC1" stroke-width="2">
+<rect x="380" y="140" width="300" height="130" rx="12"/><rect x="720" y="140" width="300" height="130" rx="12"/><rect x="1360" y="140" width="300" height="130" rx="12"/>
+<rect x="10" y="330" width="320" height="130" rx="12"/><rect x="720" y="330" width="300" height="130" rx="12"/><rect x="1040" y="330" width="300" height="130" rx="12"/><rect x="1040" y="470" width="300" height="130" rx="12"/>
+</g>
+<g fill="#FBFAF7" stroke="#1F5FA8" stroke-width="4"><rect x="1040" y="140" width="300" height="130" rx="12"/><rect x="1360" y="2" width="300" height="128" rx="12"/></g>
+</svg>

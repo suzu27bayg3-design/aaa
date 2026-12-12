@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1664" height="330" viewBox="0 0 1664 330" aria-label="量子ビットの数の対数目盛り。シリコン方式で高い精度で動かせたのは数個、12個の配列は動作確認の段階。RSA2048を1週間未満で解く見積もりは100万個弱で、大きな開きがある">
+<path d="M160 200 H1640" stroke="#111B2E" stroke-width="3"/>
+<g stroke="#111B2E" stroke-width="3"><path d="M160 188 V212"/><path d="M400 188 V212"/><path d="M640 188 V212"/><path d="M880 188 V212"/><path d="M1120 188 V212"/><path d="M1360 188 V212"/><path d="M1600 188 V212"/></g>
+<rect x="232" y="176" width="115" height="48" rx="24" fill="#1F5FA8"/>
+<circle cx="419" cy="200" r="20" fill="#6F7F96"/>
+<circle cx="1589" cy="200" r="24" fill="#C8611E"/>
+<path d="M450 150 H1550" stroke="#4F5A6B" stroke-width="3" stroke-dasharray="10 8"/>
+<path d="M462 140 L442 150 L462 160 Z M1538 140 L1558 150 L1538 160 Z" fill="#4F5A6B"/>
+</svg>

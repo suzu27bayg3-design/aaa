@@ -1,0 +1,45 @@
+<section id="fid-scale" class="s-content" data-transition="fade">
+<div class="head">
+<p class="eyebrow">06 精度</p>
+<h2 class="title">必要な数と、いまの数</h2>
+</div>
+<div class="body">
+<!-- host 1664x330. log axis of qubit count: 1 at x=160, 240 px/decade (10→400, 100→640, 1000→880, 1万→1120, 10万→1360, 100万→1600). 2..6 → 232..347, 12 → 419, 100万弱 → 1589 -->
+<div class="chart fade" style="width:1664px; height:330px">
+<svg class="pin" style="left:0; top:0" width="1664" height="330" viewBox="0 0 1664 330" aria-label="量子ビットの数の対数目盛り。シリコン方式で高い精度で動かせたのは数個、12個の配列は動作確認の段階。RSA2048を1週間未満で解く見積もりは100万個弱で、大きな開きがある">
+<path d="M160 200 H1640" stroke="#111B2E" stroke-width="3"/>
+<g stroke="#111B2E" stroke-width="3"><path d="M160 188 V212"/><path d="M400 188 V212"/><path d="M640 188 V212"/><path d="M880 188 V212"/><path d="M1120 188 V212"/><path d="M1360 188 V212"/><path d="M1600 188 V212"/></g>
+<rect x="232" y="176" width="115" height="48" rx="24" fill="#1F5FA8"/>
+<circle cx="419" cy="200" r="20" fill="#6F7F96"/>
+<circle cx="1589" cy="200" r="24" fill="#C8611E"/>
+<path d="M450 150 H1550" stroke="#4F5A6B" stroke-width="3" stroke-dasharray="10 8"/>
+<path d="M462 140 L442 150 L462 160 Z M1538 140 L1558 150 L1538 160 Z" fill="#4F5A6B"/>
+</svg>
+<p class="pin lead b700 t-up" style="left:150px; top:40px; width:300px">高い精度: 数個</p>
+<p class="pin label" style="left:380px; top:236px; width:300px">12個の配列<br>(動作確認の段階)</p>
+<p class="pin lead b700 t-down right" style="left:1144px; top:40px; width:520px">RSA2048の見積もり: 100万個弱</p>
+<p class="pin tag" style="left:820px; top:128px; width:180px">大きな開き</p>
+<p class="pin axis center" style="left:100px; top:226px; width:120px">1</p>
+<p class="pin axis center" style="left:820px; top:226px; width:120px">1,000</p>
+<p class="pin axis center" style="left:1060px; top:226px; width:120px">1万</p>
+<p class="pin axis center" style="left:1300px; top:226px; width:120px">10万</p>
+<p class="pin axis center" style="left:1540px; top:226px; width:120px">100万</p>
+<p class="pin label" style="left:760px; top:290px; width:700px">横軸: 量子ビットの数(対数目盛り、1目盛りで10倍)</p>
+</div>
+<div class="grid-2">
+<div class="card enter d2">
+<p class="chip-line">見積もり(超伝導を想定した仮定)</p>
+<p class="card-title">RSA2048を1週間未満で解くには<br>100万個弱の量子ビット</p>
+<p class="label">誤り率0.1%などを仮定した計算</p>
+</div>
+<div class="card enter d3">
+<p class="chip">シリコン方式のいま</p>
+<p class="card-title">高い精度で動かせたのは数個<br>12個の配列は動作確認の段階</p>
+<p class="label">12個の配列の論文に忠実度の記載はない</p>
+</div>
+</div>
+</div>
+<p class="footer">出典: Gidney 2025(arXiv:2505.15917)、Intel(2410.16583)、QuTech 6量子ビット(2202.09252)</p>
+<aside>M: 規模の課題ですね。
+Z: RSA2048を解くには、誤り率0.1%などの仮定で、100万個弱の量子ビットがあれば1週間未満で解けるという見積もりがあるのだ。シリコン方式で高い精度で動かせたのは、いまのところ数個なのだ。12個の配列は、動作確認の段階なのだ。</aside>
+</section>

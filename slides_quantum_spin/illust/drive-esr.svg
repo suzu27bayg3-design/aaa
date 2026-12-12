@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" aria-label="方法1のイメージ。電子の近くの細い線(アンテナ)にマイクロ波の電流を流し、そのまわりにできる振動する磁場を電子のスピンに直接当てる">
+<rect x="20" y="170" width="680" height="110" rx="10" fill="#DCE4EE"/>
+<rect x="40" y="70" width="640" height="34" rx="6" fill="#6F7F96"/>
+<g fill="none" stroke="#111B2E" stroke-width="4" stroke-linecap="round">
+<path d="M90 87 h80"/><path d="M152 75 l20 12 l-20 12"/>
+<path d="M550 87 h80"/><path d="M612 75 l20 12 l-20 12"/>
+</g>
+<g fill="none" stroke="#1F5FA8" stroke-width="4"><ellipse cx="360" cy="87" rx="110" ry="40" stroke-dasharray="10 8"/><ellipse cx="360" cy="87" rx="190" ry="80" stroke-dasharray="10 8"/></g>
+<circle cx="360" cy="225" r="26" fill="#1F5FA8"/>
+<path d="M360 262 L392 196" stroke="#111B2E" stroke-width="6" stroke-linecap="round"/>
+<path d="M378 196 L400 176 L402 206 Z" fill="#111B2E"/>
+</svg>

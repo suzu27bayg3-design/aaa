@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" aria-label="2つの量子ビット(球と矢印)が波線で結ばれ、2つの状態が結びついた「もつれ」を表すイメージ">
+<circle cx="170" cy="120" r="88" fill="#DCE4EE" stroke="#111B2E" stroke-width="3"/>
+<circle cx="550" cy="120" r="88" fill="#DCE4EE" stroke="#111B2E" stroke-width="3"/>
+<ellipse cx="170" cy="120" rx="88" ry="24" fill="none" stroke="#6F7F96" stroke-width="2" stroke-dasharray="6 6"/>
+<ellipse cx="550" cy="120" rx="88" ry="24" fill="none" stroke="#6F7F96" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M170 120 L222 66" stroke="#1F5FA8" stroke-width="7" stroke-linecap="round"/>
+<path d="M550 120 L498 66" stroke="#1F5FA8" stroke-width="7" stroke-linecap="round"/>
+<path d="M270 120 q15 -26 30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#C8611E" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,485 @@
+{
+ "cover": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "イラストは一般的な構造のイメージ",
+    1021
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": null,
+  "contentBottom": 1021,
+  "gaps": []
+ },
+ "qd-two-uses": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 869,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "bit-qubit": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 897,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "spin-levels": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 897,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "spin-history": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 874,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "qd-section": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 907,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "qd-size": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 897,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "qd-exchange": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 902,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "op-rabi": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 916,
+  "gaps": [
+   32
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "op-drive": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 910,
+  "gaps": [
+   32
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "op-readout": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 897,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "si-t2star": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 896,
+  "gaps": [
+   32
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "si-isotope": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 919,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "si-compare": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 920,
+  "gaps": [
+   32
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "si-fab": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 897,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "fid-gate": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 865,
+  "gaps": [
+   32,
+   32
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "fid-qec": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 880,
+  "gaps": [
+   32
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "fid-caveat": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 866,
+  "gaps": [
+   32
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "fid-scale": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 910,
+  "gaps": [
+   32
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "cold-stages": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 874,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "cold-cmos": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 897,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "news-timeline": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 902,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "news-nedo": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 838,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "cmp-methods": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 861,
+  "gaps": [
+   32
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "cmp-silicon": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 902,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "sum-points": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 815,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "quiz-1": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "scroll row items-center enter d2",
+    17
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 824,
+  "gaps": [
+   64
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "quiz-2": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 824,
+  "gaps": [
+   64
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "disclaimer": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": null,
+  "contentBottom": 799,
+  "gaps": []
+ }
+}

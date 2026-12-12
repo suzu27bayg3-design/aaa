@@ -1,0 +1,54 @@
+<section id="op-readout" class="s-content" data-transition="fade">
+<div class="head">
+<p class="eyebrow">04 操作と読み出し</p>
+<h2 class="title">スピンを電荷の違いに変えて読む</h2>
+</div>
+<div class="body body-center">
+<div class="row items-center">
+<!-- host 1040x600. two rows (y0 / y320). reservoir x40..240, Fermi y160; barrier x250..280; dot x290..470 (upper level y120, lower level y200); signal x600..1000 -->
+<div class="chart fade" style="width:1040px; height:600px">
+<svg class="pin" style="left:0; top:0" width="1040" height="600" viewBox="0 0 1040 600" aria-label="スピンの読み出しのイメージ。上の段: 上向きのスピンはエネルギーが高く、隣の電子のたまり場へ出ていけるので、電荷センサーの信号が変わる。下の段: 下向きのスピンは出ていけないので、信号は変わらない">
+<rect x="40" y="70" width="200" height="190" rx="8" fill="#FBFAF7" stroke="#6F7F96" stroke-width="2"/>
+<rect x="40" y="160" width="200" height="100" fill="#9FB7D6"/>
+<rect x="250" y="50" width="30" height="210" rx="4" fill="#6F7F96"/>
+<path d="M290 50 V260 H470 V50" fill="none" stroke="#6F7F96" stroke-width="6"/>
+<path d="M300 120 H460" stroke="#1F5FA8" stroke-width="4" stroke-dasharray="10 6"/>
+<path d="M300 200 H460" stroke="#C8611E" stroke-width="4" stroke-dasharray="10 6"/>
+<circle cx="380" cy="120" r="20" fill="#1F5FA8"/>
+<path d="M380 140 V96" stroke="#111B2E" stroke-width="5" stroke-linecap="round"/><path d="M371 102 L380 86 L389 102 Z" fill="#111B2E"/>
+<path d="M350 108 C320 70 230 70 190 140" fill="none" stroke="#1F5FA8" stroke-width="5"/>
+<path d="M180 124 L186 150 L204 132 Z" fill="#1F5FA8"/>
+<path d="M600 200 H700 V110 H820 V200 H1000" fill="none" stroke="#111B2E" stroke-width="5"/>
+<path d="M40 300 H1000" stroke="#D3CDC1" stroke-width="2"/>
+<rect x="40" y="390" width="200" height="190" rx="8" fill="#FBFAF7" stroke="#6F7F96" stroke-width="2"/>
+<rect x="40" y="480" width="200" height="100" fill="#9FB7D6"/>
+<rect x="250" y="370" width="30" height="210" rx="4" fill="#6F7F96"/>
+<path d="M290 370 V580 H470 V370" fill="none" stroke="#6F7F96" stroke-width="6"/>
+<path d="M300 440 H460" stroke="#1F5FA8" stroke-width="4" stroke-dasharray="10 6"/>
+<path d="M300 520 H460" stroke="#C8611E" stroke-width="4" stroke-dasharray="10 6"/>
+<circle cx="380" cy="520" r="20" fill="#C8611E"/>
+<path d="M380 496 V540" stroke="#111B2E" stroke-width="5" stroke-linecap="round"/><path d="M371 534 L380 550 L389 534 Z" fill="#111B2E"/>
+<path d="M600 520 H1000" fill="none" stroke="#111B2E" stroke-width="5"/>
+</svg>
+<p class="pin card-title t-up" style="left:500px; top:10px; width:300px">上向き(1)</p>
+<p class="pin label" style="left:40px; top:266px; width:240px">電子のたまり場</p>
+<p class="pin tag" style="left:236px; top:12px; width:120px">出ていける</p>
+<p class="pin label center" style="left:600px; top:216px; width:400px">センサーの信号が変わる</p>
+<p class="pin card-title t-down" style="left:500px; top:330px; width:300px">下向き(0)</p>
+<p class="pin tag" style="left:500px; top:440px; width:144px">出ていけない</p>
+<p class="pin label center" style="left:600px; top:536px; width:400px">変わらない</p>
+</div>
+<div class="col grow" style="gap:24px">
+<div class="tile enter d2">
+<p class="label">理研グループの報告(2020年)</p>
+<div class="num-row"><p class="unit">約</p><p class="num t-up">0.8</p><p class="unit">µs で</p></div>
+<div class="num-row"><p class="num t-up">99</p><p class="unit">%以上の精度</p></div>
+</div>
+<p class="note">精度は信号と雑音の比から<br>求めた値。µsは100万分の1秒</p>
+</div>
+</div>
+</div>
+<p class="footer">出典: 理化学研究所・東京工業大学 プレスリリース(2020年2月14日)/図は一般的な方式の模式図</p>
+<aside>M: 読み出しは?
+Z: スピンの向きを、電子が出入りできるかどうかという電荷の違いに変えて読むのだ。理研のグループは、約0.8マイクロ秒で、99%以上の精度で読めると報告しているのだ。</aside>
+</section>

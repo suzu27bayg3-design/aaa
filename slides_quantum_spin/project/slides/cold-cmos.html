@@ -1,0 +1,48 @@
+<section id="cold-cmos" class="s-content" data-transition="fade">
+<div class="head">
+<p class="eyebrow">07 温度と配線</p>
+<h2 class="title">極低温CMOS: 制御回路も冷凍機の中へ</h2>
+</div>
+<div class="body body-center">
+<div class="row items-center">
+<!-- host 1000x600. sketch A x0..460, sketch B x540..1000. rack y0..70, fridge y110..590, 3 K plate y250, mK plate y500 -->
+<div class="chart fade" style="width:1000px; height:600px">
+<svg class="pin" style="left:0; top:0" width="1000" height="600" viewBox="0 0 1000 600" aria-label="左: 室温の制御装置から冷凍機の中の量子ビットまで、たくさんの配線が必要。右: 制御チップを冷凍機の3ケルビンの段に置くと、室温から引き込む配線を減らせる">
+<rect x="60" y="0" width="340" height="70" rx="10" fill="#6F7F96"/>
+<rect x="600" y="0" width="340" height="70" rx="10" fill="#6F7F96"/>
+<rect x="40" y="110" width="380" height="480" rx="16" fill="#FBFAF7" stroke="#6F7F96" stroke-width="3"/>
+<rect x="580" y="110" width="380" height="480" rx="16" fill="#FBFAF7" stroke="#6F7F96" stroke-width="3"/>
+<g fill="#9FB7D6"><rect x="70" y="250" width="320" height="16" rx="4"/><rect x="610" y="250" width="320" height="16" rx="4"/><rect x="110" y="480" width="240" height="16" rx="4"/><rect x="650" y="480" width="240" height="16" rx="4"/></g>
+<g stroke="#C8611E" stroke-width="3"><path d="M120 70 L200 520"/><path d="M140 70 L210 520"/><path d="M160 70 L220 520"/><path d="M180 70 L225 520"/><path d="M200 70 L230 520"/><path d="M220 70 L235 520"/><path d="M240 70 L240 520"/><path d="M260 70 L245 520"/><path d="M280 70 L250 520"/><path d="M300 70 L255 520"/><path d="M320 70 L260 520"/><path d="M340 70 L270 520"/></g>
+<g stroke="#C8611E" stroke-width="3"><path d="M750 70 V214"/><path d="M770 70 V214"/><path d="M790 70 V214"/></g>
+<rect x="710" y="214" width="120" height="70" rx="8" fill="#1F5FA8"/>
+<g stroke="#1F5FA8" stroke-width="3"><path d="M730 284 L750 520"/><path d="M745 284 L758 520"/><path d="M760 284 L765 520"/><path d="M775 284 L772 520"/><path d="M790 284 L780 520"/><path d="M805 284 L788 520"/></g>
+<rect x="190" y="520" width="80" height="44" rx="4" fill="#111B2E"/>
+<rect x="730" y="520" width="80" height="44" rx="4" fill="#111B2E"/>
+</svg>
+<p class="pin lead b700 center t-paper" style="left:60px; top:16px; width:340px">室温の制御装置</p>
+<p class="pin lead b700 center t-paper" style="left:600px; top:16px; width:340px">室温の制御装置</p>
+<p class="pin tag" style="left:270px; top:150px; width:130px">配線が多い</p>
+<p class="pin tag" style="left:796px; top:140px; width:150px">配線を減らす</p>
+<p class="pin tag tag-ink" style="left:842px; top:226px; width:100px">3 Kで</p>
+<p class="pin label" style="left:280px; top:530px; width:140px">量子ビット</p>
+<p class="pin label" style="left:820px; top:530px; width:140px">量子ビット</p>
+</div>
+<div class="col grow" style="gap:24px">
+<div class="tile enter d2">
+<p class="label">インテルのHorse Ridge</p>
+<div class="num-row"><p class="num t-up">3</p><p class="unit">K で動作する制御チップ</p></div>
+</div>
+<div class="tile enter d3">
+<p class="label">単一量子ビットの忠実度</p>
+<div class="row items-center between"><p class="lead">3 Kの制御</p><p class="val t-up">99.69%</p></div>
+<div class="row items-center between"><p class="lead">室温の制御</p><p class="val">99.71%</p></div>
+<p class="lead b700">約99.7%で同等</p>
+</div>
+</div>
+</div>
+</div>
+<p class="footer">出典: Xue et al., "CMOS-based cryogenic control of silicon quantum circuits"(arXiv:2009.14185)</p>
+<aside>M: 制御回路も冷凍機の中に置くのですね。
+Z: それが極低温CMOSなのだ。インテルのHorse Ridgeは3ケルビンで動かして、単一量子ビットの精度を、室温制御と同等の約99.7%に保ったのだ。配線の本数を減らす狙いなのだ。</aside>
+</section>

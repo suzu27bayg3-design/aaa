@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="600" viewBox="0 0 820 600" aria-label="横軸が量子ビットの数、縦軸が精度の概念図。シリコン方式は、高い精度で動くのは数個、数を増やした12個の配列は動作確認の段階。実用に必要な、数も精度も高い右上の領域へ向かう両立がこれからの課題">
+<rect x="500" y="30" width="300" height="200" rx="16" fill="#1F5FA8" opacity="0.14" stroke="#1F5FA8" stroke-width="3" stroke-dasharray="10 8"/>
+<path d="M90 540 V20" stroke="#111B2E" stroke-width="3"/>
+<path d="M80 34 L90 12 L100 34 Z" fill="#111B2E"/>
+<path d="M80 530 H800" stroke="#111B2E" stroke-width="3"/>
+<path d="M786 520 L808 530 L786 540 Z" fill="#111B2E"/>
+<circle cx="160" cy="130" r="22" fill="#1F5FA8"/>
+<circle cx="290" cy="330" r="22" fill="#FBFAF7" stroke="#6F7F96" stroke-width="4" stroke-dasharray="6 5"/>
+<path d="M190 130 C320 110 420 110 500 120" fill="none" stroke="#4F5A6B" stroke-width="4" stroke-dasharray="10 8"/>
+<path d="M320 320 C420 290 470 270 520 240" fill="none" stroke="#4F5A6B" stroke-width="4" stroke-dasharray="10 8"/>
+<path d="M486 108 L512 121 L486 134 Z" fill="#4F5A6B"/>
+<path d="M500 236 L526 234 L516 258 Z" fill="#4F5A6B"/>
+</svg>

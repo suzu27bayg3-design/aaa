@@ -1,0 +1,45 @@
+<section id="fid-caveat" class="s-content" data-transition="fade">
+<div class="head">
+<p class="eyebrow">06 精度</p>
+<h2 class="title">まだ実用段階ではない理由</h2>
+</div>
+<div class="body">
+<!-- host 1664x220. error-rate log axis, 400 px/decade: 10% x=200, 1% x=600, 0.1% x=1000, 0.01% x=1400. silicon 0.5% x=720.4, 0.35% x=782.4 -->
+<div class="chart fade" style="width:1664px; height:220px">
+<svg class="pin" style="left:0; top:0" width="1664" height="220" viewBox="0 0 1664 220" aria-label="誤り率の対数目盛り。しきい値の約1%、実用の目安としてその1桁下の約0.1%。シリコンの2量子ビットゲートの報告(誤り率0.35〜0.5%)はしきい値は下回るが、実用の目安には届いていない">
+<path d="M160 120 H1500" stroke="#111B2E" stroke-width="3"/>
+<path d="M1490 110 L1514 120 L1490 130 Z" fill="#111B2E"/>
+<g stroke="#111B2E" stroke-width="3"><path d="M200 108 V132"/><path d="M1400 108 V132"/></g>
+<path d="M600 60 V150" stroke="#111B2E" stroke-width="5"/>
+<path d="M1000 60 V150" stroke="#1F5FA8" stroke-width="5" stroke-dasharray="10 6"/>
+<rect x="720" y="100" width="62" height="40" rx="6" fill="#C8611E"/>
+</svg>
+<p class="pin axis center" style="left:140px; top:144px; width:120px">10%</p>
+<p class="pin axis center" style="left:1340px; top:144px; width:120px">0.01%</p>
+<p class="pin lead b700 center" style="left:450px; top:14px; width:300px">しきい値 約1%</p>
+<p class="pin lead b700 t-up center" style="left:840px; top:14px; width:320px">実用の目安 約0.1%</p>
+<p class="pin label" style="left:620px; top:160px; width:400px">シリコンの報告 0.35〜0.5%</p>
+<p class="pin label right" style="left:1200px; top:20px; width:300px">誤り率(右ほど小さい)</p>
+</div>
+<div class="grid-3">
+<div class="card enter d1">
+<p class="chip chip-ink">1</p>
+<h3 class="card-title">全部の操作の条件</h3>
+<p class="text">しきい値はゲートだけ<br>でなく、すべての操作<br>に求められる</p>
+</div>
+<div class="card enter d2">
+<p class="chip chip-ink">2</p>
+<h3 class="card-title">さらに1桁低い誤り率</h3>
+<p class="text">実用には、しきい値<br>より1桁ほど低い<br>誤り率が前提</p>
+</div>
+<div class="card enter d3">
+<p class="chip chip-ink">3</p>
+<h3 class="card-title">多くは2量子ビット素子</h3>
+<p class="text">高い忠実度の多くは<br>量子ビット2個の<br>素子での結果</p>
+</div>
+</div>
+</div>
+<p class="footer">出典: Fowler et al.(arXiv:1208.0928)、Noiri 2022(2108.02626)、Xue 2022(2107.00628)</p>
+<aside>M: では、もう実用段階ですか?
+Z: そこは注意なのだ。しきい値は、すべての操作に求められる条件なのだ。実用には、さらに1桁ほど低い誤り率が前提になるのだ。それに、多くは量子ビット2個の素子での結果なのだ。</aside>
+</section>

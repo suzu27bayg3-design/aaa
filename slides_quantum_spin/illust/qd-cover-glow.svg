@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="600" viewBox="0 0 792 600" aria-label="ゲート型量子ドットの断面のイメージ。シリコンの上に並んだ電極の下に、電子が1個閉じ込められ、そのスピン(上向きの矢印)が光っている">
+<defs>
+<radialGradient id="cover-glow" cx="396" cy="392" r="120" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#F2A93B" stop-opacity="0.75"/>
+<stop offset="1" stop-color="#F2A93B" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="cover-si" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#22385A"/>
+<stop offset="1" stop-color="#15233B"/>
+</linearGradient>
+</defs>
+<rect x="24" y="300" width="744" height="236" rx="16" fill="url(#cover-si)" stroke="#A9B4C4" stroke-width="2"/>
+<rect x="24" y="268" width="744" height="32" fill="#2A3B57" stroke="#A9B4C4" stroke-width="2"/>
+<g fill="#6F7F96" stroke="#A9B4C4" stroke-width="2">
+<rect x="64" y="150" width="96" height="118" rx="8"/>
+<rect x="196" y="110" width="96" height="158" rx="8"/>
+<rect x="348" y="150" width="96" height="118" rx="8"/>
+<rect x="500" y="110" width="96" height="158" rx="8"/>
+<rect x="632" y="150" width="96" height="118" rx="8"/>
+</g>
+<g stroke="#A9B4C4" stroke-width="3" fill="none">
+<path d="M112 150 V60"/><path d="M244 110 V60"/><path d="M396 150 V60"/><path d="M548 110 V60"/><path d="M680 150 V60"/>
+</g>
+<path d="M24 470 L250 470 C320 470 330 520 396 520 C462 520 472 470 542 470 L768 470" fill="none" stroke="#A9B4C4" stroke-width="3" stroke-dasharray="8 8"/>
+<circle cx="396" cy="392" r="120" fill="url(#cover-glow)"/>
+<circle cx="396" cy="392" r="30" fill="#F2A93B"/>
+<path d="M396 448 V316" stroke="#111B2E" stroke-width="8" stroke-linecap="round"/>
+<path d="M376 336 L396 304 L416 336 Z" fill="#111B2E"/>
+<g fill="#F2A93B" opacity="0.5"><circle cx="120" cy="40" r="6"/><circle cx="672" cy="40" r="6"/></g>
+</svg>

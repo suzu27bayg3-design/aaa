@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" aria-label="量子ドットが横に並び、それぞれに電子が1個ずつ入っていて、各電子のスピン(上向きまたは下向きの矢印)が1つの量子ビットになるイメージ">
+<rect x="20" y="40" width="680" height="150" rx="16" fill="#DCE4EE"/>
+<g fill="#6F7F96"><rect x="40" y="16" width="64" height="40" rx="6"/><rect x="184" y="16" width="64" height="40" rx="6"/><rect x="328" y="16" width="64" height="40" rx="6"/><rect x="472" y="16" width="64" height="40" rx="6"/><rect x="616" y="16" width="64" height="40" rx="6"/></g>
+<g fill="#1F5FA8" opacity="0.18"><circle cx="144" cy="120" r="50"/><circle cx="288" cy="120" r="50"/><circle cx="432" cy="120" r="50"/><circle cx="576" cy="120" r="50"/></g>
+<g fill="#1F5FA8"><circle cx="144" cy="120" r="22"/><circle cx="288" cy="120" r="22"/><circle cx="432" cy="120" r="22"/><circle cx="576" cy="120" r="22"/></g>
+<g stroke="#111B2E" stroke-width="6" stroke-linecap="round"><path d="M144 156 V90"/><path d="M288 84 V150"/><path d="M432 156 V90"/><path d="M576 156 V90"/></g>
+<g fill="#111B2E"><path d="M132 96 L144 74 L156 96 Z"/><path d="M276 144 L288 166 L300 144 Z"/><path d="M420 96 L432 74 L444 96 Z"/><path d="M564 96 L576 74 L588 96 Z"/></g>
+</svg>

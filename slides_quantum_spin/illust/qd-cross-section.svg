@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1664" height="620" viewBox="0 0 1664 620" aria-label="ゲート型量子ドットの断面のイメージ。上から電極(ゲート)、薄い絶縁膜、シリコンの層。電極の電圧で、シリコンの中に電子が入る小さなくぼみ(エネルギーの谷)ができ、そこに電子が1個入る">
+<g fill="#6F7F96"><rect x="380" y="80" width="120" height="90" rx="8"/><rect x="560" y="80" width="120" height="90" rx="8"/><rect x="740" y="80" width="120" height="90" rx="8"/><rect x="920" y="80" width="120" height="90" rx="8"/><rect x="1100" y="80" width="120" height="90" rx="8"/><rect x="1280" y="80" width="120" height="90" rx="8"/></g>
+<rect x="740" y="80" width="120" height="90" rx="8" fill="#1F5FA8"/>
+<path d="M800 80 V24" stroke="#1F5FA8" stroke-width="4"/>
+<rect x="320" y="170" width="1320" height="40" fill="#E8E4DB" stroke="#D3CDC1" stroke-width="2"/>
+<rect x="320" y="210" width="1320" height="150" fill="#DCE4EE" stroke="#D3CDC1" stroke-width="2"/>
+<rect x="320" y="360" width="1320" height="60" fill="#E8E4DB" stroke="#D3CDC1" stroke-width="2"/>
+<circle cx="800" cy="285" r="58" fill="#1F5FA8" opacity="0.18"/>
+<circle cx="800" cy="285" r="26" fill="#1F5FA8"/>
+<path d="M800 324 V248" stroke="#111B2E" stroke-width="6" stroke-linecap="round"/>
+<path d="M788 254 L800 232 L812 254 Z" fill="#111B2E"/>
+<path d="M320 500 L620 500 C700 500 720 590 800 590 C880 590 900 500 980 500 L1640 500" fill="none" stroke="#111B2E" stroke-width="5"/>
+<circle cx="800" cy="566" r="18" fill="#1F5FA8"/>
+<path d="M800 420 V470" stroke="#6F7F96" stroke-width="3" stroke-dasharray="6 6"/>
+<g stroke="#6F7F96" stroke-width="2"><path d="M296 125 H372"/><path d="M296 190 H320"/><path d="M296 285 H320"/><path d="M296 500 H320"/></g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1664" height="470" viewBox="0 0 1664 470" aria-label="T2*の報告例を対数目盛りの横棒で示す。ガリウムヒ素の量子ドット 約10ナノ秒、シリコン28(理研、残留シリコン29 800 ppm)約20マイクロ秒、ほかの実験の例(シリコン28) 120マイクロ秒。別々の実験の値">
+<g stroke="#D3CDC1" stroke-width="2"><path d="M640 10 V400"/><path d="M840 10 V400"/><path d="M1040 10 V400"/><path d="M1240 10 V400"/><path d="M1440 10 V400"/><path d="M1640 10 V400"/></g>
+<rect x="440" y="30" width="200" height="72" fill="#C8611E"/>
+<rect x="440" y="160" width="860.2" height="72" fill="#1F5FA8"/>
+<rect x="440" y="290" width="1015.8" height="72" fill="#6F7F96"/>
+<path d="M440 10 V410" stroke="#111B2E" stroke-width="3"/>
+<path d="M440 400 H1650" stroke="#111B2E" stroke-width="3"/>
+</svg>

@@ -1,0 +1,48 @@
+<section id="spin-levels" class="s-content" data-transition="fade">
+<div class="head">
+<p class="eyebrow">02 量子ビットとは</p>
+<h2 class="title">電子のスピンを0と1に使う</h2>
+</div>
+<div class="body body-center">
+<!-- host 1664x600. electron center (250,300) r130. energy axis x=700 (y40..560). B=0 level y=310 x740..960; split to y=170 (up) / y=450 (down) by x=1200; flat to 1440 -->
+<div class="chart fade" style="width:1664px; height:600px">
+<svg class="pin" style="left:0; top:0" width="1664" height="600" viewBox="0 0 1664 600" aria-label="左: 電子は小さな磁石のようなスピンを持つ。右: 磁場をかけると、上向きと下向きの2つの状態のエネルギーが分かれる。高い方を1、低い方を0に割り当てる">
+<defs>
+<radialGradient id="spin-levels-e" cx="0.38" cy="0.35" r="0.7">
+<stop offset="0" stop-color="#5B8FD0"/>
+<stop offset="1" stop-color="#1F5FA8"/>
+</radialGradient>
+</defs>
+<circle cx="250" cy="300" r="130" fill="url(#spin-levels-e)"/>
+<ellipse cx="250" cy="300" rx="130" ry="34" fill="none" stroke="#F4F2ED" stroke-width="3" opacity="0.6"/>
+<path d="M250 470 V140" stroke="#111B2E" stroke-width="12" stroke-linecap="round"/>
+<path d="M222 160 L250 110 L278 160 Z" fill="#111B2E"/>
+<path d="M700 560 V50" stroke="#111B2E" stroke-width="3"/>
+<path d="M688 66 L700 40 L712 66 Z" fill="#111B2E"/>
+<path d="M740 310 H960" stroke="#111B2E" stroke-width="6" stroke-linecap="round"/>
+<path d="M960 310 L1200 170 H1440" stroke="#1F5FA8" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M960 310 L1200 450 H1440" stroke="#C8611E" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M1340 196 V424" stroke="#4F5A6B" stroke-width="3"/>
+<path d="M1330 206 L1340 186 L1350 206 Z" fill="#4F5A6B"/>
+<path d="M1330 414 L1340 434 L1350 414 Z" fill="#4F5A6B"/>
+<path d="M1480 196 V132" stroke="#1F5FA8" stroke-width="8" stroke-linecap="round"/>
+<path d="M1466 140 L1480 114 L1494 140 Z" fill="#1F5FA8"/>
+<path d="M1480 424 V488" stroke="#C8611E" stroke-width="8" stroke-linecap="round"/>
+<path d="M1466 480 L1480 506 L1494 480 Z" fill="#C8611E"/>
+<path d="M960 540 H1440" stroke="#D3CDC1" stroke-width="3"/>
+</svg>
+<p class="pin lead center" style="left:30px; top:486px; width:440px">電子 = 小さな磁石(スピン)</p>
+<p class="pin label" style="left:720px; top:30px; width:160px">エネルギー</p>
+<p class="pin label center" style="left:740px; top:350px; width:220px">磁場なし</p>
+<p class="pin label center" style="left:1000px; top:552px; width:440px">磁場をかけると分かれる</p>
+<p class="pin tag" style="left:1150px; top:290px; width:144px">エネルギー差</p>
+<p class="pin lead t-up" style="left:1516px; top:106px; width:148px">上向き</p>
+<p class="pin num t-up" style="left:1516px; top:150px; width:148px">1</p>
+<p class="pin lead t-down" style="left:1516px; top:400px; width:148px">下向き</p>
+<p class="pin num t-down" style="left:1516px; top:444px; width:148px">0</p>
+</div>
+</div>
+<p class="footer">一般的な原理の説明(どちらを0と1にするかは割り当て方の一例)</p>
+<aside>M: 電子ではどう表すのですか?
+Z: 電子には小さな磁石のようなスピンがあるのだ。磁場をかけると、上向きと下向きでエネルギーが少し違う2つの状態に分かれるのだ。それを0と1に割り当てるのだ。</aside>
+</section>

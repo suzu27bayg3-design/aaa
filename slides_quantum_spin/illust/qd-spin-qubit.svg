@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" aria-label="スピン量子ビットのイメージ。電極の下のくぼみに電子が1個だけ入り、そのスピン(矢印)を情報として使う">
+<rect x="20" y="120" width="680" height="140" rx="8" fill="#DCE4EE" stroke="#D3CDC1" stroke-width="2"/>
+<rect x="20" y="100" width="680" height="20" fill="#E8E4DB" stroke="#D3CDC1" stroke-width="2"/>
+<g fill="#6F7F96"><rect x="120" y="30" width="110" height="70" rx="6"/><rect x="313" y="30" width="110" height="70" rx="6"/><rect x="506" y="30" width="110" height="70" rx="6"/></g>
+<circle cx="368" cy="190" r="56" fill="#1F5FA8" opacity="0.15"/>
+<circle cx="368" cy="190" r="28" fill="#1F5FA8"/>
+<path d="M368 234 V146" stroke="#111B2E" stroke-width="7" stroke-linecap="round"/>
+<path d="M352 160 L368 134 L384 160 Z" fill="#111B2E"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1664" height="560" viewBox="0 0 1664 560" aria-label="左: エネルギー差に合う周波数のマイクロ波を当てると、ブロッホ球の上でスピンの向き(矢印)が北極の0から回っていく。右: 当てる時間と、測ったときに1が出る確率の関係。時間に応じて0と1の間を行き来し、途中で止めると重ね合わせ、半周期で1に反転する">
+<circle cx="330" cy="290" r="190" fill="#DCE4EE" stroke="#111B2E" stroke-width="3"/>
+<ellipse cx="330" cy="290" rx="190" ry="52" fill="none" stroke="#6F7F96" stroke-width="2" stroke-dasharray="8 8"/>
+<path d="M330 100 V480" stroke="#6F7F96" stroke-width="2" stroke-dasharray="8 8"/>
+<path d="M330 100 A190 190 0 0 1 505 360" fill="none" stroke="#1F5FA8" stroke-width="4" stroke-dasharray="12 8"/>
+<path d="M330 290 L497 333" stroke="#1F5FA8" stroke-width="10" stroke-linecap="round"/>
+<path d="M486 312 L528 340 L478 352 Z" fill="#1F5FA8"/>
+<path d="M330 290 V118" stroke="#6F7F96" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+<circle cx="330" cy="290" r="9" fill="#1F5FA8"/>
+<path d="M20 40 q14 -18 28 0 t28 0 t28 0 t28 0" fill="none" stroke="#111B2E" stroke-width="5" stroke-linecap="round"/>
+<path d="M136 26 L164 40 L136 54 Z" fill="#111B2E"/>
+<path d="M740 460 H1600" stroke="#111B2E" stroke-width="3"/>
+<path d="M1588 450 L1610 460 L1588 470 Z" fill="#111B2E"/>
+<path d="M740 470 V60" stroke="#111B2E" stroke-width="3"/>
+<path d="M740 80 H1580" stroke="#D3CDC1" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M760 440.0 L780 437.8 L800 431.2 L820 420.4 L840 405.6 L860 387.3 L880 365.8 L900 341.7 L920 315.6 L940 288.2 L960 260.0 L980 231.8 L1000 204.4 L1020 178.3 L1040 154.2 L1060 132.7 L1080 114.4 L1100 99.6 L1120 88.8 L1140 82.2 L1160 80.0 L1180 82.2 L1200 88.8 L1220 99.6 L1240 114.4 L1260 132.7 L1280 154.2 L1300 178.3 L1320 204.4 L1340 231.8 L1360 260.0 L1380 288.2 L1400 315.6 L1420 341.7 L1440 365.8 L1460 387.3 L1480 405.6 L1500 420.4 L1520 431.2 L1540 437.8 L1560 440.0" fill="none" stroke="#1F5FA8" stroke-width="6" stroke-linecap="round"/>
+<circle cx="960" cy="260" r="14" fill="#C8611E"/>
+<circle cx="1160" cy="80" r="14" fill="#111B2E"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1664" height="220" viewBox="0 0 1664 220" aria-label="誤り率の対数目盛り。しきい値の約1%、実用の目安としてその1桁下の約0.1%。シリコンの2量子ビットゲートの報告(誤り率0.35〜0.5%)はしきい値は下回るが、実用の目安には届いていない">
+<path d="M160 120 H1500" stroke="#111B2E" stroke-width="3"/>
+<path d="M1490 110 L1514 120 L1490 130 Z" fill="#111B2E"/>
+<g stroke="#111B2E" stroke-width="3"><path d="M200 108 V132"/><path d="M1400 108 V132"/></g>
+<path d="M600 60 V150" stroke="#111B2E" stroke-width="5"/>
+<path d="M1000 60 V150" stroke="#1F5FA8" stroke-width="5" stroke-dasharray="10 6"/>
+<rect x="720" y="100" width="62" height="40" rx="6" fill="#C8611E"/>
+</svg>

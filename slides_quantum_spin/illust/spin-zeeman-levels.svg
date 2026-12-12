@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1664" height="600" viewBox="0 0 1664 600" aria-label="左: 電子は小さな磁石のようなスピンを持つ。右: 磁場をかけると、上向きと下向きの2つの状態のエネルギーが分かれる。高い方を1、低い方を0に割り当てる">
+<defs>
+<radialGradient id="spin-levels-e" cx="0.38" cy="0.35" r="0.7">
+<stop offset="0" stop-color="#5B8FD0"/>
+<stop offset="1" stop-color="#1F5FA8"/>
+</radialGradient>
+</defs>
+<circle cx="250" cy="300" r="130" fill="url(#spin-levels-e)"/>
+<ellipse cx="250" cy="300" rx="130" ry="34" fill="none" stroke="#F4F2ED" stroke-width="3" opacity="0.6"/>
+<path d="M250 470 V140" stroke="#111B2E" stroke-width="12" stroke-linecap="round"/>
+<path d="M222 160 L250 110 L278 160 Z" fill="#111B2E"/>
+<path d="M700 560 V50" stroke="#111B2E" stroke-width="3"/>
+<path d="M688 66 L700 40 L712 66 Z" fill="#111B2E"/>
+<path d="M740 310 H960" stroke="#111B2E" stroke-width="6" stroke-linecap="round"/>
+<path d="M960 310 L1200 170 H1440" stroke="#1F5FA8" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M960 310 L1200 450 H1440" stroke="#C8611E" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M1340 196 V424" stroke="#4F5A6B" stroke-width="3"/>
+<path d="M1330 206 L1340 186 L1350 206 Z" fill="#4F5A6B"/>
+<path d="M1330 414 L1340 434 L1350 414 Z" fill="#4F5A6B"/>
+<path d="M1480 196 V132" stroke="#1F5FA8" stroke-width="8" stroke-linecap="round"/>
+<path d="M1466 140 L1480 114 L1494 140 Z" fill="#1F5FA8"/>
+<path d="M1480 424 V488" stroke="#C8611E" stroke-width="8" stroke-linecap="round"/>
+<path d="M1466 480 L1480 506 L1494 480 Z" fill="#C8611E"/>
+<path d="M960 540 H1440" stroke="#D3CDC1" stroke-width="3"/>
+</svg>
