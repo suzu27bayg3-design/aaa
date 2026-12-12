@@ -231,18 +231,35 @@
  },
  "si-fab": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "段階(精度は第6章)。左の図は模式図",
+    922
+   ],
+   [
+    "<DIV body body-center>",
+    921
+   ],
+   [
+    "<DIV row items-center>",
+    921
+   ],
+   [
+    "<DIV col grow>",
+    921
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
    169,
    226
   ],
-  "contentBottom": 912,
+  "contentBottom": 922,
   "gaps": [],
   "body": [
    274,
-   920
+   921
   ]
  },
  "fid-gate": {
