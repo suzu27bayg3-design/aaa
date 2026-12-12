@@ -1,6 +1,6 @@
 # 投稿情報:半導体量子ビット入門(2026年12月時点)
 
-動画: `pipeline/video/output_quantum/quantum_spin_silicon.mp4`(9:04、1920×1080、ずんだもん×四国めたん)/ 字幕: `quantum_spin_silicon.srt`(焼き込みなし)
+動画: `pipeline/video/output_quantum/quantum_spin_silicon.mp4`(9:38、1920×1080、ずんだもん×四国めたん)/ 字幕: `quantum_spin_silicon.srt`(焼き込みなし)
 
 ## タイトル案
 - A(推奨): 【量子コンピューター】電子1個のスピンで計算する?シリコン量子ビットを原理から解説
@@ -18,9 +18,9 @@
 02:58 なぜシリコンか
 04:04 精度
 05:33 温度と配線
-06:27 国内と海外の動き
-07:25 他方式との比較
-07:59 まとめとクイズ
+07:01 国内と海外の動き
+07:59 他方式との比較
+08:32 まとめとクイズ
 
 ■出典(論文・公的機関の発表)
 - Loss & DiVincenzo(1997) https://arxiv.org/abs/cond-mat/9701055

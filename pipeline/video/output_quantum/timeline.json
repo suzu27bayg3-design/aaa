@@ -1,5 +1,5 @@
 {
- "total": 544.333,
+ "total": 578.0,
  "fps": 24,
  "slides": [
   {
@@ -213,83 +213,93 @@
    "source": "tts"
   },
   {
-   "id": "news-timeline",
+   "id": "temp-roadmap",
    "start": 387.625,
-   "end": 404.792,
-   "frames": 412,
-   "audio": 16.335,
+   "end": 421.292,
+   "frames": 808,
+   "audio": 32.855,
    "lead": 0.3,
    "speech_start": 387.925,
    "source": "tts"
   },
   {
+   "id": "news-timeline",
+   "start": 421.292,
+   "end": 438.458,
+   "frames": 412,
+   "audio": 16.335,
+   "lead": 0.3,
+   "speech_start": 421.592,
+   "source": "tts"
+  },
+  {
    "id": "news-nedo",
-   "start": 404.792,
-   "end": 445.375,
+   "start": 438.458,
+   "end": 479.042,
    "frames": 974,
    "audio": 39.752,
    "lead": 0.3,
-   "speech_start": 405.092,
+   "speech_start": 438.758,
    "source": "tts"
   },
   {
    "id": "cmp-methods",
-   "start": 445.375,
-   "end": 466.792,
+   "start": 479.042,
+   "end": 500.458,
    "frames": 514,
    "audio": 20.576,
-   "lead": 0.3,
-   "speech_start": 445.675,
-   "source": "tts"
-  },
-  {
-   "id": "cmp-silicon",
-   "start": 466.792,
-   "end": 479.042,
-   "frames": 294,
-   "audio": 11.43,
-   "lead": 0.3,
-   "speech_start": 467.092,
-   "source": "tts"
-  },
-  {
-   "id": "sum-points",
-   "start": 479.042,
-   "end": 493.583,
-   "frames": 349,
-   "audio": 13.719,
    "lead": 0.3,
    "speech_start": 479.342,
    "source": "tts"
   },
   {
+   "id": "cmp-silicon",
+   "start": 500.458,
+   "end": 512.708,
+   "frames": 294,
+   "audio": 11.43,
+   "lead": 0.3,
+   "speech_start": 500.758,
+   "source": "tts"
+  },
+  {
+   "id": "sum-points",
+   "start": 512.708,
+   "end": 527.25,
+   "frames": 349,
+   "audio": 13.719,
+   "lead": 0.3,
+   "speech_start": 513.008,
+   "source": "tts"
+  },
+  {
    "id": "quiz-1",
-   "start": 493.583,
-   "end": 508.958,
+   "start": 527.25,
+   "end": 542.625,
    "frames": 369,
    "audio": 14.575,
    "lead": 0.3,
-   "speech_start": 493.883,
+   "speech_start": 527.55,
    "source": "tts"
   },
   {
    "id": "quiz-2",
-   "start": 508.958,
-   "end": 522.667,
+   "start": 542.625,
+   "end": 556.333,
    "frames": 329,
    "audio": 12.893,
    "lead": 0.3,
-   "speech_start": 509.258,
+   "speech_start": 542.925,
    "source": "tts"
   },
   {
    "id": "disclaimer",
-   "start": 522.667,
-   "end": 544.333,
+   "start": 556.333,
+   "end": 578.0,
    "frames": 520,
    "audio": 18.349,
    "lead": 0.3,
-   "speech_start": 522.967,
+   "speech_start": 556.633,
    "source": "tts"
   }
  ]
