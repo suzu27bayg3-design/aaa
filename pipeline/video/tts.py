@@ -324,6 +324,8 @@ def main(argv=None):
                     help="話速。openjtalk 既定1.08(約335字/分)、voicevox は speedScale で既定1.0(VOICEVOX の標準。結果の字/分を見て調整)")
     ap.add_argument("--half-tone", type=float, default=0.0, help="ピッチ。openjtalk は半音単位、voicevox は pitchScale(0.0が標準。±0.15程度)")
     ap.add_argument("--sentence-gap", type=float, default=0.40, help="文と文の間の無音(秒)")
+    ap.add_argument("--turn-gap", type=float, default=None,
+                    help="--dialogue で話者が替わるところだけの無音(秒)。省略時は --sentence-gap と同じ。会話の交代の間は日本語で約0.1秒(Stivers et al., PNAS 2009)")
     ap.add_argument("--voicevox-url", default="http://127.0.0.1:50021", help="VOICEVOX ENGINE のアドレス")
     ap.add_argument("--speaker", type=int, default=None, help="VOICEVOX の話者(スタイル)ID。省略時は --speaker-name/--style から /speakers で引く")
     ap.add_argument("--speaker-name", default="ずんだもん", help="VOICEVOX の話者名(既定: ずんだもん)")
@@ -378,7 +380,8 @@ def main(argv=None):
     check_lines = []
     settings_key = json.dumps(
         [a.engine, a.speed, a.half_tone, a.sentence_gap, norm.cfg,
-         (vv.speaker, a.intonation, a.volume, vvm.speaker if vvm else None) if vv else None],
+         (vv.speaker, a.intonation, a.volume, vvm.speaker if vvm else None) if vv else None]
+        + ([a.turn_gap] if a.turn_gap is not None else []),
         ensure_ascii=False, sort_keys=True)
 
     pyopenjtalk = None
@@ -438,7 +441,8 @@ def main(argv=None):
                     raise RuntimeError(f"unexpected sample rate {sr}")
                 w = trim(to_float(w))
             if i > 0:
-                g = silence(a.sentence_gap)
+                turn = a.turn_gap is not None and spks and spks[i] != spks[i - 1]
+                g = silence(a.turn_gap if turn else a.sentence_gap)
                 parts.append(g)
                 t += len(g) / SR
             start = t

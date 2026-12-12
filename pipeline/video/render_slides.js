@@ -57,13 +57,13 @@ const FONT_CSS = `
 @font-face { font-family: 'Inter'; font-weight: 650 900; src: local('Inter Bold'), local('Inter-Bold'); }
 `;
 
-function harnessCss(letterSpacing) {
+function harnessCss(letterSpacing, motion) {
   return `
 html,body{margin:0;padding:0;background:#000;width:1920px;height:1080px;overflow:hidden}
 section{width:1920px;height:1080px;position:relative;overflow:hidden}
 section[hidden]{display:flex}
 aside{display:none !important}
-*,*::before,*::after{animation:none !important;transition:none !important}
+${motion ? '' : '*,*::before,*::after{animation:none !important;transition:none !important}'}
 h1,h2,h3,h4,p,ul,ol{margin:0}
 x-shape,x-icon,x-connector{display:block;box-sizing:border-box}
 x-shape[kind="ellipse"]{border-radius:50%}
@@ -217,7 +217,7 @@ function inspect() {
   return res;
 }
 
-(async () => {
+async function main() {
   const args = parseArgs(process.argv);
   const { deck, projectDir, css } = loadDeck(args.deck);
   fs.mkdirSync(args.out, { recursive: true });
@@ -256,4 +256,7 @@ function inspect() {
   }
   await browser.close();
   fs.writeFileSync(args.report || path.join(args.out, 'render_report.json'), JSON.stringify(report, null, 1));
-})().catch(e => { console.error(e); process.exit(1); });
+}
+
+module.exports = { loadDeck, FONT_CSS, harnessCss, inlineImages, standIns };
+if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });

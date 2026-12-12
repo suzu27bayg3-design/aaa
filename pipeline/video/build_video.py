@@ -143,6 +143,14 @@ def main(argv=None):
     ap.add_argument("--srt-line-width", type=int, default=24)
     ap.add_argument("--min-chapter", type=float, default=10.0)
     ap.add_argument("--config", default="", help="chapter_titles({section名: 章名})を持つ JSON(任意)")
+    ap.add_argument("--frame-seq", default="", help="連番PNG(%%06d.png、--fps で再生)を映像に使う。省略時は frames/<id>.png の静止画")
+    ap.add_argument("--tune", default="stillimage", help="x264 の -tune。動きのある映像では none")
+    ap.add_argument("--loudnorm", action="store_true", help="音声を loudnorm 2パス(I=-14 LUFS, TP=-1 dBTP)でそろえる")
+    ap.add_argument("--lufs", type=float, default=-14.0)
+    ap.add_argument("--tp", type=float, default=-1.0)
+    ap.add_argument("--lra", type=float, default=11.0)
+    ap.add_argument("--ln-trim", type=float, default=0.0, help="loudnorm の後に足すゲイン(dB)。loudnorm が線形に合わせきれず目標より小さく出るとき用。足した後は alimiter で -TP に抑える")
+    ap.add_argument("--channels", type=int, default=1)
     ap.add_argument("--no-video", action="store_true", help="SRT・チャプターだけ作る")
     a = ap.parse_args(argv)
 
@@ -240,16 +248,28 @@ def main(argv=None):
                 end = merged[i + 1][0] if i + 1 < len(merged) else total
                 f.write(f"[CHAPTER]\nTIMEBASE=1/1000\nSTART={int(t * 1000)}\nEND={int(end * 1000)}\ntitle={name}\n")
         mp4 = out / f"{a.slug}.mp4"
+        af = []
+        if a.loudnorm:
+            base = f"loudnorm=I={a.lufs}:TP={a.tp}:LRA={a.lra}"
+            r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(narr), "-af", base + ":print_format=json", "-f", "null", "-"],
+                               capture_output=True, text=True, check=True)
+            m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+            print("[build] loudnorm pass1:", m, flush=True)
+            af = ["-af", f"{base}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
+                  + (f",volume={a.ln_trim}dB,alimiter=limit={10 ** (a.tp / 20):.3f}:level=disabled" if a.ln_trim else "") + f",aresample={SR}"]
+        vin = (["-framerate", str(a.fps), "-i", str(Path(a.frame_seq) / "%06d.png")] if a.frame_seq
+               else ["-f", "concat", "-safe", "0", "-i", str(concat)])
+        tune = [] if a.tune in ("", "none") else ["-tune", a.tune]
         cmd = [
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "warning", "-stats",
-            "-f", "concat", "-safe", "0", "-i", str(concat),
+            *vin,
             "-i", str(narr),
             "-i", str(meta),
             "-map", "0:v", "-map", "1:a", "-map_metadata", "2", "-map_chapters", "2",
             "-vf", f"fps={a.fps},scale=1920:1080:flags=lanczos,format=yuv420p",
-            "-c:v", "libx264", "-preset", a.preset, "-tune", "stillimage", "-crf", str(a.crf),
+            "-c:v", "libx264", "-preset", a.preset, *tune, "-crf", str(a.crf),
             "-g", str(a.fps * 10), "-r", str(a.fps),
-            "-c:a", "aac", "-b:a", a.audio_bitrate, "-ar", str(SR), "-ac", "1",
+            *af, "-c:a", "aac", "-b:a", a.audio_bitrate, "-ar", str(SR), "-ac", str(a.channels),
             "-frames:v", str(t_frames),
             "-movflags", "+faststart",
             str(mp4),
