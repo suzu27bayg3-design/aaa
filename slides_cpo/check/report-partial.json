@@ -1,0 +1,36 @@
+{
+ "iown": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 851,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "market": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 823,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ }
+}

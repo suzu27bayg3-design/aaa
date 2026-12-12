@@ -1,0 +1,13 @@
+<section id="serdes" class="s-content" data-transition="fade">
+<div class="head">
+<p class="eyebrow">02 電気の配線はなぜ苦しいか</p>
+<h2 class="title">補正する回路が電気を食う</h2>
+</div>
+<div class="body body-center" style="gap:24px">
+<div class="row items-center" style="gap:32px; justify-content:center; width:1664px; "><svg class="fade" width="740" height="240" viewBox="0 0 740 240" style="flex:none; " aria-label="弱って崩れた波形が、SerDesを通るときれいな形に戻る" xmlns="http://www.w3.org/2000/svg"><path d="M10 120 q18 -60 36 0 t36 0 t36 0" fill="none" stroke="#C8611E" stroke-width="5"/><text x="10" y="200" font-size="24" fill="#C8611E" text-anchor="start" font-weight="700" font-family="Noto Sans JP, sans-serif">弱って崩れた波形</text><rect x="230" y="60" width="240" height="120" rx="14" fill="#1F5FA8"/><text x="350" y="112" font-size="38" fill="#F4F2ED" text-anchor="middle" font-weight="700" font-family="Noto Sans JP, sans-serif">SerDes</text><text x="350" y="152" font-size="26" fill="#F4F2ED" text-anchor="middle" font-weight="400" font-family="Noto Sans JP, sans-serif">(送受信回路)</text><path d="M620 150 V90 H650 V150 H680 V90 H710 V150" fill="none" stroke="#1F5FA8" stroke-width="6"/><text x="620" y="200" font-size="24" fill="#1F5FA8" text-anchor="start" font-weight="700" font-family="Noto Sans JP, sans-serif">きれいな形</text><path d="M180 120 H225" stroke="#111B2E" stroke-width="5"/><path d="M475 120 H610" stroke="#111B2E" stroke-width="5"/></svg><div class="col" style="gap:20px; width:820px"><div class="card enter d1" style="padding:24px 32px; gap:8px; "><p class="label">長い距離</p><p class="text" style="font-size:30px; line-height:1.5">長距離用は大がかりな補正が要り、電気を食う</p></div><div class="card enter d2" style="padding:24px 32px; gap:8px; "><p class="label">光をチップに近づけると</p><p class="text" style="font-size:30px; line-height:1.5">省電力な超短距離用の回路で済み、補正用の別のチップも省ける</p></div></div></div><p class="note">たとえ: 遠くの人に大声で叫ぶより、すぐ横でささやくほうが楽</p>
+</div>
+<p class="footer">出典: Razdan et al.(Cisco), Co-Packaged Optics Integration for Hyperscale Networking(IEEE EPS)</p>
+<aside>Z: 弱った信号を読み取るため、チップの出入口には「サーデス」という送受信回路があって、波形を強めたり整え直したりしているのだ。
+Z: 線が長いほど強力な補正が要るのだ。光の部品をチップに近づけると、長距離用の回路の代わりに省電力な超短距離用の回路で済み、補正用の別のチップも省けるのだ。
+M: 遠くの人に大声で叫ぶより、すぐ横でささやくほうが楽、ってことね。</aside>
+</section>
