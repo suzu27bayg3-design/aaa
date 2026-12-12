@@ -1,0 +1,246 @@
+{
+ "total": 455.542,
+ "fps": 24,
+ "slides": [
+  {
+   "id": "cover",
+   "start": 0.0,
+   "end": 12.208,
+   "frames": 293,
+   "audio": 11.101,
+   "lead": 1.0,
+   "speech_start": 1.0,
+   "source": "tts"
+  },
+  {
+   "id": "questions",
+   "start": 12.208,
+   "end": 21.333,
+   "frames": 219,
+   "audio": 8.783,
+   "lead": 0.15,
+   "speech_start": 12.358,
+   "source": "tts"
+  },
+  {
+   "id": "faucet",
+   "start": 21.333,
+   "end": 35.958,
+   "frames": 351,
+   "audio": 14.151,
+   "lead": 0.27,
+   "speech_start": 21.603,
+   "source": "tts"
+  },
+  {
+   "id": "leakage",
+   "start": 35.958,
+   "end": 54.25,
+   "frames": 439,
+   "audio": 17.898,
+   "lead": 0.27,
+   "speech_start": 36.228,
+   "source": "tts"
+  },
+  {
+   "id": "surround",
+   "start": 54.25,
+   "end": 69.708,
+   "frames": 371,
+   "audio": 15.108,
+   "lead": 0.15,
+   "speech_start": 54.4,
+   "source": "tts"
+  },
+  {
+   "id": "planar",
+   "start": 69.708,
+   "end": 80.833,
+   "frames": 267,
+   "audio": 10.651,
+   "lead": 0.27,
+   "speech_start": 69.978,
+   "source": "tts"
+  },
+  {
+   "id": "finfet",
+   "start": 80.833,
+   "end": 100.292,
+   "frames": 467,
+   "audio": 18.985,
+   "lead": 0.27,
+   "speech_start": 81.103,
+   "source": "tts"
+  },
+  {
+   "id": "gaa",
+   "start": 100.292,
+   "end": 117.25,
+   "frames": 407,
+   "audio": 16.554,
+   "lead": 0.27,
+   "speech_start": 100.562,
+   "source": "tts"
+  },
+  {
+   "id": "width",
+   "start": 117.25,
+   "end": 130.792,
+   "frames": 325,
+   "audio": 13.262,
+   "lead": 0.15,
+   "speech_start": 117.4,
+   "source": "tts"
+  },
+  {
+   "id": "stack",
+   "start": 130.792,
+   "end": 142.833,
+   "frames": 289,
+   "audio": 11.673,
+   "lead": 0.15,
+   "speech_start": 130.942,
+   "source": "tts"
+  },
+  {
+   "id": "release",
+   "start": 142.833,
+   "end": 162.417,
+   "frames": 470,
+   "audio": 19.131,
+   "lead": 0.27,
+   "speech_start": 143.103,
+   "source": "tts"
+  },
+  {
+   "id": "ald",
+   "start": 162.417,
+   "end": 188.792,
+   "frames": 633,
+   "audio": 25.979,
+   "lead": 0.27,
+   "speech_start": 162.687,
+   "source": "tts"
+  },
+  {
+   "id": "contact",
+   "start": 188.792,
+   "end": 205.458,
+   "frames": 400,
+   "audio": 16.31,
+   "lead": 0.15,
+   "speech_start": 188.942,
+   "source": "tts"
+  },
+  {
+   "id": "ald-claim",
+   "start": 205.458,
+   "end": 220.333,
+   "frames": 357,
+   "audio": 14.468,
+   "lead": 0.27,
+   "speech_start": 205.728,
+   "source": "tts"
+  },
+  {
+   "id": "power-congest",
+   "start": 220.333,
+   "end": 238.25,
+   "frames": 430,
+   "audio": 17.584,
+   "lead": 0.15,
+   "speech_start": 220.483,
+   "source": "tts"
+  },
+  {
+   "id": "backside",
+   "start": 238.25,
+   "end": 256.5,
+   "frames": 438,
+   "audio": 17.851,
+   "lead": 0.27,
+   "speech_start": 238.52,
+   "source": "tts"
+  },
+  {
+   "id": "tsmc",
+   "start": 256.5,
+   "end": 266.917,
+   "frames": 250,
+   "audio": 10.067,
+   "lead": 0.15,
+   "speech_start": 256.65,
+   "source": "tts"
+  },
+  {
+   "id": "intel",
+   "start": 266.917,
+   "end": 290.292,
+   "frames": 561,
+   "audio": 22.917,
+   "lead": 0.27,
+   "speech_start": 267.187,
+   "source": "tts"
+  },
+  {
+   "id": "rapidus",
+   "start": 290.292,
+   "end": 310.042,
+   "frames": 474,
+   "audio": 19.366,
+   "lead": 0.27,
+   "speech_start": 290.562,
+   "source": "tts"
+  },
+  {
+   "id": "cfet",
+   "start": 310.042,
+   "end": 329.25,
+   "frames": 461,
+   "audio": 18.954,
+   "lead": 0.15,
+   "speech_start": 310.192,
+   "source": "tts"
+  },
+  {
+   "id": "roadmap",
+   "start": 329.25,
+   "end": 355.792,
+   "frames": 637,
+   "audio": 26.291,
+   "lead": 0.15,
+   "speech_start": 329.4,
+   "source": "tts"
+  },
+  {
+   "id": "equipment",
+   "start": 355.792,
+   "end": 397.958,
+   "frames": 1012,
+   "audio": 41.836,
+   "lead": 0.15,
+   "speech_start": 355.942,
+   "source": "tts"
+  },
+  {
+   "id": "materials",
+   "start": 397.958,
+   "end": 419.875,
+   "frames": 526,
+   "audio": 21.531,
+   "lead": 0.27,
+   "speech_start": 398.228,
+   "source": "tts"
+  },
+  {
+   "id": "summary",
+   "start": 419.875,
+   "end": 455.542,
+   "frames": 856,
+   "audio": 32.491,
+   "lead": 0.15,
+   "speech_start": 420.025,
+   "source": "tts"
+  }
+ ]
+}

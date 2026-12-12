@@ -1,0 +1,316 @@
+{
+ "total": 759.375,
+ "fps": 24,
+ "slides": [
+  {
+   "id": "cover",
+   "start": 0.0,
+   "end": 15.25,
+   "frames": 366,
+   "audio": 14.115,
+   "lead": 1.0,
+   "speech_start": 1.0,
+   "source": "tts"
+  },
+  {
+   "id": "gpu-network",
+   "start": 15.25,
+   "end": 42.833,
+   "frames": 662,
+   "audio": 27.301,
+   "lead": 0.15,
+   "speech_start": 15.4,
+   "source": "tts"
+  },
+  {
+   "id": "three-questions",
+   "start": 42.833,
+   "end": 52.625,
+   "frames": 235,
+   "audio": 9.46,
+   "lead": 0.15,
+   "speech_start": 42.983,
+   "source": "tts"
+  },
+  {
+   "id": "signal",
+   "start": 52.625,
+   "end": 74.833,
+   "frames": 533,
+   "audio": 21.753,
+   "lead": 0.27,
+   "speech_start": 52.895,
+   "source": "tts"
+  },
+  {
+   "id": "skin-effect",
+   "start": 74.833,
+   "end": 96.083,
+   "frames": 510,
+   "audio": 20.862,
+   "lead": 0.27,
+   "speech_start": 75.103,
+   "source": "tts"
+  },
+  {
+   "id": "loss-vs-freq",
+   "start": 96.083,
+   "end": 122.083,
+   "frames": 624,
+   "audio": 25.739,
+   "lead": 0.15,
+   "speech_start": 96.233,
+   "source": "tts"
+  },
+  {
+   "id": "serdes",
+   "start": 122.083,
+   "end": 151.167,
+   "frames": 698,
+   "audio": 28.82,
+   "lead": 0.15,
+   "speech_start": 122.233,
+   "source": "tts"
+  },
+  {
+   "id": "fiber",
+   "start": 151.167,
+   "end": 174.25,
+   "frames": 554,
+   "audio": 22.751,
+   "lead": 0.15,
+   "speech_start": 151.317,
+   "source": "tts"
+  },
+  {
+   "id": "three-parts",
+   "start": 174.25,
+   "end": 195.958,
+   "frames": 521,
+   "audio": 21.25,
+   "lead": 0.27,
+   "speech_start": 174.52,
+   "source": "tts"
+  },
+  {
+   "id": "pj-per-bit",
+   "start": 195.958,
+   "end": 215.375,
+   "frames": 466,
+   "audio": 19.005,
+   "lead": 0.27,
+   "speech_start": 196.228,
+   "source": "tts"
+  },
+  {
+   "id": "si-waveguide",
+   "start": 215.375,
+   "end": 236.75,
+   "frames": 513,
+   "audio": 21.114,
+   "lead": 0.15,
+   "speech_start": 215.525,
+   "source": "tts"
+  },
+  {
+   "id": "mzm",
+   "start": 236.75,
+   "end": 263.958,
+   "frames": 653,
+   "audio": 26.92,
+   "lead": 0.15,
+   "speech_start": 236.9,
+   "source": "tts"
+  },
+  {
+   "id": "ring-mod",
+   "start": 263.958,
+   "end": 285.958,
+   "frames": 528,
+   "audio": 21.74,
+   "lead": 0.15,
+   "speech_start": 264.108,
+   "source": "tts"
+  },
+  {
+   "id": "germanium",
+   "start": 285.958,
+   "end": 305.875,
+   "frames": 478,
+   "audio": 19.584,
+   "lead": 0.15,
+   "speech_start": 286.108,
+   "source": "tts"
+  },
+  {
+   "id": "indirect-gap",
+   "start": 305.875,
+   "end": 334.333,
+   "frames": 683,
+   "audio": 28.064,
+   "lead": 0.27,
+   "speech_start": 306.145,
+   "source": "tts"
+  },
+  {
+   "id": "pluggable",
+   "start": 334.333,
+   "end": 356.5,
+   "frames": 532,
+   "audio": 21.796,
+   "lead": 0.15,
+   "speech_start": 334.483,
+   "source": "tts"
+  },
+  {
+   "id": "distance",
+   "start": 356.5,
+   "end": 380.208,
+   "frames": 569,
+   "audio": 23.323,
+   "lead": 0.27,
+   "speech_start": 356.77,
+   "source": "tts"
+  },
+  {
+   "id": "savings",
+   "start": 380.208,
+   "end": 411.167,
+   "frames": 743,
+   "audio": 30.697,
+   "lead": 0.15,
+   "speech_start": 380.358,
+   "source": "tts"
+  },
+  {
+   "id": "replace",
+   "start": 411.167,
+   "end": 433.75,
+   "frames": 542,
+   "audio": 22.218,
+   "lead": 0.15,
+   "speech_start": 411.317,
+   "source": "tts"
+  },
+  {
+   "id": "flow",
+   "start": 433.75,
+   "end": 452.875,
+   "frames": 459,
+   "audio": 18.662,
+   "lead": 0.27,
+   "speech_start": 434.02,
+   "source": "tts"
+  },
+  {
+   "id": "iown",
+   "start": 452.875,
+   "end": 471.792,
+   "frames": 454,
+   "audio": 18.523,
+   "lead": 0.27,
+   "speech_start": 453.145,
+   "source": "tts"
+  },
+  {
+   "id": "pec2",
+   "start": 471.792,
+   "end": 506.375,
+   "frames": 830,
+   "audio": 34.244,
+   "lead": 0.15,
+   "speech_start": 471.942,
+   "source": "tts"
+  },
+  {
+   "id": "pec3-nedo",
+   "start": 506.375,
+   "end": 541.458,
+   "frames": 842,
+   "audio": 34.709,
+   "lead": 0.27,
+   "speech_start": 506.645,
+   "source": "tts"
+  },
+  {
+   "id": "market",
+   "start": 541.458,
+   "end": 571.333,
+   "frames": 717,
+   "audio": 29.623,
+   "lead": 0.15,
+   "speech_start": 541.608,
+   "source": "tts"
+  },
+  {
+   "id": "range",
+   "start": 571.333,
+   "end": 594.75,
+   "frames": 562,
+   "audio": 23.046,
+   "lead": 0.15,
+   "speech_start": 571.483,
+   "source": "tts"
+  },
+  {
+   "id": "roles",
+   "start": 594.75,
+   "end": 609.958,
+   "frames": 365,
+   "audio": 14.737,
+   "lead": 0.27,
+   "speech_start": 595.02,
+   "source": "tts"
+  },
+  {
+   "id": "fujikura",
+   "start": 609.958,
+   "end": 643.542,
+   "frames": 806,
+   "audio": 33.114,
+   "lead": 0.27,
+   "speech_start": 610.228,
+   "source": "tts"
+  },
+  {
+   "id": "furukawa",
+   "start": 643.542,
+   "end": 677.708,
+   "frames": 820,
+   "audio": 33.782,
+   "lead": 0.27,
+   "speech_start": 643.812,
+   "source": "tts"
+  },
+  {
+   "id": "sumitomo-ntt",
+   "start": 677.708,
+   "end": 698.042,
+   "frames": 488,
+   "audio": 20.049,
+   "lead": 0.15,
+   "speech_start": 677.858,
+   "source": "tts"
+  },
+  {
+   "id": "overseas",
+   "start": 698.042,
+   "end": 717.708,
+   "frames": 472,
+   "audio": 19.398,
+   "lead": 0.15,
+   "speech_start": 698.192,
+   "source": "tts"
+  },
+  {
+   "id": "summary",
+   "start": 717.708,
+   "end": 759.375,
+   "frames": 1000,
+   "audio": 38.49,
+   "lead": 0.15,
+   "speech_start": 717.858,
+   "source": "tts"
+  }
+ ]
+}

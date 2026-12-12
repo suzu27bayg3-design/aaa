@@ -1,0 +1,256 @@
+{
+ "total": 509.125,
+ "fps": 24,
+ "slides": [
+  {
+   "id": "cover",
+   "start": 0.0,
+   "end": 16.042,
+   "frames": 385,
+   "audio": 14.9,
+   "lead": 1.0,
+   "speech_start": 1.0,
+   "source": "tts"
+  },
+  {
+   "id": "questions",
+   "start": 16.042,
+   "end": 26.792,
+   "frames": 258,
+   "audio": 10.412,
+   "lead": 0.15,
+   "speech_start": 16.192,
+   "source": "tts"
+  },
+  {
+   "id": "key-exchange",
+   "start": 26.792,
+   "end": 41.458,
+   "frames": 352,
+   "audio": 14.212,
+   "lead": 0.27,
+   "speech_start": 27.062,
+   "source": "tts"
+  },
+  {
+   "id": "padlock",
+   "start": 41.458,
+   "end": 62.75,
+   "frames": 511,
+   "audio": 20.917,
+   "lead": 0.27,
+   "speech_start": 41.728,
+   "source": "tts"
+  },
+  {
+   "id": "factoring",
+   "start": 62.75,
+   "end": 86.458,
+   "frames": 569,
+   "audio": 23.372,
+   "lead": 0.15,
+   "speech_start": 62.9,
+   "source": "tts"
+  },
+  {
+   "id": "ecc",
+   "start": 86.458,
+   "end": 100.5,
+   "frames": 337,
+   "audio": 13.649,
+   "lead": 0.27,
+   "speech_start": 86.728,
+   "source": "tts"
+  },
+  {
+   "id": "shor",
+   "start": 100.5,
+   "end": 120.083,
+   "frames": 470,
+   "audio": 19.311,
+   "lead": 0.15,
+   "speech_start": 100.65,
+   "source": "tts"
+  },
+  {
+   "id": "period",
+   "start": 120.083,
+   "end": 141.083,
+   "frames": 504,
+   "audio": 20.669,
+   "lead": 0.15,
+   "speech_start": 120.233,
+   "source": "tts"
+  },
+  {
+   "id": "period-answer",
+   "start": 141.083,
+   "end": 175.0,
+   "frames": 814,
+   "audio": 33.462,
+   "lead": 0.27,
+   "speech_start": 141.353,
+   "source": "tts"
+  },
+  {
+   "id": "symmetric",
+   "start": 175.0,
+   "end": 203.25,
+   "frames": 678,
+   "audio": 27.797,
+   "lead": 0.27,
+   "speech_start": 175.27,
+   "source": "tts"
+  },
+  {
+   "id": "qday",
+   "start": 203.25,
+   "end": 212.542,
+   "frames": 223,
+   "audio": 8.9,
+   "lead": 0.27,
+   "speech_start": 203.52,
+   "source": "tts"
+  },
+  {
+   "id": "estimate",
+   "start": 212.542,
+   "end": 236.917,
+   "frames": 585,
+   "audio": 24.119,
+   "lead": 0.15,
+   "speech_start": 212.692,
+   "source": "tts"
+  },
+  {
+   "id": "gap",
+   "start": 236.917,
+   "end": 256.792,
+   "frames": 477,
+   "audio": 19.592,
+   "lead": 0.15,
+   "speech_start": 237.067,
+   "source": "tts"
+  },
+  {
+   "id": "hndl",
+   "start": 256.792,
+   "end": 274.125,
+   "frames": 416,
+   "audio": 16.967,
+   "lead": 0.15,
+   "speech_start": 256.942,
+   "source": "tts"
+  },
+  {
+   "id": "urgency",
+   "start": 274.125,
+   "end": 294.125,
+   "frames": 480,
+   "audio": 19.621,
+   "lead": 0.27,
+   "speech_start": 274.395,
+   "source": "tts"
+  },
+  {
+   "id": "pqc",
+   "start": 294.125,
+   "end": 311.667,
+   "frames": 421,
+   "audio": 17.199,
+   "lead": 0.15,
+   "speech_start": 294.275,
+   "source": "tts"
+  },
+  {
+   "id": "lattice",
+   "start": 311.667,
+   "end": 334.75,
+   "frames": 554,
+   "audio": 22.683,
+   "lead": 0.27,
+   "speech_start": 311.937,
+   "source": "tts"
+  },
+  {
+   "id": "nist-std",
+   "start": 334.75,
+   "end": 351.25,
+   "frames": 396,
+   "audio": 16.153,
+   "lead": 0.15,
+   "speech_start": 334.9,
+   "source": "tts"
+  },
+  {
+   "id": "hqc",
+   "start": 351.25,
+   "end": 372.833,
+   "frames": 518,
+   "audio": 21.098,
+   "lead": 0.27,
+   "speech_start": 351.52,
+   "source": "tts"
+  },
+  {
+   "id": "us-deadline",
+   "start": 372.833,
+   "end": 383.5,
+   "frames": 256,
+   "audio": 10.176,
+   "lead": 0.27,
+   "speech_start": 373.103,
+   "source": "tts"
+  },
+  {
+   "id": "jp-deadline",
+   "start": 383.5,
+   "end": 401.625,
+   "frames": 435,
+   "audio": 17.736,
+   "lead": 0.27,
+   "speech_start": 383.77,
+   "source": "tts"
+  },
+  {
+   "id": "qkd",
+   "start": 401.625,
+   "end": 432.458,
+   "frames": 740,
+   "audio": 30.493,
+   "lead": 0.15,
+   "speech_start": 401.775,
+   "source": "tts"
+  },
+  {
+   "id": "companies",
+   "start": 432.458,
+   "end": 462.958,
+   "frames": 732,
+   "audio": 30.098,
+   "lead": 0.27,
+   "speech_start": 432.728,
+   "source": "tts"
+  },
+  {
+   "id": "summary",
+   "start": 462.958,
+   "end": 495.083,
+   "frames": 771,
+   "audio": 31.836,
+   "lead": 0.15,
+   "speech_start": 463.108,
+   "source": "tts"
+  },
+  {
+   "id": "closing",
+   "start": 495.083,
+   "end": 509.125,
+   "frames": 337,
+   "audio": 10.885,
+   "lead": 0.15,
+   "speech_start": 495.233,
+   "source": "tts"
+  }
+ ]
+}

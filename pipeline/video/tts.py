@@ -448,7 +448,7 @@ def main(argv=None):
             start = t
             parts.append(w)
             t += len(w) / SR
-            sent_times.append({"text": s, "start": round(start, 3), "end": round(t, 3)})
+            sent_times.append({"text": s, "start": round(start, 3), "end": round(t, 3), **({"spk": spks[i]} if spks else {})})
         wav = loudness_match(np.concatenate(parts) if parts else silence(0.5))
         write_wav(wav_path, wav)
         secs = len(wav) / SR

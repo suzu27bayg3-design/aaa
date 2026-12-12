@@ -148,6 +148,9 @@ def main(argv=None):
     ap.add_argument("--loudnorm", action="store_true", help="音声を loudnorm 2パス(I=-14 LUFS, TP=-1 dBTP)でそろえる")
     ap.add_argument("--lufs", type=float, default=-14.0)
     ap.add_argument("--tp", type=float, default=-1.0)
+    ap.add_argument("--gap-turn", type=float, default=None, help="スライドの境目で話者が替わるときの、前の音声の終わりから次の音声の始まりまでの無音(秒)。省略時は --lead/--tail のまま")
+    ap.add_argument("--gap-same", type=float, default=None, help="境目で同じ話者が続くときの無音(秒)。--gap-turn と一緒に指定する")
+    ap.add_argument("--lead-share", type=float, default=0.6, help="境目の無音のうち、次のスライド側(先頭)に割り当てる割合")
     ap.add_argument("--lra", type=float, default=11.0)
     ap.add_argument("--ln-trim", type=float, default=0.0, help="loudnorm の後に足すゲイン(dB)。loudnorm が線形に合わせきれず目標より小さく出るとき用。足した後は alimiter で -TP に抑える")
     ap.add_argument("--channels", type=int, default=1)
@@ -168,11 +171,23 @@ def main(argv=None):
         sys.exit(f"fps {a.fps} must divide {SR}")
 
     # ---- タイムライン(フレーム単位に揃える)
+    def edge_spk(sid, last):
+        ss = durations[sid].get("sentences") or []
+        return (ss[-1] if last else ss[0]).get("spk") if ss else None
     timeline, audio_parts, t_frames = [], [], 0
     for i, sid in enumerate(order):
         w = read_wav(work / "audio" / f"{sid}.wav")
         lead = a.cover_lead if i == 0 else a.lead
         tail = a.last_tail if i == len(order) - 1 else (a.cover_tail if i == 0 else a.tail)
+        if a.gap_turn is not None and a.gap_same is not None:
+            if i > 0:
+                p, q = edge_spk(order[i - 1], True), edge_spk(sid, False)
+                if p and q:
+                    lead = (a.gap_turn if p != q else a.gap_same) * a.lead_share
+            if i < len(order) - 1:
+                p, q = edge_spk(sid, True), edge_spk(order[i + 1], False)
+                if p and q:
+                    tail = (a.gap_turn if p != q else a.gap_same) * (1 - a.lead_share)
         lead_n = int(round(lead * SR))
         need = lead_n + len(w) + int(round(tail * SR))
         frames = -(-need // spf)  # 切り上げ
