@@ -1,0 +1,104 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-12T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "半導体を支えるガス",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "questions",
+    "fab-gases",
+    "backstage",
+    "he-born",
+    "gas-field",
+    "he-escape",
+    "he-cooling",
+    "he-exhaust",
+    "he-world",
+    "he-japan",
+    "qatar-2026",
+    "air-comp",
+    "boiling",
+    "asu-big",
+    "exposure",
+    "laser-mix",
+    "rare-abundance",
+    "rare-boil",
+    "rare-uses",
+    "ne-2022",
+    "qualify",
+    "prepare",
+    "summary",
+    "closing"
+  ],
+  "sections": {
+    "s1": {
+      "description": "今日の問い",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "工場とガス",
+      "start": "fab-gases"
+    },
+    "s3": {
+      "description": "ヘリウムの正体",
+      "start": "he-born"
+    },
+    "s4": {
+      "description": "工場でのヘリウム",
+      "start": "he-cooling"
+    },
+    "s5": {
+      "description": "どこで採れるか",
+      "start": "he-world"
+    },
+    "s6": {
+      "description": "2026年の出来事",
+      "start": "qatar-2026"
+    },
+    "s7": {
+      "description": "ネオンの正体",
+      "start": "air-comp"
+    },
+    "s8": {
+      "description": "ネオンと露光",
+      "start": "exposure"
+    },
+    "s9": {
+      "description": "クリプトンとキセノン",
+      "start": "rare-abundance"
+    },
+    "s10": {
+      "description": "2022年の出来事",
+      "start": "ne-2022"
+    },
+    "s11": {
+      "description": "備え方",
+      "start": "qualify"
+    },
+    "s12": {
+      "description": "まとめ",
+      "start": "summary"
+    }
+  },
+  "faces": {
+    "noto-sans-jp": {
+      "family": "Noto Sans JP",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

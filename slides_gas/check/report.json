@@ -1,0 +1,420 @@
+{
+ "cover": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": null,
+  "contentBottom": 820,
+  "gaps": []
+ },
+ "questions": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 755,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "fab-gases": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 763,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "backstage": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 736,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "he-born": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 917,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "gas-field": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 907,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "he-escape": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    934
+   ],
+   [
+    "<DIV row items-center>",
+    934
+   ],
+   [
+    "<svg fade>",
+    934
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 934,
+  "gaps": [],
+  "body": [
+   274,
+   934
+  ]
+ },
+ "he-cooling": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 812,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "he-exhaust": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 797,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "he-world": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 877,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "he-japan": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 747,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "qatar-2026": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 797,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "air-comp": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 857,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "boiling": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 877,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "asu-big": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 857,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "exposure": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 797,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "laser-mix": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 886,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "rare-abundance": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 817,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "rare-boil": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 877,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "rare-uses": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 840,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "ne-2022": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 877,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "qualify": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 795,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "prepare": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 779,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "summary": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 789,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "closing": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 917,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ }
+}

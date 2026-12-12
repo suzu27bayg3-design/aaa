@@ -1,0 +1,256 @@
+{
+ "total": 540.25,
+ "fps": 24,
+ "slides": [
+  {
+   "id": "cover",
+   "start": 0.0,
+   "end": 17.833,
+   "frames": 428,
+   "audio": 15.595,
+   "lead": 1.0,
+   "speech_start": 1.0,
+   "source": "tts"
+  },
+  {
+   "id": "questions",
+   "start": 17.833,
+   "end": 30.708,
+   "frames": 309,
+   "audio": 12.045,
+   "lead": 0.3,
+   "speech_start": 18.133,
+   "source": "tts"
+  },
+  {
+   "id": "fab-gases",
+   "start": 30.708,
+   "end": 49.542,
+   "frames": 452,
+   "audio": 18.03,
+   "lead": 0.3,
+   "speech_start": 31.008,
+   "source": "tts"
+  },
+  {
+   "id": "backstage",
+   "start": 49.542,
+   "end": 61.792,
+   "frames": 294,
+   "audio": 11.439,
+   "lead": 0.3,
+   "speech_start": 49.842,
+   "source": "tts"
+  },
+  {
+   "id": "he-born",
+   "start": 61.792,
+   "end": 78.042,
+   "frames": 390,
+   "audio": 15.448,
+   "lead": 0.3,
+   "speech_start": 62.092,
+   "source": "tts"
+  },
+  {
+   "id": "gas-field",
+   "start": 78.042,
+   "end": 95.542,
+   "frames": 420,
+   "audio": 16.665,
+   "lead": 0.3,
+   "speech_start": 78.342,
+   "source": "tts"
+  },
+  {
+   "id": "he-escape",
+   "start": 95.542,
+   "end": 111.375,
+   "frames": 380,
+   "audio": 15.022,
+   "lead": 0.3,
+   "speech_start": 95.842,
+   "source": "tts"
+  },
+  {
+   "id": "he-cooling",
+   "start": 111.375,
+   "end": 130.458,
+   "frames": 458,
+   "audio": 18.247,
+   "lead": 0.3,
+   "speech_start": 111.675,
+   "source": "tts"
+  },
+  {
+   "id": "he-exhaust",
+   "start": 130.458,
+   "end": 149.125,
+   "frames": 448,
+   "audio": 17.849,
+   "lead": 0.3,
+   "speech_start": 130.758,
+   "source": "tts"
+  },
+  {
+   "id": "he-world",
+   "start": 149.125,
+   "end": 177.667,
+   "frames": 685,
+   "audio": 27.727,
+   "lead": 0.3,
+   "speech_start": 149.425,
+   "source": "tts"
+  },
+  {
+   "id": "he-japan",
+   "start": 177.667,
+   "end": 191.083,
+   "frames": 322,
+   "audio": 12.58,
+   "lead": 0.3,
+   "speech_start": 177.967,
+   "source": "tts"
+  },
+  {
+   "id": "qatar-2026",
+   "start": 191.083,
+   "end": 215.042,
+   "frames": 575,
+   "audio": 23.152,
+   "lead": 0.3,
+   "speech_start": 191.383,
+   "source": "tts"
+  },
+  {
+   "id": "air-comp",
+   "start": 215.042,
+   "end": 225.417,
+   "frames": 249,
+   "audio": 9.554,
+   "lead": 0.3,
+   "speech_start": 215.342,
+   "source": "tts"
+  },
+  {
+   "id": "boiling",
+   "start": 225.417,
+   "end": 255.333,
+   "frames": 718,
+   "audio": 29.076,
+   "lead": 0.3,
+   "speech_start": 225.717,
+   "source": "tts"
+  },
+  {
+   "id": "asu-big",
+   "start": 255.333,
+   "end": 271.208,
+   "frames": 381,
+   "audio": 15.053,
+   "lead": 0.3,
+   "speech_start": 255.633,
+   "source": "tts"
+  },
+  {
+   "id": "exposure",
+   "start": 271.208,
+   "end": 288.167,
+   "frames": 407,
+   "audio": 16.145,
+   "lead": 0.3,
+   "speech_start": 271.508,
+   "source": "tts"
+  },
+  {
+   "id": "laser-mix",
+   "start": 288.167,
+   "end": 312.292,
+   "frames": 579,
+   "audio": 23.302,
+   "lead": 0.3,
+   "speech_start": 288.467,
+   "source": "tts"
+  },
+  {
+   "id": "rare-abundance",
+   "start": 312.292,
+   "end": 344.167,
+   "frames": 765,
+   "audio": 31.038,
+   "lead": 0.3,
+   "speech_start": 312.592,
+   "source": "tts"
+  },
+  {
+   "id": "rare-boil",
+   "start": 344.167,
+   "end": 374.5,
+   "frames": 728,
+   "audio": 29.499,
+   "lead": 0.3,
+   "speech_start": 344.467,
+   "source": "tts"
+  },
+  {
+   "id": "rare-uses",
+   "start": 374.5,
+   "end": 422.875,
+   "frames": 1161,
+   "audio": 47.535,
+   "lead": 0.3,
+   "speech_start": 374.8,
+   "source": "tts"
+  },
+  {
+   "id": "ne-2022",
+   "start": 422.875,
+   "end": 446.917,
+   "frames": 577,
+   "audio": 23.229,
+   "lead": 0.3,
+   "speech_start": 423.175,
+   "source": "tts"
+  },
+  {
+   "id": "qualify",
+   "start": 446.917,
+   "end": 468.833,
+   "frames": 526,
+   "audio": 21.113,
+   "lead": 0.3,
+   "speech_start": 447.217,
+   "source": "tts"
+  },
+  {
+   "id": "prepare",
+   "start": 468.833,
+   "end": 492.292,
+   "frames": 563,
+   "audio": 22.631,
+   "lead": 0.3,
+   "speech_start": 469.133,
+   "source": "tts"
+  },
+  {
+   "id": "summary",
+   "start": 492.292,
+   "end": 530.833,
+   "frames": 925,
+   "audio": 37.728,
+   "lead": 0.3,
+   "speech_start": 492.592,
+   "source": "tts"
+  },
+  {
+   "id": "closing",
+   "start": 530.833,
+   "end": 540.25,
+   "frames": 226,
+   "audio": 6.087,
+   "lead": 0.3,
+   "speech_start": 531.133,
+   "source": "tts"
+  }
+ ]
+}
