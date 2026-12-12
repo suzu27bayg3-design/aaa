@@ -1,0 +1,423 @@
+{
+ "cover": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": null,
+  "contentBottom": 509,
+  "gaps": []
+ },
+ "questions": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 755,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "key-exchange": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 767,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "padlock": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 777,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "factoring": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 789,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "ecc": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 787,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "shor": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 776,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "period": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 704,
+  "gaps": [
+   24,
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "period-answer": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 742,
+  "gaps": [
+   24,
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "symmetric": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 728,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "qday": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 787,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "estimate": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 791,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "gap": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 791,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "hndl": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 764,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "urgency": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 780,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "pqc": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 721,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "lattice": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 814,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "nist-std": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 742,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "hqc": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 718,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "us-deadline": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 781,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "jp-deadline": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 781,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "qkd": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 749,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "companies": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 744,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "summary": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 769,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "closing": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 830,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "estimate": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 791,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "gap": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 791,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "hndl": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 764,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "padlock": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 777,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "closing": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 797,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "lattice": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 814,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-12T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "耐量子暗号とQ-Day",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "questions",
+    "key-exchange",
+    "padlock",
+    "factoring",
+    "ecc",
+    "shor",
+    "period",
+    "period-answer",
+    "symmetric",
+    "qday",
+    "estimate",
+    "gap",
+    "hndl",
+    "urgency",
+    "pqc",
+    "lattice",
+    "nist-std",
+    "hqc",
+    "us-deadline",
+    "jp-deadline",
+    "qkd",
+    "companies",
+    "summary",
+    "closing"
+  ],
+  "sections": {
+    "s1": {
+      "description": "今日の問い",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "公開鍵暗号のしくみ",
+      "start": "key-exchange"
+    },
+    "s3": {
+      "description": "量子コンピュータは何を破るか",
+      "start": "shor"
+    },
+    "s4": {
+      "description": "Q-Dayはいつか",
+      "start": "qday"
+    },
+    "s5": {
+      "description": "今盗んで後で解く",
+      "start": "hndl"
+    },
+    "s6": {
+      "description": "新しい暗号(耐量子暗号)",
+      "start": "pqc"
+    },
+    "s7": {
+      "description": "移行の期限",
+      "start": "us-deadline"
+    },
+    "s8": {
+      "description": "量子鍵配送と関連企業",
+      "start": "qkd"
+    },
+    "s9": {
+      "description": "まとめ",
+      "start": "summary"
+    }
+  },
+  "faces": {
+    "noto-sans-jp": {
+      "family": "Noto Sans JP",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
