@@ -1,0 +1,95 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-12T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "GAAからCFETへ",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "questions",
+    "faucet",
+    "leakage",
+    "surround",
+    "planar",
+    "finfet",
+    "gaa",
+    "width",
+    "stack",
+    "release",
+    "ald",
+    "contact",
+    "ald-claim",
+    "power-congest",
+    "backside",
+    "tsmc",
+    "intel",
+    "rapidus",
+    "cfet",
+    "roadmap",
+    "equipment",
+    "materials",
+    "summary"
+  ],
+  "sections": {
+    "s1": {
+      "description": "今日の問い",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "トランジスタは電気の蛇口",
+      "start": "faucet"
+    },
+    "s3": {
+      "description": "平面からFinFETへ",
+      "start": "planar"
+    },
+    "s4": {
+      "description": "GAA:4面で囲む",
+      "start": "gaa"
+    },
+    "s5": {
+      "description": "原子1層ずつ積むALD",
+      "start": "ald"
+    },
+    "s6": {
+      "description": "裏面電源",
+      "start": "power-congest"
+    },
+    "s7": {
+      "description": "各社の現状",
+      "start": "tsmc"
+    },
+    "s8": {
+      "description": "CFET:縦に積む",
+      "start": "cfet"
+    },
+    "s9": {
+      "description": "関連企業",
+      "start": "equipment"
+    },
+    "s10": {
+      "description": "まとめ",
+      "start": "summary"
+    }
+  },
+  "faces": {
+    "noto-sans-jp": {
+      "family": "Noto Sans JP",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

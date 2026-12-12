@@ -1,0 +1,27 @@
+{
+ "cover": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": null,
+  "contentBottom": 747,
+  "gaps": []
+ },
+ "release": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 786,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ }
+}
