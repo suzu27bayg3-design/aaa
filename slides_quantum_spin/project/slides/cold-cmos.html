@@ -4,10 +4,11 @@
 <h2 class="title">極低温CMOS: 制御回路も冷凍機の中へ</h2>
 </div>
 <div class="body body-center">
-<div class="row items-center">
-<!-- host 1000x600. sketch A x0..460, sketch B x540..1000. rack y0..70, fridge y110..590, 3 K plate y250, mK plate y500 -->
-<div class="chart fade" style="width:1000px; height:600px">
-<svg class="pin" style="left:0; top:0" width="1000" height="600" viewBox="0 0 1000 600" aria-label="左: 室温の制御装置から冷凍機の中の量子ビットまで、たくさんの配線が必要。右: 制御チップを冷凍機の3ケルビンの段に置くと、室温から引き込む配線を減らせる">
+<div class="row items-center" style="gap:40px">
+<!-- host 690x384 (元の1000x600の図を0.64倍に縮小。SVGの座標は元のまま g で縮小。右の余白はラベル用). 元: sketch A x0..460, sketch B x540..1000. rack y0..70, fridge y110..590, 3 K plate y250, mK plate y500 -->
+<div class="chart fade" style="width:690px; height:424px">
+<svg class="pin" style="left:0; top:0" width="640" height="384" viewBox="0 0 640 384" aria-label="左: 室温の制御装置から冷凍機の中の量子ビットまで、たくさんの配線が必要。右: 制御チップを冷凍機の3ケルビンの段に置くと、室温から引き込む配線を減らせる">
+<g transform="scale(0.64)">
 <rect x="60" y="0" width="340" height="70" rx="10" fill="#6F7F96"/>
 <rect x="600" y="0" width="340" height="70" rx="10" fill="#6F7F96"/>
 <rect x="40" y="110" width="380" height="480" rx="16" fill="#FBFAF7" stroke="#6F7F96" stroke-width="3"/>
@@ -19,27 +20,35 @@
 <g stroke="#1F5FA8" stroke-width="3"><path d="M730 284 L750 520"/><path d="M745 284 L758 520"/><path d="M760 284 L765 520"/><path d="M775 284 L772 520"/><path d="M790 284 L780 520"/><path d="M805 284 L788 520"/></g>
 <rect x="190" y="520" width="80" height="44" rx="4" fill="#111B2E"/>
 <rect x="730" y="520" width="80" height="44" rx="4" fill="#111B2E"/>
+</g>
 </svg>
-<p class="pin lead b700 center t-paper" style="left:60px; top:16px; width:340px">室温の制御装置</p>
-<p class="pin lead b700 center t-paper" style="left:600px; top:16px; width:340px">室温の制御装置</p>
-<p class="pin tag" style="left:270px; top:150px; width:130px">配線が多い</p>
-<p class="pin tag" style="left:796px; top:140px; width:150px">配線を減らす</p>
-<p class="pin tag tag-ink" style="left:842px; top:226px; width:100px">3 Kで</p>
-<p class="pin label" style="left:280px; top:530px; width:140px">量子ビット</p>
-<p class="pin label" style="left:820px; top:530px; width:140px">量子ビット</p>
+<p class="pin small b700 center t-paper" style="left:38px; top:6px; width:218px">室温の制御装置</p>
+<p class="pin small b700 center t-paper" style="left:384px; top:6px; width:218px">室温の制御装置</p>
+<p class="pin tag" style="left:100px; top:96px; width:130px">配線が多い</p>
+<p class="pin tag" style="left:514px; top:52px; width:150px">配線を減らす</p>
+<p class="pin tag tag-ink" style="left:539px; top:140px; width:100px">3 Kで</p>
+<p class="pin label center" style="left:77px; top:388px; width:140px">量子ビット</p>
+<p class="pin label center" style="left:423px; top:388px; width:140px">量子ビット</p>
 </div>
-<div class="col grow" style="gap:24px">
-<div class="tile enter d2">
+<div class="col" style="gap:24px; width:500px">
+<div class="tile enter d2" style="padding:32px">
 <p class="label">インテルのHorse Ridge</p>
 <div class="num-row"><p class="num t-up">3</p><p class="unit">K で動作する制御チップ</p></div>
 </div>
-<div class="tile enter d3">
+<div class="tile enter d3" style="padding:32px">
 <p class="label">単一量子ビットの忠実度</p>
 <div class="row items-center between"><p class="lead">3 Kの制御</p><p class="val t-up">99.69%</p></div>
 <div class="row items-center between"><p class="lead">室温の制御</p><p class="val">99.71%</p></div>
 <p class="lead b700">約99.7%で同等</p>
 </div>
 </div>
+<figure class="photo enter d3" style="width:394px">
+<img class="photo-img" src="../../photos/A04.png" style="width:360px; height:236px" alt="論文の図: ミリケルビンで動く制御用CMOSチップ(上)と量子ビットチップ(左下)を並べた図、量子ビット部の電子顕微鏡像、制御回路の回路図">
+<div class="photo-text">
+<p class="photo-cap">別の実験の例: mKで動く<br>CMOSチップ(上)と<br>量子ビットチップ(左下)</p>
+<p class="photo-src">出典: S. K. Bartee et al.,<br>arXiv:2407.15151, Fig. 1<br>(CC BY 4.0)</p>
+</div>
+</figure>
 </div>
 </div>
 <p class="footer">出典: Xue et al., "CMOS-based cryogenic control of silicon quantum circuits"(arXiv:2009.14185)</p>

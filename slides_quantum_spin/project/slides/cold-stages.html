@@ -4,33 +4,42 @@
 <h2 class="title">冷凍機の温度と冷やせる量</h2>
 </div>
 <div class="body">
-<!-- host 1664x600. rows centered y=70/220/370/520. fridge x40..480. cooling-power bars: log scale 1 uW..10 W, 60 px/decade from x=1250: 1.5 W → 6.18 dec = 371 px, 19 uW → 1.28 dec = 77 px -->
-<div class="chart fade" style="width:1664px; height:600px">
-<svg class="pin" style="left:0; top:0" width="1664" height="600" viewBox="0 0 1664 600" aria-label="希釈冷凍機の段のイメージ。上から室温、4ケルビン、1ケルビン、20ミリケルビンの板が並び、一番下に量子ビットのチップがある。冷やせる量は4ケルビンで約1.5ワット、20ミリケルビンで約19マイクロワットと、低い温度ほど小さい">
-<rect x="40" y="50" width="440" height="40" rx="6" fill="#6F7F96"/>
-<rect x="80" y="205" width="360" height="30" rx="6" fill="#7E9CC4"/>
-<rect x="120" y="355" width="280" height="30" rx="6" fill="#4F7FB8"/>
-<rect x="160" y="505" width="200" height="30" rx="6" fill="#1F5FA8"/>
-<g stroke="#9AA6B6" stroke-width="6"><path d="M150 90 V205"/><path d="M370 90 V205"/><path d="M180 235 V355"/><path d="M340 235 V355"/><path d="M210 385 V505"/><path d="M310 385 V505"/></g>
-<g stroke="#C8611E" stroke-width="3" fill="none"><path d="M240 90 V540"/><path d="M260 90 V540"/><path d="M280 90 V540"/></g>
-<rect x="225" y="540" width="70" height="40" rx="4" fill="#111B2E"/>
-<g stroke="#D3CDC1" stroke-width="2"><path d="M520 145 H1650"/><path d="M520 295 H1650"/><path d="M520 445 H1650"/></g>
-<rect x="1250" y="228" width="371" height="40" fill="#1F5FA8"/>
-<rect x="1250" y="528" width="77" height="40" fill="#1F5FA8"/>
-<path d="M1250 200 V580" stroke="#111B2E" stroke-width="2"/>
+<div class="row items-center" style="gap:32px">
+<!-- host 1196x600. rows centered y=70/220/370/520. fridge x20..300. cooling-power bars: log scale 1 uW..10 W, 44 px/decade from x=912: 1.5 W → 6.18 dec = 272 px, 19 uW → 1.28 dec = 56 px -->
+<div class="chart fade" style="width:1196px; height:600px">
+<svg class="pin" style="left:0; top:0" width="1196" height="600" viewBox="0 0 1196 600" aria-label="希釈冷凍機の段のイメージ。上から室温、4ケルビン、1ケルビン、20ミリケルビンの板が並び、一番下に量子ビットのチップがある。冷やせる量は4ケルビンで約1.5ワット、20ミリケルビンで約19マイクロワットと、低い温度ほど小さい">
+<rect x="20" y="50" width="280" height="40" rx="6" fill="#6F7F96"/>
+<rect x="45" y="205" width="230" height="30" rx="6" fill="#7E9CC4"/>
+<rect x="70" y="355" width="180" height="30" rx="6" fill="#4F7FB8"/>
+<rect x="95" y="505" width="130" height="30" rx="6" fill="#1F5FA8"/>
+<g stroke="#9AA6B6" stroke-width="6"><path d="M90 90 V205"/><path d="M230 90 V205"/><path d="M115 235 V355"/><path d="M205 235 V355"/><path d="M135 385 V505"/><path d="M185 385 V505"/></g>
+<g stroke="#C8611E" stroke-width="3" fill="none"><path d="M145 90 V540"/><path d="M160 90 V540"/><path d="M175 90 V540"/></g>
+<rect x="125" y="540" width="70" height="40" rx="4" fill="#111B2E"/>
+<g stroke="#D3CDC1" stroke-width="2"><path d="M320 145 H1196"/><path d="M320 295 H1196"/><path d="M320 445 H1196"/></g>
+<rect x="912" y="228" width="272" height="40" fill="#1F5FA8"/>
+<rect x="912" y="528" width="56" height="40" fill="#1F5FA8"/>
+<path d="M912 200 V580" stroke="#111B2E" stroke-width="2"/>
 </svg>
-<p class="pin lead b700" style="left:520px; top:48px; width:200px">室温</p>
-<p class="pin num" style="left:520px; top:180px; width:200px">4 K</p>
-<p class="pin num" style="left:520px; top:330px; width:200px">1 K</p>
-<p class="pin num t-up" style="left:520px; top:480px; width:270px">20 mK</p>
-<p class="pin text" style="left:910px; top:48px; width:330px">制御装置など</p>
-<p class="pin text" style="left:910px; top:296px; width:330px">ホットキュービット<br>(1 K付近で<br>動いた報告)</p>
-<p class="pin text" style="left:910px; top:460px; width:330px">多くの量子ビットは<br>数十mKで動かす</p>
-<p class="pin label" style="left:1250px; top:40px; width:414px">冷やせる量(冷却能力)</p>
-<p class="pin lead b700" style="left:1262px; top:176px; width:300px">約1.5 W</p>
-<p class="pin lead b700 t-down" style="left:1262px; top:476px; width:300px">約19 µW</p>
-<p class="pin tag tag-ink" style="left:300px; top:548px; width:110px">チップ</p>
-<p class="pin label" style="left:1262px; top:316px; width:402px">低い温度ほど小さい<br>(横棒は対数目盛り)</p>
+<p class="pin lead b700" style="left:330px; top:48px; width:200px">室温</p>
+<p class="pin num" style="left:330px; top:180px; width:240px">4 K</p>
+<p class="pin num" style="left:330px; top:330px; width:240px">1 K</p>
+<p class="pin num t-up" style="left:330px; top:480px; width:260px">20 mK</p>
+<p class="pin text" style="left:618px; top:48px; width:290px">制御装置など</p>
+<p class="pin text" style="left:618px; top:296px; width:290px">ホットキュービット<br>(1 K付近で<br>動いた報告)</p>
+<p class="pin text" style="left:618px; top:460px; width:290px">多くの量子ビットは<br>数十mKで動かす</p>
+<p class="pin label" style="left:912px; top:40px; width:284px">冷やせる量(冷却能力)</p>
+<p class="pin lead b700" style="left:924px; top:176px; width:260px">約1.5 W</p>
+<p class="pin lead b700 t-down" style="left:924px; top:476px; width:260px">約19 µW</p>
+<p class="pin tag tag-ink" style="left:205px; top:548px; width:110px">チップ</p>
+<p class="pin label" style="left:924px; top:316px; width:272px">低い温度ほど小さい<br>(横棒は対数目盛り)</p>
+</div>
+<figure class="photo enter d2" style="width:436px">
+<img class="photo-img" src="../../photos/crops/A08_a.png" style="width:300px; height:395px" alt="論文の図: 1ケルビンで動かした実験の冷却の模式図(T = 1 K)と、シリコン量子ビット素子の電子顕微鏡像(着色)">
+<div class="photo-text">
+<p class="photo-cap">実験の例: 1 Kで動かした<br>シリコン量子ビット素子</p>
+<p class="photo-src">出典: J. Y. Huang et al.,<br>arXiv:2308.02111, Fig. 1a<br>(一部切り出し、CC BY 4.0)</p>
+</div>
+</figure>
 </div>
 </div>
 <p class="footer">出典: arXiv:1806.07862(冷凍機1台の例)、2108.02626、1910.05289。棒は対数目盛り(実際の差は約8万倍)</p>

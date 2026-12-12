@@ -4,9 +4,11 @@
 <h2 class="title">マイクロ波でスピンを回す</h2>
 </div>
 <div class="body body-center">
-<!-- host 1664x560. sphere (330,290) r190. graph x760..1560 (one full cycle), y440 = 必ず0, y80 = 必ず1. curve P=(1-cos 2πt)/2 -->
-<div class="chart fade" style="width:1664px; height:560px">
-<svg class="pin" style="left:0; top:0" width="1664" height="560" viewBox="0 0 1664 560" aria-label="左: エネルギー差に合う周波数のマイクロ波を当てると、ブロッホ球の上でスピンの向き(矢印)が北極の0から回っていく。右: 当てる時間と、測ったときに1が出る確率の関係。時間に応じて0と1の間を行き来し、途中で止めると重ね合わせ、半周期で1に反転する">
+<div class="row items-center" style="gap:40px">
+<!-- host 1131x381 (元の1664x560の図を0.68倍に縮小。SVGの座標は元のまま g で縮小). 元: sphere (330,290) r190. graph x760..1560 (one full cycle), y440 = 必ず0, y80 = 必ず1. curve P=(1-cos 2πt)/2 -->
+<div class="chart fade" style="width:1131px; height:381px">
+<svg class="pin" style="left:0; top:0" width="1131" height="381" viewBox="0 0 1131 381" aria-label="左: エネルギー差に合う周波数のマイクロ波を当てると、ブロッホ球の上でスピンの向き(矢印)が北極の0から回っていく。右: 当てる時間と、測ったときに1が出る確率の関係。時間に応じて0と1の間を行き来し、途中で止めると重ね合わせ、半周期で1に反転する">
+<g transform="scale(0.68)">
 <circle cx="330" cy="290" r="190" fill="#DCE4EE" stroke="#111B2E" stroke-width="3"/>
 <ellipse cx="330" cy="290" rx="190" ry="52" fill="none" stroke="#6F7F96" stroke-width="2" stroke-dasharray="8 8"/>
 <path d="M330 100 V480" stroke="#6F7F96" stroke-width="2" stroke-dasharray="8 8"/>
@@ -24,19 +26,28 @@
 <path d="M760 440.0 L780 437.8 L800 431.2 L820 420.4 L840 405.6 L860 387.3 L880 365.8 L900 341.7 L920 315.6 L940 288.2 L960 260.0 L980 231.8 L1000 204.4 L1020 178.3 L1040 154.2 L1060 132.7 L1080 114.4 L1100 99.6 L1120 88.8 L1140 82.2 L1160 80.0 L1180 82.2 L1200 88.8 L1220 99.6 L1240 114.4 L1260 132.7 L1280 154.2 L1300 178.3 L1320 204.4 L1340 231.8 L1360 260.0 L1380 288.2 L1400 315.6 L1420 341.7 L1440 365.8 L1460 387.3 L1480 405.6 L1500 420.4 L1520 431.2 L1540 437.8 L1560 440.0" fill="none" stroke="#1F5FA8" stroke-width="6" stroke-linecap="round"/>
 <circle cx="960" cy="260" r="14" fill="#C8611E"/>
 <circle cx="1160" cy="80" r="14" fill="#111B2E"/>
+</g>
 </svg>
-<p class="pin tag tag-ink" style="left:180px; top:22px; width:150px">マイクロ波</p>
-<p class="pin val" style="left:350px; top:84px; width:40px">0</p>
-<p class="pin val" style="left:350px; top:470px; width:40px">1</p>
-<p class="pin label right" style="left:600px; top:66px; width:124px">必ず1</p>
-<p class="pin label right" style="left:600px; top:444px; width:124px">必ず0</p>
-<p class="pin label" style="left:1240px; top:480px; width:380px">マイクロ波を当てる時間</p>
-<p class="pin lead t-down b700" style="left:990px; top:270px; width:300px">途中で止める<br>→重ね合わせ</p>
-<p class="pin lead b700" style="left:1190px; top:96px; width:240px">1に反転</p>
+<p class="pin tag tag-ink" style="left:0px; top:46px; width:150px">マイクロ波</p>
+<p class="pin val" style="left:238px; top:28px; width:40px">0</p>
+<p class="pin val" style="left:238px; top:332px; width:40px">1</p>
+<p class="pin label right" style="left:368px; top:40px; width:124px">必ず1</p>
+<p class="pin label right" style="left:368px; top:285px; width:124px">必ず0</p>
+<p class="pin label" style="left:751px; top:330px; width:380px">マイクロ波を当てる時間</p>
+<p class="pin lead t-down b700" style="left:676px; top:186px; width:300px">途中で止める<br>→重ね合わせ</p>
+<p class="pin lead b700" style="left:830px; top:2px; width:240px">1に反転</p>
+</div>
+<figure class="photo enter d2" style="width:493px">
+<img class="photo-img" src="../../photos/crops/A02_a.png" style="width:459px; height:254px" alt="実験データ: 2個の量子ビットのラビ振動。横軸は時間(ナノ秒)、縦軸はスピンの割合で、0と1の間を何度も行き来している">
+<div class="photo-text">
+<p class="photo-cap">実験データ: 実際のラビ振動<br>(6量子ビット素子のうち2個)</p>
+<p class="photo-src">出典: S. G. J. Philips et al.,<br>arXiv:2202.09252, Fig. 2a<br>(一部切り出し、CC BY 4.0)</p>
+</div>
+</figure>
 </div>
 <p class="lead center enter d2">エネルギー差に合う周波数のマイクロ波 → 当てる時間で回転の角度が決まる</p>
 </div>
-<p class="footer">一般的な原理の説明(ラビ振動。右のグラフは測ったときに1が出る確率の模式図)</p>
+<p class="footer">一般的な原理の説明(ラビ振動。中央のグラフは測ったときに1が出る確率の模式図)</p>
 <aside>M: スピンはどうやって回すのですか?
 Z: スピンのエネルギー差に合う周波数のマイクロ波を当てると、スピンが回るのだ。当てる時間で回転の角度が決まるのだ。途中で止めれば、0と1の重ね合わせの状態になるのだ。</aside>
 </section>

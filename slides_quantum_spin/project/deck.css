@@ -366,3 +366,28 @@ section {
   white-space: nowrap;
 }
 .tag-ink { background: #111B2E; color: #F4F2ED; }
+
+/* ---------- 写真・論文の図・公的機関の図(photos/ の素材。出所は photos/CREDITS.md) ----------
+   本文の図解と区別するため、白地+太い灰色の枠+キャプションで囲む。画像は改変しない(A区分のパネル切り出しは photos/crops/ に置き、出典に「一部切り出し」と書く)。
+   img は slides/<id>.html からの相対パス(../../photos/...)。render_slides.js / render_check.js が描画時に data: URI に埋め込む。
+   img の width/height は style に書く(縦横比は元画像どおり)。 */
+.photo {
+  box-sizing: border-box;
+  margin: 0;
+  background: #FFFFFF;
+  border: 3px solid #6F7F96;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.photo-row { flex-direction: row; align-items: flex-start; gap: 20px; }
+.photo-img { display: block; flex-shrink: 0; }
+.photo-text { display: flex; flex-direction: column; gap: 6px; align-self: stretch; }
+/* キャプション(何の図か)。24px */
+.photo-cap { margin: 0; font-size: 24px; line-height: 1.3; font-weight: 700; color: #111B2E; }
+/* 出所の行。24px */
+.photo-src { margin: 0; font-size: 24px; line-height: 1.3; font-weight: 400; color: #4F5A6B; }

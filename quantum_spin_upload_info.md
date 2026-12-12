@@ -45,12 +45,29 @@
 - NEDO 公募ページ(実施予定先: 日立製作所・インテル) https://www.nedo.go.jp/koubo/CD3_100424.html / 別添4 https://www.nedo.go.jp/content/800058668.pdf
 - 【報道】日立・インテル・産総研(2030年度に1000量子ビット級の試作機を目指すと報じられた目標。NEDO資料には記載なし) https://eetimes.itmedia.co.jp/ee/spv/2607/24/news035.html
 
+■画像の出典
+画像の出典
+・S. G. J. Philips et al., "Universal control of a six-qubit quantum processor in silicon", arXiv:2202.09252 (2022), Fig. 1a, Fig. 2a, Fig. 2e(一部を切り出して使用). https://arxiv.org/abs/2202.09252 — CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+・F. K. Unseld et al., "A 2D quantum dot array in planar 28Si/SiGe", arXiv:2305.19681 (2023), Fig. 1a(一部を切り出して使用). https://arxiv.org/abs/2305.19681 — CC BY 4.0
+・T. Tanttu et al., "Assessment of error variation in high-fidelity two-qubit gates in silicon", arXiv:2303.04090 (2023), Fig. 1b(一部を切り出して使用). https://arxiv.org/abs/2303.04090 — CC BY 4.0
+・J. Y. Huang et al., "High-fidelity operation and algorithmic initialisation of spin qubits above one kelvin", arXiv:2308.02111 (2023), Fig. 1a, Fig. 1b(一部を切り出して使用). https://arxiv.org/abs/2308.02111 — CC BY 4.0
+・S. K. Bartee et al., "Spin Qubits with Scalable milli-kelvin CMOS Control", arXiv:2407.15151 (2024), Fig. 1. https://arxiv.org/abs/2407.15151 — CC BY 4.0
+・Google Quantum AI and Collaborators, "Quantum error correction below the surface code threshold", arXiv:2408.13687 (2024), Fig. 1a(一部を切り出して使用). https://arxiv.org/abs/2408.13687 — CC BY 4.0
+(arXiv の図は PDF から PNG に変換し、白い余白を取り除いています。)
+
+引用した図(著作権法32条による引用)
+・理化学研究所「シリコン量子ビットで高精度なユニバーサル操作を実現」2022年1月20日 図1、図3 https://www.riken.jp/press/2022/20220120_1/
+・理化学研究所「シリコン量子ビットで量子誤り訂正を実現」2022年8月25日 図1 https://www.riken.jp/press/2022/20220825_1/index.html
+・理化学研究所「シリコン量子ビットの高精度読み出しを実現」2024年2月13日 図1 https://www.riken.jp/press/2024/20240213_2/index.html
+・理化学研究所「シリコン量子ビットの同時高精度操作を実現」2026年10月15日 図1 https://www.riken.jp/press/2026/20261015_2/index.html
+・国立研究開発法人新エネルギー・産業技術総合開発機構(NEDO)「ポスト5G情報通信システム基盤強化研究開発事業(社会課題解決に向けた量子コンピュータ次世代機開発・実証の加速)」実施体制の決定について 別添4 実施予定先一覧 https://www.nedo.go.jp/content/800058668.pdf (閲覧日 2026-12-12)
+
 ■注意
 - 学習用の解説で、特定企業への投資を勧めるものではありません。
 - 数値は論文・公的機関の発表に基づきます。報道ベースの数字は「報道によると」と明記しています。
 - 忠実度などは測り方が研究ごとに違うため、単純には比べられません。
 - 音声合成: VOICEVOX:ずんだもん / VOICEVOX:四国めたん
-- 図は解説用のオリジナルで、寸法・形は正確ではありません。
+- イラストは解説用のオリジナルで、寸法・形は正確ではありません。写真・実験図は上記の出典から。権利者から申し出があれば速やかに対応します。
 
 ## タグ
 量子コンピュータ, 量子ビット, 半導体, シリコン, スピン量子ビット, 量子ドット, 極低温CMOS, 理研, 日立, インテル, NEDO, 解説

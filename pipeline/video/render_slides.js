@@ -79,6 +79,19 @@ ${letterSpacing !== null && !isNaN(letterSpacing) ? `section *{letter-spacing:${
 `;
 }
 
+// <img src="相対パス"> を data: URI に埋め込む(setContent のページは about:blank なので相対パスが解決できないため)。
+// 相対パスはスライドの html(slides/<id>.html)からの相対。data:/http(s): はそのまま。
+function inlineImages(html, baseDir) {
+  const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', svg: 'image/svg+xml' };
+  return html.replace(/(<img\b[^>]*?\bsrc=")([^"]+)(")/g, (m, a, src, b) => {
+    if (/^(data:|https?:)/i.test(src)) return m;
+    const f = path.resolve(baseDir, decodeURI(src));
+    if (!fs.existsSync(f)) { console.error('[render] image not found: ' + f); return m; }
+    const mime = MIME[path.extname(f).slice(1).toLowerCase()] || 'application/octet-stream';
+    return a + 'data:' + mime + ';base64,' + fs.readFileSync(f).toString('base64') + b;
+  });
+}
+
 // ページ内で実行: 独自要素を SVG に置き換える
 function standIns() {
   const NS = 'http://www.w3.org/2000/svg';
@@ -222,12 +235,13 @@ function inspect() {
     visibleIndex[id] = k; if (!hidden) k++;
   }
   for (const id of ids) {
-    const html = fs.readFileSync(path.join(projectDir, 'slides', id + '.html'), 'utf8');
-    const doc = `<!doctype html><html lang="ja"><head><meta charset="utf-8">
+    const html = inlineImages(fs.readFileSync(path.join(projectDir, 'slides', id + '.html'), 'utf8'), path.join(projectDir, 'slides'));
+    const doc =`<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <style>${FONT_CSS}</style><style>${css}</style><style>${harnessCss(args.letterSpacing)}</style>
 <style>body{counter-reset: page ${visibleIndex[id]}}</style></head><body>${html}</body></html>`;
     await page.setContent(doc, { waitUntil: 'load' });
     await page.evaluate(standIns);
+    await page.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
     await page.evaluate(() => document.fonts.ready);
     const fonts = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family + ' ' + f.weight));
     report[id] = await page.evaluate(inspect);

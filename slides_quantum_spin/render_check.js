@@ -36,11 +36,19 @@ h1,h2,h3,p,ul{margin:0}
   const list = only.length ? only : order;
   for (let i = 0; i < list.length; i++) {
     const id = list[i];
-    const html = fs.readFileSync(`${P}/slides/${id}.html`, 'utf8');
+    // <img src="相対パス">(slides/<id>.html からの相対)を data: URI に埋め込む(render_slides.js と同じ)
+    const html = fs.readFileSync(`${P}/slides/${id}.html`, 'utf8').replace(/(<img\b[^>]*?\bsrc=")([^"]+)(")/g, (m, a, src, b) => {
+      if (/^(data:|https?:)/i.test(src)) return m;
+      const f = path.resolve(`${P}/slides`, decodeURI(src));
+      if (!fs.existsSync(f)) { console.error('image not found: ' + f); return m; }
+      const ext = path.extname(f).slice(1).toLowerCase();
+      return a + 'data:' + (ext === 'jpg' || ext === 'jpeg' ? 'image/jpeg' : 'image/' + ext) + ';base64,' + fs.readFileSync(f).toString('base64') + b;
+    });
     const idx = order.indexOf(id);
     // counter: set page counter so page number equals position
     const pre = `<style>body{counter-reset: page ${idx}}</style>`;
     await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${FONT_CSS}</style><style>${css}</style><style>${harness}</style>${pre}</head><body>${html}</body></html>`);
+    await page.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: `${OUT}/shots/${id}.png` });
     report[id] = await page.evaluate(() => {

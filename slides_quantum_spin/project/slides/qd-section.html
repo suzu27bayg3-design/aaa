@@ -4,31 +4,40 @@
 <h2 class="title">電極の電圧で電子を閉じ込める</h2>
 </div>
 <div class="body body-center">
-<!-- host 1664x620. layers x320..1640: gates y80..170, insulator y170..210, silicon y210..360, substrate y360..420. potential curve baseline y500, dip at x=800 (y590) -->
-<div class="chart fade" style="width:1664px; height:620px">
-<svg class="pin" style="left:0; top:0" width="1664" height="620" viewBox="0 0 1664 620" aria-label="ゲート型量子ドットの断面のイメージ。上から電極(ゲート)、薄い絶縁膜、シリコンの層。電極の電圧で、シリコンの中に電子が入る小さなくぼみ(エネルギーの谷)ができ、そこに電子が1個入る">
-<g fill="#6F7F96"><rect x="380" y="80" width="120" height="90" rx="8"/><rect x="560" y="80" width="120" height="90" rx="8"/><rect x="740" y="80" width="120" height="90" rx="8"/><rect x="920" y="80" width="120" height="90" rx="8"/><rect x="1100" y="80" width="120" height="90" rx="8"/><rect x="1280" y="80" width="120" height="90" rx="8"/></g>
-<rect x="740" y="80" width="120" height="90" rx="8" fill="#1F5FA8"/>
-<path d="M800 80 V24" stroke="#1F5FA8" stroke-width="4"/>
-<rect x="320" y="170" width="1320" height="40" fill="#E8E4DB" stroke="#D3CDC1" stroke-width="2"/>
-<rect x="320" y="210" width="1320" height="150" fill="#DCE4EE" stroke="#D3CDC1" stroke-width="2"/>
-<rect x="320" y="360" width="1320" height="60" fill="#E8E4DB" stroke="#D3CDC1" stroke-width="2"/>
-<circle cx="800" cy="285" r="58" fill="#1F5FA8" opacity="0.18"/>
-<circle cx="800" cy="285" r="26" fill="#1F5FA8"/>
-<path d="M800 324 V248" stroke="#111B2E" stroke-width="6" stroke-linecap="round"/>
-<path d="M788 254 L800 232 L812 254 Z" fill="#111B2E"/>
-<path d="M320 500 L620 500 C700 500 720 590 800 590 C880 590 900 500 980 500 L1640 500" fill="none" stroke="#111B2E" stroke-width="5"/>
-<circle cx="800" cy="566" r="18" fill="#1F5FA8"/>
-<path d="M800 420 V470" stroke="#6F7F96" stroke-width="3" stroke-dasharray="6 6"/>
-<g stroke="#6F7F96" stroke-width="2"><path d="M296 125 H372"/><path d="M296 190 H320"/><path d="M296 285 H320"/><path d="M296 500 H320"/></g>
+<div class="row items-center" style="gap:64px">
+<!-- host 1080x620. layers x320..1060: gates y80..170 (5本、青=x630..740), insulator y170..210, silicon y210..360, substrate y360..420. potential curve baseline y500, dip at x=685 (y590) -->
+<div class="chart fade" style="width:1080px; height:620px">
+<svg class="pin" style="left:0; top:0" width="1080" height="620" viewBox="0 0 1080 620" aria-label="ゲート型量子ドットの断面のイメージ。上から電極(ゲート)、薄い絶縁膜、シリコンの層。電極の電圧で、シリコンの中に電子が入る小さなくぼみ(エネルギーの谷)ができ、そこに電子が1個入る">
+<g fill="#6F7F96"><rect x="350" y="80" width="110" height="90" rx="8"/><rect x="490" y="80" width="110" height="90" rx="8"/><rect x="770" y="80" width="110" height="90" rx="8"/><rect x="910" y="80" width="110" height="90" rx="8"/></g>
+<rect x="630" y="80" width="110" height="90" rx="8" fill="#1F5FA8"/>
+<path d="M685 80 V24" stroke="#1F5FA8" stroke-width="4"/>
+<rect x="320" y="170" width="740" height="40" fill="#E8E4DB" stroke="#D3CDC1" stroke-width="2"/>
+<rect x="320" y="210" width="740" height="150" fill="#DCE4EE" stroke="#D3CDC1" stroke-width="2"/>
+<rect x="320" y="360" width="740" height="60" fill="#E8E4DB" stroke="#D3CDC1" stroke-width="2"/>
+<circle cx="685" cy="285" r="58" fill="#1F5FA8" opacity="0.18"/>
+<circle cx="685" cy="285" r="26" fill="#1F5FA8"/>
+<path d="M685 324 V248" stroke="#111B2E" stroke-width="6" stroke-linecap="round"/>
+<path d="M673 254 L685 232 L697 254 Z" fill="#111B2E"/>
+<path d="M320 500 L505 500 C585 500 605 590 685 590 C765 590 785 500 865 500 L1060 500" fill="none" stroke="#111B2E" stroke-width="5"/>
+<circle cx="685" cy="566" r="18" fill="#1F5FA8"/>
+<path d="M685 420 V470" stroke="#6F7F96" stroke-width="3" stroke-dasharray="6 6"/>
+<g stroke="#6F7F96" stroke-width="2"><path d="M296 125 H342"/><path d="M296 190 H320"/><path d="M296 285 H320"/><path d="M296 500 H320"/></g>
 </svg>
 <p class="pin lead right" style="left:0; top:105px; width:288px">電極(ゲート)</p>
 <p class="pin label right" style="left:0; top:174px; width:288px">絶縁膜</p>
 <p class="pin lead right" style="left:0; top:262px; width:288px">シリコン</p>
 <p class="pin label right" style="left:0; top:470px; width:288px">電子の<br>エネルギー</p>
-<p class="pin tag tag-ink" style="left:830px; top:4px; width:150px">電圧をかける</p>
-<p class="pin tag" style="left:850px; top:300px; width:100px">電子1個</p>
-<p class="pin lead t-up b700" style="left:1000px; top:540px; width:520px">電圧で作る「くぼみ」</p>
+<p class="pin tag tag-ink" style="left:715px; top:4px; width:150px">電圧をかける</p>
+<p class="pin tag" style="left:735px; top:300px; width:100px">電子1個</p>
+<p class="pin lead t-up b700" style="left:880px; top:516px; width:200px">電圧で作る<br>「くぼみ」</p>
+</div>
+<figure class="photo enter d2" style="width:520px">
+<img class="photo-img" src="../../photos/crops/A01_a.png" style="width:484px; height:242px" alt="シリコン量子ビット素子(6量子ビット)を上から見た電子顕微鏡像。電極が着色されている">
+<div class="photo-text">
+<p class="photo-cap">実物の例: 電極を並べた素子の<br>電子顕微鏡像(上から、着色)</p>
+<p class="photo-src">出典: S. G. J. Philips et al.,<br>arXiv:2202.09252, Fig. 1a<br>(一部切り出し、CC BY 4.0)</p>
+</div>
+</figure>
 </div>
 </div>
 <p class="footer">一般的な構造の説明(ゲート型量子ドット。イラストは模式図で寸法は正確ではない)</p>

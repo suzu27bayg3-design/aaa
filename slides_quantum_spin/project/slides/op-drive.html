@@ -4,11 +4,12 @@
 <h2 class="title">スピンを回す2つの方法</h2>
 </div>
 <div class="body body-center">
-<div class="grid-2">
-<div class="card enter">
+<div class="grid-3" style="grid-template-columns:1fr 1fr 480px">
+<div class="card enter" style="padding:32px">
 <h3 class="card-title">① 磁場のマイクロ波を直接当てる</h3>
-<div class="chart" style="width:720px; height:300px">
-<svg class="pin" style="left:0; top:0" width="720" height="300" viewBox="0 0 720 300" aria-label="方法1のイメージ。電子の近くの細い線(アンテナ)にマイクロ波の電流を流し、そのまわりにできる振動する磁場を電子のスピンに直接当てる">
+<div class="chart" style="width:480px; height:200px">
+<svg class="pin" style="left:0; top:0" width="480" height="200" viewBox="0 0 480 200" aria-label="方法1のイメージ。電子の近くの細い線(アンテナ)にマイクロ波の電流を流し、そのまわりにできる振動する磁場を電子のスピンに直接当てる">
+<g transform="scale(0.6667)">
 <rect x="20" y="170" width="680" height="110" rx="10" fill="#DCE4EE"/>
 <rect x="40" y="70" width="640" height="34" rx="6" fill="#6F7F96"/>
 <g fill="none" stroke="#111B2E" stroke-width="4" stroke-linecap="round">
@@ -19,16 +20,18 @@
 <circle cx="360" cy="225" r="26" fill="#1F5FA8"/>
 <path d="M360 262 L392 196" stroke="#111B2E" stroke-width="6" stroke-linecap="round"/>
 <path d="M378 196 L400 176 L402 206 Z" fill="#111B2E"/>
+</g>
 </svg>
-<p class="pin tag tag-ink" style="left:56px; top:116px; width:120px">アンテナ</p>
-<p class="pin tag" style="left:500px; top:150px; width:160px">振動する磁場</p>
+<p class="pin tag tag-ink" style="left:37px; top:78px; width:120px">アンテナ</p>
+<p class="pin tag" style="left:296px; top:150px; width:160px">振動する磁場</p>
 </div>
 <p class="text">マイクロ波の電流が作る<br>磁場でスピンを回す</p>
 </div>
-<div class="card enter d2">
+<div class="card enter d2" style="padding:32px">
 <h3 class="card-title">② 小さな磁石+電場で揺らす</h3>
-<div class="chart" style="width:720px; height:300px">
-<svg class="pin" style="left:0; top:0" width="720" height="300" viewBox="0 0 720 300" aria-label="方法2のイメージ。電子の上に小さな磁石を置いて場所によって磁場の強さが違う(傾き)ようにし、電極にかけたマイクロ波の電圧(電場)で電子を左右に揺らす。電子が動くとスピンに当たる磁場が変わるので、スピンが回る">
+<div class="chart" style="width:480px; height:200px">
+<svg class="pin" style="left:0; top:0" width="480" height="200" viewBox="0 0 480 200" aria-label="方法2のイメージ。電子の上に小さな磁石を置いて場所によって磁場の強さが違う(傾き)ようにし、電極にかけたマイクロ波の電圧(電場)で電子を左右に揺らす。電子が動くとスピンに当たる磁場が変わるので、スピンが回る">
+<g transform="scale(0.6667)">
 <defs>
 <linearGradient id="op-drive-grad" x1="0" y1="0" x2="1" y2="0">
 <stop offset="0" stop-color="#1F5FA8" stop-opacity="0.05"/>
@@ -46,13 +49,21 @@
 <path d="M378 196 L400 176 L402 206 Z" fill="#111B2E"/>
 <path d="M250 225 H306 M414 225 H470" stroke="#C8611E" stroke-width="6" stroke-linecap="round"/>
 <path d="M262 211 L240 225 L262 239 Z M458 211 L480 225 L458 239 Z" fill="#C8611E"/>
+</g>
 </svg>
-<p class="pin tag tag-ink" style="left:60px; top:84px; width:120px">小さな磁石</p>
-<p class="pin tag" style="left:466px; top:256px; width:230px">電場で左右に揺らす</p>
-<p class="pin label" style="left:470px; top:112px; width:230px">磁場の傾き</p>
+<p class="pin tag tag-ink" style="left:30px; top:62px; width:120px">小さな磁石</p>
+<p class="pin tag" style="left:226px; top:163px; width:230px">電場で左右に揺らす</p>
+<p class="pin label" style="left:330px; top:74px; width:150px">磁場の傾き</p>
 </div>
 <p class="text">電子が動くと、当たる磁場が<br>変わるのでスピンが回る</p>
 </div>
+<figure class="photo enter d3" style="width:480px; align-self:center">
+<img class="photo-img" src="../../photos/Q02.jpg" style="width:448px; height:233px" alt="理化学研究所のプレスリリースの図1。試料の電子顕微鏡写真で、上下に微小磁石、中央に電極とP1・P2の量子ドットが示されている">
+<div class="photo-text">
+<p class="photo-cap">実物の例: 小さな磁石を載せた素子<br>(電子顕微鏡写真)</p>
+<p class="photo-src">出所: 理化学研究所 プレスリリース<br>(2022年1月20日)図1</p>
+</div>
+</figure>
 </div>
 <p class="lead b700 center enter d3">どちらもマイクロ波を使う</p>
 </div>
