@@ -1,0 +1,96 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-12T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "量子コンピュータの5つの方式",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "questions",
+    "coherence",
+    "fidelity",
+    "scaling",
+    "artificial-atom",
+    "sc-speed",
+    "willow-japan",
+    "ion-trap",
+    "ion-strength",
+    "tweezers",
+    "neutral-3000",
+    "photon",
+    "photon-cos",
+    "spin-recap",
+    "topological",
+    "majority",
+    "logical",
+    "threshold",
+    "darpa",
+    "final-six",
+    "listings",
+    "caution",
+    "summary",
+    "next"
+  ],
+  "sections": {
+    "s1": {
+      "description": "今日の問い",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "量子ビットを比べる3つの物差し",
+      "start": "coherence"
+    },
+    "s3": {
+      "description": "超伝導",
+      "start": "artificial-atom"
+    },
+    "s4": {
+      "description": "イオン",
+      "start": "ion-trap"
+    },
+    "s5": {
+      "description": "中性原子",
+      "start": "tweezers"
+    },
+    "s6": {
+      "description": "光",
+      "start": "photon"
+    },
+    "s7": {
+      "description": "シリコンスピンとトポロジカル",
+      "start": "spin-recap"
+    },
+    "s8": {
+      "description": "誤り訂正と論理量子ビット",
+      "start": "majority"
+    },
+    "s9": {
+      "description": "2026年の勢力図",
+      "start": "darpa"
+    },
+    "s10": {
+      "description": "まとめ",
+      "start": "summary"
+    }
+  },
+  "faces": {
+    "noto-sans-jp": {
+      "family": "Noto Sans JP",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

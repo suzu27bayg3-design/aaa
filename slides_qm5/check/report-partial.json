@@ -1,0 +1,52 @@
+{
+ "fidelity": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 735,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "artificial-atom": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 812,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "threshold": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 807,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ }
+}
