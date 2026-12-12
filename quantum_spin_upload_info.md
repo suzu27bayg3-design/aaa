@@ -1,6 +1,6 @@
 # 投稿情報:半導体量子ビット入門(2026年12月時点)
 
-動画: `pipeline/video/output_quantum/quantum_spin_silicon.mp4`(8:57、1920×1080、ずんだもん×四国めたん)/ 字幕: `quantum_spin_silicon.srt`(焼き込みなし)
+動画: `pipeline/video/output_quantum/quantum_spin_silicon.mp4`(9:00、1920×1080、ずんだもん×四国めたん)/ 字幕: `quantum_spin_silicon.srt`(焼き込みなし)
 
 ## タイトル案
 - A(推奨): 【量子コンピューター】電子1個のスピンで計算する?シリコン量子ビットを原理から解説
@@ -19,7 +19,7 @@
 04:04 精度
 05:33 温度と配線
 06:27 国内と海外の動き
-07:22 他方式との比較
+07:21 他方式との比較
 07:55 まとめとクイズ
 
 ■出典(論文・公的機関の発表)
@@ -35,6 +35,10 @@
 - 極低温CMOS(Horse Ridge) https://arxiv.org/abs/2009.14185
 - Intel 300 mmウェハ 12量子ドット https://arxiv.org/abs/2410.16583 / https://arxiv.org/abs/2307.04812
 - Diraq/imec 300 mm https://arxiv.org/abs/2410.15590
+- 表面符号(しきい値約1%): https://arxiv.org/abs/1208.0928
+- 冷凍機の冷却能力(約1.5 W / 約19 µW): https://arxiv.org/abs/1806.07862
+- 6量子ビット(QuTech 2022): https://arxiv.org/abs/2202.09252
+- シリコンFinFET正孔スピン量子ビット(4 K超): https://arxiv.org/abs/2103.07369
 - Gidney 2025(RSA-2048 の見積もり) https://arxiv.org/abs/2505.15917
 - Google 超伝導 https://arxiv.org/abs/2408.13687 / イオン https://arxiv.org/abs/2407.07694
 - ムーンショット目標6 水野PJ 終了報告書 https://www.jst.go.jp/moonshot/program/goal6/files/65_mizuno_f_report.pdf
@@ -45,7 +49,7 @@
 - 学習用の解説で、特定企業への投資を勧めるものではありません。
 - 数値は論文・公的機関の発表に基づきます。報道ベースの数字は「報道によると」と明記しています。
 - 忠実度などは測り方が研究ごとに違うため、単純には比べられません。
-- 音声合成: VOICEVOX:ずんだもん、VOICEVOX:四国めたん(利用規約に沿ってクレジット表記)
+- 音声合成: VOICEVOX:ずんだもん / VOICEVOX:四国めたん
 - 図は解説用のオリジナルで、寸法・形は正確ではありません。
 
 ## タグ

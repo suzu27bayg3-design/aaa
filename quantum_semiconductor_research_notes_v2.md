@@ -39,7 +39,7 @@
 - Diraq/imec 300 mm: T1 6.3 s、T2* 30.4 µs。
 - 誤り訂正のしきい値は約1%(表面符号)。論理量子ビット1個に物理量子ビット10³〜10⁴個の見積もり(Fowler 2012)。
 - RSA-2048 の素因数分解: Gidney–Ekerå 2019 約2000万量子ビット/8時間 → Gidney 2025 100万未満/1週間未満(超伝導・誤り率0.1%等の仮定)。[arXiv:2505.15917](https://arxiv.org/abs/2505.15917)
-- 極低温CMOS: 冷凍機の冷却能力は 4 Kで約1.5 W、mixing chamber(20 mK)で約19 µW。Horse Ridge(22 nm、3 K、384 mW)の1q忠実度 99.69% vs 室温制御 99.71%。[arXiv:2009.14185](https://arxiv.org/abs/2009.14185)
+- 極低温CMOS: 冷凍機の冷却能力は 4 Kで約1.5 W、mixing chamber(20 mK)で約19 µW(出典: Krinner 2019, [arXiv:1806.07862](https://arxiv.org/abs/1806.07862))。Horse Ridge(22 nm、3 K、384 mW)の1q忠実度 99.69% vs 室温制御 99.71%。[arXiv:2009.14185](https://arxiv.org/abs/2009.14185)
 
 ## 4. 他方式との比較(◎、数値は代表例)
 Google 超伝導105量子ビット CZ誤り 2.8×10⁻³([arXiv:2408.13687](https://arxiv.org/abs/2408.13687))/中性原子 CZ 99.5%([arXiv:2304.05420](https://arxiv.org/abs/2304.05420))/Oxford Ionics イオン 1q 99.99916%・2q 99.97%([arXiv:2407.07694](https://arxiv.org/abs/2407.07694))/PsiQuantum 融合 99.22%([arXiv:2404.17570](https://arxiv.org/abs/2404.17570))。
