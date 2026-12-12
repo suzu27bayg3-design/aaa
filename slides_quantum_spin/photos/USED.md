@@ -54,3 +54,44 @@
 ・理化学研究所「シリコン量子ビットの高精度読み出しを実現」2024年2月13日 図1 https://www.riken.jp/press/2024/20240213_2/index.html
 ・理化学研究所「シリコン量子ビットの同時高精度操作を実現」2026年10月15日 図1 https://www.riken.jp/press/2026/20261015_2/index.html
 ・国立研究開発法人新エネルギー・産業技術総合開発機構(NEDO)「ポスト5G情報通信システム基盤強化研究開発事業(社会課題解決に向けた量子コンピュータ次世代機開発・実証の加速)」実施体制の決定について 別添4 実施予定先一覧 https://www.nedo.go.jp/content/800058668.pdf (閲覧日 2026-12-12)
+
+
+---
+
+## 追加の組み込み(2026-12-12 追加作業)
+
+方式は上と同じ(相対パスの `<img>`、`.photo` カード、描画時に data: URI で埋め込み)。`<aside>` は一字も変えていない(全29枚を作業前の写しと照合)。`node render_check.js` のはみ出しは既存の cover / quiz-1 の2件だけ。
+
+| # | スライド | 素材ID | 使った範囲 | ファイル | 画面の出所表記 | 変えたところ |
+|---|---|---|---|---|---|---|
+| 15 | si-fab | W07 | 全体(縮小のみ) | W07.jpg | 写真: Peellden / Wikimedia Commons(CC BY-SA 3.0) | 右の列に横長の写真カード(画像136×136)を追加。カード2枚の上下の余白を詰めた。注記「図は模式図」→「左の図は模式図」 |
+| 20 | cold-stages | W01 | 全体(縮小のみ) | W01.jpg | 写真: UCL Mathematical & Physical Sciences / Wikimedia Commons(CC BY 2.0) | 右の A08 カードを縮め(画像128×168)、その上に W01 のカード(画像126×168)を重ねずに縦に並べた |
+| 22 | news-timeline | Q13(引用) | 全体(縮小のみ、改変なし) | Q13.png | カード: 出所: 日立製作所 2026年8月31日 発表 図1/フッター2行目: 図の出所: 日立製作所「…シリコン量子コンピュータ基盤技術を開発」2026年8月31日 hitachi.com/ja-jp/press/articles/2026/08/0831/ | 年表の左下の空き(x346〜708)にカード(画像300×141)。「海外」チップと注記を左下へ移した。カードの面積は画面の約5% |
+| 24 | cmp-methods | W11、W12 | 全体(縮小のみ) | W11.jpg、W12.jpg | フッター2行目: 写真: IBM Quantum System One(OJB Quantum、CC BY 4.0)、イオントラップ(NIST、パブリックドメイン)/ Wikimedia Commons | 「超伝導」「イオン」の見出しの右に小さな枠つき写真(84×112、160×101)。3枚のカードの見出し行の高さをそろえ、上下の余白を詰めた。場所がないので、写真の表記はカード内ではなくフッターに置いた |
+
+### 入れなかったところ(理由)
+- cold-cmos: Horse Ridge の写真が取れなかった(newsroom.intel.com が CDN で拒否)。
+- news-nedo: 日立 2026-07-22 の発表に体制図・ロードマップの図がない(PDF もリリースページも文字のみ)。
+- spin-history: 人物写真しかないので入れない方針どおり。
+- W02・W06・W08 は取得したが未使用(W01・W07 を優先。W06 は虹色の拡大写真でウェハ全体がわかりにくい)。Q14(日立 図2、シャトリング)は台本に対応する説明がないので未使用。
+
+### 日立の原文で確認できた事実(news-nedo の「報道によると」の裏取り)
+- 2026-07-22 ニュースリリース(PDF 3ページ「今後の展望」): 「2027 年度までにクラウド公開」「2028 年度に 100 量子ビット、2030 年度に 1,000 量子ビット規模の、量子誤り訂正符号を実装したシリコン量子コンピュータ試作機の実現に取り組みます」。→ 「2030年度に1000量子ビット級の試作機を目指す」は日立の原文で確認できた(○→◎)。
+- 同 PDF: NEDO「ポスト5G情報通信システム基盤強化研究開発事業」テーマ「社会課題解決に向けた量子コンピュータ次世代機開発・実証の加速」に実施予定先として採択。インテル株式会社との協力で共同提案、産総研との共同研究で推進。実施期間は 2029 年 3 月まで(=スライドの「2026〜2028年度」と整合)。開発項目: ①産業品質100量子ビット向け量子ビットチップ設計・パッケージング(インテル 18A プロセス技術に基づく製造プロセス)②同 PDK(インテルが開発)③1,000量子ビット向け 3D 実装技術 ④クラウド展開(産総研 G-QuAT を通じた公開)。
+- 2026-08-31 ニュースリリース: 「2027 年度のクラウド公開、2028 年度の 100 量子ビット級システム、2030 年度の 1,000 量子ビット級システムの開発をめざしています」。共有ゲート型アーキテクチャを考案し、imec の協力で 300mm ウェハプロセスで 4×4 の 16 量子ビット配列構造を試作、「すべての量子ドットの形成と一部の量子ビット操作を実証」。
+- スライド news-nedo の文字と `<aside>` は変えていない(「NEDOの資料には書かれていない」「正式な数字は発表資料で」の言い方は今も正しい。画面の注記に「日立の発表資料(2026年7月22日)に記載あり」を足すかは制作者の判断)。
+
+## 概要欄に載せる出所の追加文
+
+画像の出典(追加)
+・"Dilution Refrigerator" by UCL Mathematical & Physical Sciences, via Wikimedia Commons, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Dilution_Refrigerator_(39016294284).jpg
+・"12-inch silicon wafer" by Peellden, via Wikimedia Commons, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:12-inch_silicon_wafer.jpg
+・"IBM Quantum System One" by OJB Quantum, via Wikimedia Commons, CC BY 4.0. https://commons.wikimedia.org/wiki/File:IBM_Quantum_System_One.jpg
+・"Ion Trap" by National Institute of Standards and Technology, via Wikimedia Commons, public domain (US Government work). https://commons.wikimedia.org/wiki/File:Ion_Trap_(6099414213).jpg
+(Wikimedia Commons の写真は縮小のみで、ほかの改変はしていません。)
+
+引用した図(著作権法32条による引用)(追加)
+・株式会社日立製作所 ニュースリリース「日立、学術実証から産業応用への展開を加速するシリコン量子コンピュータ基盤技術を開発」2026年8月31日 図1 https://www.hitachi.com/ja-jp/press/articles/2026/08/0831/
+
+参考にした発表資料(追加)
+・株式会社日立製作所 ニュースリリース「日立、学術実証から産業応用への展開の加速に向け、インテル株式会社および産業技術総合研究所との協力によりシリコン量子コンピュータの研究開発を開始」2026年7月22日 https://www.hitachi.com/ja-jp/press/articles/2026/07/0722a/

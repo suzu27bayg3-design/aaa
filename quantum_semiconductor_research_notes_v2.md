@@ -50,7 +50,7 @@ Google 超伝導105量子ビット CZ誤り 2.8×10⁻³([arXiv:2408.13687](http
 - ◎ 理研 2026-10-15: 1本の制御線で5量子ビットを同時操作(各 >99.99%、全体約99.9%、約120 mK)。[理研プレス](https://www.riken.jp/press/2026/20261015_2/index.html)、[arXiv:2507.11918](https://arxiv.org/abs/2507.11918)
 - ◎ ムーンショット目標6 水野PJ(日立): imec 300 mmで4×4の2次元配列、100 mKで2量子ビット動作 推定忠実度96%、QCMOS 128ドットを4 Kで、正孔スピンは約1 Kでコヒーレント。[終了報告書](https://www.jst.go.jp/moonshot/program/goal6/files/65_mizuno_f_report.pdf)
 - ◎ NEDO採択(2026-07-22更新): g12-1「産業化を見据えた大規模・高信頼シリコン量子コンピュータ技術開発」の実施予定先=日立製作所・インテル。事業期間 2026〜2028年度、目標は「2030年頃の量子コンピュータの産業化」。[NEDO公募ページ](https://www.nedo.go.jp/koubo/CD3_100424.html)、[別添4 実施予定先一覧(PDF)](https://www.nedo.go.jp/content/800058668.pdf)
-- ○ 日立・インテル・産総研(2026-07-22発表、報道): Intel 18A、2027年度クラウド提供、2028年度100量子ビット、2030年度1000量子ビット級。[EE Times Japan](https://eetimes.itmedia.co.jp/ee/spv/2607/24/news035.html) → 動画では「報道によると」。
+- ◎(日立の原文 https://www.hitachi.com/ja-jp/press/articles/2026/07/0722a/ で確認、2026-12-12)日立・インテル・産総研(2026-07-22発表): Intel 18A、2027年度クラウド提供、2028年度100量子ビット、2030年度1000量子ビット級。[EE Times Japan](https://eetimes.itmedia.co.jp/ee/spv/2607/24/news035.html) → 動画では「報道によると」。
 - ◎ 同じNEDO g12-2 に浜松ホトニクス「量子コンピュータの大規模化に向けた小型レーザー光源技術」(光源は冷却原子・イオン方式側で、シリコンスピンとは別系統)。
 
 ## 6. 動画で使わないもの

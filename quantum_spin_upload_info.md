@@ -1,6 +1,6 @@
 # 投稿情報:半導体量子ビット入門(2026年12月時点)
 
-動画: `pipeline/video/output_quantum/quantum_spin_silicon.mp4`(9:00、1920×1080、ずんだもん×四国めたん)/ 字幕: `quantum_spin_silicon.srt`(焼き込みなし)
+動画: `pipeline/video/output_quantum/quantum_spin_silicon.mp4`(9:04、1920×1080、ずんだもん×四国めたん)/ 字幕: `quantum_spin_silicon.srt`(焼き込みなし)
 
 ## タイトル案
 - A(推奨): 【量子コンピューター】電子1個のスピンで計算する?シリコン量子ビットを原理から解説
@@ -19,8 +19,8 @@
 04:04 精度
 05:33 温度と配線
 06:27 国内と海外の動き
-07:21 他方式との比較
-07:55 まとめとクイズ
+07:25 他方式との比較
+07:59 まとめとクイズ
 
 ■出典(論文・公的機関の発表)
 - Loss & DiVincenzo(1997) https://arxiv.org/abs/cond-mat/9701055
@@ -43,7 +43,8 @@
 - Google 超伝導 https://arxiv.org/abs/2408.13687 / イオン https://arxiv.org/abs/2407.07694
 - ムーンショット目標6 水野PJ 終了報告書 https://www.jst.go.jp/moonshot/program/goal6/files/65_mizuno_f_report.pdf
 - NEDO 公募ページ(実施予定先: 日立製作所・インテル) https://www.nedo.go.jp/koubo/CD3_100424.html / 別添4 https://www.nedo.go.jp/content/800058668.pdf
-- 【報道】日立・インテル・産総研(2030年度に1000量子ビット級の試作機を目指すと報じられた目標。NEDO資料には記載なし) https://eetimes.itmedia.co.jp/ee/spv/2607/24/news035.html
+- 日立製作所 2026-07-22 発表(2027年度までにクラウド公開、2028年度100量子ビット、2030年度に1,000量子ビット規模の誤り訂正符号実装試作機。NEDO資料にこの数値は無し) https://www.hitachi.com/ja-jp/press/articles/2026/07/0722a/
+- 日立製作所 2026-08-31 発表(共有ゲート型、4×4配列) https://www.hitachi.com/ja-jp/press/articles/2026/08/0831/
 
 ■画像の出典
 画像の出典
@@ -62,9 +63,23 @@
 ・理化学研究所「シリコン量子ビットの同時高精度操作を実現」2026年10月15日 図1 https://www.riken.jp/press/2026/20261015_2/index.html
 ・国立研究開発法人新エネルギー・産業技術総合開発機構(NEDO)「ポスト5G情報通信システム基盤強化研究開発事業(社会課題解決に向けた量子コンピュータ次世代機開発・実証の加速)」実施体制の決定について 別添4 実施予定先一覧 https://www.nedo.go.jp/content/800058668.pdf (閲覧日 2026-12-12)
 
+■画像の出典(追加)
+画像の出典(追加)
+・"Dilution Refrigerator" by UCL Mathematical & Physical Sciences, via Wikimedia Commons, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Dilution_Refrigerator_(39016294284).jpg
+・"12-inch silicon wafer" by Peellden, via Wikimedia Commons, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:12-inch_silicon_wafer.jpg
+・"IBM Quantum System One" by OJB Quantum, via Wikimedia Commons, CC BY 4.0. https://commons.wikimedia.org/wiki/File:IBM_Quantum_System_One.jpg
+・"Ion Trap" by National Institute of Standards and Technology, via Wikimedia Commons, public domain (US Government work). https://commons.wikimedia.org/wiki/File:Ion_Trap_(6099414213).jpg
+(Wikimedia Commons の写真は縮小のみで、ほかの改変はしていません。)
+
+引用した図(著作権法32条による引用)(追加)
+・株式会社日立製作所 ニュースリリース「日立、学術実証から産業応用への展開を加速するシリコン量子コンピュータ基盤技術を開発」2026年8月31日 図1 https://www.hitachi.com/ja-jp/press/articles/2026/08/0831/
+
+参考にした発表資料(追加)
+・株式会社日立製作所 ニュースリリース「日立、学術実証から産業応用への展開の加速に向け、インテル株式会社および産業技術総合研究所との協力によりシリコン量子コンピュータの研究開発を開始」2026年7月22日 https://www.hitachi.com/ja-jp/press/articles/2026/07/0722a/
+
 ■注意
 - 学習用の解説で、特定企業への投資を勧めるものではありません。
-- 数値は論文・公的機関の発表に基づきます。報道ベースの数字は「報道によると」と明記しています。
+- 数値は論文・公的機関・企業の発表に基づきます。出典は上記のとおりです。
 - 忠実度などは測り方が研究ごとに違うため、単純には比べられません。
 - 音声合成: VOICEVOX:ずんだもん / VOICEVOX:四国めたん
 - イラストは解説用のオリジナルで、寸法・形は正確ではありません。写真・実験図は上記の出典から。権利者から申し出があれば速やかに対応します。
