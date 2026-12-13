@@ -1,0 +1,19 @@
+{
+  "_note": "Wikimedia Commons で本人・ライセンス・撮影者を確認済みの写真。画像本体は未取得(429 レート制限のため)。取得後、ファイル名を file に合わせて置く。",
+  "荘司 康誠": {
+    "file": "shoji.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Shoji_Kosei_Rakuten_Eagles_20230802.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Shoji_Kosei_Rakuten_Eagles_20230802.jpg",
+    "author": "Orixbaseballclub",
+    "license": "CC BY-SA 4.0",
+    "taken": "2023-08-02"
+  },
+  "YG安田": {
+    "file": "yg_yasuda.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Yuuma_Yasuda_Rakuten_Eagles_20230420.jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Yuuma_Yasuda_Rakuten_Eagles_20230420.jpg",
+    "author": "Orixbaseballclub",
+    "license": "CC BY-SA 4.0",
+    "taken": "2023-04-20"
+  }
+}
