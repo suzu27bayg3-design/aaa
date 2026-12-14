@@ -253,8 +253,63 @@ def s_end(d, t, dur):
              '詳細な表とグラフは同名のダッシュボードで確認できます']
     for i, s in enumerate(lines): text(d, (W / 2, 470 + i * 80), s, 34, MUTED, fade(t, .5 + i * .3, .5), 'mm')
 
+
+# ---------------- 写真つき選手シーン ----------------
+PHOTO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'photos')
+CREDITS = json.load(open(os.path.join(PHOTO_DIR, 'credits.json'), encoding='utf-8'))
+CUR = [None]
+
+def photo_panel(d, t, name, number, pos, x, y, w, h, t0=.2):
+    """写真があれば表示(撮影者・ライセンスを画面に出す)。なければ背番号カード。"""
+    a = fade(t, t0, .5)
+    cr = CREDITS.get(name, {}); path = os.path.join(PHOTO_DIR, cr.get('file', '__none__'))
+    if os.path.exists(path):
+        ph = Image.open(path).convert('RGB')
+        sc = max(w / ph.width, h / ph.height); ph = ph.resize((int(ph.width * sc) + 1, int(ph.height * sc) + 1))
+        ox = (ph.width - w) // 2; oy = int((ph.height - h) * 0.15)          # 上寄りに切り出し(顔が入りやすい)
+        ph = ph.crop((ox, oy, ox + w, oy + h))
+        ph = Image.blend(Image.new('RGB', (w, h), BG), ph, a)
+        mask = Image.new('L', (w, h), 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], 24, fill=255)
+        CUR[0].paste(ph, (x, y), mask)
+        text(d, (x, y + h + 18), f'写真: {cr["author"]}', 22, MUTED, a, 'lm')
+        text(d, (x, y + h + 46), f'{cr["license"]}(Wikimedia Commons)', 22, MUTED, a, 'lm')
+    else:
+        d.rounded_rectangle([x, y, x + w, y + h], 24, fill=mix((26, 31, 42), a), outline=mix(GRID, a), width=3)
+        text(d, (x + w / 2, y + h * .38), number, 200, mix(RED, 1), a, 'mm')
+        text(d, (x + w / 2, y + h * .62), pos, 44, MUTED, a, 'mm')
+
+def stat_card(d, t, x, y, w, h, lines, col, t0):
+    a = fade(t, t0, .4)
+    d.rounded_rectangle([x, y, x + w, y + h], 20, fill=mix((26, 31, 42), a), outline=mix(col, a), width=3)
+    for i, (k, v, note) in enumerate(lines):
+        yy = y + 60 + i * 118; b = fade(t, t0 + .3 + i * .25, .4)
+        text(d, (x + 40, yy), k, 32, MUTED, b); text(d, (x + w - 40, yy - 6), v, 60, FG, b, 'ra')
+        if note: text(d, (x + 40, yy + 44), note, 26, MUTED, b)
+
+def s_shoji(d, t, dur):
+    r = pit['荘司 康誠']
+    header(d, t, 'エース候補:荘司 康誠', '投手・25歳・右投右打・背番号19 ・ 先発')
+    photo_panel(d, t, '荘司 康誠', '19', '投手', 120, 210, 480, 580)
+    stat_card(d, t, 680, 210, 1120, 580, [
+        ('防御率 / FIP', f'{r["ERA"]:.2f} / {r["FIP"]:.2f}', 'FIPのほうが良い=内容は防御率以上'),
+        ('投球回 / 勝敗', f'{r["IPd"]:.0f} / {r["W"]}勝{r["L"]}敗', 'チーム最多の159回を投げた'),
+        ('K-BB%', f'{r["KBBp"] * 100:.1f}%', f'三振率{r["Kp"] * 100:.1f}% − 四球率{r["BBp"] * 100:.1f}% ・ 先発でチーム最高'),
+        ('被BABIP', f3(r["BABIP"]), f'リーグ平均 {f3(ctx["babip"])} より高い=運に恵まれなかった分')], GOLD, .4)
+    caption(d, t, '防御率3.45に対しFIP3.03。三振を奪い四球を出さない一方、打球が安打になる運に恵まれなかった。\n9勝9敗は援護の少なさもあり、来季の防御率改善が見込める投手。', dur)
+
+def s_yg(d, t, dur):
+    r = bat['YG安田']
+    header(d, t, 'もう一人の注目:YG安田', '捕手・26歳・左打・背番号55')
+    photo_panel(d, t, 'YG安田', '55', '捕手', 120, 210, 480, 580)
+    stat_card(d, t, 680, 210, 1120, 580, [
+        ('打率 / 出塁率 / 長打率', f'{f3(r["AVG"])} / {f3(r["OBP"])} / {f3(r["SLG"])}', f'{r["PA"]}打席 ・ OPS {f3(r["OPS"])}'),
+        ('wRC+', f'{r["wRCp"]:.0f}', '100打席以上でチーム3位の得点創出力'),
+        ('ISO(長打力)', f3(r['ISO']), f'リーグ平均 {f3(ctx["iso"])} を上回る長打力は本物'),
+        ('BABIP', f3(r['BABIP']), f'平均 {f3(ctx["babip"])} を大きく上回る=打率に運の上積みあり')], RED, .4)
+    caption(d, t, '捕手でwRC+126は貴重。ただしBABIP.341は平均を大きく上回り、打率の一部は運の可能性。\n来季は打率が平均方向へ戻りやすい一方、ISOで見た長打力は期待できる。', dur)
+
 SCENES = [(s_title, 4.5), (s_standing, 6.5), (s_runs, 8.5), (s_pyth, 8), (s_offense, 8.5), (s_woba, 8.5), (s_hitters, 9),
-          (s_mcc, 9.5), (s_trend, 9), (s_fip, 9), (s_scatter, 10), (s_closer, 8), (s_starters, 9), (s_summary, 9), (s_end, 6)]
+          (s_mcc, 9.5), (s_yg, 9), (s_trend, 9), (s_fip, 9), (s_scatter, 10), (s_closer, 8), (s_starters, 9), (s_shoji, 9), (s_summary, 9), (s_end, 6)]
 TOTAL = sum(d for _, d in SCENES)
 
 # ---------------- BGM (soft pad) ----------------
@@ -284,7 +339,7 @@ for si, (fn, dur) in enumerate(SCENES):
     for k in range(int(dur * FPS)):
         t = k / FPS
         img = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(img)
-        fn(d, t, dur)
+        CUR[0] = img; fn(d, t, dur)
         if fn not in (s_title, s_end): footer(d)
         # scene fade in/out
         a = min(1.0, t / 0.35, (dur - t) / 0.35)
