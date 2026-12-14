@@ -4,6 +4,7 @@
 import json, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vlib import *
+import vphoto
 
 FARM, ONE, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 D = json.load(open(FARM)); O = json.load(open(ONE)); C = D['ctx']
@@ -17,6 +18,7 @@ def card(d, t, x, y, w, h, title, sub, lines, col, t0, big=56):
     d.rounded_rectangle([x, y, x + w, y + h], 20, fill=mix((26, 31, 42), a), outline=mix(col, a), width=3)
     text(d, (x + 40, y + 36), title, 52, col, a)
     text(d, (x + 40, y + 104), sub, 28, MUTED, a)
+    vphoto.circle(title, x + w - 40 - 60, y + 90, 60, a, ring=mix(col, a))
     for i, (k, v, note) in enumerate(lines):
         yy = y + 170 + i * 112; b = fade(t, t0 + .4 + i * .25, .4)
         text(d, (x + 40, yy), k, 32, MUTED, b); text(d, (x + w - 40, yy - 6), v, big, FG, b, 'ra')
@@ -56,11 +58,20 @@ def s_grads(d, t, dur):
     m, n, s, k = OB['宗山 塁'], OB['中島 大輔'], OP['荘司 康誠'], OP['古謝 樹']
     items = [('宗山 塁', '内野手・23歳', 'wRC+', f'{m["wRCp"]:.0f}', RED), ('中島 大輔', '外野手・25歳', 'wRC+', f'{n["wRCp"]:.0f}', RED),
              ('荘司 康誠', '投手・25歳', 'FIP', f'{s["FIP"]:.2f}', GOLD), ('古謝 樹', '投手・24歳', 'FIP', f'{k["FIP"]:.2f}', GOLD)]
+    anyp = any(vphoto.has(it[0]) for it in items)
     for i, (nmv, sub, kk, v, col) in enumerate(items):
         x = 130 + i * 425; a = fade(t, .3 + i * .3, .5)
-        d.rounded_rectangle([x, 260, x + 385, 700], 20, fill=mix((26, 31, 42), a), outline=mix(col, a), width=3)
-        text(d, (x + 192, 330), nmv, 48, col, a, 'mm'); text(d, (x + 192, 395), sub, 28, MUTED, a, 'mm')
-        text(d, (x + 192, 490), kk, 34, MUTED, a, 'mm'); text(d, (x + 192, 590), v, 100, FG, a, 'mm')
+        if anyp:   # 顔写真レイアウト(写真のない選手はイニシャル円)
+            d.rounded_rectangle([x, 230, x + 385, 780], 20, fill=mix((26, 31, 42), a), outline=mix(col, a), width=3)
+            if not vphoto.circle(nmv, x + 192, 330, 80, a, ring=mix(col, a)):
+                d.ellipse([x + 112, 250, x + 272, 410], fill=mix((40, 46, 60), a), outline=mix(col, a), width=3)
+                text(d, (x + 192, 330), nmv[0], 80, MUTED, a, 'mm')
+            text(d, (x + 192, 460), nmv, 48, col, a, 'mm'); text(d, (x + 192, 520), sub, 28, MUTED, a, 'mm')
+            text(d, (x + 192, 610), kk, 34, MUTED, a, 'mm'); text(d, (x + 192, 710), v, 100, FG, a, 'mm')
+        else:
+            d.rounded_rectangle([x, 260, x + 385, 700], 20, fill=mix((26, 31, 42), a), outline=mix(col, a), width=3)
+            text(d, (x + 192, 330), nmv, 48, col, a, 'mm'); text(d, (x + 192, 395), sub, 28, MUTED, a, 'mm')
+            text(d, (x + 192, 490), kk, 34, MUTED, a, 'mm'); text(d, (x + 192, 590), v, 100, FG, a, 'mm')
     caption(d, t, '宗山・中島は打線の中心、荘司・古謝は先発ローテーションの柱に。\n彼らは「卒業組」。ここからはファームにいる次の世代を見ていく。', dur)
 
 def s_scatter(d, t, dur):
@@ -162,11 +173,17 @@ def s_rank(d, t, dur):
            ('吉野 創士', '外野手・22歳', 'wRC+119 チーム上位、打率・長打・四球のバランス'),
            ('中込 陽翔', '投手・24歳', 'K-BB% 25.0%、すぐ1軍で通用する救援候補'),
            ('大内 誠弥', '投手・20歳', '20歳で100回超、将来の先発ローテ候補')]
+    anyp = any(vphoto.has(t_[0]) for t_ in top)
     for i, (n, sub, why) in enumerate(top):
         y = 210 + i * 125; a = fade(t, .3 + i * .5, .5)
         d.ellipse([150, y, 240, y + 90], fill=mix(GOLD if i == 0 else RED, a)); text(d, (195, y + 45), str(i + 1), 50, FG, a, 'mm')
-        text(d, (280, y + 10), n, 48, FG, a); text(d, (600, y + 22), sub, 30, MUTED, a)
-        text(d, (282, y + 68), why, 30, MUTED, a)
+        dx = 0
+        if anyp:
+            dx = 110
+            if not vphoto.circle(n, 325, y + 45, 45, a, ring=mix(GOLD if i == 0 else RED, a)):
+                d.ellipse([280, y, 370, y + 90], fill=mix((40, 46, 60), a)); text(d, (325, y + 45), n[0], 44, MUTED, a, 'mm')
+        text(d, (280 + dx, y + 10), n, 48, FG, a); text(d, (600 + dx, y + 22), sub, 30, MUTED, a)
+        text(d, (282 + dx, y + 68), why, 30, MUTED, a)
     text(d, (1500, 300), '次点', 34, GOLD, fade(t, 3.0, .5))
     for i, s in enumerate(['日當 直喜(投・20)', '金子 京介(内・22)', '小森 航大郎(内・23)']):
         text(d, (1500, 360 + i * 56), s, 32, FG, fade(t, 3.2 + i * .2, .4))

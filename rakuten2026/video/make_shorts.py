@@ -5,7 +5,9 @@
 import json, math, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vlib as V
+import vphoto
 V.W, V.H = 1080, 1920
+V.CREDIT_POS = (540, 170)   # ショートは上部にクレジット(下部は再生UIと重なる)
 from vlib import text, fade, ease, mix, F, BG, FG, MUTED, GRID, RED, GOLD, BLUE, GREEN, f3
 W, H = V.W, V.H
 ONE, FARM, OUT_A, OUT_B = sys.argv[1:5]
@@ -137,13 +139,19 @@ def b_rule(d, t, dur):
 
 def rank_card(d, t, n, name, sub, stats, note, col):
     src(d)
-    a = fade(t, .1, .3)
-    d.ellipse([W / 2 - 90, 190, W / 2 + 90, 370], fill=mix(GOLD if n == 1 else RED, a))
-    text(d, (W / 2, 280), f'{n}位', 70, FG, a, 'mm')
-    text(d, (W / 2, 470), name, 100, col, fade(t, .3, .3), 'mm')
-    text(d, (W / 2, 570), sub, 44, MUTED, fade(t, .4, .3), 'mm')
+    a = fade(t, .1, .3); has = vphoto.has(name)
+    if has:    # 顔写真レイアウト:大きな円形写真+順位バッジ
+        vphoto.circle(name, W / 2, 360, 150, a, ring=mix(GOLD if n == 1 else RED, a))
+        d.ellipse([W / 2 - 230, 200, W / 2 - 110, 320], fill=mix(GOLD if n == 1 else RED, a)); text(d, (W / 2 - 170, 260), f'{n}位', 46, FG, a, 'mm')
+        ny, sy, y0 = 600, 690, 790
+    else:
+        d.ellipse([W / 2 - 90, 190, W / 2 + 90, 370], fill=mix(GOLD if n == 1 else RED, a))
+        text(d, (W / 2, 280), f'{n}位', 70, FG, a, 'mm')
+        ny, sy, y0 = 470, 570, 700
+    text(d, (W / 2, ny), name, 100, col, fade(t, .3, .3), 'mm')
+    text(d, (W / 2, sy), sub, 44, MUTED, fade(t, .4, .3), 'mm')
     for i, (k, v) in enumerate(stats):
-        y = 700 + i * 190; b = fade(t, .7 + i * .35, .35)
+        y = y0 + i * 190; b = fade(t, .7 + i * .35, .35)
         d.rounded_rectangle([90, y, W - 90, y + 160], 20, fill=mix((26, 31, 42), b))
         text(d, (140, y + 80), k, 44, MUTED, b, 'lm'); text(d, (W - 140, y + 80), v, 84, FG, b, 'rm')
     tele(d, t, note, 1.9, y=1310)

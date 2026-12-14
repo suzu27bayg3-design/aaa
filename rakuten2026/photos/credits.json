@@ -6,7 +6,8 @@
     "download": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Shoji_Kosei_Rakuten_Eagles_20230802.jpg",
     "author": "Orixbaseballclub",
     "license": "CC BY-SA 4.0",
-    "taken": "2023-08-02"
+    "taken": "2023-08-02",
+    "via": "Wikimedia Commons"
   },
   "YG安田": {
     "file": "yg_yasuda.jpg",
@@ -14,6 +15,7 @@
     "download": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Yuuma_Yasuda_Rakuten_Eagles_20230420.jpg",
     "author": "Orixbaseballclub",
     "license": "CC BY-SA 4.0",
-    "taken": "2023-04-20"
+    "taken": "2023-04-20",
+    "via": "Wikimedia Commons"
   }
 }

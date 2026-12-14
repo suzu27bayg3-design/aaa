@@ -4,6 +4,8 @@ PIL で各フレームを描画し、ffmpeg にパイプで渡す。BGM は nump
 """
 import json, math, struct, subprocess, sys, wave, os
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vphoto
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 W, H, FPS = 1920, 1080, 30
@@ -141,6 +143,7 @@ def s_mcc(d, t, dur):
         a = fade(t, t0, .5)
         d.rounded_rectangle([x, 230, x + 820, 800], 20, fill=mix((26, 31, 42), a), outline=mix(col, a), width=3)
         text(d, (x + 50, 290), name, 58, col, a)
+        vphoto.circle(name, x + 820 - 50 - 75, 330, 75, a, ring=mix(col, a))
         for i, (k, v, note) in enumerate(lines):
             y = 400 + i * 120; b = fade(t, t0 + .4 + i * .3, .4)
             text(d, (x + 50, y), k, 34, MUTED, b); text(d, (x + 770, y), v, 56, FG, b, 'ra')
@@ -217,6 +220,7 @@ def s_scatter(d, t, dur):
 def s_closer(d, t, dur):
     f = pit['藤平 尚真']; f25 = D['pit25']['藤平 尚真']
     header(d, t, 'リーグ屈指のクローザー:藤平 尚真', '48登板 30セーブ 8ホールド')
+    vphoto.circle('藤平 尚真', W - 160, 170, 100, fade(t, .2, .5), ring=mix(GOLD, fade(t, .2, .5)))
     stats = [('FIP', f'{f["FIP"]:.2f}', f'前年 {f25["FIP"]:.2f}'), ('K-BB%', f'{f["KBBp"] * 100:.1f}%', '三振率 − 四球率'),
              ('防御率', f'{f["ERA"]:.2f}', ''), ('WHIP', f'{f["WHIP"]:.2f}', '1回あたりの走者')]
     for i, (k, v, n) in enumerate(stats):
@@ -255,28 +259,13 @@ def s_end(d, t, dur):
 
 
 # ---------------- 写真つき選手シーン ----------------
-PHOTO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'photos')
-CREDITS = json.load(open(os.path.join(PHOTO_DIR, 'credits.json'), encoding='utf-8'))
-CUR = [None]
-
 def photo_panel(d, t, name, number, pos, x, y, w, h, t0=.2):
-    """写真があれば表示(撮影者・ライセンスを画面に出す)。なければ背番号カード。"""
+    """写真があれば表示。なければ背番号カード。"""
     a = fade(t, t0, .5)
-    cr = CREDITS.get(name, {}); path = os.path.join(PHOTO_DIR, cr.get('file', '__none__'))
-    if os.path.exists(path):
-        ph = Image.open(path).convert('RGB')
-        sc = max(w / ph.width, h / ph.height); ph = ph.resize((int(ph.width * sc) + 1, int(ph.height * sc) + 1))
-        ox = (ph.width - w) // 2; oy = int((ph.height - h) * 0.15)          # 上寄りに切り出し(顔が入りやすい)
-        ph = ph.crop((ox, oy, ox + w, oy + h))
-        ph = Image.blend(Image.new('RGB', (w, h), BG), ph, a)
-        mask = Image.new('L', (w, h), 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], 24, fill=255)
-        CUR[0].paste(ph, (x, y), mask)
-        text(d, (x, y + h + 18), f'写真: {cr["author"]}', 22, MUTED, a, 'lm')
-        text(d, (x, y + h + 46), f'{cr["license"]}(Wikimedia Commons)', 22, MUTED, a, 'lm')
-    else:
-        d.rounded_rectangle([x, y, x + w, y + h], 24, fill=mix((26, 31, 42), a), outline=mix(GRID, a), width=3)
-        text(d, (x + w / 2, y + h * .38), number, 200, mix(RED, 1), a, 'mm')
-        text(d, (x + w / 2, y + h * .62), pos, 44, MUTED, a, 'mm')
+    if vphoto.panel(name, x, y, w, h, a): return
+    d.rounded_rectangle([x, y, x + w, y + h], 24, fill=mix((26, 31, 42), a), outline=mix(GRID, a), width=3)
+    text(d, (x + w / 2, y + h * .38), number, 200, mix(RED, 1), a, 'mm')
+    text(d, (x + w / 2, y + h * .62), pos, 44, MUTED, a, 'mm')
 
 def stat_card(d, t, x, y, w, h, lines, col, t0):
     a = fade(t, t0, .4)
@@ -339,7 +328,10 @@ for si, (fn, dur) in enumerate(SCENES):
     for k in range(int(dur * FPS)):
         t = k / FPS
         img = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(img)
-        CUR[0] = img; fn(d, t, dur)
+        vphoto.CUR[0] = img; vphoto.USED.clear()
+        fn(d, t, dur)
+        cl = vphoto.credit_line()
+        if cl: text(d, (60, H - 30), cl, 22, MUTED, 1, 'ls')
         if fn not in (s_title, s_end): footer(d)
         # scene fade in/out
         a = min(1.0, t / 0.35, (dur - t) / 0.35)

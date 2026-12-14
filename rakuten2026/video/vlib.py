@@ -1,6 +1,8 @@
 """動画生成の共通部品(描画ヘルパー・BGM合成・書き出し)"""
 import math, struct, subprocess, wave, os
 from PIL import Image, ImageDraw, ImageFont
+import vphoto
+CREDIT_POS = None   # None=左下。ショートは make_shorts 側で上部に設定
 W, H, FPS = 1920, 1080, 30
 FONT = '/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf'
 _fc = {}
@@ -85,7 +87,12 @@ def render(scenes, out, plain=()):
         for k in range(int(dur * FPS)):
             t = k / FPS
             img = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(img)
+            vphoto.CUR[0] = img; vphoto.USED.clear()
             fn(d, t, dur)
+            cl = vphoto.credit_line()
+            if cl:
+                if CREDIT_POS: text(d, CREDIT_POS, cl, 24, MUTED, 1, 'mm')
+                else: text(d, (60, H - 30), cl, 22, MUTED, 1, 'ls')
             if fn not in plain: footer(d)
             a = min(1.0, t / 0.35, (dur - t) / 0.35)
             if a < 1: img = Image.blend(Image.new('RGB', (W, H), BG), img, max(0.0, a))
