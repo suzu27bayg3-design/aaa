@@ -1,5 +1,5 @@
 {
-  "_note": "Wikimedia Commons で本人・ライセンス・撮影者を確認済みの写真。画像本体は未取得(429 レート制限のため)。取得後、ファイル名を file に合わせて置く。",
+  "_note": "Wikimedia Commons で本人・ライセンス・撮影者を確認済みの写真。960px のサムネイルを取得済み(CC BY-SA 4.0: 撮影者表示が必要)。",
   "荘司 康誠": {
     "file": "shoji.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Shoji_Kosei_Rakuten_Eagles_20230802.jpg",

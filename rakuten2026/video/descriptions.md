@@ -52,7 +52,13 @@ https://npb.jp/bis/2026/stats/
 ・バレル率・打球速度は公式記録に含まれないため扱っていません
 ・本動画は個人による非公式のデータ分析で、球団・NPBとは関係ありません
 ・BGM:オリジナル(自作の合成音)
-(写真を入れた場合は、ここに撮影者・ライセンス・出典URLを追記:photos/credits.json 参照)
+・写真クレジット:
+ 荘司 康誠 … 撮影 Orixbaseballclub / CC BY-SA 4.0 / Wikimedia Commons(2023年8月2日撮影)
+ https://commons.wikimedia.org/wiki/File:Shoji_Kosei_Rakuten_Eagles_20230802.jpg
+ YG安田 … 撮影 Orixbaseballclub / CC BY-SA 4.0 / Wikimedia Commons(2023年4月20日撮影)
+ https://commons.wikimedia.org/wiki/File:Yuuma_Yasuda_Rakuten_Eagles_20230420.jpg
+ ライセンス:https://creativecommons.org/licenses/by-sa/4.0/deed.ja
+ (写真は切り抜き・縮小して使用しています)
 
 ▼ ショート版はこちら
 (ショート動画のURLを貼る)
