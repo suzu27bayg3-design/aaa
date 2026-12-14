@@ -1,0 +1,296 @@
+{
+ "total": 533.167,
+ "fps": 24,
+ "slides": [
+  {
+   "id": "cover",
+   "start": 0.0,
+   "end": 21.667,
+   "frames": 520,
+   "audio": 20.526,
+   "lead": 1.0,
+   "speech_start": 1.0,
+   "source": "tts"
+  },
+  {
+   "id": "wow",
+   "start": 21.667,
+   "end": 36.458,
+   "frames": 355,
+   "audio": 14.511,
+   "lead": 0.15,
+   "speech_start": 21.817,
+   "source": "tts"
+  },
+  {
+   "id": "agenda",
+   "start": 36.458,
+   "end": 47.292,
+   "frames": 260,
+   "audio": 10.579,
+   "lead": 0.15,
+   "speech_start": 36.608,
+   "source": "tts"
+  },
+  {
+   "id": "exposure",
+   "start": 47.292,
+   "end": 63.583,
+   "frames": 391,
+   "audio": 16.007,
+   "lead": 0.15,
+   "speech_start": 47.442,
+   "source": "tts"
+  },
+  {
+   "id": "wavelength",
+   "start": 63.583,
+   "end": 75.542,
+   "frames": 287,
+   "audio": 11.677,
+   "lead": 0.15,
+   "speech_start": 63.733,
+   "source": "tts"
+  },
+  {
+   "id": "ladder",
+   "start": 75.542,
+   "end": 96.25,
+   "frames": 497,
+   "audio": 20.452,
+   "lead": 0.15,
+   "speech_start": 75.692,
+   "source": "tts"
+  },
+  {
+   "id": "formula",
+   "start": 96.25,
+   "end": 115.0,
+   "frames": 450,
+   "audio": 18.486,
+   "lead": 0.15,
+   "speech_start": 96.4,
+   "source": "tts"
+  },
+  {
+   "id": "multi",
+   "start": 115.0,
+   "end": 136.208,
+   "frames": 509,
+   "audio": 20.929,
+   "lead": 0.15,
+   "speech_start": 115.15,
+   "source": "tts"
+  },
+  {
+   "id": "tin",
+   "start": 136.208,
+   "end": 150.375,
+   "frames": 340,
+   "audio": 13.903,
+   "lead": 0.15,
+   "speech_start": 136.358,
+   "source": "tts"
+  },
+  {
+   "id": "temp",
+   "start": 150.375,
+   "end": 165.333,
+   "frames": 359,
+   "audio": 14.672,
+   "lead": 0.15,
+   "speech_start": 150.525,
+   "source": "tts"
+  },
+  {
+   "id": "nolens",
+   "start": 165.333,
+   "end": 179.208,
+   "frames": 333,
+   "audio": 13.583,
+   "lead": 0.15,
+   "speech_start": 165.483,
+   "source": "tts"
+  },
+  {
+   "id": "mirror",
+   "start": 179.208,
+   "end": 199.667,
+   "frames": 491,
+   "audio": 20.189,
+   "lead": 0.15,
+   "speech_start": 179.358,
+   "source": "tts"
+  },
+  {
+   "id": "mask",
+   "start": 199.667,
+   "end": 213.417,
+   "frames": 330,
+   "audio": 13.493,
+   "lead": 0.15,
+   "speech_start": 199.817,
+   "source": "tts"
+  },
+  {
+   "id": "na",
+   "start": 213.417,
+   "end": 230.625,
+   "frames": 413,
+   "audio": 16.934,
+   "lead": 0.15,
+   "speech_start": 213.567,
+   "source": "tts"
+  },
+  {
+   "id": "na-num",
+   "start": 230.625,
+   "end": 254.583,
+   "frames": 575,
+   "audio": 23.675,
+   "lead": 0.15,
+   "speech_start": 230.775,
+   "source": "tts"
+  },
+  {
+   "id": "area",
+   "start": 254.583,
+   "end": 281.792,
+   "frames": 653,
+   "audio": 26.954,
+   "lead": 0.15,
+   "speech_start": 254.733,
+   "source": "tts"
+  },
+  {
+   "id": "one-pass",
+   "start": 281.792,
+   "end": 295.458,
+   "frames": 328,
+   "audio": 13.407,
+   "lead": 0.15,
+   "speech_start": 281.942,
+   "source": "tts"
+  },
+  {
+   "id": "aniso",
+   "start": 295.458,
+   "end": 314.375,
+   "frames": 454,
+   "audio": 18.651,
+   "lead": 0.15,
+   "speech_start": 295.608,
+   "source": "tts"
+  },
+  {
+   "id": "hard",
+   "start": 314.375,
+   "end": 339.708,
+   "frames": 608,
+   "audio": 25.063,
+   "lead": 0.15,
+   "speech_start": 314.525,
+   "source": "tts"
+  },
+  {
+   "id": "speed",
+   "start": 339.708,
+   "end": 359.75,
+   "frames": 481,
+   "audio": 19.764,
+   "lead": 0.15,
+   "speech_start": 339.858,
+   "source": "tts"
+  },
+  {
+   "id": "intel",
+   "start": 359.75,
+   "end": 373.375,
+   "frames": 327,
+   "audio": 13.35,
+   "lead": 0.15,
+   "speech_start": 359.9,
+   "source": "tts"
+  },
+  {
+   "id": "samsung-hynix",
+   "start": 373.375,
+   "end": 389.917,
+   "frames": 397,
+   "audio": 16.26,
+   "lead": 0.15,
+   "speech_start": 373.525,
+   "source": "tts"
+  },
+  {
+   "id": "tsmc",
+   "start": 389.917,
+   "end": 416.583,
+   "frames": 640,
+   "audio": 26.402,
+   "lead": 0.15,
+   "speech_start": 390.067,
+   "source": "tts"
+  },
+  {
+   "id": "hyper",
+   "start": 416.583,
+   "end": 439.542,
+   "frames": 551,
+   "audio": 22.677,
+   "lead": 0.15,
+   "speech_start": 416.733,
+   "source": "tts"
+  },
+  {
+   "id": "asml-zeiss",
+   "start": 439.542,
+   "end": 451.333,
+   "frames": 283,
+   "audio": 11.503,
+   "lead": 0.15,
+   "speech_start": 439.692,
+   "source": "tts"
+  },
+  {
+   "id": "lasertec",
+   "start": 451.333,
+   "end": 468.083,
+   "frames": 402,
+   "audio": 16.475,
+   "lead": 0.15,
+   "speech_start": 451.483,
+   "source": "tts"
+  },
+  {
+   "id": "materials",
+   "start": 468.083,
+   "end": 490.333,
+   "frames": 534,
+   "audio": 21.983,
+   "lead": 0.15,
+   "speech_start": 468.233,
+   "source": "tts"
+  },
+  {
+   "id": "summary",
+   "start": 490.333,
+   "end": 517.833,
+   "frames": 660,
+   "audio": 27.249,
+   "lead": 0.15,
+   "speech_start": 490.483,
+   "source": "tts"
+  },
+  {
+   "id": "closing",
+   "start": 517.833,
+   "end": 533.167,
+   "frames": 368,
+   "audio": 12.155,
+   "lead": 0.15,
+   "speech_start": 517.983,
+   "source": "tts"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-12T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "High-NA EUV露光",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "wow",
+    "agenda",
+    "exposure",
+    "wavelength",
+    "ladder",
+    "formula",
+    "multi",
+    "tin",
+    "temp",
+    "nolens",
+    "mirror",
+    "mask",
+    "na",
+    "na-num",
+    "area",
+    "one-pass",
+    "aniso",
+    "hard",
+    "speed",
+    "intel",
+    "samsung-hynix",
+    "tsmc",
+    "hyper",
+    "asml-zeiss",
+    "lasertec",
+    "materials",
+    "summary",
+    "closing"
+  ],
+  "sections": {
+    "s1": {
+      "description": "導入",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "光で回路を描く",
+      "start": "exposure"
+    },
+    "s3": {
+      "description": "EUVの光の作り方",
+      "start": "tin"
+    },
+    "s4": {
+      "description": "High-NAで何が変わるか",
+      "start": "na"
+    },
+    "s5": {
+      "description": "各社の動き",
+      "start": "speed"
+    },
+    "s6": {
+      "description": "支える会社",
+      "start": "asml-zeiss"
+    },
+    "s7": {
+      "description": "まとめ",
+      "start": "summary"
+    }
+  },
+  "faces": {
+    "noto-sans-jp": {
+      "family": "Noto Sans JP",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
