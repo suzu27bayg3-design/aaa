@@ -1,0 +1,96 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-12T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "HBM(積層メモリ)",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "series",
+    "questions",
+    "dram",
+    "energy",
+    "memwall",
+    "tokens",
+    "waiting",
+    "bandwidth",
+    "gddr",
+    "hbm4",
+    "wires",
+    "cross-section",
+    "tsv",
+    "bonding",
+    "height",
+    "interposer",
+    "cowos",
+    "bit-energy",
+    "heat",
+    "heat-fight",
+    "standards",
+    "beyond",
+    "per-gpu",
+    "roles",
+    "makers",
+    "tsmc",
+    "jp-equip",
+    "summary"
+  ],
+  "sections": {
+    "s1": {
+      "description": "導入",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "なぜAIはメモリで詰まるか",
+      "start": "dram"
+    },
+    "s3": {
+      "description": "帯域＝本数×速さ",
+      "start": "bandwidth"
+    },
+    "s4": {
+      "description": "縦に積む(TSV)",
+      "start": "cross-section"
+    },
+    "s5": {
+      "description": "横に並べる(インターポーザ)",
+      "start": "interposer"
+    },
+    "s6": {
+      "description": "熱",
+      "start": "heat"
+    },
+    "s7": {
+      "description": "世代の進化",
+      "start": "standards"
+    },
+    "s8": {
+      "description": "関連企業",
+      "start": "roles"
+    },
+    "s9": {
+      "description": "まとめ",
+      "start": "summary"
+    }
+  },
+  "faces": {
+    "noto-sans-jp": {
+      "family": "Noto Sans JP",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

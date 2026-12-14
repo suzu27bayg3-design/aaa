@@ -1,0 +1,37 @@
+{
+ "dram": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499",
+   "Inter 650 900"
+  ]
+ },
+ "height": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499",
+   "Inter 650 900"
+  ]
+ },
+ "tsmc": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ }
+}

@@ -1,0 +1,296 @@
+{
+ "total": 683.833,
+ "fps": 24,
+ "slides": [
+  {
+   "id": "cover",
+   "start": 0.0,
+   "end": 11.833,
+   "frames": 284,
+   "audio": 10.632,
+   "lead": 1.0,
+   "speech_start": 1.0,
+   "source": "tts"
+  },
+  {
+   "id": "series",
+   "start": 11.833,
+   "end": 25.708,
+   "frames": 333,
+   "audio": 13.425,
+   "lead": 0.27,
+   "speech_start": 12.103,
+   "source": "tts"
+  },
+  {
+   "id": "questions",
+   "start": 25.708,
+   "end": 37.208,
+   "frames": 276,
+   "audio": 11.023,
+   "lead": 0.27,
+   "speech_start": 25.978,
+   "source": "tts"
+  },
+  {
+   "id": "dram",
+   "start": 37.208,
+   "end": 58.458,
+   "frames": 510,
+   "audio": 20.861,
+   "lead": 0.27,
+   "speech_start": 37.478,
+   "source": "tts"
+  },
+  {
+   "id": "energy",
+   "start": 58.458,
+   "end": 74.208,
+   "frames": 378,
+   "audio": 15.473,
+   "lead": 0.15,
+   "speech_start": 58.608,
+   "source": "tts"
+  },
+  {
+   "id": "memwall",
+   "start": 74.208,
+   "end": 99.917,
+   "frames": 617,
+   "audio": 25.437,
+   "lead": 0.15,
+   "speech_start": 74.358,
+   "source": "tts"
+  },
+  {
+   "id": "tokens",
+   "start": 99.917,
+   "end": 125.625,
+   "frames": 617,
+   "audio": 25.422,
+   "lead": 0.15,
+   "speech_start": 100.067,
+   "source": "tts"
+  },
+  {
+   "id": "waiting",
+   "start": 125.625,
+   "end": 150.583,
+   "frames": 599,
+   "audio": 24.691,
+   "lead": 0.15,
+   "speech_start": 125.775,
+   "source": "tts"
+  },
+  {
+   "id": "bandwidth",
+   "start": 150.583,
+   "end": 169.875,
+   "frames": 463,
+   "audio": 18.928,
+   "lead": 0.15,
+   "speech_start": 150.733,
+   "source": "tts"
+  },
+  {
+   "id": "gddr",
+   "start": 169.875,
+   "end": 194.375,
+   "frames": 588,
+   "audio": 24.091,
+   "lead": 0.27,
+   "speech_start": 170.145,
+   "source": "tts"
+  },
+  {
+   "id": "hbm4",
+   "start": 194.375,
+   "end": 219.125,
+   "frames": 594,
+   "audio": 24.414,
+   "lead": 0.15,
+   "speech_start": 194.525,
+   "source": "tts"
+  },
+  {
+   "id": "wires",
+   "start": 219.125,
+   "end": 242.542,
+   "frames": 562,
+   "audio": 22.954,
+   "lead": 0.27,
+   "speech_start": 219.395,
+   "source": "tts"
+  },
+  {
+   "id": "cross-section",
+   "start": 242.542,
+   "end": 262.0,
+   "frames": 467,
+   "audio": 19.064,
+   "lead": 0.27,
+   "speech_start": 242.812,
+   "source": "tts"
+  },
+  {
+   "id": "tsv",
+   "start": 262.0,
+   "end": 282.792,
+   "frames": 499,
+   "audio": 20.52,
+   "lead": 0.15,
+   "speech_start": 262.15,
+   "source": "tts"
+  },
+  {
+   "id": "bonding",
+   "start": 282.792,
+   "end": 310.5,
+   "frames": 665,
+   "audio": 27.453,
+   "lead": 0.15,
+   "speech_start": 282.942,
+   "source": "tts"
+  },
+  {
+   "id": "height",
+   "start": 310.5,
+   "end": 353.5,
+   "frames": 1032,
+   "audio": 42.63,
+   "lead": 0.15,
+   "speech_start": 310.65,
+   "source": "tts"
+  },
+  {
+   "id": "interposer",
+   "start": 353.5,
+   "end": 377.375,
+   "frames": 573,
+   "audio": 23.496,
+   "lead": 0.27,
+   "speech_start": 353.77,
+   "source": "tts"
+  },
+  {
+   "id": "cowos",
+   "start": 377.375,
+   "end": 401.917,
+   "frames": 589,
+   "audio": 24.262,
+   "lead": 0.15,
+   "speech_start": 377.525,
+   "source": "tts"
+  },
+  {
+   "id": "bit-energy",
+   "start": 401.917,
+   "end": 437.917,
+   "frames": 864,
+   "audio": 35.661,
+   "lead": 0.15,
+   "speech_start": 402.067,
+   "source": "tts"
+  },
+  {
+   "id": "heat",
+   "start": 437.917,
+   "end": 465.417,
+   "frames": 660,
+   "audio": 27.094,
+   "lead": 0.27,
+   "speech_start": 438.187,
+   "source": "tts"
+  },
+  {
+   "id": "heat-fight",
+   "start": 465.417,
+   "end": 485.25,
+   "frames": 476,
+   "audio": 19.547,
+   "lead": 0.15,
+   "speech_start": 465.567,
+   "source": "tts"
+  },
+  {
+   "id": "standards",
+   "start": 485.25,
+   "end": 509.125,
+   "frames": 573,
+   "audio": 23.588,
+   "lead": 0.15,
+   "speech_start": 485.4,
+   "source": "tts"
+  },
+  {
+   "id": "beyond",
+   "start": 509.125,
+   "end": 533.75,
+   "frames": 591,
+   "audio": 24.368,
+   "lead": 0.15,
+   "speech_start": 509.275,
+   "source": "tts"
+  },
+  {
+   "id": "per-gpu",
+   "start": 533.75,
+   "end": 560.417,
+   "frames": 640,
+   "audio": 26.413,
+   "lead": 0.15,
+   "speech_start": 533.9,
+   "source": "tts"
+  },
+  {
+   "id": "roles",
+   "start": 560.417,
+   "end": 575.0,
+   "frames": 350,
+   "audio": 14.214,
+   "lead": 0.15,
+   "speech_start": 560.567,
+   "source": "tts"
+  },
+  {
+   "id": "makers",
+   "start": 575.0,
+   "end": 597.375,
+   "frames": 537,
+   "audio": 22.0,
+   "lead": 0.27,
+   "speech_start": 575.27,
+   "source": "tts"
+  },
+  {
+   "id": "tsmc",
+   "start": 597.375,
+   "end": 613.375,
+   "frames": 384,
+   "audio": 15.722,
+   "lead": 0.15,
+   "speech_start": 597.525,
+   "source": "tts"
+  },
+  {
+   "id": "jp-equip",
+   "start": 613.375,
+   "end": 642.917,
+   "frames": 709,
+   "audio": 29.192,
+   "lead": 0.15,
+   "speech_start": 613.525,
+   "source": "tts"
+  },
+  {
+   "id": "summary",
+   "start": 642.917,
+   "end": 683.833,
+   "frames": 982,
+   "audio": 37.645,
+   "lead": 0.27,
+   "speech_start": 643.187,
+   "source": "tts"
+  }
+ ]
+}

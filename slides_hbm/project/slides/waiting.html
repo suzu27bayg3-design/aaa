@@ -1,0 +1,13 @@
+<section id="waiting" class="s-content" data-transition="fade">
+<div class="head">
+<p class="eyebrow">02 なぜAIはメモリで詰まるか</p>
+<h2 class="title">計算器は待たされている</h2>
+</div>
+<div class="body body-center" style="gap:24px">
+<div class="row items-center" style="gap:32px; justify-content:center; width:1664px; "><div class="card enter d1" style="padding:24px 32px; gap:8px; flex:1"><p class="label">H100の計算</p><p class="bignum" style="font-size:56px">約990兆回/秒</p><p class="text" style="font-size:28px; line-height:1.45">疎性を使わない換算(FP16)</p></div><div class="card enter d2" style="padding:24px 32px; gap:8px; flex:1"><p class="label">1バイト届く間に</p><p class="bignum" style="font-size:56px">約300回</p><p class="text" style="font-size:28px; line-height:1.45">990兆 ÷ 3.35 TB/s</p></div><div class="card enter d3" style="padding:24px 32px; gap:8px; flex:1; border-color:#C8611E"><p class="label">トークン生成の処理</p><p class="bignum" style="font-size:56px">約1回/バイト</p><p class="text" style="font-size:28px; line-height:1.45">計算器の大半が待ち時間</p></div></div><div class="card-dash enter d4" style="width:1664px; padding:18px 32px"><p class="card-title">運ぶ量を増やすのが一番効く → メモリの帯域が主役</p></div>
+</div>
+<p class="footer">出典: H100仕様(概要欄S8)から自前で換算(約990兆=1,979兆の半分)</p>
+<aside>Z: エイチヒャクは条件がそろえば1秒に約990兆回計算できるのだ。メモリの速さで割ると、1バイト届く間に約300回計算できるのだ。
+Z: でもトークンを作る処理は、1バイトあたり約1回しか計算しないのだ。計算器はほとんど待っているので、運ぶ量を増やすのが一番効くのだ。
+M: だからメモリの帯域が主役になるのね。</aside>
+</section>

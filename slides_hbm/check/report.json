@@ -1,0 +1,492 @@
+{
+ "cover": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": null,
+  "contentBottom": 651,
+  "gaps": []
+ },
+ "series": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 693,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "questions": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 755,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "dram": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 777,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "energy": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 777,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "memwall": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [
+   [
+    "100,000",
+    123,
+    210,
+    128,
+    1792
+   ]
+  ],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 792,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "tokens": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 693,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "waiting": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 728,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "bandwidth": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 851,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "gddr": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 795,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "hbm4": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 770,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "wires": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 752,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "cross-section": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 812,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "tsv": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 812,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "bonding": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 805,
+  "gaps": [
+   24,
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "height": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 811,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "interposer": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 807,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "cowos": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 743,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "bit-energy": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 780,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "heat": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 809,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "heat-fight": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 732,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "standards": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 808,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "beyond": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 792,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "per-gpu": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 804,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "roles": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 694,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "makers": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 714,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "tsmc": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 797,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "jp-equip": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 803,
+  "gaps": [
+   24
+  ],
+  "body": [
+   274,
+   920
+  ]
+ },
+ "summary": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   169,
+   226
+  ],
+  "contentBottom": 766,
+  "gaps": [],
+  "body": [
+   274,
+   920
+  ]
+ }
+}

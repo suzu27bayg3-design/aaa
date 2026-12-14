@@ -1,0 +1,13 @@
+<section id="tokens" class="s-content" data-transition="fade">
+<div class="head">
+<p class="eyebrow">02 なぜAIはメモリで詰まるか</p>
+<h2 class="title">文章を作るAIで計算してみる</h2>
+</div>
+<div class="body body-center" style="gap:24px">
+<div class="chain" style="width:1664px; gap:16px"><div class="card enter d0" style="flex:1; align-items:center; justify-content:center; padding:24px 16px"><p class="card-title" style="text-align:center; font-size:28px">300億パラメータ<br>×2バイト</p></div><p class="lead b700 center" style="align-self:center">▶</p><div class="card enter d1" style="flex:1; align-items:center; justify-content:center; padding:24px 16px"><p class="card-title" style="text-align:center; font-size:28px">= 60 GB</p></div><p class="lead b700 center" style="align-self:center">▶</p><div class="card enter d2" style="flex:1; align-items:center; justify-content:center; padding:24px 16px"><p class="card-title" style="text-align:center; font-size:28px">1トークンごとに<br>60 GBを読む</p></div><p class="lead b700 center" style="align-self:center">▶</p><div class="card enter d3" style="flex:1; align-items:center; justify-content:center; padding:24px 16px"><p class="card-title" style="text-align:center; font-size:28px">60 GB ÷ 3.35 TB/s<br>≒ 18ミリ秒</p></div></div><div class="card-dash enter d4" style="width:1664px; padding:18px 32px"><p class="card-title">1秒に最大 約55トークン(読む速さで決まる)</p></div>
+</div>
+<p class="footer">単純化した自前の計算(1件ずつ処理する場合)。出典: H100仕様(概要欄S8)</p>
+<aside>Z: 文章を作るAIは、言葉のかけら「トークン」を1つ作るたびに、ほぼ全部のパラメータをメモリから読むのだ。
+Z: 仮に300億個を2バイトずつ持つと60ギガバイトなのだ。エイチヒャクというジーピーユーは毎秒3.35テラバイト読めるので、1秒に最大55トークンほどが上限になる計算なのだ。
+M: 計算の速さじゃなくて、読む速さで決まるのね。</aside>
+</section>
