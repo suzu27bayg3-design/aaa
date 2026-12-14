@@ -78,6 +78,17 @@
    "Inter 650 900"
   ]
  },
+ "k1calc": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
  "multi": {
   "overflowRight": [],
   "overflowBottom": [],
@@ -145,6 +156,17 @@
    "Inter 100 499"
   ]
  },
+ "toolmap": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
  "na": {
   "overflowRight": [],
   "overflowBottom": [],
@@ -199,6 +221,17 @@
    "Noto Sans JP 600 900",
    "Inter 100 499",
    "Inter 650 900"
+  ]
+ },
+ "dof": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
   ]
  },
  "hard": {
@@ -269,6 +302,40 @@
    "Inter 100 499"
   ]
  },
+ "hypercalc": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "price": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499",
+   "Inter 650 900"
+  ]
+ },
+ "roadmap": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
  "asml-zeiss": {
   "overflowRight": [],
   "overflowBottom": [],
@@ -292,6 +359,17 @@
   ]
  },
  "materials": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "sources": {
   "overflowRight": [],
   "overflowBottom": [],
   "pastBox": [],
