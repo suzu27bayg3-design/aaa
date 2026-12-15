@@ -86,17 +86,60 @@ def rift(t, lt, dur):
     return lay
 
 
+import numpy as np  # noqa: E402
+from PIL import ImageChops  # noqa: E402
+
+_A = np.array(RELIEF).astype(int)
+_LAND = (_A[..., 0] > _A[..., 2] + 5) | (_A[..., 1] > _A[..., 2] + 10)
+
+
+def _region(lat0, lat1, lon0, lon1, extra=None):
+    m = np.zeros(_LAND.shape, bool)
+    xa, ya = _px(lat1, lon0)
+    xb, yb = _px(lat0, lon1)
+    m[int(ya):int(yb), int(xa):int(xb)] = True
+    if extra is not None:
+        m &= extra
+    return m & _LAND
+
+
+def _mask_img(m):
+    return Image.fromarray((m * 255).astype("uint8"))
+
+
+_X, _Y = np.meshgrid(np.arange(_LAND.shape[1]), np.arange(_LAND.shape[0]))
+_KOREA = ~((_X < _px(35.0, 130.4)[0]) & (_Y < _px(34.9, 130.4)[1]))
+SW_MASK = _mask_img(_region(30.8, 37.7, 129.4, 138.3, _KOREA))
+NE_MASK = _mask_img(_region(34.5, 45.0, 138.3, 145.6) & ~np.asarray(SW_MASK, bool))
+SW_PIV, NE_PIV = _px(36.6, 137.8), _px(41.5, 140.8)
+
+
+def _piece(base, mask, piv, ang):
+    """陸地の一部を、piv を中心に ang 度（反時計回りが正）まわして、元の地図の上に重ねる"""
+    pc = Image.new("RGBA", base.size)
+    pc.paste(base, (0, 0), mask)
+    edge = ImageChops.subtract(mask.filter(ImageFilter.MaxFilter(7)), mask)
+    outl = Image.new("RGBA", base.size, (255, 214, 60, 255))
+    pc.paste(outl, (0, 0), edge)
+    pc = pc.rotate(ang, center=piv, resample=Image.BICUBIC)
+    out = base.convert("RGBA")
+    out.alpha_composite(pc)
+    return out
+
+
 def rotate(t, lt, dur):
-    lay, tr = R.map_view(RELIEF, CEN, 1.3, cy=1250, h=1000, lt=lt, dur=dur)
-    _tint(lay, tr, a=80)
+    k = D.ease(lt / 3.2)
+    im = RELIEF.copy()
+    im = _piece(im, SW_MASK, SW_PIV, 40 * (1 - k))
+    im = _piece(im.convert("RGB"), NE_MASK, NE_PIV, -25 * (1 - k)).convert("RGB")
+    lay, tr = R.map_view(im, CEN, 1.3, cy=1250, h=1000, lt=lt, dur=dur)
     d = ImageDraw.Draw(lay)
-    k = D.ease(lt / 1.4)
-    (ax, ay), (bx, by) = tr(*_px(35.0, 133.5)), tr(*_px(40.0, 140.5))
-    D.arrow(d, (ax - 120, ay - 80), (ax - 120 + 60 * k, ay - 80 + 130 * k), (255, 120, 80), 20)
-    D.arrow(d, (bx - 120, by + 40), (bx - 120 - 20 * k, by + 40 - 120 * k), (255, 120, 80), 20)
-    D.label(d, (ax - 40, ay + 110), "西南日本：時計回り", 40, (255, 255, 255), anchor="lm")
-    D.label(d, (bx - 150, by - 150), "東北日本：反時計回り", 40, (255, 255, 255), anchor="rm")
+    ax, ay = tr(*_px(34.2, 132.0))
+    bx, by = tr(*_px(41.0, 142.2))
+    D.label(d, (ax, ay + 70), "西南日本：時計回り", 40, (255, 255, 255))
+    D.label(d, (bx - 60, by - 90), "東北日本：反時計回り", 40, (255, 255, 255), anchor="rm")
     D.label(d, (540, 830), "観音開きのように回って離れた（とされる）", 46, YEL)
+    D.label(d, (540, 1760), "動きと角度はイメージです", 34, (230, 235, 245))
     R.credit(lay, CR_M)
     return lay
 
