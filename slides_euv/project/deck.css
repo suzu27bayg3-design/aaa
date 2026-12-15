@@ -36,7 +36,7 @@ section {
   background: #F4F2ED;
   color: #111B2E;
   font-family: "Noto Sans JP", sans-serif;
-  padding: 128px 128px 160px;
+  padding: 96px 128px 128px;
   display: flex;
   flex-direction: column;
   gap: 48px;

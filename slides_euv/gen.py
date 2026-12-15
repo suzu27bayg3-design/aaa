@@ -10,10 +10,12 @@ def pill(x, y, w, h, fill, label='', size=26, col='#FFFFFF', stroke='', rx=8):
     return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"' + (f' stroke="{stroke}" stroke-width="3"' if stroke else '') + '/>'
             + (txt(x + w / 2, y + h / 2 + size * .35, label, size, col, 'middle', 700) if label else ''))
 def c2(label, text, cls='', style='', size=30):
-    return card(label, text, cls, style).replace('font-size:30px', f'font-size:{size}px')
+    return card(label, text, cls, style).replace('font-size:30px', f'font-size:{int(size * 1.12)}px').replace('padding:24px 32px; gap:8px', 'padding:28px 36px; gap:10px')
 def colcard(h, rows, cls, st='', hs=42, rs=30):
-    return (f'<div class="card enter {cls}" style="flex:1; gap:10px; {st}"><p class="card-title-lg" style="font-size:{hs}px">{h}</p>'
-            + ''.join(f'<p class="text" style="font-size:{rs}px; line-height:1.5">{r}</p>' for r in rows) + '</div>')
+    f = 1.35 if len(rows) <= 3 else 1.2
+    hs, rs = hs * f / 1.2, rs * f / 1.2
+    return (f'<div class="card enter {cls}" style="flex:1; gap:14px; min-height:{380 if len(rows) <= 3 else 0}px; justify-content:center; padding:36px 40px; {st}"><p class="card-title-lg" style="font-size:{int(hs * 1.15)}px">{h}</p>'
+            + ''.join(f'<p class="text" style="font-size:{int(rs * 1.2)}px; line-height:1.5">{r}</p>' for r in rows) + '</div>')
 def arrow(x1, y1, x2, y2, col=INK, w=5):
     a = math.atan2(y2 - y1, x2 - x1); L = 18
     p1 = (x2 - L * math.cos(a - .4), y2 - L * math.sin(a - .4)); p2 = (x2 - L * math.cos(a + .4), y2 - L * math.sin(a + .4))
@@ -22,8 +24,19 @@ def arrow(x1, y1, x2, y2, col=INK, w=5):
 def grid3(cards):
     return '<div class="grid-3" style="width:1664px">' + ''.join(cards) + '</div>'
 def tcard(i, n, t, size=31):
-    return f'<div class="card enter d{i}" style="gap:12px"><p class="step-num" style="font-size:48px">{n}</p><p class="text" style="font-size:{size}px; line-height:1.5">{t}</p></div>'
+    size = int(size * 1.3)
+    return f'<div class="card enter d{i}" style="gap:14px; min-height:400px; justify-content:center"><p class="step-num" style="font-size:48px">{n}</p><p class="text" style="font-size:{size}px; line-height:1.5">{t}</p></div>'
 SRC = '概要欄の出典'
+import slides_lib as _L
+def svg(w, h, inner, label, style='', k=None):
+    k = k or min(2.0, 520 / h)
+    return (f'<svg class="fade" viewBox="0 0 {w} {h}" style="flex:0 1 auto; min-width:0; width:{int(w * k)}px; max-width:100%; height:auto; aspect-ratio:{w}/{h}; {style}" '
+            f'aria-label="{label}" xmlns="http://www.w3.org/2000/svg">{inner}</svg>')
+def dash(t):
+    return f'<div class="card-dash enter d4" style="width:{W}px; padding:22px 36px"><p class="card-title" style="font-size:40px">{t}</p></div>'
+def big(label, val, sub='', cls='', style='', size=64):
+    return (f'<div class="card enter {cls}" style="padding:28px 36px; gap:10px; {style}"><p class="label" style="font-size:28px">{label}</p>'
+            f'<p class="bignum" style="font-size:{int(size * 1.15)}px">{val}</p>' + (f'<p class="text" style="font-size:34px; line-height:1.45">{sub}</p>' if sub else '') + '</div>')
 
 # 1 表紙
 cv = ('<path d="M120 520 Q395 380 670 520" fill="none" stroke="#6F9AD1" stroke-width="22" stroke-linecap="round"/>'
@@ -33,19 +46,23 @@ cv = ('<path d="M120 520 Q395 380 670 520" fill="none" stroke="#6F9AD1" stroke-w
       + '<ellipse cx="395" cy="610" rx="230" ry="60" fill="#6F7F96"/><rect x="300" y="585" width="190" height="40" rx="6" fill="#F2A93B"/>' + txt(395, 614, 'ウエハー', 28, INK, 'middle', 700)
       + txt(395, 120, '光と鏡で回路を描く', 34, '#A9B4C4', 'middle', 700))
 cover('High-NA EUV露光', '回路を光で描く装置の原理', '''Z: スマホやAIのチップは、光で回路を焼き付けて作るのだ。その最先端の装置が「High-NA EUV露光装置」で、1台約3億8000万ドルと言われているのだ。
-M: 1ドル150円なら約570億円ね(自前の計算)。機械1台の値段とは思えないわ。''', '数値の出典: 各スライド下部と概要欄(ASML・imec・報道など)', cv)
+M: 機械1台の値段とは思えないわ。どんな仕組みなの？''', '数値の出典: 各スライド下部と概要欄(ASML・imec・報道など)', cv)
 
 # 2 何がすごい
 slide('wow', '01 導入', '何がそんなにすごいの',
-      row(big('1回の露光で描ける形', '1.7倍 小さい', 'これまでのEUV装置との比較', 'd1', 'flex:1', 64),
-          big('トランジスタの密度', '2.9倍', '同じ面積に並べられる数', 'd2', 'flex:1', 64), gap=40)
+      grid3([big('解像度(描ける最小の線)', '13 nm → 8 nm', '従来のEUV → High-NA', 'd1', 'min-height:420px; justify-content:center', 64),
+             big('1回の露光で描ける形', '1.7倍 小さい', 'これまでのEUV装置との比較', 'd2', 'min-height:420px; justify-content:center', 64),
+             big('トランジスタの密度', '2.9倍', '同じ面積に並べられる数', 'd3', 'min-height:420px; justify-content:center', 80)])
       + dash('1.7と2.9はどう関係する? → 最後に分かる'),
-      '出典: ASML製品ページ(概要欄S6)。メーカーの説明', '''Z: これまでのEUV装置と比べて、1回の露光で1.7倍小さい形を描けて、トランジスタを2.9倍の密度で並べられるとメーカーは説明しているのだ。
+      '出典: ASML製品ページ(概要欄S6)。メーカーの説明', '''Z: これまでのEUV装置の解像度は13 nmだったのが、High-NAでは8 nmになったのだ。1回の露光で描ける形は1.7倍小さく、トランジスタは2.9倍の密度で並べられるとメーカーは説明しているのだ。
 M: 1.7と2.9、どういう関係なのかしら。''')
 
 # 3 今日の流れ
+ag = [('1', '光で描く原理', '露光・波長・解像度の式'), ('2', 'EUVの光の作り方', 'スズ・レーザー・鏡'), ('3', 'High-NAで変わること', 'NA 0.55と新しい難しさ'), ('4', '各社の動き', '仕様・導入・ロードマップ'), ('5', '支える会社', '装置・検査・材料')]
 slide('agenda', '01 導入', '今日の流れ',
-      chain(['光で描く原理', 'EUVの光の作り方', 'High-NAで<br>変わること', '各社の動き', '支える会社']) + dash('式が1本だけ出てくる: 解像度＝k1×波長÷NA'),
+      '<div style="display:grid; grid-template-columns:repeat(5,1fr); gap:20px; width:1664px">' + ''.join(
+          f'<div class="card enter d{min(i, 4)}" style="min-height:360px; gap:14px; justify-content:center"><p class="step-num" style="font-size:72px">{n}</p><p class="card-title" style="font-size:38px; line-height:1.3">{t}</p><p class="text" style="font-size:28px; line-height:1.4">{d}</p></div>' for i, (n, t, d) in enumerate(ag, 1)) + '</div>'
+      + dash('式が1本だけ出てくる: 解像度＝k1×波長÷NA'),
       '学習用の解説です', '''Z: 光で回路を描く原理から順番に見ていくのだ。最後には1.7と2.9の関係も分かるのだ。
 M: 式も出てくるのね。お手柔らかにお願いするわ。''')
 
@@ -75,17 +92,20 @@ slide('wavelength', '02 光で回路を描く', '光の波長と細かさ',
       '出典: ASML「Light and lasers」(概要欄S3)', '''Z: 光は波なので、波長より細かい形はにじんでしまうのだ。だから波長が短いほど、小さい形を描けるのだ。
 M: 細い字を書くには細い筆が要る、ということね。''')
 
-# 6 248→193→13.5
-sc = 560 / 248
-s6 = (''.join(pill(40, y, 248 * sc if v == 248 else (193 * sc if v == 193 else 13.5 * sc), 56, col) + txt(40 + (248 * sc if v == 248 else (193 * sc if v == 193 else 13.5 * sc)) + 16, y + 40, f'{lab}', 30, INK, 'start', 700)
-              for y, v, col, lab in [(40, 248, '#6F7F96', '248 nm'), (130, 193, '#6F9AD1', '193 nm'), (220, 13.5, '#C8611E', '13.5 nm (EUV)')])
-      + txt(40, 340, '棒の長さ=波長(同じ縮尺)', 24, '#6F7F96'))
-slide('ladder', '02 光で回路を描く', '248 nm → 193 nm → 13.5 nm',
-      row(svg(840, 370, s6, '波長の物差し。248、193、13.5ナノメートル'),
-          colw(760, big('EUVの波長は', '193 nmの約14分の1', '193 ÷ 13.5 ≒ 14.3 (自前の計算)', 'd1', '', 52)), gap=40)
-      + dash('一気に短くなった'),
-      '出典: ASML(概要欄S1・S3)。14分の1は自前の計算', '''Z: 露光の光は248 nm、193 nmと短くなってきたのだ。EUVは13.5 nmで、193 nmの約14分の1なのだ(193÷13.5≒14.3は自前の計算)。
-M: 一気に短くなったのね。''')
+# 6 波長の歴史(ASML公表の数字)
+hist = [(436, 'g線 436 nm', '#9FB4D6', '約1000 nm'), (365, 'i線 365 nm', '#8FA6C8', '〜220 nm'), (248, 'KrF 248 nm', '#6F7F96', '〜80 nm'),
+        (193, 'ArF 193 nm', '#6F9AD1', '〜38 nm'), (13.5, 'EUV 13.5 nm', '#C8611E', '13 nm → High-NAで8 nm')]
+s6 = txt(20, 40, '光の波長(棒の長さ・同じ縮尺)', 26, '#4A5A73', 'start', 700) + txt(900, 40, '描けた線の幅(ASML公表)', 26, '#4A5A73', 'start', 700)
+for i, (v, lab, col, fine) in enumerate(hist):
+    y = 70 + i * 84
+    s6 += pill(20, y, max(v * 1.2, 10), 60, col) + txt(20 + max(v * 1.2, 10) + 14, y + 42, lab, 30, INK, 'start', 700) + txt(900, y + 42, fine, 30, INK, 'start', 700)
+slide('ladder', '02 光で回路を描く', '光の波長は、こう短くなってきた',
+      svg(1500, 500, s6, '波長の歴史。436、365、248、193、13.5ナノメートル')
+      + dash('EUVの13.5 nmは、DUV(ArF)の光より14倍以上短い'),
+      '出典: ASML「Light and lasers」(概要欄S3)・製品ページ(S6)', '''Z: ASMLの説明では、最初の装置は水銀ランプの青い光、436 nmのg線で、描ける線は約1000 nmだったのだ。次に365 nmのi線で、220 nmまで細くなったのだ。
+Z: 1980年代半ばからはレーザーに替わって、KrFの248 nmで80 nm、ArFの193 nmで38 nmまで描けるようになったのだ。
+Z: そしてEUVは13.5 nm。ArFの光より14倍以上短くて、従来のEUV装置で13 nm、High-NAで8 nmなのだ。
+M: 波長が短くなるたびに、描ける線も細くなってきたのね。''')
 
 # 7 解像度の式
 slide('formula', '02 光で回路を描く', '解像度の式',
@@ -94,15 +114,45 @@ slide('formula', '02 光で回路を描く', '解像度の式',
       '光学の一般的な式として紹介。特定の出典の式ではありません', '''Z: 描ける最小の線幅は「k1×波長÷NA」で決まるのだ。波長を短くするか、NAを大きくするか、k1(工夫で下げる係数)を小さくするか、の3つしか手がないのだ。
 M: 今日の主役のNAは、この式の分母なのね。''')
 
-# 7b k1の逆算
-slide('k1calc', '02 光で回路を描く', '式に数字を入れてみる',
-      grid3([colcard('従来のEUV', ['波長 13.5 nm / NA 0.33', '描ける線 約13 nm', 'k1 ＝ 13 × 0.33 ÷ 13.5', '≒ 0.32'], 'd1', '', 42, 30),
-             colcard('High-NA', ['波長 13.5 nm / NA 0.55', '描ける線 約8 nm', 'k1 ＝ 8 × 0.55 ÷ 13.5', '≒ 0.33'], 'd2', 'border-color:#C8611E', 42, 30),
-             c2('読み取れること', 'k1はほぼ同じ。細かくなった分は、NAを上げた効果と言える', 'd3', '', 32)])
-      + dash('式の中身を、出典の数字から逆算した(自前の計算)'),
-      '出典: imec・Tom\'s Hardware(概要欄S4・S5)の数字から自前で逆算', '''Z: 式に出てきた数字を入れて、k1を逆算してみるのだ。従来のEUVは13 nm、波長13.5 nm、NA 0.33なので、k1は13×0.33÷13.5で約0.32なのだ(自前の計算)。
-M: High-NAの8 nmはどうなの？
-Z: 8×0.55÷13.5で約0.33なのだ(自前の計算)。k1がほぼ同じだから、細かくなった分はNAを上げた効果と言えるのだ。''')
+# 7c DUVとEUVのNA
+s7c = txt(20, 40, 'NA(大きいほど光を広く集める)', 26, '#4A5A73', 'start', 700) + txt(20, 250, '光の波長', 26, '#4A5A73', 'start', 700)
+for i, (v, lab, col) in enumerate([(1.35, '液浸DUV 1.35', '#6F9AD1'), (0.55, 'High-NA EUV 0.55', '#C8611E'), (0.33, '従来のEUV 0.33', '#6F7F96')]):
+    s7c += pill(20, 60 + i * 56, v * 330, 44, col) + txt(20 + v * 330 + 14, 60 + i * 56 + 32, lab, 28, INK, 'start', 700)
+s7c += pill(20, 270, 193 * 2.2, 44, '#6F9AD1') + txt(20 + 193 * 2.2 + 14, 302, 'ArF 193 nm', 28, INK, 'start', 700)
+s7c += pill(20, 326, 13.5 * 2.2, 44, '#C8611E') + txt(20 + 13.5 * 2.2 + 14, 358, 'EUV 13.5 nm', 28, INK, 'start', 700)
+slide('duv-na', '02 光で回路を描く', 'NAはDUVの方が大きいのに、なぜEUVが細かい?',
+      row(svg(820, 390, s7c, 'NAと波長の比較。液浸DUVはNA1.35、EUVは0.55。波長はEUVがずっと短い'),
+          colw(780, c2('液浸(2003年)', 'レンズとウエハーの間に水の層を入れ、同じ波長のままNAを1.35まで上げた', 'd1', '', 30),
+               c2('光学系の大きさ', '最高性能のDUVは高さ1.2 m・重さ1トン以上。EUVの最大の鏡は直径1 m', 'd2', '', 30),
+               c2('答え', 'EUVはNAが小さくても、波長がずっと短い', 'd3', 'border-color:#C8611E', 30)), gap=36),
+      '出典: ASML「Lenses and mirrors」(概要欄S2)', '''Z: 実はNAだけを見ると、DUVの方が大きいのだ。ASMLは2003年に、レンズとウエハーの間に水の層を入れる液浸を実用化して、同じ波長のままNAを1.35まで上げたのだ。水がないとNAは1を超えられなかったのだ。
+M: じゃあ、NA 0.55のEUVは負けているの？
+Z: でもEUVは波長が13.5 nmと、ずっと短いのだ。式の波長の効きが大きくて、NAが小さくてもEUVの方が細かい線を描けるのだ。
+Z: 光学系も巨大で、最高性能のDUVは高さ1.2 m・重さ1トン以上。EUVの最大の鏡は直径1 mなのだ。''')
+
+# 7d k1を下げる工夫
+def pupil(cx, cy, kind, r=46):
+    base = f'<circle cx="{cx}" cy="{cy}" r="{r + 16}" fill="#E8E4DB" stroke="#6F7F96" stroke-width="3"/>'
+    on = '#C8611E'
+    if kind == 'disk':
+        return base + f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{on}"/>'
+    if kind == 'ring':
+        return base + f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{on}" stroke-width="18"/>'
+    if kind == 'dipole':
+        return base + ''.join(f'<circle cx="{cx + d}" cy="{cy}" r="16" fill="{on}"/>' for d in (-34, 34))
+    return base + ''.join(f'<circle cx="{cx + dx}" cy="{cy + dy}" r="14" fill="{on}"/>' for dx in (-28, 28) for dy in (-28, 28))
+s7d = ''.join(pupil(100 + i * 190, 100, k) + txt(100 + i * 190, 210, lab, 26, INK, 'middle', 700) for i, (k, lab) in enumerate([('disk', '丸'), ('ring', '輪'), ('dipole', '2点'), ('quad', '4点')]))
+slide('k1tools', '02 光で回路を描く', 'k1を下げる工夫',
+      row(svg(780, 230, s7d, '光の当て方の形(瞳形状)の模式図。丸、輪、2点、4点'),
+          colw(820, c2('光の当て方を変える', '斜めから光を当て、光の形(瞳形状)を変えて、像のコントラストを上げる', 'd1', '', 23),
+               c2('形を自在に作る', 'DUVは4000個の鏡で任意の形に(FlexRay)。EUVにも同じ役目(FlexPupil)', 'd2', '', 23),
+               c2('原版を計算で設計', 'シミュレーションで原版のパターンを補正する(OPC)', 'd3', '', 23)), gap=40)
+      + dash('波長もNAも同じでも、光の当て方で細かさは変わる'),
+      '出典: ASML「Pushing k1 further」(概要欄S11)。図は模式図', '''Z: 式の最後のk1は、波長とNA以外の工夫を全部まとめた係数なのだ。小さいほど細かく描けるのだ。
+Z: たとえば原版に斜めから光を当てたり、光の形、瞳形状を丸や輪、2点、4点などに変えると、像のコントラストが上がるのだ。
+Z: DUV装置のFlexRayは4000個の鏡で好きな形を作れて、EUV装置のFlexPupilも同じ役目なのだ。さらに、原版そのものをシミュレーションで設計して補正するOPCという技術も使うのだ。
+M: 装置を変えなくても、光の当て方で細かさが変わるのね。''')
+
 
 # 8 多重露光
 s8a = (''.join(f'<rect x="{30 + i * 50}" y="70" width="26" height="150" fill="{"#C8611E" if i % 2 == 0 else "#1F5FA8"}"/>' for i in range(8))
@@ -115,6 +165,20 @@ slide('multi', '02 光で回路を描く', '多重露光という回り道',
       + dash('工程が多いほど、時間もお金もかかる'),
       '出典: Tom\'s Hardware(概要欄S5)。工程数の比較', '''Z: 波長を変えずに細かくするには、1つの模様を何回かに分けて描く「多重露光」もあるのだ。193 nmの光で7 nm世代を作ると最大34回の工程が要り、EUVなら9回で済むという比較があるのだ。
 M: 工程が多いほど、時間もお金もかかるわね。''')
+
+# 8b EUVとDUVの役割分担
+layers = ['#6F9AD1'] * 3 + ['#C8611E'] * 2 + ['#6F9AD1'] * 3
+s8c = ''.join(f'<rect x="40" y="{300 - i * 42}" width="420" height="34" rx="6" fill="{c}"/>' for i, c in enumerate(layers))
+s8c += txt(480, 300 - 3 * 42 + 26, '最も細かい層 → EUV', 28, DOWN, 'start', 700) + txt(480, 300 - 6 * 42 + 26, 'ほかの層 → DUV', 28, BLUE, 'start', 700) + txt(250, 340, 'チップの層(模式図)', 26, '#4A5A73', 'middle', 700)
+slide('roles', '02 光で回路を描く', 'EUVだけで作るわけではない',
+      row(svg(820, 360, s8c, 'チップの層のうち、細かい層だけEUV、ほかはDUVで描くことを示す模式図'),
+          colw(780, c2('役割分担', 'EUVは最も細かい層に使い、残りはDUVで描く。両方が長く必要', 'd1', '', 30),
+               c2('従来のEUV(NXE)', '解像度13 nm。7・5・3 nm世代の土台の層を描いてきた', 'd2', '', 30),
+               c2('High-NA(EXE)', '2025〜2026年に量産へ。2 nmのロジック、次にメモリ', 'd3', 'border-color:#C8611E', 30)), gap=36),
+      '出典: ASML「EUV lithography systems」(概要欄S13)・製品ページ(S6)', '''Z: EUVは、チップの全部の層を描くわけではないのだ。最も細かい層にEUVを使って、残りの層はいろいろなDUV装置で描くのだ。ASMLは、この両方がこれからも長く必要になると説明しているのだ。
+M: 従来のEUVはどこまで使われているの？
+Z: 従来のNXEは解像度13 nmで、7 nm、5 nm、3 nmの世代の土台になる層を描いてきたのだ。High-NAのEXEは、2025年から2026年に量産に使われる見込みで、2 nmのロジックから始まって、次にメモリなのだ。''')
+
 
 # 9 スズ
 def f9(x, kind):
@@ -175,6 +239,24 @@ slide('mask', '03 EUVの光の作り方', '原版も鏡',
       '出典: Business Insider Japan(概要欄S9)。図は模式図', '''Z: 原版のマスクも光を通さず、はね返す仕組みなのだ。熱で伸び縮みしにくいガラスをとても平らに磨き、その上に反射する膜を欠陥なく重ねて作るのだ。
 M: 原版まで鏡でできているのね。''')
 
+# 13c 光学系の精度と熱
+s13c = ('<rect x="60" y="60" width="380" height="40" rx="10" fill="#6F9AD1"/>' + txt(250, 90, '鏡(直径 約1 m)', 28, '#fff', 'middle', 700)
+        + ''.join(f'<path d="M{x} 100 V170" stroke="#1F5FA8" stroke-width="8"/><circle cx="{x}" cy="180" r="12" fill="#1F5FA8"/>' for x in (110, 190, 270, 350, 410))
+        + txt(250, 230, '数千の調整器が位置と向きを補正', 26, BLUE, 'middle', 700)
+        + ''.join(f'<path d="M{x} 10 V50" stroke="#F2A93B" stroke-width="6"/>' for x in (130, 250, 370))
+        + txt(250, 290, '光が当たり続けて温まる → ゆがむ', 26, DOWN, 'middle', 700))
+slide('optics', '03 EUVの光の作り方', '鏡は、温まるだけでもゆがむ',
+      row(svg(520, 320, s13c, '鏡の下に並ぶ調整器が、温度によるゆがみを補正する模式図'),
+          colw(1000, c2('なぜ補正がいるか', '強い光で光学系が温まる。ミリケルビン、ナノメートルの変化でも不良につながる', 'd1', '', 27),
+               c2('どう補正するか', '数千の調整器で、位置と向きをこまかく動かし続ける', 'd2', '', 27),
+               c2('精度', '位置はナノメートル単位、鏡の表面は数十ピコメートルの滑らかさ', 'd3', '', 27)), gap=40)
+      + dash('補正しながら動く装置'),
+      '出典: ASML「Lenses and mirrors」(概要欄S2)。図は模式図', '''Z: 鏡は、並べて終わりではないのだ。強い光を何度も当てると光学系が温まって、ゆがんでしまうのだ。
+Z: その変化はミリケルビン、ナノメートルの単位だけれど、それでも不良のチップにつながるのだ。だから数千の調整器で、鏡やレンズの位置と向きをこまかく動かし続けているのだ。
+M: 鏡の表面は数十ピコメートルの滑らかさ、位置もナノメートル単位で合わせるのね。
+Z: 動きながら補正する装置なのだ。''')
+
+
 # 13b 装置の光の道
 slide('toolmap', '03 EUVの光の作り方', '光の通り道をつなぐと',
       chain(['光源<br>(スズ+レーザー)', '鏡で集める', '反射型のマスク', '縮小する<br>鏡の光学系', 'ウエハー<br>(レジスト)'])
@@ -200,9 +282,9 @@ M: 大きな鏡で、広い角度から光を集めるということね。''')
 slide('na-num', '04 High-NAで何が変わるか', '0.33から0.55へ',
       grid3([colcard('従来のEUV', ['波長 13.5 nm', 'NA 0.33', '1回の露光で約13 nm'], 'd1', '', 42, 32),
              colcard('High-NA', ['波長 13.5 nm(同じ)', 'NA 0.55', '1回の露光で約8 nm'], 'd2', 'border-color:#C8611E', 42, 32),
-             colcard('式で確かめる', ['13 × 0.33 ÷ 0.55', '≒ 7.8 nm', 'ちゃんと合う(自前の計算)'], 'd3', '', 42, 32)])
+             colcard('光学系', ['鏡はZEISSと共同開発', '最大の鏡は直径約1 m', '位置はナノメートル単位で調整'], 'd3', '', 42, 32)])
       + dash('波長はそのまま。分母のNAだけを大きくした'),
-      '出典: imec・Tom\'s Hardware(概要欄S4・S5)。式の確認は自前の計算', '''Z: 従来のEUVはNA 0.33で、1回の露光で約13 nmだったのだ。High-NAはNA 0.55で約8 nmなのだ。比で計算すると13×0.33÷0.55≒7.8 nmで、ちゃんと合うのだ(自前の計算)。
+      '出典: imec・Tom\'s Hardware・ASML(概要欄S2・S4・S5)', '''Z: 従来のEUVはNA 0.33で、1回の露光で約13 nmだったのだ。High-NAはNA 0.55で約8 nmなのだ。光学系は最大の鏡が直径1 mほどもあって、ZEISSと一緒に作っているのだ。
 M: 波長はそのままで、分母だけ大きくしたのね。''')
 
 # 16 1.7と2.9
@@ -212,7 +294,7 @@ s16 = ('<rect x="60" y="40" width="270" height="270" fill="#6F7F96" opacity=".85
 slide('area', '04 High-NAで何が変わるか', '1.7倍と2.9倍の関係',
       row(svg(680, 360, s16, '正方形の縦と横をそれぞれ1.7分の1にすると、面積は約2.9分の1'),
           colw(900, c2('線の細さ', 'NAは 0.55 ÷ 0.33 ≒ 1.7倍 → 線は約1.7分の1', 'd1', '', 32), c2('面積', '縦も横も1.7分の1 → 1.7 × 1.7 ≒ 2.9分の1。同じ面積に約2.9倍のトランジスタ', 'd2', '', 30), c2('おまけ', '像のくっきりさ(コントラスト)も40%上がる', 'd3', '', 30)), gap=40),
-      '出典: ASML(概要欄S6)。1.7・2.9の計算は自前の計算', '''Z: NAは0.55÷0.33で約1.7倍、だから線も約1.7分の1なのだ。縦も横も1.7分の1になると、面積は1.7×1.7で約2.9分の1なのだ(自前の計算)。同じ面積に約2.9倍のトランジスタを置けるのだ。
+      '出典: ASML(概要欄S6)', '''Z: NAは0.55÷0.33で約1.7倍、だから線も約1.7分の1なのだ。縦も横も1.7分の1になると、面積は縦×横だから、1.7×1.7で約2.9分の1なのだ。同じ面積に約2.9倍のトランジスタを置けるのだ。
 M: 冒頭の数字がつながったわ。像のくっきりさ(コントラスト)も40%上がるそうね。''')
 
 # 17 1回で描ける
@@ -243,9 +325,9 @@ def beam(cx, half, rng, col, label):
 s18b = beam(190, 18, 100, '#6F7F96', 'NA 0.33') + beam(560, 33, 36, '#C8611E', 'NA 0.55')
 slide('dof', '04 High-NAで何が変わるか', 'ピントの合う深さをNAで比べる',
       row(svg(820, 340, s18b, '広い角度から集めるほど、ピントの合う範囲が狭くなる図'),
-          colw(800, c2('焦点深度とNA', 'ピントの合う深さは、NAの2乗に反比例して浅くなる', 'd1', '', 30), c2('0.33と0.55で比べると', '(0.33 ÷ 0.55)² ≒ 0.36 → 約2.8分の1(自前の計算)', 'd2', '', 30), c2('出典の予測', '従来の2〜3分の1と予測(imec)。ほぼ合う', 'd3', '', 30)), gap=40),
-      '出典: imec(概要欄S4)。2.8分の1は自前の計算。図は模式図', '''Z: ピントの合う深さは、NAの2乗に反比例して浅くなるのだ。0.33と0.55で比べると、0.33÷0.55の2乗で約0.36、つまり約2.8分の1なのだ(自前の計算)。
-M: 予測の「2〜3分の1」と、ちゃんと合うのね。
+          colw(800, c2('焦点深度とNA', 'ピントの合う深さは、NAの2乗に反比例して浅くなる', 'd1', '', 30), c2('0.33から0.55にすると', 'ピントの合う範囲は、従来の2〜3分の1になると予測されている(imec)', 'd2', '', 30), c2('なぜ', '広い角度から光を集めるほど、ピントの前後ですぐボケるから', 'd3', '', 30)), gap=40),
+      '出典: imec(概要欄S4)。予測を含む。図は模式図', '''Z: ピントの合う深さは、NAの2乗に反比例して浅くなるのだ。0.33から0.55にすると、従来の2〜3分の1になると予測されているのだ。
+M: 細かく描ける代わりに、ピントの余裕は減るのね。
 Z: 光を広い角度から集めるほど、ピントの前後ですぐボケるからなのだ。''')
 
 # 19 新しい難しさ
@@ -261,6 +343,40 @@ slide('hard', '04 High-NAで何が変わるか', '新しい難しさ',
       '出典: imec(概要欄S4)。予測を含む。図は模式図', '''Z: ピントの合う深さ(焦点深度)はNAの2乗で浅くなり、従来の2〜3分の1になると予測されているのだ。だからレジストも20 nmより薄くする必要があるのだ。
 Z: 光の粒の数が少ないと、ところどころ線が切れたりくっついたりする「確率的な欠陥」も増えやすいのだ。
 M: 細かくなるほど、偶然の影響が出てくるのね。''')
+
+# 19b ウエハーステージ
+s19b2 = (pill(40, 120, 230, 120, '#F2A93B', '', 26) + txt(155, 170, '露光中', 28, INK, 'middle', 700) + txt(155, 208, 'ウエハー①', 26, INK, 'middle', 700)
+         + pill(330, 120, 230, 120, '#6F9AD1', '', 26) + txt(445, 170, '位置を測定中', 28, INK, 'middle', 700) + txt(445, 208, 'ウエハー②', 26, INK, 'middle', 700)
+         + txt(300, 60, '2枚のテーブルを同時に動かす(TWINSCAN)', 28, INK, 'middle', 700)
+         + arrow(300, 270, 300, 310, INK, 5) + txt(300, 350, '測定が終わったら入れ替える', 26, INK, 'middle', 700))
+slide('stage', '04 High-NAで何が変わるか', '精密さと速さを両立する機械',
+      row(svg(640, 380, s19b2, '2枚のウエハーテーブルで、露光と測定を同時に行う模式図'),
+          colw(940, c2('ウエハーの台', '磁気で浮かせた台が最大7 g(重力の7倍)で動く', 'd1', '', 30),
+               c2('位置の測定', '毎秒2万回、精度は約60ピコメートル(シリコン原子より小さい)', 'd2', '', 30),
+               c2('原版との同期', '原版とウエハーは逆向きに動き、ナノ秒の精度で同期', 'd3', '', 30)), gap=36),
+      '出典: ASML「Mechanics & mechatronics」(概要欄S10)。図は模式図', '''Z: 光学系だけでなく、機械も極限なのだ。ウエハーを載せる台は、磁気で浮かせたまま最大で重力の7倍の加速度で動くのだ。それでも振動や発熱はほとんど起きないのだ。
+Z: ASMLは2000年から、2枚のウエハーテーブルを同時に動かすTWINSCANという方式を使っているのだ。1枚を露光している間に、もう1枚の位置を測っておくから、速く処理できるのだ。
+M: 位置はどのくらい正確に測るの？
+Z: 毎秒2万回測って、精度は約60ピコメートル、シリコン原子より小さいのだ。原版とウエハーも逆向きに動きながら、ナノメートルとナノ秒の精度で足並みをそろえるのだ。''')
+
+# 19c 計測
+s19c = ('<rect x="40" y="200" width="340" height="30" rx="6" fill="#6F7F96"/>'
+        + ''.join(f'<rect x="{60 + i * 40}" y="176" width="20" height="24" fill="#4A5A73"/>' for i in range(8))
+        + '<path d="M80 40 L200 176" stroke="#F2A93B" stroke-width="6"/><path d="M200 176 L320 40" stroke="#F2A93B" stroke-width="6" stroke-dasharray="10 8"/>'
+        + txt(210, 270, '光の反射パターンから形を割り出す', 26, INK, 'middle', 700) + txt(210, 308, 'YieldStar', 28, BLUE, 'middle', 700)
+        + '<rect x="500" y="200" width="340" height="30" rx="6" fill="#6F7F96"/>'
+        + ''.join(f'<circle cx="{560 + i * 70}" cy="{60 + (i % 3) * 34}" r="8" fill="#C8611E"/><path d="M{560 + i * 70} {70 + (i % 3) * 34} V196" stroke="#C8611E" stroke-width="3" stroke-dasharray="6 6"/>' for i in range(4))
+        + txt(670, 270, '電子の散らばり方から欠陥を探す', 26, INK, 'middle', 700) + txt(670, 308, 'HMI', 28, DOWN, 'middle', 700))
+slide('metro', '04 High-NAで何が変わるか', '描いたあとも、すぐ測る',
+      row(svg(880, 340, s19c, '光の回折で形を測るYieldStarと、電子線で欠陥を探すHMIの模式図'),
+          colw(740, c2('何を測るか', '層の重なりのずれ(オーバーレイ)と、ピント', 'd1', '', 27),
+               c2('光で測る', '繰り返し模様に光を当て、反射パターンで判断(YieldStar)', 'd2', '', 27),
+               c2('電子で測る', '電子線で1つ1つの欠陥を探す(HMI)', 'd3', '', 27)), gap=40)
+      + dash('データはすぐ装置に戻り、次の露光を補正する'),
+      '出典: ASML「Measuring accuracy」(概要欄S12)。図は模式図', '''Z: 描いたあとの確認も大事なのだ。ASMLは、光の反射の仕方から形を割り出すYieldStarと、電子線で1つ1つの欠陥を探すHMIの2つを使っているのだ。
+Z: 測るのは、2つの層の重なりのずれ、オーバーレイと、ピントの合い具合などなのだ。測ったデータは製造ラインの中で、すぐ露光装置に戻されて、補正に使われるのだ。
+M: 描いて、測って、直して、をくり返しているのね。''')
+
 
 # 20b ASML公表の仕様(自作図)
 rows = [('NXE:3800E', '0.33', 13, 220, '#6F7F96', '30'), ('EXE:5000', '0.55', 8, 110, '#6F9AD1', '50'), ('EXE:5200B', '0.55', 8, 175, '#C8611E', '50')]
@@ -327,27 +443,6 @@ slide('hyper', '05 各社の動き', 'その先のHyper-NA',
 Z: ASMLの元CTOは、2030年ごろから見えてくる機会だと話しているのだ。
 M: 式の分母を、まだ大きくするつもりなのね。''')
 
-# 24b Hyper-NAの試算
-hx = 40
-s24b = (txt(20, 36, '描ける線の幅(nm)', 26, INK, 'start', 700)
-        + ''.join(pill(20, 60 + i * 70, v * 40, 54, col) + txt(20 + v * 40 + 14, 60 + i * 70 + 38, lab, 28, INK, 'start', 700)
-                  for i, (v, col, lab) in enumerate([(13, '#6F7F96', 'EUV 0.33: 約13(出典)'), (8, '#C8611E', 'High-NA 0.55: 約8(出典)'), (5.94, '#9FB4D6', 'NA 0.75: 約5.9(試算)'), (5.24, '#9FB4D6', 'NA 0.85: 約5.2(試算)')])))
-slide('hypercalc', '05 各社の動き', '同じ式で試算すると',
-      row(svg(1000, 350, s24b, '同じ式でNAを上げたときの線幅の試算'), colw(640, c2('試算のしかた', 'k1を約0.33のままにして、13.5 × 0.33 ÷ NA', 'd1', '', 28), c2('注意', '出典の数字ではなく、式に入れただけの試算', 'd2', 'border-color:#C8611E', 28)), gap=32)
-      + dash('実際の性能は、k1の下げ方や新しい難しさにも左右される'),
-      '自前の試算。Hyper-NAの解像度は出典に書かれていない', '''Z: 同じ式にk1を約0.33のまま入れてみると、NA 0.75なら約5.9 nm、0.85なら約5.2 nmになる計算なのだ。出典の数字ではなく、自前の試算なのだ。
-M: あくまで式に入れただけで、実際の性能とは別ね。''')
-
-# 24c 価格
-s24c = (txt(20, 36, '1台の価格 上:High-NA 下:Hyper-NA(推定)', 26, INK, 'start', 700)
-        + pill(20, 60, 380, 70, '#C8611E') + txt(414, 108, '約3.8億ドル(約570億円)', 28, INK, 'start', 700)
-        + pill(20, 160, 720, 70, '#9FB4D6') + txt(754, 208, '約7.2億ドル(約1080億円)推定', 28, INK, 'start', 700))
-slide('price', '05 各社の動き', '装置の値段を並べる',
-      row(svg(1180, 270, s24c, 'High-NAの約3.8億ドルとHyper-NAの推定約7.2億ドルの棒グラフ'), big('倍率', '約1.9倍', '7.2 ÷ 3.8 ≒ 1.9(自前の計算)', 'd1', 'flex:1', 56), gap=24)
-      + dash('円は1ドル150円で計算した目安(自前の計算)。Hyper-NAは推定'),
-      '出典: Tom\'s Hardware(概要欄S5)。円・倍率は自前の計算', '''Z: 値段を並べると、High-NAが約3億8000万ドル、Hyper-NAは約7億2000万ドルという推定で、約1.9倍なのだ(7.2÷3.8≒1.9、自前の計算)。円にすると、1ドル150円で約570億円と約1080億円なのだ(自前の計算)。
-M: 次の世代では、装置の値段もさらに上がる見込みなのね。''')
-
 # 24d 年表
 yx = lambda y: 80 + (y - 2025) * 250
 s24d = ('<path d="M60 170 H1620" stroke="#6F7F96" stroke-width="6"/>'
@@ -388,13 +483,14 @@ Z: レジストでは東京応化工業が、EUV向けも作る新しい製造�
 M: 装置だけじゃなく、材料にも日本の会社が多いのね。''')
 
 # 27b 使った公開資料
-src = [('S1', 'ASML 技術解説', 'EUVの光の作り方'), ('S2', 'ASML 技術解説', '鏡・真空・NA'), ('S3', 'ASML 技術解説', '波長と細かさ'),
+src = [('S1', 'ASML 技術解説', 'EUVの光の作り方'), ('S2', 'ASML 技術解説', '鏡・真空・NA'), ('S3', 'ASML 技術解説', '波長の歴史'),
        ('S4', 'imecの記事', 'NA 0.55の効果と課題'), ('S5', 'Tom\'s Hardware', 'ロードマップ・各社'), ('S6', 'ASML 製品ページ', '仕様・1.7倍・2.9倍'),
-       ('S7', '電波新聞デジタル', 'マスク検査装置'), ('S8', 'EE Times Japan', 'レジスト製造棟'), ('S9', 'Business Insider Japan', 'マスクブランクス')]
+       ('S7', '電波新聞デジタル', 'マスク検査装置'), ('S8', 'EE Times Japan', 'レジスト製造棟'), ('S9', 'Business Insider Japan', 'マスクブランクス'),
+       ('S10', 'ASML 技術解説', '機械・ステージ'), ('S11', 'ASML 技術解説', 'k1を下げる工夫'), ('S12', 'ASML 技術解説', '計測'), ('S13', 'ASML EUV製品の概要', '役割分担')]
 slide('sources', '07 まとめ', 'この動画で使った公開資料',
-      grid3([f'<div class="card enter d{min(i // 3 + 1, 4)}" style="gap:2px; padding:10px 24px"><p class="label">{a}</p><p class="card-title" style="font-size:30px">{b}</p><p class="text" style="font-size:26px">{c}</p></div>' for i, (a, b, c) in enumerate(src)])
-      + dash('リンクは概要欄に載せています。数字は出典のまま、「自前の計算」は動画内の概算です'),
-      '出典の一覧: 概要欄(S1〜S9)', '''Z: この動画で使った公開資料を、まとめて示しておくのだ。装置メーカーの技術解説や製品ページ、研究機関の記事、報道などなのだ。リンクは概要欄に載せているのだ。
+      '<div class="grid-4" style="width:1664px; gap:16px">' + ''.join(f'<div class="card enter d{min(i // 4 + 1, 4)}" style="gap:2px; padding:10px 20px"><p class="label">{a}</p><p class="card-title" style="font-size:28px">{b}</p><p class="text" style="font-size:24px">{c}</p></div>' for i, (a, b, c) in enumerate(src)) + '</div>'
+      + dash('リンクは概要欄に載せています。数字は出典のままです'),
+      '出典の一覧: 概要欄(S1〜S13)', '''Z: この動画で使った公開資料を、まとめて示しておくのだ。装置メーカーの技術解説や製品ページ、研究機関の記事、報道などなのだ。リンクは概要欄に載せているのだ。
 M: 自分で確かめたくなったら、ここから読めるのね。''')
 
 # 28 3行まとめ
@@ -414,4 +510,4 @@ M: 特定の銘柄をすすめる動画ではないから、投資は自分で�
 
 write(OUT, 'High-NA EUV露光', {
     's1': ('導入', 'cover'), 's2': ('光で回路を描く', 'exposure'), 's3': ('EUVの光の作り方', 'tin'), 's4': ('High-NAで何が変わるか', 'na'),
-    's5': ('各社の動き', 'speed'), 's6': ('支える会社', 'asml-zeiss'), 's7': ('まとめ', 'summary')}, 37)
+    's5': ('各社の動き', 'speed'), 's6': ('支える会社', 'asml-zeiss'), 's7': ('まとめ', 'summary')}, 40)

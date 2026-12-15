@@ -29,7 +29,8 @@
   "fonts": [
    "Noto Sans JP 100 599",
    "Noto Sans JP 600 900",
-   "Inter 100 499"
+   "Inter 100 499",
+   "Inter 650 900"
   ]
  },
  "exposure": {
@@ -62,8 +63,7 @@
   "fonts": [
    "Noto Sans JP 100 599",
    "Noto Sans JP 600 900",
-   "Inter 100 499",
-   "Inter 650 900"
+   "Inter 100 499"
   ]
  },
  "formula": {
@@ -78,7 +78,18 @@
    "Inter 650 900"
   ]
  },
- "k1calc": {
+ "duv-na": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "k1tools": {
   "overflowRight": [],
   "overflowBottom": [],
   "pastBox": [],
@@ -90,6 +101,17 @@
   ]
  },
  "multi": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "roles": {
   "overflowRight": [],
   "overflowBottom": [],
   "pastBox": [],
@@ -146,6 +168,17 @@
   ]
  },
  "mask": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "optics": {
   "overflowRight": [],
   "overflowBottom": [],
   "pastBox": [],
@@ -246,6 +279,28 @@
    "Inter 650 900"
   ]
  },
+ "stage": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "metro": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
  "specs": {
   "overflowRight": [],
   "overflowBottom": [],
@@ -311,29 +366,6 @@
    "Noto Sans JP 100 599",
    "Noto Sans JP 600 900",
    "Inter 100 499"
-  ]
- },
- "hypercalc": {
-  "overflowRight": [],
-  "overflowBottom": [],
-  "pastBox": [],
-  "clipped": [],
-  "fonts": [
-   "Noto Sans JP 100 599",
-   "Noto Sans JP 600 900",
-   "Inter 100 499"
-  ]
- },
- "price": {
-  "overflowRight": [],
-  "overflowBottom": [],
-  "pastBox": [],
-  "clipped": [],
-  "fonts": [
-   "Noto Sans JP 100 599",
-   "Noto Sans JP 600 900",
-   "Inter 100 499",
-   "Inter 650 900"
   ]
  },
  "roadmap": {

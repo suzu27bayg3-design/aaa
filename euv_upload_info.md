@@ -1,9 +1,9 @@
 # High-NA EUV露光の回:アップロード情報
 
-- 動画: `pipeline/video/output_euv/high_na_euv.mp4`(長さ 12:24・37枚・ナレーション3891字。台本の29枚に、図と公開資料の説明を8枚足した)。字幕 `high_na_euv.srt`、チャプター `chapters.txt`
+- 動画: `pipeline/video/output_euv/high_na_euv.mp4`(長さ 15:19・40枚・ナレーション5142字。台本の29枚に、ASML公式ページなど公開資料にもとづく説明を足し、自前の計算のスライドは外した)。字幕 `high_na_euv.srt`、チャプター `chapters.txt`
 - 台本: 「High-NA EUV露光:動画台本」 https://claude.ai/artifact/3WVjg3ExYKkALzFFFkQ6RP
 - サムネイル: `pipeline/thumbnail/out/thumb_e_a.png`(「High-NA EUVとは」・推奨) / `thumb_e_b.png`(「NAを0.33→0.55」)
-- 作り方: 動き・クロスフェード・ごく弱いズーム・loudnorm(-14.1 LUFS)・ステレオAAC192k。話者交代の間0.10秒。読みは `slides_euv/readings_euv.json` で音声だけ直し、字幕・画面は原文のまま。
+- 作り方: 動き・クロスフェード・ごく弱いズーム・loudnorm(-14.0 LUFS)・ステレオAAC192k。話者交代の間0.10秒。読みは `slides_euv/readings_euv.json` で音声だけ直し、字幕・画面は原文のまま。
 
 ## タイトル案(台本のとおり。Aを推奨)
 - A: 1台3.8億ドルの露光装置「High-NA EUV」は何を変えるのか【ずんだもん解説】
@@ -15,18 +15,18 @@
 スマホやAIのチップは、光で回路を焼き付けて作ります。その最先端の装置「High-NA EUV露光装置」は1台約3億8000万ドル。
 この動画では、解像度＝k1×波長÷NAという式を手がかりに、EUVの光の作り方、NAを0.33から0.55に上げると何が変わるのか、新しく出てくる課題、各社の動きを解説します。
 
-※数字は2026年12月時点で公開されている資料にもとづきます。計算と書いたものは動画内での概算です。
+※数字は2026年12月時点で公開されている資料にもとづきます。
 ※特定の銘柄の売買をすすめるものではありません。投資の判断はご自身でお願いします。
 ※図はすべて自作のイラストです。
 
 ■チャプター
 00:00 導入
-00:47 光で回路を描く
-02:50 EUVの光の作り方
-04:24 High-NAで何が変わるか
-07:40 各社の動き
-10:34 支える会社
-11:41 まとめ
+00:49 光で回路を描く
+04:55 EUVの光の作り方
+06:59 High-NAで何が変わるか
+11:21 各社の動き
+13:28 支える会社
+14:36 まとめ
 
 ■出典(2026年12月14日に台本の書き手が開いたもの)
 S1 ASML「The hottest thing about ASML machines」 https://www.asml.com/en/discover/hot-machines
@@ -50,12 +50,18 @@ VOICEVOX:ずんだもん VOICEVOX:四国めたん
 ## 設定
 - 公開範囲: 限定公開で確認後に公開 / 合成音声の開示: はい
 - 守った点: 公開しない / 図はすべて自作でメーカーの写真なし / 勤務先の名前・Blueqatの名前なし / 光源まわりの気体の話なし / 「確認できなかった点・制作メモ」どおり(多層膜の材料名、縮小率を向きで変える理由、4倍・8倍の理由、Samsungの1台目の時期は言わない) / 売買をすすめない(スライド25〜29に注記)
+S10 ASML「Mechanics & mechatronics」 https://www.asml.com/en/technology/lithography-principles/mechanics-and-mechatronics
+S11 ASML「Pushing k1 further」 https://www.asml.com/en/technology/lithography-principles/pushing-k1-further
+S12 ASML「Measuring accuracy」 https://www.asml.com/en/technology/lithography-principles/measuring-accuracy
+S13 ASML「EUV lithography systems」 https://www.asml.com/en/products/euv-lithography-systems
+(ほか S6b EXE:5000 https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5000 、S6c NXE:3800E https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe-3800e)
 
 ## 台本から変えた点
 - スライド28: 台本の「①②③」は音声で読めないため、ナレーションを「1つ目、2つ目、3つ目、」にしました(字幕もこの表記)。
 - 「図や公開資料をもう少し使って説明してほしい」との要望で、台本にない7枚を足しました(k1の逆算=スライド8、焦点深度の比較=21、光の通り道=15、Hyper-NAの試算=28、価格の比較=29、年表=30、使った公開資料の一覧=34)。数字は台本・出典のものと「自前の計算・試算」だけで、新しい事実は足していません。Hyper-NAの試算(約5.9 nm・約5.2 nm)は式に入れただけで、出典の数字ではありません。
-- 尺は台本の想定(約10分)より少し長い12:24になりました。
+- 尺は台本の想定(約10分)より長い15:19(内容を厚くしたため)になりました。
 
+- 「内容が薄い・余白が多い・自前の計算は不要」との指摘で、①自前の計算のスライド(k1の逆算・Hyper-NAの試算・価格の円換算・倍率)を外し、②ASML公式ページ(S2・S3・S10〜S13)の事実にもとづくスライド6枚(波長の歴史、NAとDUV液浸、k1を下げる工夫、EUVとDUVの役割分担、鏡の熱補正、機械の精度、計測)を足し、③図と文字を大きくして余白を減らしました。
 - 2026年12月15日、ASML公式ページ(S6・S6b・S6c)をこのセッションで開いて数字を確認し、仕様の比較スライド(33枚目)を自作の図で足しました。確認した値: NXE:3800E=NA0.33・13 nm・毎時220枚以上(30 mJ/cm²)、EXE:5000=NA0.55・8 nm・毎時110枚以上(50 mJ/cm²)、EXE:5200B=NA0.55・8 nm・毎時175枚以上(50 mJ/cm²)、1.7倍・2.9倍・コントラスト40%増。ASMLの写真は使っていません(報道目的のみ・©ASML、利用規約で無断転載禁止のため、使うかは主さんの判断待ち)。
 
 ## 確認できなかった点(台本から引き継ぎ)

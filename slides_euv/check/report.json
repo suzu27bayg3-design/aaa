@@ -10,638 +10,941 @@
  },
  "wow": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 732,
+  "contentBottom": 848,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "agenda": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 693,
+  "contentBottom": 825,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "exposure": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 796,
+  "contentBottom": 850,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "wavelength": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 806,
+  "contentBottom": 857,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "ladder": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 816,
+  "contentBottom": 898,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "formula": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ],
+   [
+    "<DIV grid-3>",
+    932
+   ],
+   [
+    "<DIV card enter d1>",
+    932
+   ],
+   [
+    "<DIV card enter d2>",
+    932
+   ],
+   [
+    "<DIV card enter d3>",
+    932
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 838,
+  "contentBottom": 932,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
- "k1calc": {
+ "duv-na": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 808,
+  "contentBottom": 914,
+  "gaps": [],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "k1tools": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "波長もNAも同じでも、光の当て方で細かさは変わる",
+    988
+   ],
+   [
+    "<DIV body body-center>",
+    1010
+   ],
+   [
+    "<DIV card-dash enter d4>",
+    1010
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 988,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   1010
   ]
  },
  "multi": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 776,
+  "contentBottom": 828,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
+  ]
+ },
+ "roles": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 914,
+  "gaps": [],
+  "body": [
+   242,
+   952
   ]
  },
  "tin": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 791,
+  "contentBottom": 898,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "temp": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 787,
+  "contentBottom": 844,
   "gaps": [],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "nolens": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 786,
+  "contentBottom": 898,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "mirror": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "層の厚さをそろえて、はね返った光が強め合うようにしている。表",
+    924
+   ],
+   [
+    "<DIV body body-center>",
+    952
+   ],
+   [
+    "<DIV card-dash enter d4>",
+    946
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 806,
+  "contentBottom": 924,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "mask": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 787,
+  "contentBottom": 828,
   "gaps": [],
   "body": [
-   274,
-   920
+   242,
+   952
+  ]
+ },
+ "optics": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ],
+   [
+    "<DIV card-dash enter d4>",
+    941
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 919,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
   ]
  },
  "toolmap": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 693,
+  "contentBottom": 700,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "na": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 800,
+  "contentBottom": 847,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "na-num": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 785,
+  "contentBottom": 858,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "area": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 842,
+  "contentBottom": 866,
   "gaps": [],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "one-pass": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 756,
+  "contentBottom": 828,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "aniso": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 806,
+  "contentBottom": 858,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "dof": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 818,
+  "contentBottom": 914,
   "gaps": [],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "hard": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ],
+   [
+    "<DIV card-dash enter d4>",
+    937
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 853,
+  "contentBottom": 915,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
+  ]
+ },
+ "stage": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 890,
+  "gaps": [],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "metro": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ],
+   [
+    "<DIV card-dash enter d4>",
+    941
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 919,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
   ]
  },
  "specs": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 841,
+  "contentBottom": 871,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "speed": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 791,
+  "contentBottom": 810,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "intel": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 771,
+  "contentBottom": 898,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "samsung-hynix": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 780,
+  "contentBottom": 828,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "tsmc": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 751,
+  "contentBottom": 854,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "hyper": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ],
+   [
+    "<DIV row items-center>",
+    943
+   ],
+   [
+    "<DIV card enter d1>",
+    943
+   ],
+   [
+    "<DIV card enter d2>",
+    943
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 816,
+  "contentBottom": 943,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
-  ]
- },
- "hypercalc": {
-  "overflowRight": [],
-  "overflowBottom": [],
-  "smallFont": [],
-  "textPastBox": [],
-  "title": [
-   169,
-   226
-  ],
-  "contentBottom": 806,
-  "gaps": [
-   24
-  ],
-  "body": [
-   274,
-   920
-  ]
- },
- "price": {
-  "overflowRight": [],
-  "overflowBottom": [],
-  "smallFont": [],
-  "textPastBox": [],
-  "title": [
-   169,
-   226
-  ],
-  "contentBottom": 766,
-  "gaps": [
-   24
-  ],
-  "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "roadmap": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 821,
+  "contentBottom": 828,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "asml-zeiss": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 756,
+  "contentBottom": 828,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "lasertec": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 781,
+  "contentBottom": 846,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "materials": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 751,
+  "contentBottom": 828,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "sources": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ],
+   [
+    "<DIV card-dash enter d4>",
+    941
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 864,
+  "contentBottom": 919,
   "gaps": [
    24
   ],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "summary": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 743,
+  "contentBottom": 797,
   "gaps": [],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  },
  "closing": {
   "overflowRight": [],
-  "overflowBottom": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
   "smallFont": [],
   "textPastBox": [],
   "title": [
-   169,
-   226
+   137,
+   194
   ],
-  "contentBottom": 857,
+  "contentBottom": 869,
   "gaps": [],
   "body": [
-   274,
-   920
+   242,
+   952
   ]
  }
 }
