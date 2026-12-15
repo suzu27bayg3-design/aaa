@@ -258,7 +258,53 @@ def s_pit_list(d, t, dur):
     table_scene(d, t, cols, out, y0=218, rh=46)
     caption(d, t, f'K-BB%が東地区平均({(C["pk"] - C["pbb"]) * 100:.1f}%)以上は緑、四球率12%以上は赤。\n若手投手の多くは「四球」が共通の課題。三振を奪える中込・田中・日當が一歩リード。', dur)
 
+def dive(d, t, dur, name, head, sub, lines, col, cap, pos):
+    header(d, t, head, sub)
+    a = fade(t, .2, .5)
+    if not vphoto.panel(name, 120, 210, 480, 580, a):
+        d.rounded_rectangle([120, 210, 600, 790], 24, fill=mix((26, 31, 42), a), outline=mix(GRID, a), width=3)
+        text(d, (360, 440), name[0], 200, MUTED, a, 'mm'); text(d, (360, 600), pos, 44, MUTED, a, 'mm')
+    x, y, w, h = 680, 210, 1120, 580; a = fade(t, .4, .4)
+    d.rounded_rectangle([x, y, x + w, y + h], 20, fill=mix((26, 31, 42), a), outline=mix(col, a), width=3)
+    for i, (k, v, note) in enumerate(lines):
+        yy = y + 60 + i * 118; b = fade(t, .7 + i * .25, .4)
+        text(d, (x + 40, yy), k, 32, MUTED, b); text(d, (x + w - 40, yy - 6), v, 60, FG, b, 'ra')
+        if note: text(d, (x + 40, yy + 44), note, 26, MUTED, b)
+    caption(d, t, cap, dur)
+
+def s_d_yoshino(d, t, dur):
+    r = B['吉納 翼']
+    dive(d, t, dur, '吉納 翼', 'TOP1 深掘り:吉納 翼', f'外野手・{r["age"]}歳・左打 ・ 2026年ファーム', [
+        ('打率 / 出塁率 / 長打率', f'{f3(r["AVG"])} / {f3(r["OBP"])} / {f3(r["SLG"])}', f'{r["G"]}試合 {r["PA"]}打席 ・ OPS {f3(r["OPS"])}'),
+        ('ISO(長打力)', f3(r['ISO']), f'東地区平均 {f3(C["iso"])} の約{r["ISO"] / C["iso"]:.1f}倍 ・ 本塁打{r["HR"]}'),
+        ('wRC+', f'{r["wRCp"]:.0f}', f'前年(2025ファーム)は{r["f25_wRCp"]:.0f} ・ 1年で大きく伸びた'),
+        ('三振率', pct(r['Kp']), f'東地区平均{C["k"] * 100:.1f}%より高い=確実性が課題')], GOLD, '長打力は東地区トップクラス。三振の多さを減らせるかが、1軍で通用する最大のカギ。\n1軍では15打席のみで、数字は参考にならない(サンプルが少なすぎる)。', '外野手')
+
+def s_d_you(d, t, dur):
+    r = B['陽 柏翔']
+    dive(d, t, dur, '陽 柏翔', 'TOP2 深掘り:陽 柏翔', f'内野手・{r["age"]}歳・左打 ・ 2026年ファーム', [
+        ('打率 / 出塁率 / 長打率', f'{f3(r["AVG"])} / {f3(r["OBP"])} / {f3(r["SLG"])}', f'{r["G"]}試合 {r["PA"]}打席 ・ OPS {f3(r["OPS"])}'),
+        ('OPSの伸び', f3(r['OPS'] - r['f25_OPS']).join(['+', '']), f'前年 {f3(r["f25_OPS"])} → 今年 {f3(r["OPS"])}'),
+        ('wRC+', f'{r["wRCp"]:.0f}', f'前年は{r["f25_wRCp"]:.0f} ・ 21歳は東地区の打者平均({C["bat_age"]:.1f}歳)より約4歳若い'),
+        ('BABIP', f3(r['BABIP']), f'平均 {f3(C["babip"])} を大きく上回る=運の上積みの可能性')], RED, '21歳で平均を超える打撃は大きな価値。ただしBABIP.358は高く、来年は打率が下がる可能性も。\n運を除いた力は、ISOや三振率など「運に左右されにくい指標」で確認していく。', '内野手')
+
+def s_d_yoshino2(d, t, dur):
+    r = B['吉野 創士']
+    dive(d, t, dur, '吉野 創士', 'TOP3 深掘り:吉野 創士', f'外野手・{r["age"]}歳・右打 ・ 2026年ファーム', [
+        ('打率 / 出塁率 / 長打率', f'{f3(r["AVG"])} / {f3(r["OBP"])} / {f3(r["SLG"])}', f'{r["G"]}試合 {r["PA"]}打席 ・ OPS {f3(r["OPS"])}'),
+        ('wRC+', f'{r["wRCp"]:.0f}', f'チーム上位 ・ 前年は{r["f25_wRCp"]:.0f}'),
+        ('三振率 / 四球率', f'{r["Kp"] * 100:.1f}% / {r["BBp"] * 100:.1f}%', f'東地区平均 三振{C["k"] * 100:.1f}% 四球{C["bb"] * 100:.1f}%'),
+        ('ISO / 盗塁', f'{f3(r["ISO"])} / {r["SB"]}', f'ISOは平均 {f3(C["iso"])} 超え ・ 長打・足・選球のバランス型')], BLUE, '打率・長打・四球の三拍子がそろったバランス型。どれか一つ突出するより、穴が少ないのが強み。\n1軍では36打席と少なく、通用するかは出場機会の積み重ね次第。', '外野手')
+
+def s_d_nakagome(d, t, dur):
+    r = P['中込 陽翔']
+    dive(d, t, dur, '中込 陽翔', 'TOP4 深掘り:中込 陽翔', f'投手・{r["age"]}歳・右投 ・ 救援 ・ 2026年ファーム', [
+        ('防御率 / FIP', f'{r["ERA"]:.2f} / {r["FIP"]:.2f}', f'{r["G"]}試合 {ipf(r["IP"])}回 ・ 前年FIPは{r["f25_FIP"]:.2f}'),
+        ('K-BB%', pct(r['KBBp']), f'三振率{r["Kp"] * 100:.1f}% − 四球率{r["BBp"] * 100:.1f}% ・ 1軍の守護神・藤平並み'),
+        ('WHIP', f'{r["WHIP"]:.2f}', '1イニングに許す走者数が非常に少ない'),
+        ('1軍での登板', f'{ipf(r["one_IP"])}回 / FIP {r["one_FIP"]:.2f}', 'わずか13回強で、数字は参考程度(サンプル不足)')], GOLD, 'ファームで圧倒できている一方、1軍では13回1/3で数字が悪化。ただし投球回が少なく結論は出せない。\nファームの内容が良い投手は、チャンスを得たときの再現性に注目したい。', '投手')
+
 SCENES = [(s_title, 5), (s_define, 10), (s_league, 7.5), (s_grads, 8.5), (s_scatter, 11), (s_power, 10.5), (s_obo, 11),
           (s_growth, 9.5), (s_sample, 10.5), (s_bat_list, 13), (s_pitch, 9.5), (s_pcards, 11), (s_pit_list, 13),
-          (s_rank, 10.5), (s_end, 7)]
+          (s_d_yoshino, 11.5), (s_d_you, 11.5), (s_d_yoshino2, 11.5), (s_d_nakagome, 11.5), (s_rank, 10.5), (s_end, 7)]
 print('total', render(SCENES, OUT, plain=(s_title, s_end)))
