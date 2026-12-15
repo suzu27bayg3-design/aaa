@@ -52,6 +52,21 @@ def _cover(ph, w, h, focus, zoom=1.0):
     ox = int(min(max(fx * ph.width - w / 2, 0), ph.width - w)); oy = int(min(max(fy * ph.height - h / 2, 0), ph.height - h))
     return ph.crop((ox, oy, ox + w, oy + h))
 
+def _head(name):
+    c = _credits().get(name)
+    h = c.get('head') if isinstance(c, dict) else None
+    return tuple(h) if h else None
+
+def _crop_head(ph, w, h, head, ratio, ypos):
+    """頭(ヘルメット含む)の中心(cx,cy)と高さ(hs)=画像比 から、頭が出力の高さの ratio 倍、縦位置 ypos になるよう切り抜く。"""
+    cx, cy, hs = head
+    W, H = ph.size
+    rh = hs * H / ratio; rw = rh * w / h
+    k = min(1.0, W / rw, H / rh); rh *= k; rw *= k
+    ox = min(max(cx * W - rw / 2, 0), W - rw)
+    oy = min(max(cy * H - ypos * rh, 0), H - rh)
+    return ph.crop((round(ox), round(oy), round(ox + rw), round(oy + rh))).resize((w, h), Image.LANCZOS)
+
 def _zoom(name):
     c = _credits().get(name)
     return float(c.get('zoom', 1.0)) if isinstance(c, dict) else 1.0
@@ -69,7 +84,8 @@ def circle(name, cx, cy, r, a=1.0, bg=(14, 17, 24), ring=None):
     ph = _load(name)
     if ph is None: return False
     s = 2 * r
-    img = _cover(ph, s, s, _focus(name), _zoom(name))
+    hd = _head(name)
+    img = _crop_head(ph, s, s, hd, .50, .46) if hd else _cover(ph, s, s, _focus(name), _zoom(name))
     m = Image.new('L', (s * 4, s * 4), 0); ImageDraw.Draw(m).ellipse([0, 0, s * 4 - 1, s * 4 - 1], fill=255)
     _paste(img, m.resize((s, s), Image.LANCZOS), cx - r, cy - r, a, bg)
     if ring: ImageDraw.Draw(CUR[0]).ellipse([cx - r, cy - r, cx + r, cy + r], outline=ring, width=4)
@@ -80,7 +96,8 @@ def panel(name, x, y, w, h, a=1.0, bg=(14, 17, 24), radius=24):
     """角丸の縦長パネル。描画できたら True。"""
     ph = _load(name)
     if ph is None: return False
-    img = _cover(ph, w, h, _focus(name))
+    hd = _head(name)
+    img = _crop_head(ph, w, h, hd, .30, .30) if hd else _cover(ph, w, h, _focus(name))
     m = Image.new('L', (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], radius, fill=255)
     _paste(img, m, x, y, a, bg)
     if name not in USED: USED.append(name)
