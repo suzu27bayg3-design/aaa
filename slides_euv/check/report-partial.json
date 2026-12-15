@@ -1,5 +1,5 @@
 {
- "dof": {
+ "specs": {
   "overflowRight": [],
   "overflowBottom": [],
   "smallFont": [],
@@ -8,23 +8,7 @@
    169,
    226
   ],
-  "contentBottom": 818,
-  "gaps": [],
-  "body": [
-   274,
-   920
-  ]
- },
- "price": {
-  "overflowRight": [],
-  "overflowBottom": [],
-  "smallFont": [],
-  "textPastBox": [],
-  "title": [
-   169,
-   226
-  ],
-  "contentBottom": 766,
+  "contentBottom": 841,
   "gaps": [
    24
   ],

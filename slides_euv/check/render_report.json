@@ -246,6 +246,17 @@
    "Inter 650 900"
   ]
  },
+ "specs": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
  "speed": {
   "overflowRight": [],
   "overflowBottom": [],

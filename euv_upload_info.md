@@ -1,6 +1,6 @@
 # High-NA EUV露光の回:アップロード情報
 
-- 動画: `pipeline/video/output_euv/high_na_euv.mp4`(長さ 11:40・36枚・ナレーション3891字。台本の29枚に、図と公開資料の説明を7枚足した)。字幕 `high_na_euv.srt`、チャプター `chapters.txt`
+- 動画: `pipeline/video/output_euv/high_na_euv.mp4`(長さ 12:24・37枚・ナレーション3891字。台本の29枚に、図と公開資料の説明を8枚足した)。字幕 `high_na_euv.srt`、チャプター `chapters.txt`
 - 台本: 「High-NA EUV露光:動画台本」 https://claude.ai/artifact/3WVjg3ExYKkALzFFFkQ6RP
 - サムネイル: `pipeline/thumbnail/out/thumb_e_a.png`(「High-NA EUVとは」・推奨) / `thumb_e_b.png`(「NAを0.33→0.55」)
 - 作り方: 動き・クロスフェード・ごく弱いズーム・loudnorm(-14.1 LUFS)・ステレオAAC192k。話者交代の間0.10秒。読みは `slides_euv/readings_euv.json` で音声だけ直し、字幕・画面は原文のまま。
@@ -24,9 +24,9 @@
 00:47 光で回路を描く
 02:50 EUVの光の作り方
 04:24 High-NAで何が変わるか
-06:56 各社の動き
-09:50 支える会社
-10:57 まとめ
+07:40 各社の動き
+10:34 支える会社
+11:41 まとめ
 
 ■出典(2026年12月14日に台本の書き手が開いたもの)
 S1 ASML「The hottest thing about ASML machines」 https://www.asml.com/en/discover/hot-machines
@@ -35,6 +35,8 @@ S3 ASML「Light and lasers」 https://www.asml.com/en/technology/lithography-pri
 S4 imec「High-NA EUVL: a leap in resolution」 https://imec-int.com/en/articles/high-na-euvl-next-major-step-lithography
 S5 Tom's Hardware「ASML's roadmap for chipmaking lithography tools examined」(2026年5月1日) https://www.tomshardware.com/tech-industry/semiconductors/asml-lithograpy-roadmap-examined-from-duv-to-hyper-na
 S6 ASML「TWINSCAN EXE:5200B」製品ページ https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5200b
+S6b ASML「TWINSCAN EXE:5000」 https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5000
+S6c ASML「TWINSCAN NXE:3800E」 https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe-3800e
 S7 電波新聞デジタル「レーザーテック、最新EUVマスク欠陥検査装置を披露」(2025年12月15日) https://dempa-digital.com/?p=703063
 S8 EE Times Japan「『世界最大級』フォトレジスト製造棟が完成 東京応化工業」(2026年10月13日) https://eetimes.itmedia.co.jp/ee/articles/2610/13/news027.html
 S9 Business Insider Japan「AGCの半導体事業」(2025年12月22日) https://www.businessinsider.jp/article/2512-agc-semiconductor-business/?page=2
@@ -52,7 +54,9 @@ VOICEVOX:ずんだもん VOICEVOX:四国めたん
 ## 台本から変えた点
 - スライド28: 台本の「①②③」は音声で読めないため、ナレーションを「1つ目、2つ目、3つ目、」にしました(字幕もこの表記)。
 - 「図や公開資料をもう少し使って説明してほしい」との要望で、台本にない7枚を足しました(k1の逆算=スライド8、焦点深度の比較=21、光の通り道=15、Hyper-NAの試算=28、価格の比較=29、年表=30、使った公開資料の一覧=34)。数字は台本・出典のものと「自前の計算・試算」だけで、新しい事実は足していません。Hyper-NAの試算(約5.9 nm・約5.2 nm)は式に入れただけで、出典の数字ではありません。
-- 尺は台本の想定(約10分)より少し長い11:40になりました。
+- 尺は台本の想定(約10分)より少し長い12:24になりました。
+
+- 2026年12月15日、ASML公式ページ(S6・S6b・S6c)をこのセッションで開いて数字を確認し、仕様の比較スライド(33枚目)を自作の図で足しました。確認した値: NXE:3800E=NA0.33・13 nm・毎時220枚以上(30 mJ/cm²)、EXE:5000=NA0.55・8 nm・毎時110枚以上(50 mJ/cm²)、EXE:5200B=NA0.55・8 nm・毎時175枚以上(50 mJ/cm²)、1.7倍・2.9倍・コントラスト40%増。ASMLの写真は使っていません(報道目的のみ・©ASML、利用規約で無断転載禁止のため、使うかは主さんの判断待ち)。
 
 ## 確認できなかった点(台本から引き継ぎ)
 - 出典の本文は、このセッションでは再確認していません(台本の記載をそのまま使っています)。
