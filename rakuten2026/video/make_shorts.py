@@ -86,30 +86,39 @@ def a_wrc(d, t, dur):
     bars(d, t, [(r['name'], r['wRCp'], RED) for r in rows], 520, lambda v: f'{v:.0f}', 150, ref=100, reflabel='平均100', size=38)
     tele(d, t, '平均を超えたのは5人だけ\n上位打線への依存が大きい', 1.8)
 
+def face(d, t, name, col=RED):
+    """写真があれば見出しの下に円形写真を入れ、以降の要素を下げる量(dy)を返す。なければ 0。"""
+    if not vphoto.has(name): return 0
+    vphoto.circle(name, W / 2, 530, 120, fade(t, .2, .4), ring=mix(col, fade(t, .2, .4)))
+    return 130
+
 def a_mune(d, t, dur):
     s = OB['宗山 塁']; s25 = O['bat25']['宗山 塁']
     src(d); title(d, t, '明るい材料:宗山 塁', '内野手・23歳')
+    dy = face(d, t, '宗山 塁')
     a = fade(t, .3, .4)
-    text(d, (W / 2, 560), 'OPS', 50, MUTED, a, 'mm')
-    text(d, (W / 2 - 230, 720), f3(s25['OPS']), 110, MUTED, a, 'mm')
-    text(d, (W / 2, 720), '→', 90, FG, fade(t, .8, .3), 'mm')
-    text(d, (W / 2 + 230, 720), f3(s['OPS']), 110, GREEN, fade(t, 1.1, .4), 'mm')
-    text(d, (W / 2, 900), f'三振率 {pct(s25["Kp"])} → {pct(s["Kp"])}', 54, FG, fade(t, 1.6, .4), 'mm')
+    text(d, (W / 2, 560 + dy), 'OPS', 50, MUTED, a, 'mm')
+    text(d, (W / 2 - 230, 720 + dy), f3(s25['OPS']), 110, MUTED, a, 'mm')
+    text(d, (W / 2, 720 + dy), '→', 90, FG, fade(t, .8, .3), 'mm')
+    text(d, (W / 2 + 230, 720 + dy), f3(s['OPS']), 110, GREEN, fade(t, 1.1, .4), 'mm')
+    text(d, (W / 2, 900 + dy), f'三振率 {pct(s25["Kp"])} → {pct(s["Kp"])}', 54, FG, fade(t, 1.6, .4), 'mm')
     tele(d, t, '三振を減らして長打も増加\nチーム2位のwRC+ 135', 2.0)
 
 def a_fuji(d, t, dur):
     f = OP['藤平 尚真']
     src(d); title(d, t, '絶対的守護神:藤平 尚真', '48登板 30セーブ')
-    big(d, t, f'{f["FIP"]:.2f}', 680, 200, GOLD, .3, 'FIP(守備に左右されない防御率)')
-    text(d, (W / 2, 900), f'K-BB% {pct(f["KBBp"])}(平均 約13%)', 54, FG, fade(t, 1.0, .4), 'mm')
+    dy = 200 if face(d, t, "藤平 尚真", GOLD) else 0
+    big(d, t, f'{f["FIP"]:.2f}', 680 + dy, 200, GOLD, .3, 'FIP(守備に左右されない防御率)')
+    text(d, (W / 2, 900 + dy), f'K-BB% {pct(f["KBBp"])}(平均 約13%)', 54, FG, fade(t, 1.0, .4), 'mm')
     tele(d, t, '三振を奪い、四球を出さない\nリーグ屈指の内容', 1.6)
 
 def a_koja(d, t, dur):
     k = OP['古謝 樹']
     src(d); title(d, t, '勝敗だけ見ると損する', '古謝 樹(投手・24歳)')
-    big(d, t, f'{k["W"]}勝{k["L"]}敗', 640, 150, MUTED, .3)
-    text(d, (W / 2, 820), '↓ でも中身は', 50, FG, fade(t, 1.0, .3), 'mm')
-    big(d, t, f'FIP {k["FIP"]:.2f}', 1000, 130, GOLD, 1.4)
+    dy = face(d, t, '古謝 樹', GOLD)
+    big(d, t, f'{k["W"]}勝{k["L"]}敗', 640 + dy, 150, MUTED, .3)
+    text(d, (W / 2, 820 + dy), '↓ でも中身は', 50, FG, fade(t, 1.0, .3), 'mm')
+    big(d, t, f'FIP {k["FIP"]:.2f}', 1000 + dy, 130, GOLD, 1.4)
     tele(d, t, '先発陣でトップクラスの内容\n負けは打線の援護不足', 2.0)
 
 def a_end(d, t, dur):
@@ -180,10 +189,11 @@ def b1(d, t, dur):
 def b_caution(d, t, dur):
     k = FB['小森 航大郎']
     src(d); title(d, t, '注意:少ない打席はぶれる', f'小森 航大郎(内野手・{k["age"]}歳・現役ドラフトで移籍)')
-    big(d, t, f'打率 {f3(k["AVG"])}', 640, 130, GOLD, .3)
-    text(d, (W / 2, 800), f'でも {k["PA"]}打席だけ', 60, FG, fade(t, .9, .3), 'mm')
+    dy = face(d, t, '小森 航大郎')
+    big(d, t, f'打率 {f3(k["AVG"])}', 640 + dy, 130, GOLD, .3)
+    text(d, (W / 2, 800 + dy), f'でも {k["PA"]}打席だけ', 60, FG, fade(t, .9, .3), 'mm')
     se = math.sqrt(k['AVG'] * (1 - k['AVG']) / k['AB'])
-    text(d, (W / 2, 950), f'実力の範囲 {f3(k["AVG"] - 1.96 * se)}〜{f3(k["AVG"] + 1.96 * se)}', 56, MUTED, fade(t, 1.4, .3), 'mm')
+    text(d, (W / 2, 950 + dy), f'実力の範囲 {f3(k["AVG"] - 1.96 * se)}〜{f3(k["AVG"] + 1.96 * se)}', 56, MUTED, fade(t, 1.4, .3), 'mm')
     tele(d, t, '打席が少ないと偶然の幅が大きい\nだから次点に', 1.9)
 
 def b_end(d, t, dur):
@@ -192,8 +202,13 @@ def b_end(d, t, dur):
     for i, (n, nm, s) in enumerate(rows):
         a = fade(t, .2 + i * .25, .3); y = 470 + i * 140
         d.ellipse([110, y - 45, 200, y + 45], fill=mix(GOLD if i == 0 else RED, a)); text(d, (155, y), n, 48, FG, a, 'mm')
-        text(d, (240, y), nm, 62, FG, a, 'lm'); text(d, (W - 110, y), s, 44, MUTED, a, 'rm')
-    tele(d, t, '次点:日當(戦力外)・金子・小森(現役ドラフトで移籍)\n詳しくは本編動画で', 1.8, y=1210, col=GOLD)
+        nx = 240
+        if any(vphoto.has(r_[1]) for r_ in rows):
+            nx = 360
+            if not vphoto.circle(nm, 280, y, 48, a, ring=mix(GOLD if i == 0 else RED, a)):
+                d.ellipse([232, y - 48, 328, y + 48], fill=mix((40, 46, 60), a)); text(d, (280, y), nm[0], 44, MUTED, a, 'mm')
+        text(d, (nx, y), nm, 62, FG, a, 'lm'); text(d, (W - 110, y), s, 44, MUTED, a, 'rm')
+    tele(d, t, '次点:日當(戦力外)・金子\n小森(現役ドラフトで移籍)\n詳しくは本編動画で', 1.8, y=1180, col=GOLD)
 
 A = [(a_hook, 3.5), (a_record, 4.5), (a_runs, 5.5), (a_pyth, 6.0), (a_iso, 5.5), (a_wrc, 5.5), (a_mune, 5.5), (a_fuji, 5.0), (a_koja, 5.5), (a_end, 5.0)]
 B = [(b_hook, 3.5), (b_rule, 5.5), (b5, 5.0), (b4, 5.0), (b3, 5.0), (b2, 5.0), (b1, 5.5), (b_caution, 5.5), (b_end, 5.5)]
