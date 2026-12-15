@@ -8,7 +8,7 @@
 任意設定 photos/credits.json(選手名をキーに):
   { "宗山 塁": { "author": "撮影者名", "license": "CC BY-SA 4.0", "focus": [0.5, 0.18] } }
   - author があれば、画面に「写真: 撮影者(ライセンス)」を自動表示
-  - focus = 切り抜きの中心(横0〜1, 縦0〜1)。顔が切れるときに調整。既定は (0.5, 0.18)
+  - zoom = 円形写真の拡大率(既定1.0。引きの写真は2〜3)。focus = 切り抜きの中心(横0〜1, 縦0〜1)。顔が切れるときに調整。既定は (0.5, 0.18)
   自分で撮影・権利をもつ写真は author 不要(表示なし)。
 """
 import os, json
@@ -45,12 +45,16 @@ def _load(name):
     if p not in _cache: _cache[p] = Image.open(p).convert('RGB')
     return _cache[p]
 
-def _cover(ph, w, h, focus):
-    sc = max(w / ph.width, h / ph.height)
+def _cover(ph, w, h, focus, zoom=1.0):
+    sc = max(w / ph.width, h / ph.height) * zoom
     ph = ph.resize((max(w, round(ph.width * sc)), max(h, round(ph.height * sc))), Image.LANCZOS)
     fx, fy = focus
     ox = int(min(max(fx * ph.width - w / 2, 0), ph.width - w)); oy = int(min(max(fy * ph.height - h / 2, 0), ph.height - h))
     return ph.crop((ox, oy, ox + w, oy + h))
+
+def _zoom(name):
+    c = _credits().get(name)
+    return float(c.get('zoom', 1.0)) if isinstance(c, dict) else 1.0
 
 def _focus(name):
     c = _credits().get(name)
@@ -65,7 +69,7 @@ def circle(name, cx, cy, r, a=1.0, bg=(14, 17, 24), ring=None):
     ph = _load(name)
     if ph is None: return False
     s = 2 * r
-    img = _cover(ph, s, s, _focus(name))
+    img = _cover(ph, s, s, _focus(name), _zoom(name))
     m = Image.new('L', (s * 4, s * 4), 0); ImageDraw.Draw(m).ellipse([0, 0, s * 4 - 1, s * 4 - 1], fill=255)
     _paste(img, m.resize((s, s), Image.LANCZOS), cx - r, cy - r, a, bg)
     if ring: ImageDraw.Draw(CUR[0]).ellipse([cx - r, cy - r, cx + r, cy + r], outline=ring, width=4)

@@ -179,7 +179,7 @@ def b1(d, t, dur):
 
 def b_caution(d, t, dur):
     k = FB['小森 航大郎']
-    src(d); title(d, t, '注意:少ない打席はぶれる', f'小森 航大郎(内野手・{k["age"]}歳)')
+    src(d); title(d, t, '注意:少ない打席はぶれる', f'小森 航大郎(内野手・{k["age"]}歳・現役ドラフトで移籍)')
     big(d, t, f'打率 {f3(k["AVG"])}', 640, 130, GOLD, .3)
     text(d, (W / 2, 800), f'でも {k["PA"]}打席だけ', 60, FG, fade(t, .9, .3), 'mm')
     se = math.sqrt(k['AVG'] * (1 - k['AVG']) / k['AB'])
@@ -193,7 +193,7 @@ def b_end(d, t, dur):
         a = fade(t, .2 + i * .25, .3); y = 470 + i * 140
         d.ellipse([110, y - 45, 200, y + 45], fill=mix(GOLD if i == 0 else RED, a)); text(d, (155, y), n, 48, FG, a, 'mm')
         text(d, (240, y), nm, 62, FG, a, 'lm'); text(d, (W - 110, y), s, 44, MUTED, a, 'rm')
-    tele(d, t, '次点:日當・金子・小森\n詳しくは本編動画で', 1.8, y=1210, col=GOLD)
+    tele(d, t, '次点:日當(戦力外)・金子・小森(現役ドラフトで移籍)\n詳しくは本編動画で', 1.8, y=1210, col=GOLD)
 
 A = [(a_hook, 3.5), (a_record, 4.5), (a_runs, 5.5), (a_pyth, 6.0), (a_iso, 5.5), (a_wrc, 5.5), (a_mune, 5.5), (a_fuji, 5.0), (a_koja, 5.5), (a_end, 5.0)]
 B = [(b_hook, 3.5), (b_rule, 5.5), (b5, 5.0), (b4, 5.0), (b3, 5.0), (b2, 5.0), (b1, 5.5), (b_caution, 5.5), (b_end, 5.5)]

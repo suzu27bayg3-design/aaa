@@ -1,21 +1,114 @@
 {
-  "_note": "Wikimedia Commons で本人・ライセンス・撮影者を確認済みの写真。960px のサムネイルを取得済み(CC BY-SA 4.0: 撮影者表示が必要)。",
-  "荘司 康誠": {
-    "file": "shoji.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Shoji_Kosei_Rakuten_Eagles_20230802.jpg",
-    "download": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Shoji_Kosei_Rakuten_Eagles_20230802.jpg",
-    "author": "Orixbaseballclub",
-    "license": "CC BY-SA 4.0",
-    "taken": "2023-08-02",
-    "via": "Wikimedia Commons"
-  },
-  "YG安田": {
-    "file": "yg_yasuda.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Yuuma_Yasuda_Rakuten_Eagles_20230420.jpg",
-    "download": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Yuuma_Yasuda_Rakuten_Eagles_20230420.jpg",
-    "author": "Orixbaseballclub",
-    "license": "CC BY-SA 4.0",
-    "taken": "2023-04-20",
-    "via": "Wikimedia Commons"
-  }
+ "小森 航大郎": {
+  "focus": [
+   0.42,
+   0.15
+  ],
+  "zoom": 3
+ },
+ "日當 直喜": {
+  "focus": [
+   0.48,
+   0.12
+  ],
+  "zoom": 2.5
+ },
+ "大坪 梓恩": {
+  "focus": [
+   0.42,
+   0.15
+  ],
+  "zoom": 2.5
+ },
+ "金子 京介": {
+  "focus": [
+   0.43,
+   0.25
+  ],
+  "zoom": 3
+ },
+ "中込 陽翔": {
+  "focus": [
+   0.49,
+   0.16
+  ],
+  "zoom": 2.5
+ },
+ "大内 誠弥": {
+  "focus": [
+   0.46,
+   0.16
+  ],
+  "zoom": 2.2
+ },
+ "陽 柏翔": {
+  "focus": [
+   0.4,
+   0.22
+  ],
+  "zoom": 3
+ },
+ "吉野 創士": {
+  "focus": [
+   0.52,
+   0.27
+  ],
+  "zoom": 3
+ },
+ "吉納 翼": {
+  "focus": [
+   0.71,
+   0.23
+  ],
+  "zoom": 2.2
+ },
+ "YG安田": {
+  "focus": [
+   0.45,
+   0.15
+  ],
+  "zoom": 3
+ },
+ "藤平 尚真": {
+  "focus": [
+   0.43,
+   0.23
+  ],
+  "zoom": 2.5
+ },
+ "マッカスカー": {
+  "focus": [
+   0.43,
+   0.17
+  ],
+  "zoom": 3
+ },
+ "荘司 康誠": {
+  "focus": [
+   0.41,
+   0.13
+  ],
+  "zoom": 2.5
+ },
+ "古謝 樹": {
+  "focus": [
+   0.5,
+   0.13
+  ],
+  "zoom": 2.5
+ },
+ "宗山 塁": {
+  "focus": [
+   0.52,
+   0.2
+  ],
+  "zoom": 1.7
+ },
+ "中島 大輔": {
+  "focus": [
+   0.4,
+   0.22
+  ],
+  "zoom": 1.8
+ }
 }
