@@ -124,11 +124,55 @@ def fin(t, lt, dur):
     return lay
 
 
-DRAW = {"hook": hook, "waves": waves, "speed": speed, "gap": gap, "eight": eight, "ten": ten, "fin": fin}
+def seismo(t, lt, dur):
+    """地震計の波形（説明用の合成波形）。P波は小さく、S波は大きい"""
+    import math
+    import random
+    lay = Image.new("RGBA", (SW, SH))
+    d = ImageDraw.Draw(lay)
+    x0, x1, yc = 70, 1010, 1180
+    d.rounded_rectangle((40, 780, 1040, 1580), 30, fill=(18, 22, 30, 235), outline=(255, 255, 255, 120), width=3)
+    for gx in range(x0, x1 + 1, 94):
+        d.line((gx, 840, gx, 1520), fill=(255, 255, 255, 40), width=2)
+    d.line((x0, yc, x1, yc), fill=(255, 255, 255, 90), width=2)
+    tp, ts = 0.28, 0.58          # P波・S波の到着（横幅に対する割合）
+    rnd = random.Random(3)
+    noise = [rnd.uniform(-1, 1) for _ in range(2000)]
+    k = D.ease(lt / 3.0)
+    n = int((x1 - x0) * k)
+    pts = []
+    for i in range(n):
+        f = i / (x1 - x0)
+        a = 4 * noise[i % 2000]
+        if f > tp:
+            a += 34 * math.sin((f - tp) * 140) * math.exp(-(f - tp) * 1.6) + 10 * noise[(i * 3) % 2000]
+        if f > ts:
+            a += 150 * math.sin((f - ts) * 95) * math.exp(-(f - ts) * 2.2) + 40 * noise[(i * 7) % 2000]
+        pts.append((x0 + i, yc - a))
+    if len(pts) > 1:
+        d.line(pts, fill=(255, 235, 190, 255), width=5)
+    px, sx = x0 + (x1 - x0) * tp, x0 + (x1 - x0) * ts
+    if k > tp + 0.02:
+        d.line((px, 840, px, 1520), fill=(80, 170, 255, 255), width=5)
+        D.label(d, (px, 810), "P波", 46, (80, 170, 255))
+    if k > ts + 0.02:
+        d.line((sx, 840, sx, 1520), fill=(255, 90, 60, 255), width=5)
+        D.label(d, (sx, 810), "S波", 46, (255, 90, 60))
+        d.line((px, 1470, sx, 1470), fill=(255, 214, 60, 255), width=6)
+        d.line((px, 1455, px, 1485), fill=(255, 214, 60, 255), width=6)
+        d.line((sx, 1455, sx, 1485), fill=(255, 214, 60, 255), width=6)
+        D.label(d, ((px + sx) / 2, 1545), "初期微動の時間（P−S時間）", 40, YEL)
+    D.label(d, (540, 700), "地震計の記録（説明用のイメージ）", 48, (255, 255, 255))
+    D.label(d, (540, 1650), "横軸：時間　縦軸：ゆれの大きさ", 36, (230, 235, 245))
+    return lay
+
+
+DRAW = {"seismo": seismo, "hook": hook, "waves": waves, "speed": speed, "gap": gap, "eight": eight, "ten": ten, "fin": fin}
 
 SCENES = [
     dict(chunks=["震源までの距離は、", "どう分かる？", "答えは地震計の記録。"], read="しんげんまでの、きょりは、どう、わかる。こたえは、じしんけいの、きろく。", draw="hook", sfx=[(2, "pop")]),
     dict(chunks=["ゆれは2種類の波で", "届く。先にP波、", "あとにS波。"], read="ゆれは、にしゅるいの、なみで、とどく。さきに、ピーは、あとに、エスは。", draw="waves"),
+    dict(chunks=["地震計の記録では、", "小さなゆれのあとに、", "大きなゆれが来る。"], read="じしんけいの、きろくでは、ちいさな、ゆれの、あとに、おおきな、ゆれが、くる。", draw="seismo", sfx=[(1, "ding")]),
     dict(chunks=["P波のほうが速い。", "秒速5〜7kmと", "3〜4km。"], read="ピーはの、ほうが、はやい。びょうそく、ごから、ななキロと、さんから、よんキロ。", draw="speed", sfx=[(1, "ding")]),
     dict(chunks=["遠いほど、", "到着の差が", "開く。"], read="とおいほど、とうちゃくの、さが、ひらく。", draw="gap"),
     dict(chunks=["差が1秒長いと、", "約8km遠い。"], read="さが、いちびょう、ながいと、やく、はちキロ、とおい。", draw="eight", sfx=[(1, "ding")]),
@@ -168,6 +212,6 @@ META = dict(
            "「約8km/秒」は、気象庁の古い論文の約7.4km/秒と、教科書で使われる約8km/秒の間の目安。震源の深さや地域で変わるので「目安」と言った。",
            "「約70倍（新幹線）」は6÷0.083（時速300km＝秒速0.083km）の自分の計算。",
            "地図の震源の印は、説明のための例（中部地方）で、実際の地震ではない。波の輪の大きさは、速さの比（6:3.5）を表すイメージ。",
-           "写真は地震計の記録紙（2011年の地震の記録）。P波とS波の到着の読み取りは動画では行っていない。",
+           "冒頭の写真は地震計の記録紙（2011年の地震の記録）。途中の波形は、P波は小さく・S波は大きく、の説明用に作った合成の波形で、実際の記録ではない（画面にも「イメージ」と表示）。",
            "災害の話なので、落ち着いた言葉にした。緊急地震速報は eew_speed で詳しく扱った。"],
 )
