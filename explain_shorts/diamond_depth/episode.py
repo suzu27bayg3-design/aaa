@@ -1,0 +1,149 @@
+"""ふしぎな科学 ダイヤモンドは、地下どれくらいの深さでできる？
+
+事実の根拠（検索結果の抜粋で確認。日本語の大学・学会資料ほか。ページ本体は未確認）:
+- ダイヤモンドは、マントルの深さ約150km以深の高圧下で形成され、主にキンバーライトという火山岩で地表に運ばれる
+- 高圧実験で、ダイヤモンドの安定領域ではキンバーライトの融液からダイヤモンドが成長し、より低圧のグラファイト安定領域では種結晶が融けた
+- 人工の最深の穴は、コラ半島の12,262m（kola_hole で扱い済み）
+計算:
+- 150km ÷ 12.262km ＝ 約12倍
+"""
+import os
+import sys
+
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
+import explain_draw as D  # noqa: E402
+import explain_real as R  # noqa: E402
+
+SW, SH = 1080, 1920
+SPEAKER = "M"
+_H = os.path.dirname(os.path.abspath(__file__))
+_P = lambda n: Image.open(os.path.join(_H, "photos", n)).convert("RGB")  # noqa: E731
+ROUGH, KIMB = _P("rough.jpg"), _P("kimb.jpg")
+YEL = (255, 214, 60)
+CR_R = "写真: James St. John / CC BY 2.0 / Wikimedia Commons"
+
+
+def BG():
+    return D.sky_bg((26, 22, 30), (10, 8, 12))
+
+
+def hook(t, lt, dur):
+    lay = R.photo(ROUGH, lt, dur, cy=1280, z0=1.0, z1=1.12, h_max=1000, focus=0.5)
+    R.credit(lay, CR_R)
+    return lay
+
+
+def depth(t, lt, dur):
+    lay = R.photo(ROUGH, lt, dur, cy=1380, z0=1.12, z1=1.0, h_max=760, focus=0.5)
+    k = D.ease(lt / 1.6)
+    R.num(lay, (540, 790), f"約{max(1, int(150 * k))}km以深", 150, "ダイヤモンドができる深さ", 150)
+    R.credit(lay, CR_R)
+    return lay
+
+
+def compare(t, lt, dur):
+    """150km と 12km（コラ半島）の比較。縮尺どおりの棒"""
+    lay = Image.new("RGBA", (SW, SH))
+    d = ImageDraw.Draw(lay)
+    k = D.ease(lt / 1.6)
+    top, base = 1000, 1800
+    sc = (base - top) / 150
+    d.rectangle((200, top, 880, top + 4), fill=(255, 255, 255, 200))
+    D.label(d, (120, top), "地表", 36, (255, 255, 255), anchor="rm")
+    d.rectangle((300, top, 440, top + 12.262 * sc * k), fill=(120, 190, 255, 255))
+    d.rectangle((620, top, 760, top + 150 * sc * k), fill=(255, 150, 80, 255))
+    D.label(d, (370, 1835), "人の穴12km", 34, (255, 255, 255))
+    D.label(d, (690, 1835), "ダイヤ150km", 34, (255, 255, 255))
+    R.num(lay, (540, 700), "約12倍以上", 200, "コラ半島の穴（12km）と比べると", 150)
+    return lay
+
+
+def why(t, lt, dur):
+    lay = R.photo(ROUGH, lt, dur, cy=1280, z0=1.0, z1=1.1, h_max=1000, focus=0.5)
+    D.label(ImageDraw.Draw(lay), (540, 1790), "炭素が、高い圧力でダイヤモンドになる", 44, YEL)
+    R.credit(lay, CR_R)
+    return lay
+
+
+def pencil(t, lt, dur):
+    lay = R.photo(ROUGH, lt, dur, cy=1280, z0=1.1, z1=1.0, h_max=1000, focus=0.5)
+    D.label(ImageDraw.Draw(lay), (540, 1790), "鉛筆の芯（黒鉛）も、同じ炭素", 46, YEL)
+    R.credit(lay, CR_R)
+    return lay
+
+
+def tree(t, lt, dur):
+    lay = R.photo(KIMB, lt, dur, cy=1380, z0=1.12, z1=1.0, h_max=760, focus=0.5)
+    k = D.ease(lt / 1.6)
+    R.num(lay, (540, 790), f"約{max(1, int(237 * k))}倍", 190, "スカイツリー（634m）の高さの", 140)
+    R.credit(lay, "写真: James St. John / CC BY 2.0 / Wikimedia Commons")
+    return lay
+
+
+def press(t, lt, dur):
+    lay = R.photo(ROUGH, lt, dur, cy=1280, z0=1.0, z1=1.1, h_max=1000, focus=0.5)
+    d = ImageDraw.Draw(lay)
+    k = D.ease(lt / 1.6)
+    D.arrow(d, (540, 760), (540, 760 + 200 * k), (255, 150, 80), 22)
+    D.label(d, (540, 1790), "深いほど、圧力は高い", 46, YEL)
+    R.credit(lay, CR_R)
+    return lay
+
+
+def carry(t, lt, dur):
+    lay = R.photo(KIMB, lt, dur, cy=1280, z0=1.0, z1=1.12, h_max=1000, focus=0.5)
+    D.label(ImageDraw.Draw(lay), (540, 1790), "キンバーライト（火山岩）の中のダイヤモンド", 42, YEL)
+    R.credit(lay, "写真: James St. John / CC BY 2.0 / Wikimedia Commons（シベリア産）")
+    return lay
+
+
+DRAW = {"hook": hook, "depth": depth, "compare": compare, "why": why, "pencil": pencil, "press": press, "tree": tree, "carry": carry}
+
+SCENES = [
+    dict(chunks=["宝石のダイヤモンドは、", "地下のどこで", "できるのだろう？"], read="ほうせきの、ダイヤモンドは、ちかの、どこで、できるのだろう。", draw="hook", sfx=[(2, "pop")]),
+    dict(chunks=["深さは、", "約150km以深。"], read="ふかさは、やく、ひゃくごじゅうキロ、いしん。", draw="depth", sfx=[(1, "ding")]),
+    dict(chunks=["最深の穴の", "約12倍以上。"], read="ひとが、ほった、さいしんの、あなの、やく、じゅうにばい、いじょう。", draw="compare", sfx=[(1, "ding")]),
+    dict(chunks=["ダイヤモンドも、", "鉛筆の芯も、", "同じ炭素。"], read="ダイヤモンドも、えんぴつの、しんも、おなじ、たんそ。", draw="pencil"),
+    dict(chunks=["高い圧力で、", "原子が詰まって", "ダイヤになる。"], read="たかい、あつりょくで、げんしが、つまって、ダイヤに、なる。", draw="why"),
+    dict(chunks=["地下は、深いほど", "上の岩の重みで", "圧力が高くなる。"], read="ちかは、ふかいほど、うえの、いわの、おもみで、あつりょくが、たかく、なる。", draw="press"),
+    dict(chunks=["火山岩の噴火で、", "地表まで", "運ばれてくる。"], read="かざんがんの、ふんかで、ちひょうまで、はこばれて、くる。", draw="carry", sfx=[(0, "rumble")]),
+    dict(chunks=["高さにすると、", "スカイツリーの", "約237個分。"], read="たかさに、すると、スカイツリーの、やく、にひゃくさんじゅうなな、こぶん。", draw="tree", sfx=[(2, "ding")]),
+    dict(chunks=["どれも地下深くで", "長い時間をかけて", "できたとされる。"], read="どれも、ちか、ふかくで、ながい、じかんを、かけて、できたと、される。", draw="why"),
+    dict(chunks=["ダイヤモンドは、", "地球の内側から", "届いた石。"], read="ダイヤモンドは、ちきゅうの、うちがわから、とどいた、いし。", draw="hook"),
+]
+
+THUMB = dict(photo="photos/rough.jpg", focus=0.5, dark=0.3, top=["ダイヤモンドは"], big=["地下約150km", "以深でできる"],
+             bottom=["炭素と圧力のしくみ"], credit="写真: James St. John / CC BY 2.0 / Wikimedia Commons")
+
+PHOTOS = [dict(artist="James St. John", license="CC BY 2.0", page="https://commons.wikimedia.org/wiki/File:Diamonds_-_cubic_%26_octahedral_-_Africa_(8457822945).jpg"),
+          dict(artist="James St. John", license="CC BY 2.0", page="https://commons.wikimedia.org/wiki/File:Diamond_in_kimberlite_(Mir_Kimberlite_Pipe,_Malo-Botuoba_Kimberlite_Field,_~354-360_Ma;_Mir_Diamond_Mine,_Siberia,_Russia)_(17440851983).jpg")]
+
+META = dict(
+    title="ダイヤモンドは地下どれくらいの深さでできる？炭素と圧力のしくみ #shorts #科学 #地学",
+    alt_titles=["ダイヤモンドはどこで生まれる？ #shorts #地学", "キンバーライトが運ぶ石 #shorts #科学"],
+    lead="ダイヤモンドは、地下およそ150km以深の高い圧力のもとで、炭素が結晶になってできるとされます。人が掘った最深の穴の約12倍以上の深さです。",
+    points=["ダイヤモンドは、マントルの深さ約150km以深の高圧下で形成される（日本語の資料。検索結果の抜粋で確認）",
+            "主にキンバーライトという火山岩によって、地表へ運ばれる",
+            "高圧実験では、ダイヤモンドが安定な圧力でだけ成長し、低圧（グラファイトが安定）では融けた",
+            "150÷12.262（コラ半島の穴）＝約12倍、150km÷634m＝約237倍（どちらも自分の計算）"],
+    principle=("ダイヤモンドも鉛筆の芯（黒鉛）も、同じ炭素だけでできています。炭素の原子は、圧力が低いと黒鉛の形に、"
+               "非常に高い圧力と温度のもとでは、原子がぎゅっと詰まったダイヤモンドの形になります。"
+               "その条件が整うのが、地下およそ150km以深で、そこでできた結晶が、火山の噴火で一気に地表へ運ばれます。"),
+    sources=[("Nature Asia（ダイヤモンドの形成と運搬）", "https://www.natureasia.com/ja-jp/nature/466/7304/nature09216/%E6%A0%B8%26ndash%3B%E3%83%9E%E3%83%B3%E3%83%88%E3%83%AB%E5%A2%83%E7%95%8C%E3%81%A7%E7%94%9F%E6%88%90%E3%81%95%E3%82%8C%E3%81%9F%E3%83%97%E3%83%AA%E3%83%A5%E3%83%BC%E3%83%A0%E3%81%AB%E3%82%88%E3%81%A3%E3%81%A6%E6%8A%BD%E5%87%BA%E3%81%95%E3%82%8C%E3%81%9F%E3%83%80%E3%82%A4%E3%83%A4%E3%83%A2%E3%83%B3%E3%83%89"),
+             ("科研費 研究成果（ダイヤモンド安定領域での成長実験）", "https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-05231216"),
+             ("日本化学会 化学教育（ダイヤモンドと黒鉛）", "https://edu.csj.jp/chemedu/colorimage/65/65_k42.pdf"),
+             ("GIA（ダイヤモンドの形成）", "https://www.gia.edu/jp/diamond"),
+             ("写真: Diamonds - cubic & octahedral - Africa / James St. John / CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Diamonds_-_cubic_%26_octahedral_-_Africa_(8457822945).jpg"),
+             ("写真: Diamond in kimberlite (Mir pipe) / James St. John / CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Diamond_in_kimberlite_(Mir_Kimberlite_Pipe,_Malo-Botuoba_Kimberlite_Field,_~354-360_Ma;_Mir_Diamond_Mine,_Siberia,_Russia)_(17440851983).jpg")],
+    tags=["ダイヤモンド", "キンバーライト", "マントル", "炭素", "黒鉛", "科学", "ふしぎな科学", "地学", "shorts"],
+    hashtags=["#科学", "#地学", "#ダイヤモンド", "#shorts"],
+    pinned="ダイヤモンドと鉛筆の芯は、どちらも炭素。原子の並び方だけが違います。",
+    notes=["「約150km以深」は日本語の資料（検索結果の抜粋）の記述で、「〜とされる」と言った。ページ本体は、この環境から開けなかった。ごく深いところ（数百km）でできるダイヤモンドもある、とされるが、動画では触れていない。",
+           "「約12倍」は150÷12.262の自分の計算。コラ半島の穴は kola_hole で扱い済み。",
+           "ダイヤモンドと黒鉛の違いと、圧力による安定領域の違いは、高圧実験の報告（科研費）と一般的な説明による。",
+           "写真は、アフリカ産などの原石と、シベリア（ミール鉱山）のキンバーライト中のダイヤモンド。動画の「150km以深」の場所そのものを撮ったものではない。",
+           "「長い時間をかけて」は一般的な説明で、今回の抜粋では確認していない。",
+           "圧力の具体的な数値（ギガパスカル）は、出典を確認できなかったので使っていない。"],
+)
