@@ -19,7 +19,7 @@
 ・1995年兵庫県南部地震（M7.3）で、淡路島北部の野島断層に地表のずれが現れた
 ・地表のずれは1〜2.5m（広島大学のページ）
 ・淡路島西岸区間（野島断層を含む）の平均活動間隔は約1,800〜2,500年（地震本部）
-・1,800÷80＝約22倍、2,500÷80＝約31倍（寿命80年での自分の計算）
+・野島断層は右横ずれ（IUGS Geoheritageの紹介ページ）
 
 【しくみ】プレートが動き続けるため、地下の岩には少しずつ力（ひずみ）がたまります。岩が耐えられる限界を超えると、断層に沿って一気にずれて地震になります。ひずみがたまるには時間がかかるので、同じ断層が動く間隔は千年単位と長く、これを平均活動間隔といいます。
 
@@ -32,6 +32,8 @@ https://jishin.go.jp/regional_seismicity/rs_katsudanso/f079_rokko_awaji/
 https://www.data.jma.go.jp/kobe-c/bousai/higaijishin/fault.html
 広島大学 1995年兵庫県南部地震と野島断層
 https://home.hiroshima-u.ac.jp/kojiok/nojimaeq.htm
+IUGS Geoheritage Nojima Fault
+https://iugs-geoheritage.org/?p=3371
 写真: Category:Nojima Fault / 明芳 松岡 / CC BY-SA 4.0
 https://commons.wikimedia.org/wiki/Category:Nojima_Fault
 地図: Japan relief location map.jpg / Eric Gaba / CC BY-SA 4.0
@@ -51,7 +53,7 @@ https://commons.wikimedia.org/wiki/File:Japan_relief_location_map.jpg
 ```
 **固定コメント**
 ```
-地震の備えは、お住まいの自治体や地震本部の情報も確認してください。
+活断層の情報は、地震本部のウェブサイトで確認できます。
 ```
 
 **事実確認のメモ**
@@ -60,4 +62,4 @@ https://commons.wikimedia.org/wiki/File:Japan_relief_location_map.jpg
 - 「活断層とは今後も動くと考えられる断層」は一般的な定義で、抜粋では確認していない。
 - 写真は野島断層保存館（地震の跡を保存した施設）内の展示。撮影日は2026年5月。
 - 「次の地震はいつか」は誰にも分からないため、予測めいたことは言っていない。
-- 災害の話なので落ち着いた言葉で、防災の一言で締めた。
+- 災害の話なので落ち着いた言葉で話した。
