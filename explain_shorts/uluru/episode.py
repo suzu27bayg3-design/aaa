@@ -53,7 +53,28 @@ C_ISS = "写真: NASA / パブリックドメイン / Wikimedia Commons"
 C_TOP = "写真: Maurus Blank / パブリックドメイン / Wikimedia Commons"
 C_ARK = "写真: James St. John / CC BY 2.0 / Wikimedia Commons（アーコースの標本）"
 
-DRAW = {
+
+WORLD = P("world.jpg")
+C_W = "地図: NASA / パブリックドメイン / Wikimedia Commons"
+
+
+def where(t, lt, dur):
+    W, H = WORLD.size
+    pos = (((131.04) + 180) / 360 * W, (90 - (-25.35)) / 180 * H)
+    lay, tr = R.map_view(WORLD, pos, 2.0, cy=1250, h=1000, lt=lt, dur=dur, zoom_to=3.6)
+    d = ImageDraw.Draw(lay)
+    x, y = tr(*pos)
+    ph = (lt % 1.2) / 1.2
+    rr = 22 + 70 * ph
+    d.ellipse((x - rr, y - rr, x + rr, y + rr), outline=(255, 214, 60, int(230 * (1 - ph))), width=6)
+    d.ellipse((x - 13, y - 13, x + 13, y + 13), fill=(255, 70, 50), outline=(255, 255, 255), width=4)
+    D.label(d, (x, y - 60), "ウルル", 52, (255, 255, 255))
+    D.label(d, (540, 1790), "オーストラリア大陸の、ほぼ中央", 44, YEL)
+    R.credit(lay, C_W)
+    return lay
+
+
+DRAW = {"where": where,
     "hook": ph(HELI, C_HELI),
     "height": numscene(HELI, C_HELI, lambda k: f"高さ{max(1, int(348 * k))}m", 170, "周りの平らな土地から（標高863m）", 120),
     "age": numscene(TOP, C_TOP, lambda k: f"約{max(1, int(55 * k)) / 10:.1f}億年前", 170, "できはじめた時期", 120),
@@ -69,6 +90,7 @@ DRAW = {
 
 SCENES = [
     dict(chunks=["ウルルは、なぜ", "砂漠にぽつんと", "あるのだろう？"], read="ウルルは、なぜ、さばくに、ぽつんと、あるのだろう。", draw="hook", sfx=[(2, "pop")]),
+    dict(chunks=["場所は、", "オーストラリア中央。"], read="ばしょは、オーストラリア、たいりくの、ほぼ、ちゅうおう。", draw="where"),
     dict(chunks=["高さは、", "周りから348m。"], read="たかさは、まわりから、さんびゃくよんじゅうはちメートル。", draw="height", sfx=[(1, "ding")]),
     dict(chunks=["できはじめたのは、", "約5億5千万年前。"], read="できはじめたのは、やく、ごおく、ごせんまんねんまえ。", draw="age", sfx=[(1, "ding")]),
     dict(chunks=["岩は、アーコース。", "長石を多く含む", "砂岩の一種。"], read="いわは、アーコース。ちょうせきを、おおく、ふくむ、さがんの、いっしゅ。", draw="rock"),
@@ -103,6 +125,7 @@ META = dict(
              ("Parks Australia 地質のファクトシート", "https://parksaustralia.gov.au/uluru/pub/FS-Geology.pdf"),
              ("IUGS Geoheritage Uluru inselberg", "https://iugs-geoheritage.org/?p=3388"),
              ("Wikipedia Uluru", "https://en.wikipedia.org/wiki/Uluru"),
+             ("地図: Whole world - land and oceans（NASA、パブリックドメイン）", "https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans.jpg"),
              ("写真: Uluru (Helicopter view) / Marc Feipel / PD", "https://commons.wikimedia.org/wiki/File:Uluru_(Helicopter_view).jpg"),
              ("写真: ISSからのウルル / NASA / PD", "https://commons.wikimedia.org/wiki/File:Uluru_from_above_Iss049e010638_lrg.jpg"),
              ("写真: Uluru1 2003 / Maurus Blank / PD", "https://commons.wikimedia.org/wiki/File:Uluru1_2003-11-21.jpg"),

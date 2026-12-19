@@ -53,7 +53,28 @@ C_RED = "写真: National Park Service / パブリックドメイン / Wikimedia
 C_STS = "写真: NASA / パブリックドメイン / Wikimedia Commons"
 C_VISH = "写真: Erin Whittaker, National Park Service / CC BY 2.0 / Wikimedia Commons"
 
-DRAW = {
+
+WORLD = P("world.jpg")
+C_W = "地図: NASA / パブリックドメイン / Wikimedia Commons"
+
+
+def where(t, lt, dur):
+    W, H = WORLD.size
+    pos = (((-112.1) + 180) / 360 * W, (90 - (36.1)) / 180 * H)
+    lay, tr = R.map_view(WORLD, pos, 2.0, cy=1250, h=1000, lt=lt, dur=dur, zoom_to=3.6)
+    d = ImageDraw.Draw(lay)
+    x, y = tr(*pos)
+    ph = (lt % 1.2) / 1.2
+    rr = 22 + 70 * ph
+    d.ellipse((x - rr, y - rr, x + rr, y + rr), outline=(255, 214, 60, int(230 * (1 - ph))), width=6)
+    d.ellipse((x - 13, y - 13, x + 13, y + 13), fill=(255, 70, 50), outline=(255, 255, 255), width=4)
+    D.label(d, (x, y - 60), "グランドキャニオン", 52, (255, 255, 255))
+    D.label(d, (540, 1790), "アメリカ合衆国・アリゾナ州", 44, YEL)
+    R.credit(lay, C_W)
+    return lay
+
+
+DRAW = {"where": where,
     "hook": ph(MILE, C_MILE),
     "length": numscene(STS, C_STS, lambda k: f"約{max(1, int(446 * k))}km", 190, "長さ（幅は最大で約29km）", 120),
     "layers": ph(RED, C_RED, 1.0, 1.1, "岩が横に何層も重なっている"),
@@ -69,13 +90,13 @@ DRAW = {
 
 SCENES = [
     dict(chunks=["グランドキャニオンは、", "どうやってできた？"], read="グランドキャニオンは、どうやって、できた。", draw="hook", sfx=[(1, "pop")]),
+    dict(chunks=["場所は、アメリカ", "アリゾナ州。"], read="ばしょは、アメリカ、アリゾナしゅう。", draw="where"),
     dict(chunks=["長さは、", "約446km。"], read="ながさは、やく、よんひゃくよんじゅうろくキロ。", draw="length", sfx=[(1, "ding")]),
     dict(chunks=["幅は、最大で", "約29km。"], read="はばは、さいだいで、やく、にじゅうきゅうキロ。", draw="width"),
     dict(chunks=["谷の壁には、", "岩の層が", "重なっている。"], read="たにの、かべには、いわの、そうが、かさなって、いる。", draw="layers"),
     dict(chunks=["深さは、", "約1.6km。"], read="ふかさは、やく、いってんろくキロ。", draw="depth", sfx=[(1, "ding")]),
     dict(chunks=["層は、下にいくほど", "古い。"], read="そうは、したに、いくほど、ふるい。", draw="vish"),
     dict(chunks=["谷の底の岩は、", "約18億年前。"], read="たにの、そこの、いわは、やく、じゅうはちおくねんまえ。", draw="age", sfx=[(1, "ding")]),
-    dict(chunks=["見えている層の年代は、", "約2億〜約20億年前。"], read="みえている、そうの、ねんだいは、やく、におく、から、やく、にじゅうおくねんまえ。", draw="span"),
     dict(chunks=["コロラド川が、", "約500万〜600万年前から", "削り続けている。"], read="コロラドがわが、やく、ごひゃくまん、から、ろっぴゃくまんねんまえから、けずりつづけて、いる。", draw="river"),
     dict(chunks=["流れる水が、", "岩や砂を", "運び去るから。"], read="ながれる、みずが、いわや、すなを、はこびさるから。", draw="water"),
     dict(chunks=["川が削るほど、", "古い層が", "むき出しになる。"], read="かわが、けずるほど、ふるい、そうが、むきだしに、なる。", draw="fin"),
@@ -104,6 +125,7 @@ META = dict(
              ("NPS Geologic Formations", "https://home.nps.gov/grca/learn/nature/geologicformations.htm"),
              ("NPS Fly-through（長さと幅）", "https://home.nps.gov/grca/learn/photosmultimedia/fly-through.htm"),
              ("Live Science グランドキャニオンの事実", "https://www.livescience.com/31903-amazing-grand-canyon-facts.html"),
+             ("地図: Whole world - land and oceans（NASA、パブリックドメイン）", "https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans.jpg"),
              ("写真: A Mile Deep and Still Carving / Don Graham / CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:A_Mile_Deep_and_Still_Carving,_Grand_Canyon,_AZ_2015_(27562972103).jpg"),
              ("写真: 地層（NPS、パブリックドメイン）", "https://commons.wikimedia.org/wiki/File:Redwall,_Temple_Butte_and_Muav_formations_in_Grand_Canyon.jpg"),
              ("写真: 衛星からの写真（NASA、パブリックドメイン）", "https://commons.wikimedia.org/wiki/File:Grand_Canyon_autumn_STS61A-48-91.jpg"),

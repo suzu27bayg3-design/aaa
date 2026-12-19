@@ -1,4 +1,4 @@
-# グランドキャニオンはどうやってできた？長さ・深さ・岩の年齢（29秒）
+# グランドキャニオンはどうやってできた？長さ・深さ・岩の年齢（27秒）
 - 動画: `short.mp4`（1080×1920 縦長）/ 表紙候補: `cover.png`
 - 作り直し: `python3 tools/explain_short.py explain_shorts/grand_canyon/episode.py`
 
@@ -32,6 +32,8 @@ NPS Fly-through（長さと幅）
 https://home.nps.gov/grca/learn/photosmultimedia/fly-through.htm
 Live Science グランドキャニオンの事実
 https://www.livescience.com/31903-amazing-grand-canyon-facts.html
+地図: Whole world - land and oceans（NASA、パブリックドメイン）
+https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans.jpg
 写真: A Mile Deep and Still Carving / Don Graham / CC BY-SA 2.0
 https://commons.wikimedia.org/wiki/File:A_Mile_Deep_and_Still_Carving,_Grand_Canyon,_AZ_2015_(27562972103).jpg
 写真: 地層（NPS、パブリックドメイン）

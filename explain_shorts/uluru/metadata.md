@@ -1,4 +1,4 @@
-# ウルルはなぜ砂漠に一つだけ？高さ348m・約5億年前のしくみ（27秒）
+# ウルルはなぜ砂漠に一つだけ？高さ348m・約5億年前のしくみ（29秒）
 - 動画: `short.mp4`（1080×1920 縦長）/ 表紙候補: `cover.png`
 - 作り直し: `python3 tools/explain_short.py explain_shorts/uluru/episode.py`
 
@@ -32,6 +32,8 @@ IUGS Geoheritage Uluru inselberg
 https://iugs-geoheritage.org/?p=3388
 Wikipedia Uluru
 https://en.wikipedia.org/wiki/Uluru
+地図: Whole world - land and oceans（NASA、パブリックドメイン）
+https://commons.wikimedia.org/wiki/File:Whole_world_-_land_and_oceans.jpg
 写真: Uluru (Helicopter view) / Marc Feipel / PD
 https://commons.wikimedia.org/wiki/File:Uluru_(Helicopter_view).jpg
 写真: ISSからのウルル / NASA / PD
