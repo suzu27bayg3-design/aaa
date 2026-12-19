@@ -1,0 +1,385 @@
+{
+ "cover": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 650 900"
+  ]
+ },
+ "question": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "agenda": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499",
+   "Inter 650 900"
+  ]
+ },
+ "exposure": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "diffraction": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "ladder": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "na-cone": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "duv-na": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "imaging": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499",
+   "Inter 650 900"
+  ]
+ },
+ "rayleigh": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499",
+   "Inter 650 900"
+  ]
+ },
+ "dof": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499",
+   "Inter 650 900"
+  ]
+ },
+ "k1tools": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "photon": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499",
+   "Inter 650 900"
+  ]
+ },
+ "mirror-physics": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499",
+   "Inter 650 900"
+  ]
+ },
+ "anamorphic": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "tin": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "flat": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "heat": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "stage": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "metro": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "field": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "stitch": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "resist": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "dose": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "roles": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "timeline": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "intel-steps": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "uptime": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "research": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499",
+   "Inter 650 900"
+  ]
+ },
+ "plans": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "specs": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499",
+   "Inter 650 900"
+  ]
+ },
+ "japan": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ },
+ "recap": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499",
+   "Inter 650 900"
+  ]
+ },
+ "closing": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "pastBox": [],
+  "clipped": [],
+  "fonts": [
+   "Noto Sans JP 100 599",
+   "Noto Sans JP 600 900",
+   "Inter 100 499"
+  ]
+ }
+}

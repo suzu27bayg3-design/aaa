@@ -1,0 +1,346 @@
+{
+ "total": 529.333,
+ "fps": 24,
+ "slides": [
+  {
+   "id": "cover",
+   "start": 0.0,
+   "end": 15.167,
+   "frames": 364,
+   "audio": 14.052,
+   "lead": 1.0,
+   "speech_start": 1.0,
+   "source": "tts"
+  },
+  {
+   "id": "question",
+   "start": 15.167,
+   "end": 21.917,
+   "frames": 162,
+   "audio": 6.491,
+   "lead": 0.15,
+   "speech_start": 15.317,
+   "source": "tts"
+  },
+  {
+   "id": "agenda",
+   "start": 21.917,
+   "end": 34.25,
+   "frames": 296,
+   "audio": 12.07,
+   "lead": 0.15,
+   "speech_start": 22.067,
+   "source": "tts"
+  },
+  {
+   "id": "exposure",
+   "start": 34.25,
+   "end": 45.042,
+   "frames": 259,
+   "audio": 10.506,
+   "lead": 0.15,
+   "speech_start": 34.4,
+   "source": "tts"
+  },
+  {
+   "id": "diffraction",
+   "start": 45.042,
+   "end": 56.833,
+   "frames": 283,
+   "audio": 11.52,
+   "lead": 0.15,
+   "speech_start": 45.192,
+   "source": "tts"
+  },
+  {
+   "id": "ladder",
+   "start": 56.833,
+   "end": 73.542,
+   "frames": 401,
+   "audio": 16.444,
+   "lead": 0.15,
+   "speech_start": 56.983,
+   "source": "tts"
+  },
+  {
+   "id": "na-cone",
+   "start": 73.542,
+   "end": 84.042,
+   "frames": 252,
+   "audio": 10.212,
+   "lead": 0.15,
+   "speech_start": 73.692,
+   "source": "tts"
+  },
+  {
+   "id": "duv-na",
+   "start": 84.042,
+   "end": 100.292,
+   "frames": 390,
+   "audio": 15.959,
+   "lead": 0.15,
+   "speech_start": 84.192,
+   "source": "tts"
+  },
+  {
+   "id": "imaging",
+   "start": 100.292,
+   "end": 121.583,
+   "frames": 511,
+   "audio": 21.025,
+   "lead": 0.15,
+   "speech_start": 100.442,
+   "source": "tts"
+  },
+  {
+   "id": "rayleigh",
+   "start": 121.583,
+   "end": 161.5,
+   "frames": 958,
+   "audio": 39.639,
+   "lead": 0.15,
+   "speech_start": 121.733,
+   "source": "tts"
+  },
+  {
+   "id": "dof",
+   "start": 161.5,
+   "end": 182.5,
+   "frames": 504,
+   "audio": 20.712,
+   "lead": 0.15,
+   "speech_start": 161.65,
+   "source": "tts"
+  },
+  {
+   "id": "k1tools",
+   "start": 182.5,
+   "end": 194.542,
+   "frames": 289,
+   "audio": 11.785,
+   "lead": 0.15,
+   "speech_start": 182.65,
+   "source": "tts"
+  },
+  {
+   "id": "photon",
+   "start": 194.542,
+   "end": 219.625,
+   "frames": 602,
+   "audio": 24.796,
+   "lead": 0.15,
+   "speech_start": 194.692,
+   "source": "tts"
+  },
+  {
+   "id": "mirror-physics",
+   "start": 219.625,
+   "end": 250.958,
+   "frames": 752,
+   "audio": 31.067,
+   "lead": 0.15,
+   "speech_start": 219.775,
+   "source": "tts"
+  },
+  {
+   "id": "anamorphic",
+   "start": 250.958,
+   "end": 273.375,
+   "frames": 538,
+   "audio": 22.139,
+   "lead": 0.15,
+   "speech_start": 251.108,
+   "source": "tts"
+  },
+  {
+   "id": "tin",
+   "start": 273.375,
+   "end": 286.625,
+   "frames": 318,
+   "audio": 12.989,
+   "lead": 0.15,
+   "speech_start": 273.525,
+   "source": "tts"
+  },
+  {
+   "id": "flat",
+   "start": 286.625,
+   "end": 297.208,
+   "frames": 254,
+   "audio": 10.313,
+   "lead": 0.15,
+   "speech_start": 286.775,
+   "source": "tts"
+  },
+  {
+   "id": "heat",
+   "start": 297.208,
+   "end": 313.083,
+   "frames": 381,
+   "audio": 15.6,
+   "lead": 0.15,
+   "speech_start": 297.358,
+   "source": "tts"
+  },
+  {
+   "id": "stage",
+   "start": 313.083,
+   "end": 322.417,
+   "frames": 224,
+   "audio": 9.06,
+   "lead": 0.15,
+   "speech_start": 313.233,
+   "source": "tts"
+  },
+  {
+   "id": "metro",
+   "start": 322.417,
+   "end": 335.542,
+   "frames": 315,
+   "audio": 12.865,
+   "lead": 0.15,
+   "speech_start": 322.567,
+   "source": "tts"
+  },
+  {
+   "id": "field",
+   "start": 335.542,
+   "end": 346.292,
+   "frames": 258,
+   "audio": 10.468,
+   "lead": 0.15,
+   "speech_start": 335.692,
+   "source": "tts"
+  },
+  {
+   "id": "stitch",
+   "start": 346.292,
+   "end": 360.417,
+   "frames": 339,
+   "audio": 13.871,
+   "lead": 0.15,
+   "speech_start": 346.442,
+   "source": "tts"
+  },
+  {
+   "id": "resist",
+   "start": 360.417,
+   "end": 372.542,
+   "frames": 291,
+   "audio": 11.87,
+   "lead": 0.15,
+   "speech_start": 360.567,
+   "source": "tts"
+  },
+  {
+   "id": "dose",
+   "start": 372.542,
+   "end": 383.125,
+   "frames": 254,
+   "audio": 10.333,
+   "lead": 0.15,
+   "speech_start": 372.692,
+   "source": "tts"
+  },
+  {
+   "id": "roles",
+   "start": 383.125,
+   "end": 399.583,
+   "frames": 395,
+   "audio": 16.188,
+   "lead": 0.15,
+   "speech_start": 383.275,
+   "source": "tts"
+  },
+  {
+   "id": "timeline",
+   "start": 399.583,
+   "end": 408.417,
+   "frames": 212,
+   "audio": 8.573,
+   "lead": 0.15,
+   "speech_start": 399.733,
+   "source": "tts"
+  },
+  {
+   "id": "intel-steps",
+   "start": 408.417,
+   "end": 425.833,
+   "frames": 418,
+   "audio": 17.158,
+   "lead": 0.15,
+   "speech_start": 408.567,
+   "source": "tts"
+  },
+  {
+   "id": "uptime",
+   "start": 425.833,
+   "end": 439.125,
+   "frames": 319,
+   "audio": 13.015,
+   "lead": 0.15,
+   "speech_start": 425.983,
+   "source": "tts"
+  },
+  {
+   "id": "research",
+   "start": 439.125,
+   "end": 453.083,
+   "frames": 335,
+   "audio": 13.689,
+   "lead": 0.15,
+   "speech_start": 439.275,
+   "source": "tts"
+  },
+  {
+   "id": "plans",
+   "start": 453.083,
+   "end": 472.708,
+   "frames": 471,
+   "audio": 19.334,
+   "lead": 0.15,
+   "speech_start": 453.233,
+   "source": "tts"
+  },
+  {
+   "id": "specs",
+   "start": 472.708,
+   "end": 491.833,
+   "frames": 459,
+   "audio": 18.856,
+   "lead": 0.15,
+   "speech_start": 472.858,
+   "source": "tts"
+  },
+  {
+   "id": "japan",
+   "start": 491.833,
+   "end": 500.292,
+   "frames": 203,
+   "audio": 8.196,
+   "lead": 0.15,
+   "speech_start": 491.983,
+   "source": "tts"
+  },
+  {
+   "id": "recap",
+   "start": 500.292,
+   "end": 519.292,
+   "frames": 456,
+   "audio": 18.714,
+   "lead": 0.15,
+   "speech_start": 500.442,
+   "source": "tts"
+  },
+  {
+   "id": "closing",
+   "start": 519.292,
+   "end": 529.333,
+   "frames": 241,
+   "audio": 6.89,
+   "lead": 0.15,
+   "speech_start": 519.442,
+   "source": "tts"
+  }
+ ]
+}

@@ -1,4 +1,62 @@
-# High-NA EUV露光の回:アップロード情報
+# High-NA EUV露光の回:アップロード情報(改訂版・公開候補)
+
+- 動画: `pipeline/video/output_euv2/high_na_euv_v2.mp4`(長さ 8:49・34枚)。字幕 `high_na_euv_v2.srt`、チャプター `chapters.txt`。台本は「High-NA EUV露光:動画台本 改訂版(エンジニア向け)」 https://claude.ai/artifact/GVB854NmqjHUnrkA1N9ZFW
+- 旧版(15:19・40枚)は消さずに `pipeline/video/output_euv/high_na_euv.mp4` に残してあります(この文書の下の「旧版」参照)。
+- 公開はしていません(新しい流れ:台本→事実確認→制作→通し視聴→公開 の「制作」まで)。
+- 作り方: 動き・クロスフェード・loudnorm(-14.0 LUFS)。式のスライド(9・10・11・13・14・33)は話速を0.85倍(VOICEVOX 速度1.1→0.935)にし、読み上げのあとに画面を2秒止めた。読みは `slides_euv2/readings_euv2.json`。
+- 図はすべて自作(単位と軸あり)。ASMLの写真なし。自前の計算なし(1.7×1.7≒2.9倍は「面積は縦×横」の説明のみ)。
+
+## タイトル案(台本のとおり)
+- A: High-NA EUVを式で理解する:解像度・焦点深度・光子の揺らぎ
+- B: なぜNAを上げると露光範囲が半分になるのか｜High-NA EUVの原理と2026年の動向
+- C: レイリーの式から読むHigh-NA EUV:1.7倍と2.9倍の正体
+
+## 概要欄(コピー用)
+EUV露光のNAを0.33から0.55に上げると、何が得られて何を失うのかを、レイリーの式、焦点深度の式、光子の揺らぎの式から順に説明します。後半は2026年の各社と研究機関の動きです。数字は2026年12月時点の公開資料にもとづき、メーカーの公表値と報道の数字を分けて書いています。出典は下の一覧のとおりです。
+※学習用の解説です。特定の銘柄の売買をすすめるものではありません。投資の判断はご自身でお願いします。
+※図はすべて自作のイラストです。
+
+■チャプター
+00:00 導入
+00:34 なぜ細かく描けなくなるか
+01:40 支配する式
+04:33 光と鏡と機械の精度
+05:35 制約とトレードオフ
+06:39 2026年の動向
+08:20 まとめ
+
+■出典(2026年12月19日時点の内容。レイリーの式・焦点深度の式・ブラッグの式・光子エネルギーの式は一般式として扱い、特定の出典には紐づけていません)
+S1 ASML「The hottest thing about ASML machines」(メーカー) https://www.asml.com/en/discover/hot-machines
+S2 ASML「Lenses and mirrors」(メーカー) https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors
+S3 ASML「Light and lasers」(メーカー) https://www.asml.com/en/technology/lithography-principles/light-and-lasers
+S4 imec「High-NA EUVL: a leap in resolution」(研究機関) https://imec-int.com/en/articles/high-na-euvl-next-major-step-lithography
+S5 Tom's Hardware「ASML's roadmap for chipmaking lithography tools examined」(2026年5月1日・報道) https://www.tomshardware.com/tech-industry/semiconductors/asml-lithograpy-roadmap-examined-from-duv-to-hyper-na
+S6 ASML「TWINSCAN EXE:5200B」(メーカー) https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5200b
+S6c ASML「TWINSCAN NXE:3800E」(メーカー) https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe-3800e
+S7 電波新聞デジタル「レーザーテック、最新EUVマスク欠陥検査装置を披露」(2025年12月15日・報道) https://dempa-digital.com/?p=703063
+S8 EE Times Japan「『世界最大級』フォトレジスト製造棟が完成 東京応化工業」(2026年10月13日・報道) https://eetimes.itmedia.co.jp/ee/articles/2610/13/news027.html
+S9 Business Insider Japan「AGCの半導体事業」(2025年12月22日・報道) https://www.businessinsider.jp/article/2512-agc-semiconductor-business/?page=2
+S10 ASML「Mechanics & mechatronics」(メーカー) https://www.asml.com/en/technology/lithography-principles/mechanics-and-mechatronics
+S11 ASML「Pushing k1 further」(メーカー) https://www.asml.com/en/technology/lithography-principles/pushing-k1-further
+S12 ASML「Measuring accuracy」(メーカー) https://www.asml.com/en/technology/lithography-principles/measuring-accuracy
+S13 ASML「EUV lithography systems」(メーカー) https://www.asml.com/en/products/euv-lithography-systems
+S14 Semiconductor Engineering(2026年12月17日・報道〈業界誌〉)
+S15 LLNL(1998・論文)
+S16 EUVL Symposium 2015の資料(学会資料)
+S17 ASML「5 things about High-NA EUV」(メーカー)
+S18 Bits&Chips(報道)
+(S14〜S18のURLは台本に記載がなく、このセッションでは確認していません。公開前に台本の書き手に確認してください。)
+
+## 台本どおりにした点・変えた点
+- 台本の34枚どおり。流用スライド(6・8・12・18・19・20・25)は12月15日版の図を使い、台本の3点(スライド6の線幅、スライド8の出典S2、スライド18の言い回し)に直した。
+- 毎時175枚は「報道(Bits&Chips)」、2026年の動向(スライド22・26〜30)は「報道(業界誌)」と、画面に出典の種類を出した。
+- 実際の尺は8:49。台本の目安(約14分)より短いのは、台本のせりふをそのまま読み上げたため(せりふ全体が約2900字)。長くするには、せりふを足す必要があります。
+- スライド22・28ほかの数字は、台本の記載のまま。S14〜S18の本文は、このセッションでは再確認していない(台本の「確認できなかった点」のとおり)。
+
+---
+
+# (旧版)High-NA EUV露光の回:アップロード情報
+
 
 - 動画: `pipeline/video/output_euv/high_na_euv.mp4`(長さ 15:19・40枚・ナレーション5142字。台本の29枚に、ASML公式ページなど公開資料にもとづく説明を足し、自前の計算のスライドは外した)。字幕 `high_na_euv.srt`、チャプター `chapters.txt`
 - 台本: 「High-NA EUV露光:動画台本」 https://claude.ai/artifact/3WVjg3ExYKkALzFFFkQ6RP

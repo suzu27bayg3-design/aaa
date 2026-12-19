@@ -1,0 +1,29 @@
+{
+ "heat": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ],
+   [
+    "<DIV card-dash enter d4>",
+    941
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 919,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ }
+}

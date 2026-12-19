@@ -1,0 +1,93 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-12T00:00:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "High-NA EUV露光(改訂版)",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "question",
+    "agenda",
+    "exposure",
+    "diffraction",
+    "ladder",
+    "na-cone",
+    "duv-na",
+    "imaging",
+    "rayleigh",
+    "dof",
+    "k1tools",
+    "photon",
+    "mirror-physics",
+    "anamorphic",
+    "tin",
+    "flat",
+    "heat",
+    "stage",
+    "metro",
+    "field",
+    "stitch",
+    "resist",
+    "dose",
+    "roles",
+    "timeline",
+    "intel-steps",
+    "uptime",
+    "research",
+    "plans",
+    "specs",
+    "japan",
+    "recap",
+    "closing"
+  ],
+  "sections": {
+    "s1": {
+      "description": "導入",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "なぜ細かく描けなくなるか",
+      "start": "exposure"
+    },
+    "s3": {
+      "description": "支配する式",
+      "start": "imaging"
+    },
+    "s4": {
+      "description": "光と鏡と機械の精度",
+      "start": "tin"
+    },
+    "s5": {
+      "description": "制約とトレードオフ",
+      "start": "field"
+    },
+    "s6": {
+      "description": "2026年の動向",
+      "start": "timeline"
+    },
+    "s7": {
+      "description": "まとめ",
+      "start": "recap"
+    }
+  },
+  "faces": {
+    "noto-sans-jp": {
+      "family": "Noto Sans JP",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

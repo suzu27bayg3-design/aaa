@@ -1,0 +1,782 @@
+{
+ "cover": {
+  "overflowRight": [],
+  "overflowBottom": [],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": null,
+  "contentBottom": 811,
+  "gaps": []
+ },
+ "question": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 875,
+  "gaps": [],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "agenda": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 803,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "exposure": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 850,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "diffraction": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 852,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "ladder": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 898,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "na-cone": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 898,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "duv-na": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 914,
+  "gaps": [],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "imaging": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 877,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "rayleigh": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 873,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "dof": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ],
+   [
+    "<DIV card-dash enter d4>",
+    930
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 908,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "k1tools": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ],
+   [
+    "<DIV card-dash enter d4>",
+    941
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 919,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "photon": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 894,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "mirror-physics": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 885,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "anamorphic": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 887,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "tin": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 898,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "flat": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "層の厚さをそろえて、はね返った光が強め合うようにしている。表",
+    924
+   ],
+   [
+    "<DIV body body-center>",
+    952
+   ],
+   [
+    "<DIV card-dash enter d4>",
+    946
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 924,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "heat": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "補正しながら動く装置",
+    954
+   ],
+   [
+    "<DIV body body-center>",
+    976
+   ],
+   [
+    "<DIV card-dash enter d4>",
+    976
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 954,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   976
+  ]
+ },
+ "stage": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 890,
+  "gaps": [],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "metro": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ],
+   [
+    "<DIV card-dash enter d4>",
+    941
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 919,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "field": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 812,
+  "gaps": [],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "stitch": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 898,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "resist": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 763,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "dose": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 830,
+  "gaps": [],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "roles": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 914,
+  "gaps": [],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "timeline": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 817,
+  "gaps": [],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "intel-steps": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 895,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "uptime": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 898,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "research": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 828,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "plans": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 848,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "specs": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 848,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "japan": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 848,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "recap": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 858,
+  "gaps": [
+   24
+  ],
+  "body": [
+   242,
+   952
+  ]
+ },
+ "closing": {
+  "overflowRight": [],
+  "overflowBottom": [
+   [
+    "<DIV body body-center>",
+    952
+   ]
+  ],
+  "smallFont": [],
+  "textPastBox": [],
+  "title": [
+   137,
+   194
+  ],
+  "contentBottom": 853,
+  "gaps": [],
+  "body": [
+   242,
+   952
+  ]
+ }
+}
