@@ -158,7 +158,7 @@ M: 波長が短いと1個が重くて、同じエネルギーでも数が減る�
 s14 = (''.join(f'<rect x="60" y="{60 + i * 22}" width="520" height="12" fill="{"#C8611E" if i % 2 == 0 else "#6F9AD1"}"/>' for i in range(10))
        + '<path d="M0 10 L300 60" stroke="#F2A93B" stroke-width="6"/>' + '<path d="M300 60 L0 30" stroke="#F2A93B" stroke-width="5" stroke-dasharray="10 6"/>'
        + ''.join(f'<path d="M{300 + k * 8} {60 + k * 22} L{250 - k * 30} {40 + k * 6}" stroke="#F2A93B" stroke-width="3" opacity=".6"/>' for k in range(1, 4))
-       + txt(320, 320, '各界面の弱い反射が、同じ位相で重なる', 26, INK, 'middle', 700) + txt(320, 350, '周期 d [nm]', 24, GRAYT, 'middle', 700) + txt(320, 295, '膜を交互に重ねる', 24, GRAYT, 'middle', 700))
+       + txt(320, 336, '各界面の弱い反射が、同じ位相で重なる', 26, INK, 'middle', 700) + txt(320, 368, '周期 d [nm]', 24, GRAYT, 'middle', 700) + txt(320, 304, '膜を交互に重ねる', 24, GRAYT, 'middle', 700))
 S('mirror-physics', C3, 'なぜ鏡なのか:多層膜の反射',
   row(svg(700, 380, s14, '多層膜の各界面の弱い反射が同位相で重なる図'),
       colw(900, eqcard(['2 d cos θ = m λ'], 54, 'd1'), c2('なぜ鏡か', 'EUVはほとんどの物質に吸収される → レンズは使えず、真空の中で鏡を使う', 'd2', '', 28),
@@ -336,6 +336,35 @@ S('closing', C7, '考えてみよう',
 M: ルートの式を思い出せば解けるわ。''')
 
 import json
+
+# ---- 後処理: ①文の数に合わせて出現のタイミング(dN)を割り振る ②カードを拡大(zoom)して余白を埋める ----
+import re
+SC = json.load(open(os.path.join(HERE, 'sent_counts.json'))) if os.path.exists(os.path.join(HERE, 'sent_counts.json')) else {}
+ZZ = json.load(open(os.path.join(HERE, 'zz.json'))) if os.path.exists(os.path.join(HERE, 'zz.json')) else {}
+def retime(sid, html):
+    n = SC.get(sid)
+    if not n:
+        return html
+    pat = re.compile(r'class="([^"]*\benter\b[^"]*)"')
+    ms = list(pat.finditer(html))
+    m = len(ms)
+    if not m:
+        return html
+    out, last = [], 0
+    for i, mm in enumerate(ms):
+        cls = re.sub(r'\bd\d+\b', '', mm.group(1)).strip() + f' d{1 + (i * n) // m}'
+        out.append(html[last:mm.start()]); out.append(f'class="{cls}"'); last = mm.end()
+    out.append(html[last:])
+    return ''.join(out)
+newS = []
+for sid, html in L.S:
+    html = html.replace('width:1664px', 'width:100%').replace(f'width:{W}px', 'width:100%')
+    html = retime(sid, html)
+    if sid not in ('cover',):
+        html = html.replace('<section id="%s" class="s-content"' % sid, '<section id="%s" class="s-content" style="--zz:%s"' % (sid, ZZ.get(sid, 1.3)), 1)
+    newS.append((sid, html))
+L.S[:] = newS
+
 secs = {'s1': ('導入', 'cover'), 's2': ('なぜ細かく描けなくなるか', 'exposure'), 's3': ('支配する式', 'imaging'), 's4': ('光と鏡と機械の精度', 'tin'),
         's5': ('制約とトレードオフ', 'field'), 's6': ('2026年の動向', 'timeline'), 's7': ('まとめ', 'recap')}
 L.write(OUT, 'High-NA EUV露光(改訂版)', secs, 34)

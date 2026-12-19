@@ -14,6 +14,14 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV col>",
+    951
+   ],
+   [
+    "<DIV card enter d2>",
+    951
    ]
   ],
   "smallFont": [],
@@ -22,7 +30,7 @@
    137,
    194
   ],
-  "contentBottom": 875,
+  "contentBottom": 951,
   "gaps": [],
   "body": [
    242,
@@ -35,6 +43,10 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV card-dash enter d3>",
+    933
    ]
   ],
   "smallFont": [],
@@ -43,7 +55,7 @@
    137,
    194
   ],
-  "contentBottom": 803,
+  "contentBottom": 900,
   "gaps": [
    24
   ],
@@ -58,6 +70,10 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV card-dash enter d2>",
+    939
    ]
   ],
   "smallFont": [],
@@ -66,7 +82,7 @@
    137,
    194
   ],
-  "contentBottom": 850,
+  "contentBottom": 912,
   "gaps": [
    24
   ],
@@ -89,7 +105,7 @@
    137,
    194
   ],
-  "contentBottom": 852,
+  "contentBottom": 866,
   "gaps": [
    24
   ],
@@ -104,6 +120,10 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV card-dash enter d1>",
+    945
    ]
   ],
   "smallFont": [],
@@ -112,7 +132,7 @@
    137,
    194
   ],
-  "contentBottom": 898,
+  "contentBottom": 912,
   "gaps": [
    24
   ],
@@ -127,6 +147,10 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV card-dash enter d1>",
+    945
    ]
   ],
   "smallFont": [],
@@ -135,7 +159,7 @@
    137,
    194
   ],
-  "contentBottom": 898,
+  "contentBottom": 912,
   "gaps": [
    24
   ],
@@ -158,7 +182,7 @@
    137,
    194
   ],
-  "contentBottom": 914,
+  "contentBottom": 917,
   "gaps": [],
   "body": [
    242,
@@ -171,6 +195,10 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV card-dash enter d3>",
+    939
    ]
   ],
   "smallFont": [],
@@ -179,7 +207,7 @@
    137,
    194
   ],
-  "contentBottom": 877,
+  "contentBottom": 913,
   "gaps": [
    24
   ],
@@ -194,6 +222,18 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV row items-center>",
+    944
+   ],
+   [
+    "<DIV col>",
+    944
+   ],
+   [
+    "<DIV card enter d5>",
+    944
    ]
   ],
   "smallFont": [],
@@ -202,7 +242,7 @@
    137,
    194
   ],
-  "contentBottom": 873,
+  "contentBottom": 944,
   "gaps": [
    24
   ],
@@ -215,12 +255,16 @@
   "overflowRight": [],
   "overflowBottom": [
    [
+    "NAを上げると、細かさより速くピントが浅くなる",
+    932
+   ],
+   [
     "<DIV body body-center>",
-    952
+    956
    ],
    [
     "<DIV card-dash enter d4>",
-    930
+    956
    ]
   ],
   "smallFont": [],
@@ -229,25 +273,29 @@
    137,
    194
   ],
-  "contentBottom": 908,
+  "contentBottom": 932,
   "gaps": [
    24
   ],
   "body": [
    242,
-   952
+   956
   ]
  },
  "k1tools": {
   "overflowRight": [],
   "overflowBottom": [
    [
+    "波長もNAも同じでも、光の当て方で細かさは変わる",
+    922
+   ],
+   [
     "<DIV body body-center>",
     952
    ],
    [
-    "<DIV card-dash enter d4>",
-    941
+    "<DIV card-dash enter d3>",
+    944
    ]
   ],
   "smallFont": [],
@@ -256,7 +304,7 @@
    137,
    194
   ],
-  "contentBottom": 919,
+  "contentBottom": 922,
   "gaps": [
    24
   ],
@@ -271,6 +319,10 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV card-dash enter d6>",
+    938
    ]
   ],
   "smallFont": [],
@@ -279,7 +331,7 @@
    137,
    194
   ],
-  "contentBottom": 894,
+  "contentBottom": 914,
   "gaps": [
    24
   ],
@@ -292,8 +344,16 @@
   "overflowRight": [],
   "overflowBottom": [
    [
+    "モリブデンとシリコンを交互に重ねた膜(d:周期 [nm]、m",
+    934
+   ],
+   [
     "<DIV body body-center>",
-    952
+    958
+   ],
+   [
+    "<DIV card-dash enter d4>",
+    958
    ]
   ],
   "smallFont": [],
@@ -302,20 +362,28 @@
    137,
    194
   ],
-  "contentBottom": 885,
+  "contentBottom": 934,
   "gaps": [
    24
   ],
   "body": [
    242,
-   952
+   958
   ]
  },
  "anamorphic": {
   "overflowRight": [],
   "overflowBottom": [
    [
+    "犠牲にしたものの1つ目:露光範囲",
+    925
+   ],
+   [
     "<DIV body body-center>",
+    952
+   ],
+   [
+    "<DIV card-dash enter d4>",
     952
    ]
   ],
@@ -325,7 +393,7 @@
    137,
    194
   ],
-  "contentBottom": 887,
+  "contentBottom": 925,
   "gaps": [
    24
   ],
@@ -340,6 +408,10 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV card-dash enter d1>",
+    945
    ]
   ],
   "smallFont": [],
@@ -348,7 +420,7 @@
    137,
    194
   ],
-  "contentBottom": 898,
+  "contentBottom": 912,
   "gaps": [
    24
   ],
@@ -362,15 +434,15 @@
   "overflowBottom": [
    [
     "層の厚さをそろえて、はね返った光が強め合うようにしている。表",
-    924
+    928
    ],
    [
     "<DIV body body-center>",
     952
    ],
    [
-    "<DIV card-dash enter d4>",
-    946
+    "<DIV card-dash enter d1>",
+    952
    ]
   ],
   "smallFont": [],
@@ -379,7 +451,7 @@
    137,
    194
   ],
-  "contentBottom": 924,
+  "contentBottom": 928,
   "gaps": [
    24
   ],
@@ -393,15 +465,15 @@
   "overflowBottom": [
    [
     "補正しながら動く装置",
-    954
+    922
    ],
    [
     "<DIV body body-center>",
-    976
+    952
    ],
    [
-    "<DIV card-dash enter d4>",
-    976
+    "<DIV card-dash enter d3>",
+    944
    ]
   ],
   "smallFont": [],
@@ -410,13 +482,13 @@
    137,
    194
   ],
-  "contentBottom": 954,
+  "contentBottom": 922,
   "gaps": [
    24
   ],
   "body": [
    242,
-   976
+   952
   ]
  },
  "stage": {
@@ -433,7 +505,7 @@
    137,
    194
   ],
-  "contentBottom": 890,
+  "contentBottom": 911,
   "gaps": [],
   "body": [
    242,
@@ -444,12 +516,16 @@
   "overflowRight": [],
   "overflowBottom": [
    [
+    "データはすぐ装置に戻り、次の露光を補正する",
+    922
+   ],
+   [
     "<DIV body body-center>",
     952
    ],
    [
-    "<DIV card-dash enter d4>",
-    941
+    "<DIV card-dash enter d3>",
+    944
    ]
   ],
   "smallFont": [],
@@ -458,7 +534,7 @@
    137,
    194
   ],
-  "contentBottom": 919,
+  "contentBottom": 922,
   "gaps": [
    24
   ],
@@ -481,7 +557,7 @@
    137,
    194
   ],
-  "contentBottom": 812,
+  "contentBottom": 914,
   "gaps": [],
   "body": [
    242,
@@ -494,6 +570,10 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV card-dash enter d1>",
+    945
    ]
   ],
   "smallFont": [],
@@ -502,7 +582,7 @@
    137,
    194
   ],
-  "contentBottom": 898,
+  "contentBottom": 912,
   "gaps": [
    24
   ],
@@ -525,7 +605,7 @@
    137,
    194
   ],
-  "contentBottom": 763,
+  "contentBottom": 876,
   "gaps": [
    24
   ],
@@ -540,6 +620,18 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV row items-center>",
+    943
+   ],
+   [
+    "<DIV col>",
+    943
+   ],
+   [
+    "<DIV card enter d2>",
+    943
    ]
   ],
   "smallFont": [],
@@ -548,7 +640,7 @@
    137,
    194
   ],
-  "contentBottom": 830,
+  "contentBottom": 943,
   "gaps": [],
   "body": [
    242,
@@ -561,6 +653,18 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV row items-center>",
+    938
+   ],
+   [
+    "<DIV col>",
+    938
+   ],
+   [
+    "<DIV card enter d3>",
+    938
    ]
   ],
   "smallFont": [],
@@ -569,7 +673,7 @@
    137,
    194
   ],
-  "contentBottom": 914,
+  "contentBottom": 938,
   "gaps": [],
   "body": [
    242,
@@ -582,6 +686,18 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV row items-center>",
+    938
+   ],
+   [
+    "<DIV card enter d1>",
+    938
+   ],
+   [
+    "<DIV card enter d2>",
+    938
    ]
   ],
   "smallFont": [],
@@ -590,7 +706,7 @@
    137,
    194
   ],
-  "contentBottom": 817,
+  "contentBottom": 938,
   "gaps": [],
   "body": [
    242,
@@ -603,6 +719,10 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV card-dash enter d1>",
+    931
    ]
   ],
   "smallFont": [],
@@ -611,7 +731,7 @@
    137,
    194
   ],
-  "contentBottom": 895,
+  "contentBottom": 904,
   "gaps": [
    24
   ],
@@ -626,6 +746,10 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV card-dash enter d1>",
+    945
    ]
   ],
   "smallFont": [],
@@ -634,7 +758,7 @@
    137,
    194
   ],
-  "contentBottom": 898,
+  "contentBottom": 912,
   "gaps": [
    24
   ],
@@ -657,7 +781,7 @@
    137,
    194
   ],
-  "contentBottom": 828,
+  "contentBottom": 892,
   "gaps": [
    24
   ],
@@ -672,6 +796,10 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV card-dash enter d3>",
+    945
    ]
   ],
   "smallFont": [],
@@ -680,7 +808,7 @@
    137,
    194
   ],
-  "contentBottom": 848,
+  "contentBottom": 918,
   "gaps": [
    24
   ],
@@ -695,6 +823,10 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV card-dash enter d3>",
+    945
    ]
   ],
   "smallFont": [],
@@ -703,7 +835,7 @@
    137,
    194
   ],
-  "contentBottom": 848,
+  "contentBottom": 918,
   "gaps": [
    24
   ],
@@ -718,6 +850,10 @@
    [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV card-dash enter d2>",
+    927
    ]
   ],
   "smallFont": [],
@@ -726,7 +862,7 @@
    137,
    194
   ],
-  "contentBottom": 848,
+  "contentBottom": 901,
   "gaps": [
    24
   ],
@@ -739,8 +875,16 @@
   "overflowRight": [],
   "overflowBottom": [
    [
+    "NAを上げて細かさを1.7倍に。代わりに、ピントは浅く、写せ",
+    924
+   ],
+   [
     "<DIV body body-center>",
     952
+   ],
+   [
+    "<DIV card-dash enter d3>",
+    950
    ]
   ],
   "smallFont": [],
@@ -749,7 +893,7 @@
    137,
    194
   ],
-  "contentBottom": 858,
+  "contentBottom": 924,
   "gaps": [
    24
   ],
@@ -763,7 +907,15 @@
   "overflowBottom": [
    [
     "<DIV body body-center>",
-    952
+    957
+   ],
+   [
+    "<DIV col>",
+    957
+   ],
+   [
+    "<DIV card enter d2>",
+    957
    ]
   ],
   "smallFont": [],
@@ -772,11 +924,11 @@
    137,
    194
   ],
-  "contentBottom": 853,
+  "contentBottom": 957,
   "gaps": [],
   "body": [
    242,
-   952
+   957
   ]
  }
 }
