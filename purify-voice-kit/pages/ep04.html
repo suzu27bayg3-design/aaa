@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ガス精製の原理 第4回 触媒精製</title>
+<meta name="claude:search" content="ガス精製を原理から理解する解説動画の第4回。水素中の酸素を水に、酸素中の水素やメタンを水と二酸化炭素に変えて取り除く触媒精製を、平衡定数、活性化エネルギーと触媒の役割、一次反応と空間速度、物質移動の天井、断熱温度上昇、着火曲線、生成物の後段除去の順に自動再生のシーンと字幕で説明する。後半には断熱の触媒層を計算するシミュレーションがあり、入口濃度・温度・空間速度を変えると出口濃度と温度分布、着火曲線が変わる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F7FA,#0a2540);--sf:light-dark(#FFFFFF,#0f2f50);--ink:light-dark(#0a2540,#EAF2FA);--mut:light-dark(#4A5F75,#9fb9d4);--line:light-dark(#D2DCE6,#21486f);
+--ac:light-dark(#0b5fa5,#8fd3ff);--pk:light-dark(#c8264f,#ff5c8a);--acs:light-dark(#E3EFFA,#123a60);--was:light-dark(#FFF2D6,#3a3216);--wa:light-dark(#7a5200,#ffd36e);
+--fd:"Hanken Grotesk","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--fb:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--fb);overflow-x:clip}
+a{color:var(--ac)}
+h1,h2,h3{font-family:var(--fd);line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);font-weight:700}
+h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:20px 0 8px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.top{background:#0a2540;color:#EAF2FA;padding-block:22px 6px}
+.top p{margin:6px 0 0;color:#9fb9d4;max-width:72ch}
+.top .ep{font:500 15px var(--fd);color:#8fd3ff}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font-size:14px;padding:5px 12px;border:1px solid #21486f;border-radius:999px;color:#8fd3ff;text-decoration:none}
+/* player */
+.stage{background:#0a2540;color:#EAF2FA;padding-block:12px 22px}
+.player{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px}
+@media(max-width:860px){.player{grid-template-columns:minmax(0,1fr)}}
+.screen{position:relative;background:#071c33;border-radius:12px;overflow:hidden;aspect-ratio:16/10}
+#cv{width:100%;height:100%;display:block}
+.side{background:#0f2f50;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.side .sn{font:500 14px var(--fd);color:#8fd3ff}
+.side h2{color:#fff;font-size:clamp(20px,2.3vw,26px);margin:0}
+.eq{font:15px/1.6 var(--fb);color:#EAF2FA}
+.eq .f{display:block;background:#0a2540;border-left:3px solid #8fd3ff;padding:8px 10px;margin:6px 0;border-radius:4px;font-family:var(--fm);font-size:14.5px;overflow-x:auto;white-space:nowrap}
+.eq ul{margin:6px 0;padding-left:1.2em}
+.eq li{margin:3px 0;opacity:.35;transition:opacity .4s}
+.eq li.on{opacity:1}
+.eq .src{font-size:13px;color:#9fb9d4}
+.eq .src a{color:#8fd3ff}
+.sub{margin-top:12px;background:#071c33;border-radius:10px;padding:12px 16px;min-height:5.4em;font-size:clamp(16px,1.9vw,19px);line-height:1.65;color:#fff}
+.sub .who{color:#8fd3ff;font:500 13px var(--fd);display:block;margin-bottom:2px}
+.bar{height:6px;background:#173f66;border-radius:3px;margin-top:10px;cursor:pointer;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:#ff5c8a;border-radius:3px;width:0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ctrl button,.ctrl select{min-height:44px;padding:0 14px;font:500 15px var(--fb);border:1px solid #21486f;background:#0f2f50;color:#EAF2FA;border-radius:8px;cursor:pointer}
+.ctrl button.pri{background:#8fd3ff;color:#0a2540;border-color:#8fd3ff;font-weight:700;min-width:96px}
+.ctrl button[aria-pressed=true]{background:#ff5c8a;border-color:#ff5c8a;color:#fff}
+.ctrl .tm{font:14px var(--fm);color:#9fb9d4;margin-left:auto}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.chips button{flex:none;min-height:40px;padding:0 12px;font:13px var(--fb);border:1px solid #21486f;background:transparent;color:#9fb9d4;border-radius:999px;cursor:pointer}
+.chips button.cur{background:#123a60;color:#fff;border-color:#8fd3ff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd36e;outline-offset:2px}
+/* doc */
+main{padding-block:28px 40px}
+section.blk{margin-bottom:36px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:16px}
+.simg{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.simg{grid-template-columns:minmax(0,1fr)}}
+.ctl{margin:8px 0 12px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.ctl output{font-family:var(--fm);color:var(--ac);white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--ac);margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.seg button,.bt{min-height:44px;font:500 14px var(--fb);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer;padding:0 10px}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--sf);border-color:var(--ac)}
+fieldset{border:0;margin:0 0 4px;padding:0}
+legend{font:700 15px var(--fd);margin:6px 0 2px;padding:0}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.ro div{background:var(--acs);border-radius:8px;padding:8px 12px}
+.ro b{display:block;font:500 clamp(18px,2.2vw,24px) var(--fm)}
+.ro span{font-size:13px;color:var(--mut)}
+.pl{width:100%;display:block;height:300px;background:var(--sf);border:1px solid var(--line);border-radius:10px}
+.pl.s{height:230px}
+.cap{font-size:14px;color:var(--mut);margin:6px 0 14px}
+.warn{background:var(--was);color:var(--wa);border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0}
+.warn:empty{display:none}
+.tl{display:flex;align-items:center;gap:10px;margin:6px 0}
+.tl input{flex:1}
+.mdl p{max-width:80ch}
+.fx{font-family:var(--fm);background:var(--acs);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap;font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+ol.src li{margin:6px 0}
+.tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:999px;background:var(--was);color:var(--wa);margin-left:4px}
+.foot{font-size:13px;color:var(--mut)}
+#scriptbox{width:100%;height:160px;font:13px var(--fb);display:none;margin-top:8px;border-radius:8px;border:1px solid #21486f;background:#071c33;color:#EAF2FA;padding:8px}
+@media(prefers-reduced-motion:reduce){.eq li{transition:none}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w">
+<div class="ep">ガス精製の原理　第4回 / 全8回</div>
+<h1>触媒精製：取りやすい形に変える</h1>
+<p>水素中の酸素は水に、酸素中の水素やメタンは水と二酸化炭素に変えれば、後段の吸着で取れます。平衡ではほぼ完全に進む反応なのに、なぜ触媒と温度と滞留時間が要るのかを、速度の式と断熱の熱収支から確かめます。</p>
+<div class="links"><a href="#sim">シミュレーション</a><a href="#model">モデルと式</a><a href="#assume">仮定した値</a><a href="#check">確かめきれなかった点</a><a href="#src">出典</a></div><div class="links" aria-label="シリーズの回"><a href="https://claude.ai/artifact/Sxj4CMGnEX28yeR971cT7a">第1回 吸着と破過曲線</a><a href="https://claude.ai/artifact/5Cbrruxa21m9J1j1rq1ToR">第2回 PSA と TSA</a><a href="https://claude.ai/artifact/2kgpsrCeLEuF6wLkqz9cmx">第3回 ゲッター</a><a aria-current="page" style="background:#8fd3ff;color:#0a2540;border-color:#8fd3ff">第4回 触媒精製</a><a href="https://claude.ai/artifact/M9qUfM5vkJWhkPiWGMyi74">第5回 Pd 膜</a><a href="https://claude.ai/artifact/AcyeAwocL6bb4NRFqdjm4b">第6回 高分子膜</a><a href="https://claude.ai/artifact/Cv8XYz5UPVAobFuWQEXaxZ">第7回 深冷分離</a><a href="https://claude.ai/artifact/QJf6aFEZ2sE5CKJHvxW6Ph">第8回 出口純度の評価</a><a href="https://claude.ai/artifact/FotRXAeLyLwMMswJsBu2Wy">ガス精製まとめ</a><a href="https://claude.ai/artifact/Es9hySQsyDCrtSZY128p8D">ドリル</a></div>
+</div></div>
+
+<div class="stage"><div class="w">
+<div class="player">
+<div class="screen"><canvas id="cv" aria-label="シーンのアニメーション"></canvas></div>
+<div class="side">
+<div class="sn" id="sn">シーン 1</div>
+<h2 id="st">問い</h2>
+<div class="eq" id="eqp"></div>
+</div>
+</div>
+<div class="sub" id="sub" aria-live="polite"><span class="who">ナレーション</span><span id="subt">再生ボタンを押すと始まります。</span></div>
+<div class="bar" id="bar" title="クリックでその位置へ"><i id="bari"></i></div>
+<div class="ctrl">
+<button id="prev" aria-label="前のシーン">前へ</button>
+<button id="play" class="pri">再生</button>
+<button id="next" aria-label="次のシーン">次へ</button>
+<select id="spd" aria-label="再生速度"><option value="0.75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option></select>
+<button id="voice" aria-pressed="false" title="ブラウザの音声合成で読み上げます">音声読み上げ</button>
+<button id="copy">台本をコピー</button>
+<span class="tm" id="tm">0:00 / 0:00</span>
+</div>
+<div class="chips" id="chips"></div>
+<textarea id="scriptbox" readonly aria-label="台本"></textarea>
+</div></div>
+
+<main class="w">
+<section class="blk" id="sim">
+<h2>シミュレーション：断熱の触媒層</h2>
+<p class="cap">触媒層を押し出し流れの反応器とみなし、少ない方の成分について一次反応、層の温度は反応熱で上がる（断熱）として、入口から出口まで積分します。<b>反応速度の値はすべて仮定で、特定の触媒の性能ではありません</b>。熱の値は JANAF 表から計算しています。</p>
+<div class="simg">
+<div class="card">
+<fieldset><legend>反応</legend>
+<div class="seg" id="rx" style="grid-template-columns:minmax(0,1fr)"><button aria-pressed="true" data-r="0">H₂ 中の O₂（脱酸素）</button><button aria-pressed="false" data-r="1">O₂ 中の H₂（脱水素）</button><button aria-pressed="false" data-r="2">O₂ 中の CH₄（燃焼）</button></div>
+<div class="ctl"><label for="yi">入口の不純物<output id="yio"></output></label><input type="range" id="yi" min="-7" max="-1.7" step="0.05"></div>
+<div class="ctl"><label for="ti">入口温度<output id="tio"></output></label><input type="range" id="ti" min="-20" max="500" step="5"></div>
+<div class="ctl"><label for="sv">空間速度 GHSV（標準状態）<output id="svo"></output></label><input type="range" id="sv" min="2.5" max="5" step="0.02"></div>
+<div class="ctl"><label for="pp">全圧（絶対）<output id="ppo"></output></label><input type="range" id="pp" min="100" max="1000" step="10"></div>
+</fieldset>
+<fieldset><legend>速度（仮定値）</legend>
+<div class="ctl"><label for="ea">活性化エネルギー E<sub>a</sub><output id="eao"></output></label><input type="range" id="ea" min="10" max="150" step="1"></div>
+<div class="ctl"><label for="kr">基準温度での速度定数 k<sub>ref</sub><output id="kro"></output></label><input type="range" id="kr" min="-2" max="3" step="0.05"></div>
+<div class="ctl"><label for="km">物質移動の上限 k<sub>m</sub><output id="kmo"></output></label><input type="range" id="km" min="0" max="3" step="0.05"></div>
+</fieldset>
+<button class="bt" id="rst">この反応の初期値に戻す</button>
+</div>
+<div>
+<div class="ro">
+<div><b id="r_out">–</b><span>出口の不純物</span></div>
+<div><b id="r_da">–</b><span>出口/入口（log₁₀）</span></div>
+<div><b id="r_dt">–</b><span>断熱温度上昇（全量反応）</span></div>
+<div><b id="r_tm">–</b><span>出口温度</span></div>
+<div><b id="r_pr">–</b><span>生成物（後段で除く）</span></div>
+<div><b id="r_tau">–</b><span>実際の滞留時間</span></div>
+</div>
+<div class="warn" id="warn"></div>
+<canvas class="pl s" id="pz" aria-label="層内の濃度と温度"></canvas>
+<p class="cap">触媒層の中の不純物（対数、青）と温度（桃色）。</p>
+<canvas class="pl s" id="plo" aria-label="着火曲線"></canvas>
+<p class="cap">入口温度を変えたときの出口/入口（対数）。急に下がるところが着火、下がりきって平らになるところは物質移動の天井です。縦線は今の入口温度。</p>
+<canvas class="pl s" id="par" aria-label="アレニウスプロット"></canvas>
+<p class="cap">アレニウスプロット：反応の速度定数 k<sub>r</sub>（点線）と、物質移動を合わせた実効値 k<sub>eff</sub>（実線）。</p>
+</div>
+</div>
+</section>
+
+<section class="blk mdl" id="model">
+<h2>モデルと式</h2>
+<div class="card">
+<h3>平衡</h3>
+<span class="fx">H₂ + ½O₂ → H₂O(g)：ΔfG°(298 K) = −228.582 kJ/mol、log K = 40.047［1］</span>
+<h3>一次反応の押し出し流れ反応器</h3>
+<span class="fx">dy/dτ = −k<sub>eff</sub>(T)·y　→　等温なら y<sub>out</sub> = y<sub>in</sub>·exp(−k<sub>eff</sub> τ)</span>
+<span class="fx">1/k<sub>eff</sub> = 1/k<sub>r</sub> + 1/k<sub>m</sub>、　k<sub>r</sub> = k<sub>ref</sub>·exp[ −(E<sub>a</sub>/R)(1/T − 1/T<sub>ref</sub>) ]</span>
+<p>y は少ない方の成分（脱酸素では O₂、脱水素では H₂、燃焼では CH₄）のモル分率、τ は触媒層の体積を実際のガス体積流量で割った滞留時間。k は触媒層の体積あたりの値（1/s）。k<sub>m</sub> は触媒粒の外側のガス膜での物質移動の上限を、同じ単位にまとめた値です。入口が ppm、出口が ppt なら k<sub>eff</sub>τ ≈ ln 10⁶ ≈ 13.8 が要ります。</p>
+<span class="fx">τ = (3600/GHSV)·(T<sub>std</sub>/T)·(P/P<sub>std</sub>)、　T<sub>std</sub> = 273.15 K、P<sub>std</sub> = 101.325 kPa</span>
+<h3>断熱温度上昇</h3>
+<span class="fx">ΔT<sub>ad</sub> = y<sub>in</sub>·(−ΔH<sub>r</sub>) / c<sub>p</sub>、　T(τ) = T<sub>in</sub> + ΔT<sub>ad</sub>·(1 − y/y<sub>in</sub>)</span>
+<p>−ΔH<sub>r</sub>（不純物 1 mol あたり）：O₂ は 2×241.826 = 483.65 kJ、H₂ は 241.826 kJ、CH₄ は 802.30 kJ（CH₄ + 2O₂ → CO₂ + 2H₂O、JANAF の生成エンタルピーから）。c<sub>p</sub> は主成分の 298 K の値で、H₂ 28.836、O₂ 29.376 J/(mol·K)［1］。組成と c<sub>p</sub> の温度変化は無視しています。</p>
+<p>積分は 4 次のルンゲ・クッタ法（600 刻み）で、着火曲線は入口温度を 70 点で計算しています。</p>
+</div>
+</section>
+
+<section class="blk" id="assume">
+<h2>仮定した値</h2>
+<div class="card scroll">
+<table>
+<thead><tr><th>反応</th><th>E<sub>a</sub></th><th>k<sub>ref</sub>（基準温度）</th><th>k<sub>m</sub></th><th>根拠</th></tr></thead>
+<tbody>
+<tr><td>H₂ 中の O₂</td><td>30 kJ/mol</td><td>20 s⁻¹（25 ℃）</td><td>30 s⁻¹</td><td rowspan="3"><b>すべて仮定値</b>。Pd 系触媒で H₂ の酸化が室温で進むという報告［2］に合わせて、室温で働く程度に置いた。CH₄ は高温でないと燃えない、という傾向を見るための値</td></tr>
+<tr><td>O₂ 中の H₂</td><td>40 kJ/mol</td><td>10 s⁻¹（25 ℃）</td><td>30 s⁻¹</td></tr>
+<tr><td>O₂ 中の CH₄</td><td>90 kJ/mol</td><td>5 s⁻¹（400 ℃）</td><td>30 s⁻¹</td></tr>
+<tr><td colspan="5">運転条件の初期値：入口の不純物 10 ppm、入口 25 ℃（CH₄ は 450 ℃）、GHSV 5,000 h⁻¹、1 atm</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="blk" id="check">
+<h2>確かめきれなかった点</h2>
+<div class="card">
+<ul>
+<li>反応次数（一次）、活性化エネルギー、速度定数、物質移動の上限は仮定です。実際の触媒では、酸素や水素の濃度による次数の変化や、水による活性の低下などがあります。</li>
+<li>H₂–O₂ 系の燃焼範囲（爆発範囲）の数値は、このページでは示していません。高濃度の処理では必ず一次資料で確かめてください。</li>
+<li>触媒の被毒物質（硫黄化合物など）は一般的な説明で、一次資料で確かめていません。</li>
+<li>Jang らの報告［2］は 13X 担持 Pd 触媒の室温での H₂ 酸化（0.3% H₂ で 95% 以上）で、ppm〜ppt 域の脱酸素の性能を示すものではありません。</li>
+</ul>
+</div>
+</section>
+
+<section class="blk" id="src">
+<h2>出典</h2>
+<div class="card">
+<ol class="src">
+<li>NIST-JANAF Thermochemical Tables：<a href="https://janaf.nist.gov/tables/H-064.html">H₂O（g）</a>、<a href="https://janaf.nist.gov/tables/H-050.html">H₂</a>、<a href="https://janaf.nist.gov/tables/O-029.html">O₂</a>、<a href="https://janaf.nist.gov/tables/C-067.html">CH₄（g）</a>、<a href="https://janaf.nist.gov/tables/C-095.html">CO₂（g）</a></li>
+<li>Y. Jang, S. M. Lee, S. S. Kim, “Effect of a modified 13X zeolite support in Pd-based catalysts for hydrogen oxidation at room temperature”, <i>RSC Adv.</i> 11, 38047–38053 (2021). <a href="https://pubs.rsc.org/en/content/articlepdf/2021/ra/d1ra06395b">PDF</a></li>
+</ol>
+<p class="foot">数値は 2026年12月19日に上記の資料で照合しました。社内の情報は含みません。</p>
+</div>
+</section>
+</main>
+<script>
+{
+const R=8.314462618;
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* ---------- 吸着層の計算 ---------- */
+function iso(p,P){const Kp=P.K*p;return [P.qm*Kp/(1+Kp),P.qm*P.K/((1+Kp)*(1+Kp))];}
+/* ---------- 書式 ---------- */
+function fT(s){if(!isFinite(s))return '–';if(s<120)return s.toFixed(0)+' 秒';const m=s/60;if(m<120)return (m<10?m.toFixed(1):m.toFixed(0))+' 分';const h=m/60;if(h<48)return (h<10?h.toFixed(1):h.toFixed(0))+' 時間';const d=h/24;if(d<730)return (d<10?d.toFixed(1):d.toFixed(0))+' 日';return (d/365.25).toFixed(1)+' 年';}
+function fY(y){if(y>=0.01)return (y*100).toPrecision(3)+' %';if(y>=1e-6)return +(y*1e6).toPrecision(3)+' ppm';if(y>=1e-9)return +(y*1e9).toPrecision(3)+' ppb';return +(y*1e12).toPrecision(3)+' ppt';}
+function fE(x,d=2){if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;if(e>=-2&&e<=3)return (+x.toPrecision(d+1)).toString();return m.toFixed(d)+'×10'+sup(e);}
+function sup(e){const map={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(e).split('').map(c=>map[c]).join('');}
+/* ---------- キャンバス ---------- */
+function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(10,r.width),h=Math.max(10,r.height);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h};}
+function ticks(a,b,log){
+  if(log){const t=[];for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.floor(Math.log10(b)+1e-9);e++)t.push(10**e);
+    if(t.length>7){const st=Math.ceil(t.length/6);return t.filter((v,i)=>i%st===0);}return t;}
+  const span=b-a,raw=span/5,mag=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*mag).find(x=>span/x<=6);
+  const t=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9*st;v+=st)t.push(+v.toPrecision(10));return t;
+}
+function tickLab(v,log){if(log){const e=Math.round(Math.log10(v));return (e>=-2&&e<=3)?String(+v.toPrecision(3)):'10'+sup(e);}return String(+v.toPrecision(6));}
+/* 軸を描いて座標変換を返す。col={ink,mut,grid} */
+function axes(c,b,o,col){
+  const xl=o.xlog,yl=o.ylog;
+  const fx=v=>xl?Math.log10(v):v, fy=v=>yl?Math.log10(v):v;
+  const X=v=>b.x+(fx(v)-fx(o.x0))/(fx(o.x1)-fx(o.x0))*b.w, Y=v=>b.y+b.h-(fy(v)-fy(o.y0))/(fy(o.y1)-fy(o.y0))*b.h;
+  c.save();c.lineWidth=1;c.font='12px "Zen Kaku Gothic New",sans-serif';
+  c.strokeStyle=col.grid;c.fillStyle=col.mut;
+  c.textAlign='center';c.textBaseline='top';
+  for(const v of ticks(o.x0,o.x1,xl)){const x=X(v);c.beginPath();c.moveTo(x,b.y);c.lineTo(x,b.y+b.h);c.stroke();c.fillText(tickLab(v,xl),x,b.y+b.h+4);}
+  c.textAlign='right';c.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,yl)){const y=Y(v);c.beginPath();c.moveTo(b.x,y);c.lineTo(b.x+b.w,y);c.stroke();c.fillText(tickLab(v,yl),b.x-5,y);}
+  c.strokeStyle=col.ink;c.globalAlpha=.6;c.strokeRect(b.x,b.y,b.w,b.h);c.globalAlpha=1;
+  c.fillStyle=col.mut;c.textAlign='center';c.textBaseline='bottom';if(o.xt)c.fillText(o.xt,b.x+b.w/2,b.y+b.h+34);
+  if(o.yt){c.save();c.translate(b.x-(o.yoff||44),b.y+b.h/2);c.rotate(-Math.PI/2);c.textBaseline='top';c.fillText(o.yt,0,0);c.restore();}
+  c.restore();
+  return {X,Y,clipOn:()=>{c.save();c.beginPath();c.rect(b.x,b.y,b.w,b.h);c.clip();},clipOff:()=>c.restore()};
+}
+function line(c,pts,X,Y,color,w=2,dash){c.save();c.strokeStyle=color;c.lineWidth=w;if(dash)c.setLineDash(dash);c.beginPath();let first=true;for(const [x,y] of pts){if(!isFinite(y)||!isFinite(x))continue;const px=X(x),py=Y(y);if(!isFinite(py)||!isFinite(px)){first=true;continue;}if(first){c.moveTo(px,py);first=false;}else c.lineTo(px,py);}c.stroke();c.restore();}
+function txt(c,s,x,y,size,color,align='left',weight=500,base='alphabetic'){c.save();c.font=weight+' '+size+'px "Hanken Grotesk","Zen Kaku Gothic New",sans-serif';c.fillStyle=color;c.textAlign=align;c.textBaseline=base;c.fillText(s,x,y);c.restore();}
+function arrow(c,x1,y1,x2,y2,color,w=2){c.save();c.strokeStyle=color;c.fillStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const a=Math.atan2(y2-y1,x2-x1),L=9;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-L*Math.cos(a-.4),y2-L*Math.sin(a-.4));c.lineTo(x2-L*Math.cos(a+.4),y2-L*Math.sin(a+.4));c.closePath();c.fill();c.restore();}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+const hash=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s);};
+function mix(a,b,t){const p=x=>[parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)];const A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(t,0,1))).join(',')+')';}
+/* ---------- 触媒層のモデル ---------- */
+const RX=[
+ {n:'H₂ 中の O₂',imp:'O₂',dH:483.65,cp:28.836,Ea:30,kref:20,Tref:298.15,km:30,ti:25,prod:'H₂O',pf:2},
+ {n:'O₂ 中の H₂',imp:'H₂',dH:241.826,cp:29.376,Ea:40,kref:10,Tref:298.15,km:30,ti:25,prod:'H₂O',pf:1},
+ {n:'O₂ 中の CH₄',imp:'CH₄',dH:802.30,cp:29.376,Ea:90,kref:5,Tref:673.15,km:30,ti:450,prod:'（CO₂ と H₂O の合計）',pf:3}];
+function keff(o,T){const kr=o.kref*Math.exp(-(o.Ea*1000/R)*(1/T-1/o.Tref));return {kr,ke:1/(1/kr+1/o.km)};}
+function reactor(o,n=600){
+  const Ti=o.ti+273.15,dTad=o.yin*o.dH*1000/o.cp,tauStd=3600/o.ghsv;
+  /* τ は温度で変わるので、層の体積分率 x で積分：dy/dx = −k_eff(T)·τ(T)·y */
+  const tau=T=>tauStd*(273.15/T)*(o.P/101325);
+  let y=1,lnY=0,x=0;const h=1/n,prof=[[0,0,Ti]];
+  const f=lny=>{const yy=Math.exp(lny),T=Ti+dTad*(1-yy);return -keff(o,T).ke*tau(T);};
+  for(let i=0;i<n;i++){const k1=f(lnY),k2=f(lnY+h/2*k1),k3=f(lnY+h/2*k2),k4=f(lnY+h*k3);lnY+=h/6*(k1+2*k2+2*k3+k4);x+=h;prof.push([x,lnY/Math.LN10,Ti+dTad*(1-Math.exp(lnY))]);}
+  return {lnY,log10:lnY/Math.LN10,yout:o.yin*Math.exp(lnY),Tout:Ti+dTad*(1-Math.exp(lnY)),dTad,tauIn:tau(Ti),prof};
+}
+/* ---------- 舞台 ---------- */
+const S={bg:'#071c33',ink:'#EAF2FA',mut:'#9fb9d4',grid:'#173f66',sky:'#8fd3ff',pk:'#ff5c8a',gd:'#ffd36e',pn:'#0f2f50',bead:'#2b5d8a'};
+const SC={ink:S.ink,mut:S.mut,grid:S.grid};
+const box=(w,h,l=.1,t=.1,r=.04,b=.16)=>({x:w*l+18,y:h*t,w:w*(1-l-r)-18,h:h*(1-t-b)});
+const memo={};const run=(k,i,over)=>memo[k]||(memo[k]=reactor({...RX[i],yin:1e-5,ghsv:3000,P:101325,...over}));
+function lightoff(o,n=70,t0=-20,t1=500){const out=[];for(let i=0;i<=n;i++){const T=t0+(t1-t0)*i/n;out.push([T,reactor({...o,ti:T},300).log10]);}return out;}
+/* ---------- シーン ---------- */
+const SCENES=[
+{t:'問い：取りにくいものは、取りやすい形に',
+ eq:'<span class="f">H₂ 中の O₂ → H₂O → 吸着で除く</span><span class="f">O₂ 中の H₂・CH₄ → H₂O・CO₂ → 吸着で除く</span><ul><li data-l="1">ゲッターは O₂ を主成分にできない</li><li data-l="2">反応させてから、得意な方法で取る</li></ul>',
+ lines:['水素の中の微量の酸素を取りたいとします。第3回のゲッターは水素を吸い込んでしまい、物理吸着では酸素は水素の中でほとんど保持できません。',
+ '逆に、酸素の中の水素やメタンを取りたい場合、金属のゲッターは酸素そのものと反応するので使えません。',
+ 'そこで、不純物を反応させて、水や二酸化炭素という吸着で取りやすい物質に変えてから取り除きます。この反応を室温付近から進めるのが触媒です。',
+ 'この回では、その反応がどこまで進むのか、どれだけ速く進むのか、そして反応の熱をどう扱うのかを順に見ていきます。'],
+ draw(c,w,h,t){
+  const stages=[['触媒層','O₂ + 2H₂ → 2H₂O',S.pk],['乾燥（吸着）','H₂O を除く',S.sky]];
+  const y=h*.4,bh=h*.22,bw=w*.28;
+  stages.forEach(([a,b2,col],i)=>{const x=w*(.18+i*.38);rr(c,x,y,bw,bh,14);c.fillStyle='#0f2f50';c.fill();c.strokeStyle=col;c.lineWidth=2;c.stroke();txt(c,a,x+bw/2,y+bh*.42,17,col,'center',700);txt(c,b2,x+bw/2,y+bh*.75,14,S.ink,'center');});
+  arrow(c,w*.04,y+bh/2,w*.17,y+bh/2,S.mut,2.5);arrow(c,w*.47,y+bh/2,w*.55,y+bh/2,S.mut,2.5);arrow(c,w*.85,y+bh/2,w*.97,y+bh/2,S.mut,2.5);
+  txt(c,'H₂ + O₂ 10 ppm',w*.04,y-12,14,S.mut);txt(c,'H₂ + H₂O 20 ppm',w*.47,y-12,13,S.mut);txt(c,'H₂（精製）',w*.97,y-12,14,S.sky,'right',700);
+  for(let i=0;i<12;i++){const ph=(t*.15+i/12)%1;const x=w*.04+ph*w*.93;const yy=y+bh*(.2+.6*hash(i));const isO=i%4===0;const col=isO?(x<w*.18+bw*.5?S.pk:(x<w*.56+bw*.5?S.gd:'rgba(0,0,0,0)')):S.sky;c.beginPath();c.arc(x,yy,isO?4.5:2.5,0,7);c.fillStyle=col;c.fill();}
+ }},
+{t:'平衡：ほぼ完全に進む',
+ eq:'<span class="f">H₂ + ½O₂ → H₂O(g)</span><span class="f">ΔfG°(298 K) = −228.6 kJ/mol　→　log K = 40.0［1］</span><ul><li data-l="1">平衡で残る O₂ は事実上ゼロ</li><li data-l="2">700 K でも log K = 15.6［1］</li><li data-l="3">限界は速度と、生成した水の除去</li></ul>',
+ lines:['水素と酸素から水ができる反応のギブズエネルギー変化は、JANAF 表によると 25 ℃で −228.6 kJ/mol。平衡定数にすると 10 の 40 乗です。',
+ '水素が主成分なら、平衡で残る酸素は事実上ゼロです。熱力学は限界になりません。',
+ '温度が上がると平衡定数は小さくなりますが、700 K でもまだ 10 の 15.6 乗あります。',
+ 'つまり、この精製の出口濃度を決めるのは、反応がどれだけ速く進むかと、できた水を後段で取り切れるかの二つです。'],
+ draw(c,w,h,t){
+  const b=box(w,h,.11,.08,.04,.18);const A=axes(c,b,{x0:298,x1:1000,y0:0,y1:45,xt:'温度（K）',yt:'log₁₀ K（H₂ + ½O₂ → H₂O）'},SC);
+  const pts=[[298.15,40.047],[500,22.884],[700,15.582],[1000,10.06]];const pr=clamp(t/4,0,1);
+  line(c,pts.filter(p=>p[0]<=298+702*pr),A.X,A.Y,S.sky,3);pts.forEach(p=>{if(p[0]<=298+702*pr){c.beginPath();c.arc(A.X(p[0]),A.Y(p[1]),6,0,7);c.fillStyle=S.pk;c.fill();txt(c,p[1].toFixed(1),A.X(p[0])+8,A.Y(p[1])-8,13,S.ink);}});
+  txt(c,'JANAF 表の値',b.x+b.w-6,b.y+16,13,S.mut,'right');
+ }},
+{t:'なぜ触媒が要るのか',
+ eq:'<span class="f">k = A·exp(−E<sub>a</sub>/RT)</span><ul><li data-l="0">平衡は「どこまで」、活性化エネルギーは「どれだけ速く」</li><li data-l="1">触媒の表面で H₂・O₂ が解離して反応する</li><li data-l="2">Pd 系触媒で室温の H₂ 酸化が進む報告［2］</li></ul>',
+ lines:['平衡ではほぼ完全に進むはずなのに、水素と酸素を室温で混ぜておくだけでは、ほとんど反応しません。反応の途中に越えるべきエネルギーの山、活性化エネルギーがあるからです。',
+ '触媒は、この山を低くします。パラジウムや白金の表面では、水素も酸素も原子に分かれて吸着し、表面の上で出会って水になります。',
+ '実際に、パラジウム系の触媒で、室温で水素の酸化が進むという報告があります。13X に担持したパラジウム触媒で、0.3% の水素を 95% 以上酸化したという結果です。',
+ '平衡は始めと終わりの位置で決まり、速さは途中の山の高さで決まる。触媒が変えるのは後者だけです。'],
+ draw(c,w,h,t){
+  const b={x:w*.1,y:h*.12,w:w*.8,h:h*.66};c.strokeStyle=S.grid;c.strokeRect(b.x,b.y,b.w,b.h);
+  const E=(x,hgt)=>.72*(1-x)+.08*x+hgt*Math.exp(-(((x-.5)/.13)**2));
+  const X=x=>b.x+x*b.w,Y=e=>b.y+b.h*(1-e);
+  const p1=[],p2=[];for(let x=0;x<=1;x+=.01){p1.push([x,E(x,.75)]);p2.push([x,E(x,.25)]);}
+  line(c,p1,X,Y,S.mut,2.5,[6,4]);line(c,p2,X,Y,S.pk,3);
+  txt(c,'触媒なし',X(.5),Y(E(.5,.75))-10,14,S.mut,'center',700);txt(c,'触媒あり',X(.5),Y(E(.5,.25))-10,14,S.pk,'center',700);
+  txt(c,'H₂ + ½O₂',X(.03),Y(.72)-12,15,S.ink);txt(c,'H₂O',X(.95),Y(.08)-12,15,S.ink,'right');
+  const ph=(t*.3)%1,xx=ph;c.beginPath();c.arc(X(xx),Y(E(xx,.25))-8,7,0,7);c.fillStyle=S.gd;c.fill();
+  txt(c,'反応の進み →',b.x+b.w-6,b.y+b.h+20,13,S.mut,'right');txt(c,'エネルギー（説明用）',b.x+6,b.y+18,13,S.mut);
+ }},
+{t:'一次反応と「何回分」の反応',
+ eq:'<span class="f">dy/dτ = −k·y　→　y<sub>out</sub>/y<sub>in</sub> = exp(−kτ)</span><ul><li data-l="1">ppm → ppt は kτ ≈ ln 10⁶ ≈ 13.8</li><li data-l="2">例：25 ℃、GHSV 3,000 h⁻¹：10 ppm → 約 18 ppt</li><li data-l="3">GHSV を 2 倍：約 13 ppb（kτ が半分）</li></ul><p class="src">速度の値は仮定（下の表）</p>',
+ lines:['少ない方の成分の濃度に比例して反応が進む、一次反応で考えます。触媒層の中を流れる間に濃度は指数関数的に減り、出口と入口の比は exp(−kτ) になります。τ はガスが触媒層にいる時間です。',
+ 'ppm を ppt まで、つまり 100 万分の 1 にするには、kτ が ln 10⁶、約 13.8 必要です。反応の時定数の 14 倍ぐらい、触媒層にいてもらう必要がある、ということです。',
+ '仮定した速度の値で、25 ℃、空間速度 3,000 毎時の触媒層に 10 ppm の酸素を含む水素を流すと、出口は約 18 ppt になりました。',
+ '空間速度を 2 倍にすると滞留時間が半分になり、kτ も半分になって、出口は約 13 ppb まで悪くなります。指数関数なので、余裕の差が桁の差になって現れます。'],
+ draw(c,w,h,t){
+  const r1=run('d',0,{}),r2=run('d2',0,{ghsv:6000}),r3=run('d05',0,{ghsv:1500});
+  const b=box(w,h,.11,.08,.04,.18);const A=axes(c,b,{x0:0,x1:1,y0:-12,y1:0.5,xt:'触媒層の中の位置（入口 → 出口）',yt:'log₁₀(y / y_in)'},SC);
+  const pr=clamp(t/5,0,1);
+  [[r3,S.gd,'GHSV 1,500'],[r1,S.sky,'GHSV 3,000'],[r2,S.pk,'GHSV 6,000']].forEach(([r,col,l],i)=>{line(c,r.prof.filter(p=>p[0]<=pr).map(p=>[p[0],p[1]]),A.X,A.Y,col,3);if(pr>=1)txt(c,l+'：'+fY(r.yout),A.X(.98),A.Y(r.log10)+(i===0?16:-8),13,col,'right',700);});
+  line(c,[[0,-6],[1,-6]],A.X,A.Y,S.mut,1,[4,4]);txt(c,'ppm → ppt（10⁻⁶）',A.X(.02),A.Y(-6)-6,12,S.mut);
+ }},
+{t:'物質移動の天井',
+ eq:'<span class="f">1/k<sub>eff</sub> = 1/k<sub>r</sub> + 1/k<sub>m</sub></span><ul><li data-l="0">反応は粒の表面で起きる</li><li data-l="1">高温では表面に届く速さが律速</li><li data-l="2">アレニウスプロットが曲がる</li></ul>',
+ lines:['反応は触媒の表面で起きるので、分子はまずガスの中から表面まで移動しなければなりません。',
+ '温度を上げると反応そのものの速さはアレニウスの式で指数関数的に増えますが、表面まで届く速さはあまり変わりません。だから高温では、届く速さが全体の速さを決めます。',
+ '反応の抵抗と移動の抵抗を足し合わせると、実効の速度定数は 1/k<sub>eff</sub> = 1/k<sub>r</sub> + 1/k<sub>m</sub>。アレニウスプロットは高温側で寝てきます。この天井を上げるには、粒を小さくするか、流速を上げて境膜を薄くします。'],
+ draw(c,w,h,t){
+  const o=RX[0],b=box(w,h,.11,.08,.04,.18);const A=axes(c,b,{x0:1.8,x1:4,y0:-1,y1:4,xt:'1000/T（1/K）',yt:'log₁₀ k（1/s）'},SC);
+  const p1=[],p2=[];for(let x=1.8;x<=4;x+=.02){const T=1000/x,k=keff(o,T);p1.push([x,Math.log10(k.kr)]);p2.push([x,Math.log10(k.ke)]);}
+  line(c,p1,A.X,A.Y,S.mut,2,[6,4]);line(c,p2,A.X,A.Y,S.pk,3);line(c,[[1.8,Math.log10(o.km)],[4,Math.log10(o.km)]],A.X,A.Y,S.gd,1.5,[3,4]);
+  txt(c,'反応だけ k_r',A.X(2.2),A.Y(Math.log10(keff(o,1000/2.2).kr))-8,13,S.mut);txt(c,'実効 k_eff',A.X(3.4),A.Y(Math.log10(keff(o,1000/3.4).ke))+18,13,S.pk,'left',700);txt(c,'物質移動の上限 k_m',A.X(3.9),A.Y(Math.log10(o.km))-8,13,S.gd,'right');
+ }},
+{t:'反応の熱：断熱温度上昇',
+ eq:'<span class="f">ΔT<sub>ad</sub> = y<sub>in</sub>·(−ΔH)/c<sub>p</sub></span><ul><li data-l="1">O₂ 1 mol で 483.6 kJ、H₂ の c<sub>p</sub> 28.8 J/(mol·K)［1］</li><li data-l="2">H₂ 中 O₂ 1% → 約 168 K、10 ppm → 0.17 K</li><li data-l="3">O₂ 中 H₂ 1% → 約 82 K、CH₄ 1000 ppm → 約 27 K</li><li data-l="4">温度が上がると反応がさらに速く → 入口濃度の管理</li></ul>',
+ lines:['反応熱も見ておきます。酸素 1 mol が水素と反応すると、水が 2 mol できて 483.6 kJ の熱が出ます。この熱がガスを温めます。',
+ '熱が逃げない断熱の層では、温度上昇は入口濃度×反応熱÷ガスの比熱で決まります。水素の比熱は JANAF 表で 28.8 J/(mol·K) です。',
+ '水素中の酸素が 1% なら約 168 K も上がります。一方、10 ppm なら 0.17 K で、問題になりません。',
+ '酸素中の水素 1% では約 82 K、酸素中のメタン 1000 ppm では約 27 K です。',
+ '温度が上がると反応はさらに速くなり、さらに熱が出ます。高濃度の処理では、入口濃度を抑えたり、薄めたりして、温度と燃焼の危険を管理する必要があります。'],
+ draw(c,w,h,t){
+  const b=box(w,h,.11,.08,.04,.18);const A=axes(c,b,{x0:0,x1:2,y0:0,y1:400,xt:'入口の不純物（%）',yt:'断熱温度上昇（K）'},SC);
+  const rows=[[RX[0],S.pk,'H₂ 中の O₂'],[RX[1],S.sky,'O₂ 中の H₂'],[RX[2],S.gd,'O₂ 中の CH₄']];
+  rows.forEach(([o,col,l],i)=>{const pts=[];for(let x=0;x<=2;x+=.02)pts.push([x,x/100*o.dH*1000/o.cp]);line(c,pts,A.X,A.Y,col,3);const xl=o===RX[0]?.9:o===RX[1]?1.6:.4;txt(c,l,A.X(xl)+8,A.Y(xl/100*o.dH*1000/o.cp)+(i===2?-8:16),13,col,'left',700);});
+  const x=2*((t*.1)%1),v=x/100*RX[0].dH*1000/RX[0].cp;c.beginPath();c.arc(A.X(x),A.Y(Math.min(400,v)),6,0,7);c.fillStyle=S.ink;c.fill();
+ }},
+{t:'着火曲線',
+ eq:'<ul><li data-l="0">低温：反応が遅く、ほとんど素通り</li><li data-l="1">ある温度から急に進む（着火）</li><li data-l="2">高温：物質移動の天井で平ら</li><li data-l="3">CH₄ は H₂ より高温が要る（仮定値で例示）</li></ul>',
+ lines:['入口温度を変えて、出口と入口の比を描いたものを着火曲線と呼びます。低温では反応が遅く、不純物はほとんど素通りします。',
+ 'ある温度を越えると、指数関数的に速くなる反応が滞留時間に追いつき、出口濃度は急に下がります。',
+ 'さらに温度を上げても、物質移動の天井に当たって、それ以上は下がりにくくなります。',
+ '同じ形でも、メタンの燃焼は水素の酸化よりずっと高い温度で着火します。ここで使った速度は仮定の値ですが、O₂ 中の CH₄ を取るには高温の触媒層が要る、という傾向は同じです。'],
+ draw(c,w,h,t){
+  if(!memo.lo){memo.lo=[lightoff({...RX[0],yin:1e-5,ghsv:3000,P:101325}),lightoff({...RX[1],yin:1e-5,ghsv:3000,P:101325}),lightoff({...RX[2],yin:1e-5,ghsv:3000,P:101325})];}
+  const b=box(w,h,.11,.08,.04,.18);const A=axes(c,b,{x0:-20,x1:500,y0:-12,y1:.5,xt:'入口温度（℃）',yt:'log₁₀(出口/入口)'},SC);
+  const pr=-20+520*clamp(t/6,0,1);A.clipOn();
+  [[0,S.pk,'H₂ 中の O₂'],[1,S.sky,'O₂ 中の H₂'],[2,S.gd,'O₂ 中の CH₄']].forEach(([i,col,l])=>{line(c,memo.lo[i].filter(p=>p[0]<=pr),A.X,A.Y,col,3);});A.clipOff();
+  txt(c,'H₂ 中の O₂',A.X(30),A.Y(-9),13,S.pk,'left',700);txt(c,'O₂ 中の H₂',A.X(80),A.Y(-4),13,S.sky,'left',700);txt(c,'O₂ 中の CH₄',A.X(330),A.Y(-.6),13,S.gd,'left',700);
+ }},
+{t:'できた物を取り切る',
+ eq:'<ul><li data-l="0">O₂ 1 mol → H₂O 2 mol（10 ppm → 20 ppm）</li><li data-l="1">出口の水分は後段の乾燥で決まる（第1回）</li><li data-l="2">CH₄ 1 mol → CO₂ 1 mol ＋ H₂O 2 mol</li><li data-l="3">反応しない不純物（N₂ など）は残る</li></ul>',
+ lines:['触媒で酸素を水に変えると、酸素 1 mol から水が 2 mol できます。10 ppm の酸素は、20 ppm の水になります。',
+ '最終的な純度は、後段の乾燥器がこの水をどこまで取れるかで決まります。第1回で見た吸着の話に戻るわけです。',
+ '酸素中のメタンを燃やすと、メタン 1 mol から二酸化炭素 1 mol と水 2 mol ができ、どちらも後段で取る必要があります。',
+ 'そして、窒素のように反応しない不純物は、触媒を通っても残ります。触媒精製は、取りたい成分を反応で取りやすい形に変える方法であって、すべてを取る方法ではありません。'],
+ draw(c,w,h,t){
+  const bars=[['O₂',10,S.pk],['H₂O',20,S.sky]],bx=w*.15,by=h*.75,bw=w*.12,sc=h*.025;
+  const ph=clamp((t%6)/3,0,1);
+  c.fillStyle=S.pk;c.fillRect(bx,by-10*sc*(1-ph),bw,10*sc*(1-ph));txt(c,'O₂ '+(10*(1-ph)).toFixed(1)+' ppm',bx+bw/2,by+20,14,S.pk,'center',700);
+  c.fillStyle=S.sky;c.fillRect(bx+bw*1.6,by-20*sc*ph,bw,20*sc*ph);txt(c,'H₂O '+(20*ph).toFixed(1)+' ppm',bx+bw*2.1,by+20,14,S.sky,'center',700);
+  arrow(c,w*.55,h*.5,w*.68,h*.5,S.mut,2.5);
+  rr(c,w*.7,h*.32,w*.22,h*.3,12);c.fillStyle='#0f2f50';c.fill();c.strokeStyle=S.sky;c.lineWidth=2;c.stroke();txt(c,'乾燥（吸着）',w*.81,h*.47,16,S.sky,'center',700);txt(c,'第1回',w*.81,h*.55,13,S.mut,'center');
+ }},
+{t:'まとめと出典',
+ eq:'<ul><li data-l="0">平衡は限界にならない（log K ≈ 40）</li><li data-l="1">出口は exp(−kτ)：ppm → ppt は kτ ≈ 14</li><li data-l="2">高温は物質移動の天井、高濃度は断熱温度上昇</li><li data-l="3">生成物は後段で取る</li></ul><p class="src">出典と仮定はページ下にまとめています。</p>',
+ lines:['水素と酸素の反応は平衡ではほぼ完全に進むので、触媒精製の限界は熱力学ではありません。',
+ '出口濃度は exp(−kτ) で決まり、ppm から ppt へは kτ が約 14 要ります。空間速度と温度で、この余裕を確保します。',
+ '高温では物質移動が天井になり、高濃度では反応熱で温度が上がります。',
+ 'できた水や二酸化炭素は後段の吸着で取ります。次回は、水素だけを原子として通すパラジウム膜を、Sieverts 則から扱います。出典と仮定はページの下にまとめました。'],
+ draw(c,w,h,t){txt(c,'平衡は終点、触媒は速さ',w/2,h*.42,Math.min(26,w*.03),S.ink,'center',700);txt(c,'↓ シミュレーションと出典はページの下',w/2,h*.62+6*Math.sin(t*3),18,S.sky,'center',700);}}
+];
+/* ---------- プレーヤー ---------- */
+const strip=s=>s.replace(/<[^>]+>/g,'');
+const dur=s=>Math.max(3,strip(s).length/6.5+.8);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const offs=[];let total=0;SCENES.forEach(sc=>{offs.push(total);sc.d=sc.lines.map(dur);sc.D=sc.d.reduce((a,b)=>a+b,0);total+=sc.D;});
+let si=0,li=0,le=0,stime=0,playing=false,speed=1,voice=false,tok=0,last=performance.now(),jaVoice=null;
+const cv=$('cv');
+function loadVoice(){try{const v=speechSynthesis.getVoices();jaVoice=v.find(x=>/^ja/i.test(x.lang))||null;}catch(e){}}
+try{loadVoice();speechSynthesis.onvoiceschanged=loadVoice;}catch(e){}
+function speak(){if(!voice||!playing)return;try{speechSynthesis.cancel();const my=++tok,u=new SpeechSynthesisUtterance(strip(SCENES[si].lines[li]));u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=speed;u.onend=()=>{if(my===tok&&playing&&voice)advance();};speechSynthesis.speak(u);}catch(e){voice=false;$('voice').setAttribute('aria-pressed','false');}}
+function showLine(){const sc=SCENES[si];$('subt').innerHTML=sc.lines[li];$('eqp').querySelectorAll('li[data-l]').forEach(e=>e.classList.toggle('on',+e.dataset.l<=li));}
+function setScene(i,l=0,keepPlay=true){si=clamp(i,0,SCENES.length-1);const sc=SCENES[si];li=clamp(l,0,sc.lines.length-1);le=0;stime=sc.d.slice(0,li).reduce((a,b)=>a+b,0);
+  $('sn').textContent='シーン '+(si+1)+' / '+SCENES.length;$('st').textContent=sc.t;$('eqp').innerHTML=sc.eq;
+  document.querySelectorAll('#chips button').forEach((b,k)=>{b.classList.toggle('cur',k===si);if(k===si)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  showLine();speak();}
+function advance(){const sc=SCENES[si];if(li<sc.lines.length-1){stime=sc.d.slice(0,li+1).reduce((a,b)=>a+b,0);li++;le=0;showLine();speak();}else if(si<SCENES.length-1){setScene(si+1);}else{setPlay(false);}}
+function setPlay(p){playing=p;$('play').textContent=p?'一時停止':'再生';if(!p){tok++;try{speechSynthesis.cancel();}catch(e){}}else speak();}
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function frame(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){le+=dt*speed;stime+=dt*speed;const d=SCENES[si].d[li];if(!voice&&le>=d)advance();else if(voice&&le>d*3+6)advance();}
+  const {c,w,h}=fit(cv);c.fillStyle=S.bg;c.fillRect(0,0,w,h);
+  try{SCENES[si].draw(c,w,h,RM?9:stime,li);}catch(e){txt(c,'描画エラー：'+e.message,20,30,14,S.pk);}
+  const pos=offs[si]+SCENES[si].d.slice(0,li).reduce((a,b)=>a+b,0)+Math.min(le,SCENES[si].d[li]);
+  $('bari').style.width=(100*pos/total).toFixed(2)+'%';$('tm').textContent=mmss(pos)+' / '+mmss(total);
+  requestAnimationFrame(frame);
+}
+$('chips').innerHTML=SCENES.map((s,i)=>'<button type="button">'+(i+1)+' '+s.t.replace(/[<>&]/g,'')+'</button>').join('');
+document.querySelectorAll('#chips button').forEach((b,i)=>b.addEventListener('click',()=>setScene(i)));
+$('play').addEventListener('click',()=>{if(!playing&&si===SCENES.length-1&&li===SCENES[si].lines.length-1&&le>=SCENES[si].d[li])setScene(0);setPlay(!playing);});
+$('prev').addEventListener('click',()=>setScene(li>0?si:si-1));
+$('next').addEventListener('click',()=>setScene(si+1));
+$('spd').addEventListener('change',e=>{speed=+e.target.value;if(playing&&voice)speak();});
+$('voice').addEventListener('click',e=>{voice=!voice;e.currentTarget.setAttribute('aria-pressed',String(voice));if(!voice){tok++;try{speechSynthesis.cancel();}catch(x){}}else{loadVoice();le=0;speak();}});
+$('bar').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),T=clamp((e.clientX-r.left)/r.width,0,1)*total;let i=0;while(i<SCENES.length-1&&offs[i+1]<=T)i++;let acc=offs[i],l=0;while(l<SCENES[i].lines.length-1&&acc+SCENES[i].d[l]<=T){acc+=SCENES[i].d[l];l++;}setScene(i,l);});
+const scriptText=()=>SCENES.map((s,i)=>'【シーン'+(i+1)+'　'+s.t+'】\n'+s.lines.map(strip).join('\n')).join('\n\n');
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget,tx=scriptText();try{await navigator.clipboard.writeText(tx);b.textContent='コピーしました';setTimeout(()=>b.textContent='台本をコピー',2000);}catch(x){const t=$('scriptbox');t.value=tx;t.style.display='block';t.select();b.textContent='下の欄から選択してコピー';}});
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();$('play').click();}else if(e.key==='ArrowRight')setScene(si+1);else if(e.key==='ArrowLeft')setScene(si-1);});
+setScene(0);requestAnimationFrame(frame);
+
+/* ---------- シミュレーション ---------- */
+let rxi=0,cur=null;
+const ids=['yi','ti','sv','pp','ea','kr','km'];
+const val=id=>+$(id).value;
+function defs(i){const o=RX[i];return {yi:-5,ti:o.ti,sv:Math.log10(3000),pp:101.325,ea:o.Ea,kr:Math.log10(o.kref),km:Math.log10(o.km)};}
+function setVals(v){ids.forEach(id=>{if(v[id]!==undefined)$(id).value=v[id];});}
+function pal(){const e=document.createElement('span');document.body.appendChild(e);const g=n=>{e.style.color='var('+n+')';return getComputedStyle(e).color;};const o={ink:g('--ink'),mut:g('--mut'),grid:g('--line'),ac:g('--ac'),pk:g('--pk'),wa:g('--wa')};e.remove();return o;}
+let P=pal();
+function opts(){const b=RX[rxi];return {...b,yin:10**val('yi'),ti:val('ti'),ghsv:10**val('sv'),P:val('pp')*1000,Ea:val('ea'),kref:10**val('kr'),km:10**val('km')};}
+function compute(){
+  const o=opts();
+  $('yio').textContent=fY(o.yin)+' '+o.imp;$('tio').textContent=o.ti+' ℃';$('svo').textContent=Math.round(o.ghsv).toLocaleString('ja-JP')+' h⁻¹';$('ppo').textContent=val('pp').toFixed(0)+' kPa';
+  $('eao').textContent=o.Ea+' kJ/mol';$('kro').textContent=fE(o.kref)+' s⁻¹（'+(o.Tref-273.15).toFixed(0)+' ℃）';$('kmo').textContent=fE(o.km)+' s⁻¹';
+  const r=reactor(o);cur={o,r,lo:lightoff(o)};
+  $('r_out').textContent=r.yout<1e-15?'< 0.001 ppt':fY(r.yout);$('r_da').textContent=r.log10.toFixed(2);$('r_dt').textContent=r.dTad<1?r.dTad.toFixed(2)+' K':r.dTad.toFixed(0)+' K';
+  $('r_tm').textContent=(r.Tout-273.15).toFixed(0)+' ℃';$('r_pr').textContent=fY(o.yin*o.pf*(1-Math.exp(r.lnY)))+' '+o.prod;$('r_tau').textContent=r.tauIn.toPrecision(2)+' 秒';
+  const w=[];if(r.dTad>50)w.push('断熱温度上昇が大きい条件です。燃焼範囲と最高温度を一次資料で確かめる必要があります（このモデルは燃焼を扱いません）。');
+  if(r.Tout-273.15>500)w.push('出口温度がモデルの想定範囲を超えています。');
+  $('warn').textContent=w.join(' ');draw();
+}
+function draw(){
+  if(!cur)return;const {o,r,lo}=cur;
+  {const {c,w,h}=fit($('pz'));c.clearRect(0,0,w,h);const b={x:64,y:12,w:w-130,h:h-56};
+   const ymin=Math.min(-1,Math.floor(r.log10)-1);
+   const A=axes(c,b,{x0:0,x1:1,y0:ymin,y1:.3,xt:'触媒層の中の位置（入口 → 出口）',yt:'log₁₀(y/y_in)',yoff:52},P);
+   line(c,r.prof.map(p=>[p[0],p[1]]),A.X,A.Y,P.ac,2.5);
+   const T0=r.prof[0][2],T1=r.prof[r.prof.length-1][2],tmin=T0-273.15,tmax=Math.max(tmin+1,T1-273.15);
+   const Yt=v=>b.y+b.h-(v-tmin)/(tmax-tmin)*b.h;
+   c.save();c.strokeStyle=P.pk;c.lineWidth=2.5;c.setLineDash([6,4]);c.beginPath();r.prof.forEach((p,i)=>{const x=A.X(p[0]),y=Yt(p[2]-273.15);i?c.lineTo(x,y):c.moveTo(x,y);});c.stroke();c.restore();
+   txt(c,tmax.toFixed(tmax-tmin<5?1:0)+' ℃',b.x+b.w+6,b.y+10,12,P.pk);txt(c,tmin.toFixed(0)+' ℃',b.x+b.w+6,b.y+b.h,12,P.pk);}
+  {const {c,w,h}=fit($('plo'));c.clearRect(0,0,w,h);const b={x:64,y:12,w:w-82,h:h-56};
+   const ymin=Math.min(-1,Math.floor(Math.min(...lo.map(p=>p[1])))-1);
+   const A=axes(c,b,{x0:-20,x1:500,y0:Math.max(ymin,-20),y1:.3,xt:'入口温度（℃）',yt:'log₁₀(出口/入口)',yoff:52},P);
+   A.clipOn();line(c,lo,A.X,A.Y,P.ac,2.5);line(c,[[o.ti,-30],[o.ti,1]],A.X,A.Y,P.pk,1.2,[4,4]);A.clipOff();}
+  {const {c,w,h}=fit($('par'));c.clearRect(0,0,w,h);const b={x:64,y:12,w:w-82,h:h-56};
+   const p1=[],p2=[];for(let x=1.25;x<=4;x+=.02){const k=keff(o,1000/x);p1.push([x,Math.log10(k.kr)]);p2.push([x,Math.log10(k.ke)]);}
+   const ys=p1.concat(p2).map(p=>p[1]),y0=Math.max(-6,Math.floor(Math.min(...ys))),y1=Math.ceil(Math.max(...p2.map(p=>p[1])))+1;
+   const A=axes(c,b,{x0:1.25,x1:4,y0,y1,xt:'1000/T（1/K）',yt:'log₁₀ k（1/s）',yoff:52},P);
+   A.clipOn();line(c,p1,A.X,A.Y,P.mut,1.5,[5,4]);line(c,p2,A.X,A.Y,P.ac,2.5);const xc=1000/(o.ti+273.15);line(c,[[xc,y0],[xc,y1]],A.X,A.Y,P.pk,1.2,[4,4]);A.clipOff();}
+}
+let pend=0;const sched=()=>{if(!pend){pend=1;setTimeout(()=>{pend=0;compute();},40);}};
+ids.forEach(id=>$(id).addEventListener('input',sched));
+function applyRx(i,reset){rxi=i;document.querySelectorAll('#rx button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===i)));if(reset)setVals(defs(i));}
+document.querySelectorAll('#rx button').forEach(b=>b.addEventListener('click',()=>{applyRx(+b.dataset.r,true);compute();}));
+$('rst').addEventListener('click',()=>{setVals(defs(rxi));compute();});
+const ro=new ResizeObserver(()=>draw());ro.observe($('pz'));
+const redraw=()=>{P=pal();draw();};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function start(d){d=d||{};applyRx(d.rx||0,true);if(d.vals)setVals(d.vals);compute();}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({rx:rxi,vals:Object.fromEntries(ids.map(id=>[id,val(id)]))}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}
+</script>
+</body>
+</html>

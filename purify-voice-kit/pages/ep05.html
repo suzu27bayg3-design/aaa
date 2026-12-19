@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ガス精製の原理 第5回 Pd 膜</title>
+<meta name="claude:search" content="ガス精製を原理から理解する解説動画の第5回。水素だけを原子として通すパラジウム膜を、解離・溶解・拡散・再結合の過程、Sieverts 則と平方根の推進力、透過係数の温度依存、回収率の限界、ピンホールからの漏れで決まる純度、水素化物と脆化、表面の被毒の順に自動再生のシーンと字幕で説明する。後半には膜モジュールを長さ方向に積分するシミュレーションがあり、圧力・温度・膜厚・面積・欠陥の量を変えると回収率と製品の純度が変わる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F7FA,#0a2540);--sf:light-dark(#FFFFFF,#0f2f50);--ink:light-dark(#0a2540,#EAF2FA);--mut:light-dark(#4A5F75,#9fb9d4);--line:light-dark(#D2DCE6,#21486f);
+--ac:light-dark(#0b5fa5,#8fd3ff);--pk:light-dark(#c8264f,#ff5c8a);--acs:light-dark(#E3EFFA,#123a60);--was:light-dark(#FFF2D6,#3a3216);--wa:light-dark(#7a5200,#ffd36e);
+--fd:"Hanken Grotesk","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--fb:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--fb);overflow-x:clip}
+a{color:var(--ac)}
+h1,h2,h3{font-family:var(--fd);line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);font-weight:700}
+h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:20px 0 8px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.top{background:#0a2540;color:#EAF2FA;padding-block:22px 6px}
+.top p{margin:6px 0 0;color:#9fb9d4;max-width:72ch}
+.top .ep{font:500 15px var(--fd);color:#8fd3ff}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font-size:14px;padding:5px 12px;border:1px solid #21486f;border-radius:999px;color:#8fd3ff;text-decoration:none}
+/* player */
+.stage{background:#0a2540;color:#EAF2FA;padding-block:12px 22px}
+.player{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px}
+@media(max-width:860px){.player{grid-template-columns:minmax(0,1fr)}}
+.screen{position:relative;background:#071c33;border-radius:12px;overflow:hidden;aspect-ratio:16/10}
+#cv{width:100%;height:100%;display:block}
+.side{background:#0f2f50;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.side .sn{font:500 14px var(--fd);color:#8fd3ff}
+.side h2{color:#fff;font-size:clamp(20px,2.3vw,26px);margin:0}
+.eq{font:15px/1.6 var(--fb);color:#EAF2FA}
+.eq .f{display:block;background:#0a2540;border-left:3px solid #8fd3ff;padding:8px 10px;margin:6px 0;border-radius:4px;font-family:var(--fm);font-size:14.5px;overflow-x:auto;white-space:nowrap}
+.eq ul{margin:6px 0;padding-left:1.2em}
+.eq li{margin:3px 0;opacity:.35;transition:opacity .4s}
+.eq li.on{opacity:1}
+.eq .src{font-size:13px;color:#9fb9d4}
+.eq .src a{color:#8fd3ff}
+.sub{margin-top:12px;background:#071c33;border-radius:10px;padding:12px 16px;min-height:5.4em;font-size:clamp(16px,1.9vw,19px);line-height:1.65;color:#fff}
+.sub .who{color:#8fd3ff;font:500 13px var(--fd);display:block;margin-bottom:2px}
+.bar{height:6px;background:#173f66;border-radius:3px;margin-top:10px;cursor:pointer;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:#ff5c8a;border-radius:3px;width:0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ctrl button,.ctrl select{min-height:44px;padding:0 14px;font:500 15px var(--fb);border:1px solid #21486f;background:#0f2f50;color:#EAF2FA;border-radius:8px;cursor:pointer}
+.ctrl button.pri{background:#8fd3ff;color:#0a2540;border-color:#8fd3ff;font-weight:700;min-width:96px}
+.ctrl button[aria-pressed=true]{background:#ff5c8a;border-color:#ff5c8a;color:#fff}
+.ctrl .tm{font:14px var(--fm);color:#9fb9d4;margin-left:auto}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.chips button{flex:none;min-height:40px;padding:0 12px;font:13px var(--fb);border:1px solid #21486f;background:transparent;color:#9fb9d4;border-radius:999px;cursor:pointer}
+.chips button.cur{background:#123a60;color:#fff;border-color:#8fd3ff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd36e;outline-offset:2px}
+/* doc */
+main{padding-block:28px 40px}
+section.blk{margin-bottom:36px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:16px}
+.simg{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.simg{grid-template-columns:minmax(0,1fr)}}
+.ctl{margin:8px 0 12px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.ctl output{font-family:var(--fm);color:var(--ac);white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--ac);margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.seg button,.bt{min-height:44px;font:500 14px var(--fb);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer;padding:0 10px}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--sf);border-color:var(--ac)}
+fieldset{border:0;margin:0 0 4px;padding:0}
+legend{font:700 15px var(--fd);margin:6px 0 2px;padding:0}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.ro div{background:var(--acs);border-radius:8px;padding:8px 12px}
+.ro b{display:block;font:500 clamp(18px,2.2vw,24px) var(--fm)}
+.ro span{font-size:13px;color:var(--mut)}
+.pl{width:100%;display:block;height:300px;background:var(--sf);border:1px solid var(--line);border-radius:10px}
+.pl.s{height:230px}
+.cap{font-size:14px;color:var(--mut);margin:6px 0 14px}
+.warn{background:var(--was);color:var(--wa);border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0}
+.warn:empty{display:none}
+.tl{display:flex;align-items:center;gap:10px;margin:6px 0}
+.tl input{flex:1}
+.mdl p{max-width:80ch}
+.fx{font-family:var(--fm);background:var(--acs);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap;font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+ol.src li{margin:6px 0}
+.tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:999px;background:var(--was);color:var(--wa);margin-left:4px}
+.foot{font-size:13px;color:var(--mut)}
+#scriptbox{width:100%;height:160px;font:13px var(--fb);display:none;margin-top:8px;border-radius:8px;border:1px solid #21486f;background:#071c33;color:#EAF2FA;padding:8px}
+@media(prefers-reduced-motion:reduce){.eq li{transition:none}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w">
+<div class="ep">ガス精製の原理　第5回 / 全8回</div>
+<h1>Pd 膜：水素だけを通す金属</h1>
+<p>パラジウムの膜は、水素を原子として溶かし込み、反対側で再び分子に戻して通します。原理的には水素以外を通さないのに、なぜ純度に限界があり、回収率を上げすぎると純度が落ちるのかを、Sieverts 則と欠陥の流れから確かめます。</p>
+<div class="links"><a href="#sim">シミュレーション</a><a href="#model">モデルと式</a><a href="#assume">仮定した値</a><a href="#check">確かめきれなかった点</a><a href="#src">出典</a></div><div class="links" aria-label="シリーズの回"><a href="https://claude.ai/artifact/Sxj4CMGnEX28yeR971cT7a">第1回 吸着と破過曲線</a><a href="https://claude.ai/artifact/5Cbrruxa21m9J1j1rq1ToR">第2回 PSA と TSA</a><a href="https://claude.ai/artifact/2kgpsrCeLEuF6wLkqz9cmx">第3回 ゲッター</a><a href="https://claude.ai/artifact/Qv1KsuwGT3UZ6aQmy7FB7P">第4回 触媒精製</a><a aria-current="page" style="background:#8fd3ff;color:#0a2540;border-color:#8fd3ff">第5回 Pd 膜</a><a href="https://claude.ai/artifact/AcyeAwocL6bb4NRFqdjm4b">第6回 高分子膜</a><a href="https://claude.ai/artifact/Cv8XYz5UPVAobFuWQEXaxZ">第7回 深冷分離</a><a href="https://claude.ai/artifact/QJf6aFEZ2sE5CKJHvxW6Ph">第8回 出口純度の評価</a><a href="https://claude.ai/artifact/FotRXAeLyLwMMswJsBu2Wy">ガス精製まとめ</a><a href="https://claude.ai/artifact/Es9hySQsyDCrtSZY128p8D">ドリル</a></div>
+</div></div>
+
+<div class="stage"><div class="w">
+<div class="player">
+<div class="screen"><canvas id="cv" aria-label="シーンのアニメーション"></canvas></div>
+<div class="side">
+<div class="sn" id="sn">シーン 1</div>
+<h2 id="st">問い</h2>
+<div class="eq" id="eqp"></div>
+</div>
+</div>
+<div class="sub" id="sub" aria-live="polite"><span class="who">ナレーション</span><span id="subt">再生ボタンを押すと始まります。</span></div>
+<div class="bar" id="bar" title="クリックでその位置へ"><i id="bari"></i></div>
+<div class="ctrl">
+<button id="prev" aria-label="前のシーン">前へ</button>
+<button id="play" class="pri">再生</button>
+<button id="next" aria-label="次のシーン">次へ</button>
+<select id="spd" aria-label="再生速度"><option value="0.75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option></select>
+<button id="voice" aria-pressed="false" title="ブラウザの音声合成で読み上げます">音声読み上げ</button>
+<button id="copy">台本をコピー</button>
+<span class="tm" id="tm">0:00 / 0:00</span>
+</div>
+<div class="chips" id="chips"></div>
+<textarea id="scriptbox" readonly aria-label="台本"></textarea>
+</div></div>
+
+<main class="w">
+<section class="blk" id="sim">
+<h2>シミュレーション：Pd 膜モジュール</h2>
+<p class="cap">供給側は押し出し流れ、透過側は一定の圧力とし、膜面積の方向に積分します。水素は Sieverts 則、不純物は膜の欠陥（ピンホール）を通る Knudsen 型の流れとしています。透過係数は文献の Arrhenius 式、欠陥の量（選択比）は<b>仮定</b>です。</p>
+<div class="simg">
+<div class="card">
+<fieldset><legend>供給ガス</legend>
+<div class="seg" id="feed" style="grid-template-columns:minmax(0,1fr)"><button aria-pressed="true" data-f="hp">高純度 H₂ をさらに精製（99.99%）</button><button aria-pressed="false" data-f="mix">H₂ 75% の混合ガスから回収</button></div>
+<div class="ctl"><label for="xh">供給中の H₂<output id="xho"></output></label><input type="range" id="xh" min="0.5" max="0.99999" step="0.00001"></div>
+<div class="ctl"><label for="fl">供給流量（標準状態）<output id="flo"></output></label><input type="range" id="fl" min="0.5" max="50" step="0.5"></div>
+<div class="ctl"><label for="mi">不純物の分子量<output id="mio"></output></label><input type="range" id="mi" min="4" max="64" step="1"></div>
+</fieldset>
+<fieldset><legend>運転条件</legend>
+<div class="ctl"><label for="pf">供給側の圧力（絶対）<output id="pfo"></output></label><input type="range" id="pf" min="200" max="3000" step="10"></div>
+<div class="ctl"><label for="pp">透過側の圧力（絶対）<output id="ppo"></output></label><input type="range" id="pp" min="5" max="500" step="5"></div>
+<div class="ctl"><label for="tt">温度<output id="tto"></output></label><input type="range" id="tt" min="250" max="550" step="5"></div>
+</fieldset>
+<fieldset><legend>膜</legend>
+<div class="ctl"><label for="th">膜厚<output id="tho"></output></label><input type="range" id="th" min="2" max="100" step="1"></div>
+<div class="ctl"><label for="ar">膜面積<output id="aro"></output></label><input type="range" id="ar" min="-3" max="0" step="0.01"></div>
+<div class="ctl"><label for="ss">欠陥の少なさ：H₂/N₂ 理想選択比（仮定）<output id="sso"></output></label><input type="range" id="ss" min="2" max="8" step="0.05"></div>
+</fieldset>
+<button class="bt" id="rst">初期値に戻す</button>
+</div>
+<div>
+<div class="ro">
+<div><b id="r_rec">–</b><span>H₂ 回収率</span></div>
+<div><b id="r_imp">–</b><span>製品（透過側）の不純物</span></div>
+<div><b id="r_xr">–</b><span>出口（非透過側）の H₂</span></div>
+<div><b id="r_xm">–</b><span>H₂ が下がりうる下限 P<sub>p</sub>/P<sub>f</sub></span></div>
+<div><b id="r_j">–</b><span>入口での H₂ 流束</span></div>
+<div><b id="r_phi">–</b><span>透過係数 φ</span></div>
+</div>
+<div class="warn" id="warn"></div>
+<canvas class="pl s" id="pm" aria-label="膜面積方向の分布"></canvas>
+<p class="cap">膜面積の方向（入口 → 出口）の、供給側 H₂ の割合（青）と、その場所で膜を通るガス中の不純物の割合（桃色、対数・右目盛）。</p>
+<canvas class="pl s" id="pa" aria-label="面積と回収率と純度"></canvas>
+<p class="cap">膜面積を変えたときの回収率（青）と製品の不純物（桃色、対数・右目盛）。縦線は今の面積。</p>
+<canvas class="pl s" id="pj" aria-label="Sieverts プロット"></canvas>
+<p class="cap">供給側の H₂ 分圧の平方根と流束（純 H₂ のとき）。Sieverts 則なら直線になり、横軸との交点は √P<sub>p</sub>。</p>
+</div>
+</div>
+</section>
+
+<section class="blk mdl" id="model">
+<h2>モデルと式</h2>
+<div class="card">
+<h3>Sieverts 則と流束</h3>
+<span class="fx">H₂(g) ⇄ 2H(Pd 中)　→　c = K<sub>s</sub>·√p</span>
+<span class="fx">J<sub>H₂</sub> = (φ/L)·(√p<sub>f,H₂</sub> − √p<sub>p,H₂</sub>)、　φ = D·K<sub>s</sub></span>
+<p>膜の中の拡散が律速のときの式です［1］［2］。報告されている圧力の指数 n は 0.5〜0.7 が多く、表面の過程や供給側の境膜が効くと 0.5 からずれます［1］［2］。</p>
+<span class="fx">φ(T) = 9.29×10⁻⁸·exp(−11.7 kJ/mol / RT)　mol·m⁻¹·s⁻¹·Pa⁻⁰·⁵</span>
+<p>純 Pd のモデル入力として Alraeesi・Gardner が使った値です［2］。300 ℃で 8.0×10⁻⁹ になり、Suzuki・Yukawa が示す 300 ℃の 9.65×10⁻⁹［1］より約 17% 低い値です。</p>
+<h3>欠陥からの漏れ</h3>
+<span class="fx">J<sub>i</sub> = Q·√(M<sub>H₂</sub>/M<sub>i</sub>)·p<sub>f,i</sub></span>
+<p>ピンホールを分子が壁にぶつかりながら通る Knudsen 型の流れを仮定し、Q は「供給 1 MPa・透過 0.1 MPa の純ガスで測った H₂/N₂ 理想選択比」から決めています。透過側の不純物の分圧は小さいので無視しました。</p>
+<h3>モジュールの積分</h3>
+<p>供給側を押し出し流れとし、膜面積の方向に、1 刻みで H₂ または不純物の 1% 以上が抜けないよう刻み幅を変えて積分します。透過側は圧力 P<sub>p</sub> の H₂ とみなし（不純物はごく少ない）、供給側の H₂ 分圧が P<sub>p</sub> まで下がると水素は通らなくなります。</p>
+</div>
+</section>
+
+<section class="blk" id="assume">
+<h2>仮定した値</h2>
+<div class="card scroll">
+<table>
+<thead><tr><th>項目</th><th>値</th><th>根拠</th></tr></thead>
+<tbody>
+<tr><td>H₂/N₂ 理想選択比（欠陥の量）</td><td>10⁵</td><td><b>仮定値</b>。膜の作り方と状態で桁違いに変わる</td></tr>
+<tr><td>膜厚</td><td>25 µm</td><td><b>仮定値</b>（計算例）</td></tr>
+<tr><td>運転条件の初期値</td><td>供給 99.99% H₂（不純物は N₂ 相当）、毎分 5 L、1 MPa／0.15 MPa、400 ℃、0.01 m²</td><td>計算例</td></tr>
+<tr><td>透過係数</td><td>純 Pd の Arrhenius 式</td><td>［2］の値。Pd-Ag 合金は温度依存が異なる［1］</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="blk" id="check">
+<h2>確かめきれなかった点</h2>
+<div class="card">
+<ul>
+<li>純 Pd の α/β 水素化物の転移の臨界点（約 300 ℃・約 2 MPa とよく書かれる）は、読んだ資料で確かめられていません。Pd に 23〜25 mol% の Ag を加えると転移が抑えられ、臨界温度は約 20 ℃になる、という記述は確認しました［1］。</li>
+<li>CO・H₂S・不飽和炭化水素による表面の被毒は一般的な説明で、このページで読んだ資料では数値を確かめていません。</li>
+<li>欠陥の流れを Knudsen 型としたのは仮定です。大きな欠陥では粘性流になり、圧力への依存が変わります。</li>
+<li>モデルは等温で、膜の外側の境膜（濃度分極）は入れていません。</li>
+</ul>
+</div>
+</section>
+
+<section class="blk" id="src">
+<h2>出典</h2>
+<div class="card">
+<ol class="src">
+<li>A. Suzuki, H. Yukawa, “A Review for Consistent Analysis of Hydrogen Permeability through Dense Metallic Membranes”, <i>Membranes</i> 10, 120 (2020). <a href="https://www.mdpi.com/2077-0375/10/6/120">MDPI</a></li>
+<li>A. Alraeesi, T. Gardner, “Assessment of Sieverts Law Assumptions and ‘n’ Values in Palladium Membranes: Experimental and Theoretical Analyses”, <i>Membranes</i> 11, 778 (2021). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8540459">PMC8540459</a></li>
+</ol>
+<p class="foot">数値は 2026年12月19日に上記の資料で照合しました。社内の情報は含みません。</p>
+</div>
+</section>
+</main>
+<script>
+{
+const R=8.314462618;
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* ---------- 吸着層の計算 ---------- */
+function iso(p,P){const Kp=P.K*p;return [P.qm*Kp/(1+Kp),P.qm*P.K/((1+Kp)*(1+Kp))];}
+/* ---------- 書式 ---------- */
+function fT(s){if(!isFinite(s))return '–';if(s<120)return s.toFixed(0)+' 秒';const m=s/60;if(m<120)return (m<10?m.toFixed(1):m.toFixed(0))+' 分';const h=m/60;if(h<48)return (h<10?h.toFixed(1):h.toFixed(0))+' 時間';const d=h/24;if(d<730)return (d<10?d.toFixed(1):d.toFixed(0))+' 日';return (d/365.25).toFixed(1)+' 年';}
+function fY(y){if(y>=0.01)return (y*100).toPrecision(3)+' %';if(y>=1e-6)return +(y*1e6).toPrecision(3)+' ppm';if(y>=1e-9)return +(y*1e9).toPrecision(3)+' ppb';return +(y*1e12).toPrecision(3)+' ppt';}
+function fE(x,d=2){if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;if(e>=-2&&e<=3)return (+x.toPrecision(d+1)).toString();return m.toFixed(d)+'×10'+sup(e);}
+function sup(e){const map={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(e).split('').map(c=>map[c]).join('');}
+/* ---------- キャンバス ---------- */
+function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(10,r.width),h=Math.max(10,r.height);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h};}
+function ticks(a,b,log){
+  if(log){const t=[];for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.floor(Math.log10(b)+1e-9);e++)t.push(10**e);
+    if(t.length>7){const st=Math.ceil(t.length/6);return t.filter((v,i)=>i%st===0);}return t;}
+  const span=b-a,raw=span/5,mag=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*mag).find(x=>span/x<=6);
+  const t=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9*st;v+=st)t.push(+v.toPrecision(10));return t;
+}
+function tickLab(v,log){if(log){const e=Math.round(Math.log10(v));return (e>=-2&&e<=3)?String(+v.toPrecision(3)):'10'+sup(e);}return String(+v.toPrecision(6));}
+/* 軸を描いて座標変換を返す。col={ink,mut,grid} */
+function axes(c,b,o,col){
+  const xl=o.xlog,yl=o.ylog;
+  const fx=v=>xl?Math.log10(v):v, fy=v=>yl?Math.log10(v):v;
+  const X=v=>b.x+(fx(v)-fx(o.x0))/(fx(o.x1)-fx(o.x0))*b.w, Y=v=>b.y+b.h-(fy(v)-fy(o.y0))/(fy(o.y1)-fy(o.y0))*b.h;
+  c.save();c.lineWidth=1;c.font='12px "Zen Kaku Gothic New",sans-serif';
+  c.strokeStyle=col.grid;c.fillStyle=col.mut;
+  c.textAlign='center';c.textBaseline='top';
+  for(const v of ticks(o.x0,o.x1,xl)){const x=X(v);c.beginPath();c.moveTo(x,b.y);c.lineTo(x,b.y+b.h);c.stroke();c.fillText(tickLab(v,xl),x,b.y+b.h+4);}
+  c.textAlign='right';c.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,yl)){const y=Y(v);c.beginPath();c.moveTo(b.x,y);c.lineTo(b.x+b.w,y);c.stroke();c.fillText(tickLab(v,yl),b.x-5,y);}
+  c.strokeStyle=col.ink;c.globalAlpha=.6;c.strokeRect(b.x,b.y,b.w,b.h);c.globalAlpha=1;
+  c.fillStyle=col.mut;c.textAlign='center';c.textBaseline='bottom';if(o.xt)c.fillText(o.xt,b.x+b.w/2,b.y+b.h+34);
+  if(o.yt){c.save();c.translate(b.x-(o.yoff||44),b.y+b.h/2);c.rotate(-Math.PI/2);c.textBaseline='top';c.fillText(o.yt,0,0);c.restore();}
+  c.restore();
+  return {X,Y,clipOn:()=>{c.save();c.beginPath();c.rect(b.x,b.y,b.w,b.h);c.clip();},clipOff:()=>c.restore()};
+}
+function line(c,pts,X,Y,color,w=2,dash){c.save();c.strokeStyle=color;c.lineWidth=w;if(dash)c.setLineDash(dash);c.beginPath();let first=true;for(const [x,y] of pts){if(!isFinite(y)||!isFinite(x))continue;const px=X(x),py=Y(y);if(!isFinite(py)||!isFinite(px)){first=true;continue;}if(first){c.moveTo(px,py);first=false;}else c.lineTo(px,py);}c.stroke();c.restore();}
+function txt(c,s,x,y,size,color,align='left',weight=500,base='alphabetic'){c.save();c.font=weight+' '+size+'px "Hanken Grotesk","Zen Kaku Gothic New",sans-serif';c.fillStyle=color;c.textAlign=align;c.textBaseline=base;c.fillText(s,x,y);c.restore();}
+function arrow(c,x1,y1,x2,y2,color,w=2){c.save();c.strokeStyle=color;c.fillStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const a=Math.atan2(y2-y1,x2-x1),L=9;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-L*Math.cos(a-.4),y2-L*Math.sin(a-.4));c.lineTo(x2-L*Math.cos(a+.4),y2-L*Math.sin(a+.4));c.closePath();c.fill();c.restore();}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+const hash=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s);};
+function mix(a,b,t){const p=x=>[parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)];const A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(t,0,1))).join(',')+')';}
+/* ---------- Pd 膜モジュールのモデル ---------- */
+const PHI0=9.29e-8,EP=11.7e3; /* Alraeesi・Gardner 表 3（純 Pd のモデル入力） */
+const phiT=T=>PHI0*Math.exp(-EP/(R*T));
+const MH2=2.016;
+function module(o,n=400){
+  /* o: Fslm, xH2(feed), Pf, Pp (Pa), T(K), L(m), A(m2), S(H2/N2 理想選択比 at ref), M(不純物の分子量) */
+  const phi=phiT(o.T),pf=o.Pf,pp=o.Pp;
+  const Jref=phi/o.L*(Math.sqrt(1e6)-Math.sqrt(1e5)),Q=Jref/(o.S*Math.sqrt(MH2/28.014)*9e5); /* 欠陥の Knudsen 型コンダクタンス */
+  const kq=Q*Math.sqrt(MH2/o.M);
+  let nH=o.Fslm/22.414/60*o.xH2,nI=o.Fslm/22.414/60*(1-o.xH2);const nH0=nH;let pH=0,pI=0,a=0,it=0;const prof=[[0,o.xH2,0,0]];
+  while(a<o.A&&it<40000){it++;const x=nH/(nH+nI),ph=x*pf,pi=(1-x)*pf;const JH=phi/o.L*Math.max(0,Math.sqrt(ph)-Math.sqrt(pp)),JI=kq*pi;
+    let h=o.A/400;if(JH*h>.01*nH)h=Math.max(.01*nH/Math.max(JH,1e-30),o.A*1e-7);if(JI*h>.01*nI&&nI>0)h=Math.min(h,Math.max(.01*nI/JI,o.A*1e-7));h=Math.min(h,o.A-a);
+    const dH=Math.min(nH,JH*h),dI=Math.min(nI,JI*h);nH-=dH;nI-=dI;pH+=dH;pI+=dI;a+=h;
+    if(prof.length<1||a/o.A-prof[prof.length-1][0]>=.004||a>=o.A)prof.push([a/o.A,nH/(nH+nI),JH,JI/(JH+JI||1)]);}
+  const xr=nH/(nH+nI);
+  return {rec:pH/nH0,purityImp:pI/(pH+pI),xr,xrMin:pp/pf,Jin:phi/o.L*Math.max(0,Math.sqrt(o.xH2*pf)-Math.sqrt(pp)),phi,prof,permSlm:(pH+pI)*22.414*60,Q:kq};
+}
+/* ---------- 舞台 ---------- */
+const S={bg:'#071c33',ink:'#EAF2FA',mut:'#9fb9d4',grid:'#173f66',sky:'#8fd3ff',pk:'#ff5c8a',gd:'#ffd36e',pn:'#0f2f50',bead:'#2b5d8a'};
+const SC={ink:S.ink,mut:S.mut,grid:S.grid};
+const box=(w,h,l=.1,t=.1,r=.04,b=.16)=>({x:w*l+18,y:h*t,w:w*(1-l-r)-18,h:h*(1-t-b)});
+const BASE={Fslm:5,xH2:.9999,Pf:1e6,Pp:1.5e5,T:673.15,L:25e-6,A:.01,S:1e5,M:28.014};
+const memo={};const mrun=(k,o)=>memo[k]||(memo[k]=module({...BASE,...o}));
+function areaSweep(o,n=60){const out=[];for(let i=0;i<=n;i++){const A=10**(-3+3*i/n);const r=module({...o,A});out.push([A,r.rec,r.purityImp]);}return out;}
+/* ---------- シーン ---------- */
+const SCENES=[
+{t:'問い：水素だけを通す膜',
+ eq:'<ul><li data-l="0">金属の膜に、水素だけが溶け込んで通る</li><li data-l="1">ほかの分子は原理的に通れない</li><li data-l="2">それでも純度と回収率には限界がある</li></ul>',
+ lines:['パラジウムという金属の薄い膜は、水素だけを通すことで知られています。',
+ '分子の大きさでふるい分けるのではありません。水素だけが原子として金属に溶け込み、反対側へ抜けていくので、ほかの分子は原理的に通れないのです。',
+ 'それなのに、実際の膜には純度の限界があり、回収率を上げようとすると純度が落ちることがあります。この回では、その理由を式と計算で確かめます。'],
+ draw(c,w,h,t){
+  const mx=w*.5,mw=w*.04;c.fillStyle='#8a9bb0';c.fillRect(mx-mw/2,h*.1,mw,h*.75);txt(c,'Pd 膜',mx,h*.93,14,S.mut,'center',700);
+  for(let i=0;i<40;i++){const isH=i%5!==0,ph=(t*.12+hash(i))%1,y=h*(.15+.65*hash(i+3));let x=w*.05+ph*w*.9;
+   if(!isH&&x>mx-mw/2-8){x=mx-mw/2-8-((t*20+i*13)%40);}
+   if(isH&&x>mx-mw/2&&x<mx+mw/2){c.beginPath();c.arc(x,y,2.5,0,7);c.fillStyle=S.gd;c.fill();continue;}
+   c.beginPath();c.arc(x,y,isH?3:5,0,7);c.fillStyle=isH?S.gd:S.pk;c.fill();}
+  txt(c,'供給側（高圧）',w*.25,h*.08,14,S.mut,'center');txt(c,'透過側（低圧）',w*.75,h*.08,14,S.mut,'center');
+  txt(c,'黄＝H₂　桃＝不純物',w*.25,h*.93,13,S.mut,'center');
+ }},
+{t:'5 つの段階',
+ eq:'<ul><li data-l="0">① 表面で H₂ が H 原子に解離</li><li data-l="1">② H が金属の中に溶け込む</li><li data-l="2">③ 濃度差で反対側へ拡散</li><li data-l="3">④ 反対側の表面に出て</li><li data-l="3">⑤ H₂ に戻って離れる</li></ul>',
+ lines:['水素は 5 つの段階で膜を通ります。まず供給側の表面で、水素分子が 2 つの水素原子に分かれます。',
+ '水素原子は金属の格子の隙間に溶け込みます。',
+ '膜の中では、供給側の方が溶けている水素の濃度が高いので、濃度差に押されて反対側へ拡散します。',
+ '反対側の表面に出た水素原子は、再び 2 つずつ結び付いて水素分子に戻り、離れていきます。厚さ数十 µm の膜なら、多くの場合は③の拡散が一番遅く、全体の速さを決めます。'],
+ draw(c,w,h,t){
+  const x0=w*.35,x1=w*.65,y0=h*.15,y1=h*.8;c.fillStyle='#4b5d72';c.fillRect(x0,y0,x1-x0,y1-y0);
+  for(let i=0;i<8;i++)for(let j=0;j<10;j++){c.beginPath();c.arc(x0+(i+.5)*(x1-x0)/8,y0+(j+.5)*(y1-y0)/10,6,0,7);c.fillStyle='#6d8096';c.fill();}
+  const st=Math.floor(t/1.8)%5,f=(t%1.8)/1.8,yy=h*.45;
+  const P=[[w*.2,yy],[x0+10,yy],[x1-10,yy+20],[x1+4,yy+20],[w*.82,yy+20]];
+  if(st===0){c.beginPath();c.arc(w*.2+(x0-w*.2-10)*f-6,yy,6,0,7);c.arc(w*.2+(x0-w*.2-10)*f+6,yy,6,0,7);c.fillStyle=S.gd;c.fill();}
+  else if(st<4){const a=P[st],b2=st===1?[x0+30,yy]:P[st+1]||P[4];const x=a[0]+(b2[0]-a[0])*f,y=a[1]+(b2[1]-a[1])*f;c.beginPath();c.arc(x,y,5,0,7);c.fillStyle=S.gd;c.fill();c.beginPath();c.arc(x,y+40,5,0,7);c.fill();}
+  else{c.beginPath();c.arc(x1+20+f*w*.15-6,yy+20,6,0,7);c.arc(x1+20+f*w*.15+6,yy+20,6,0,7);c.fillStyle=S.gd;c.fill();}
+  txt(c,['① 解離','② 溶解','③ 拡散','④ 表面へ','⑤ 再結合'][st],w/2,h*.93,18,S.ink,'center',700);
+ }},
+{t:'Sieverts 則',
+ eq:'<span class="f">H₂ ⇄ 2H　→　c = K<sub>s</sub>·√p</span><span class="f">J = (D/L)(c<sub>f</sub> − c<sub>p</sub>) = (φ/L)(√p<sub>f</sub> − √p<sub>p</sub>)</span><ul><li data-l="1">1 分子が 2 原子 → 平方根</li><li data-l="2">φ = D·K<sub>s</sub>（透過係数）</li></ul>',
+ lines:['水素分子 1 つが原子 2 つになる平衡なので、平衡定数は「溶けた濃度の 2 乗 ÷ 分圧」になります。だから溶ける量は、分圧の平方根に比例します。これが Sieverts 則で、第3回のゲッターの式と同じ考え方です。',
+ '膜の両面の濃度は、それぞれの側の分圧の平方根で決まり、その差をフィックの法則で膜の厚さで割ると、流束が出てきます。',
+ '拡散係数と溶解の定数の積を透過係数 φ とまとめると、J = (φ/L)(√p<sub>f</sub> − √p<sub>p</sub>) という、Pd 膜の基本の式になります。'],
+ draw(c,w,h,t){
+  const x0=w*.38,x1=w*.62,y0=h*.15,y1=h*.8;c.fillStyle='#4b5d72';c.fillRect(x0,y0,x1-x0,y1-y0);
+  const cf=.85,cp=.35;const Y=v=>y1-v*(y1-y0);
+  c.strokeStyle=S.gd;c.lineWidth=3;c.beginPath();c.moveTo(x0,Y(cf));c.lineTo(x1,Y(cp));c.stroke();
+  txt(c,'c_f = K_s √p_f',x0-8,Y(cf),15,S.gd,'right',700);txt(c,'c_p = K_s √p_p',x1+8,Y(cp),15,S.gd,'left',700);
+  txt(c,'L',(x0+x1)/2,y1+20,15,S.mut,'center');
+  const f=(t*.4)%1;c.beginPath();c.arc(x0+(x1-x0)*f,Y(cf+(cp-cf)*f)-10,5,0,7);c.fillStyle=S.ink;c.fill();
+  txt(c,'膜の中の水素濃度',(x0+x1)/2,y0-10,13,S.mut,'center');
+ }},
+{t:'透過係数と流束の大きさ',
+ eq:'<span class="f">φ(300 ℃) ≈ 9.65×10⁻⁹ mol·m⁻¹·s⁻¹·Pa⁻⁰·⁵［1］</span><span class="f">φ = 9.29×10⁻⁸·exp(−11.7 kJ/mol / RT)［2］</span><ul><li data-l="1">2 つの値は 300 ℃で約 17% の差</li><li data-l="2">20 µm、1 MPa／0.1 MPa → 約 0.33 mol/(m²·s)</li><li data-l="3">温度が上がると φ は増える</li></ul>',
+ lines:['純パラジウムの透過係数は、Suzuki と Yukawa のまとめでは 300 ℃で約 9.65×10⁻⁹ mol·m⁻¹·s⁻¹·Pa⁻⁰·⁵ です。',
+ 'Alraeesi と Gardner がモデルに使った Arrhenius 式では、300 ℃で 8.0×10⁻⁹。資料によって 2 割程度の違いがあります。',
+ '厚さ 20 µm の膜で、供給側 1 MPa、透過側 0.1 MPa の純水素なら、流束は約 0.33 mol/(m²·s)。1 m² あたり毎分 400 L 以上の水素が通る計算です。',
+ '透過係数の活性化エネルギーは約 12 kJ/mol で、温度を上げるとゆっくり増えます。'],
+ draw(c,w,h,t){
+  const b=box(w,h,.12,.08,.04,.18);const A=axes(c,b,{x0:200,x1:550,y0:0,y1:1.6e-8,xt:'温度（℃）',yt:'φ（mol·m⁻¹·s⁻¹·Pa⁻⁰·⁵）',yoff:54},SC);
+  const p=[];for(let T=200;T<=550;T+=5)p.push([T,phiT(T+273.15)]);line(c,p,A.X,A.Y,S.sky,3);
+  c.beginPath();c.arc(A.X(300),A.Y(9.65e-9),7,0,7);c.fillStyle=S.pk;c.fill();txt(c,'Suzuki・Yukawa（300 ℃）',A.X(300)+10,A.Y(9.65e-9)-8,13,S.pk,'left',700);
+  txt(c,'Alraeesi・Gardner の式',A.X(470),A.Y(phiT(743))+20,13,S.sky,'left',700);
+ }},
+{t:'平方根の推進力',
+ eq:'<ul><li data-l="0">透過側が真空なら、圧力 4 倍で流束 2 倍</li><li data-l="1">透過側 0.1 MPa だと 1 → 4 MPa で約 2.5 倍</li><li data-l="2">報告された指数 n は 0.5〜0.7 が多い［1］［2］</li></ul>',
+ lines:['推進力が圧力そのものではなく平方根の差なので、圧力を上げても流束は比例しては増えません。透過側が真空なら、供給圧を 4 倍にしても流束は 2 倍です。',
+ '透過側が 0.1 MPa のときは、1 MPa から 4 MPa に上げると約 2.5 倍になります。透過側の平方根を引く分、低い圧力では効率が落ちているからです。',
+ '実際の膜では、表面での解離や、供給側のガス膜での濃度の偏りが効いて、指数が 0.5 からずれ、0.5〜0.7 の値が多く報告されています。指数を測ると、どの段階が遅いのかの手がかりになります。'],
+ draw(c,w,h,t){
+  const b=box(w,h,.12,.08,.04,.18);const A=axes(c,b,{x0:0,x1:2200,y0:0,y1:1.2,xt:'√p_f（Pa⁰·⁵）',yt:'流束（mol·m⁻²·s⁻¹）',yoff:44},SC);
+  const ph=phiT(573.15),L=20e-6;
+  for(const [pp,col,l] of [[0,S.gd,'透過側 真空'],[1e5,S.sky,'透過側 0.1 MPa']]){const p=[];for(let s=Math.sqrt(pp);s<=2200;s+=10)p.push([s,ph/L*(s-Math.sqrt(pp))]);line(c,p,A.X,A.Y,col,3);txt(c,l,A.X(1500),A.Y(ph/L*(1500-Math.sqrt(pp)))+(pp?18:-8),13,col,'left',700);}
+  for(const P of [1e6,4e6]){const s=Math.sqrt(P);line(c,[[s,0],[s,1.2]],A.X,A.Y,S.mut,1,[4,4]);txt(c,P/1e6+' MPa',A.X(s)+4,b.y+14,12,S.mut);}
+ }},
+{t:'回収率の限界',
+ eq:'<span class="f">√(x·P<sub>f</sub>) = √P<sub>p</sub>　で推進力ゼロ</span><span class="f">x<sub>min</sub> = P<sub>p</sub>/P<sub>f</sub></span><ul><li data-l="1">1 MPa／0.15 MPa → 供給側の H₂ は 15% までしか下がらない</li><li data-l="2">H₂ 75% の混合ガス：回収率は約 94% が上限（計算例）</li></ul>',
+ lines:['膜の入口から出口へ進むにつれて、供給側の水素は抜けていき、残りのガスに占める水素の割合は下がります。供給側の水素分圧が透過側の圧力まで下がると、推進力がなくなって水素は通らなくなります。',
+ 'その割合の下限は P<sub>p</sub>/P<sub>f</sub> です。供給 1 MPa、透過 0.15 MPa なら、供給側の水素は 15% までしか下がりません。',
+ '水素 75% の混合ガスでは、出口の水素を 15% まで下げても、この計算例で回収できる水素は約 94% が上限です。回収率を上げるには、圧力比を大きくするしかありません。'],
+ draw(c,w,h,t){
+  const r=mrun('mix',{xH2:.75,A:.05});const b=box(w,h,.11,.08,.04,.18);
+  const A=axes(c,b,{x0:0,x1:1,y0:0,y1:1,xt:'膜面積の方向（入口 → 出口）',yt:'供給側の H₂ の割合'},SC);
+  const pr=clamp(t/5,0,1);line(c,r.prof.filter(p=>p[0]<=pr).map(p=>[p[0],p[1]]),A.X,A.Y,S.sky,3);
+  line(c,[[0,.15],[1,.15]],A.X,A.Y,S.pk,2,[6,4]);txt(c,'下限 P_p/P_f = 0.15',A.X(.6),A.Y(.15)-8,14,S.pk,'left',700);
+  if(pr>=1)txt(c,'回収率 '+(r.rec*100).toFixed(0)+' %',A.X(.6),A.Y(.6),18,S.ink,'left',700);
+ }},
+{t:'純度は欠陥で決まる',
+ eq:'<span class="f">J<sub>i</sub> ∝ p<sub>f,i</sub>/√M<sub>i</sub>（ピンホール、Knudsen 型）</span><ul><li data-l="1">H₂ は √p、漏れは p に比例 → 高圧ほど純度が落ちる</li><li data-l="2">例：選択比 10⁵ で製品 N₂ 約 2.3 ppb、10⁶ で約 0.23 ppb</li><li data-l="3">圧力依存の違いで、欠陥の漏れを見分けられる</li></ul><p class="src">99.99% H₂、毎分 5 L、1/0.15 MPa、400 ℃、25 µm、0.01 m²（選択比は仮定）</p>',
+ lines:['欠陥のない Pd 膜は水素以外を通しません。実際に不純物が入ってくるのは、ピンホールや、膜と支持体の継ぎ目などの欠陥からです。',
+ '小さな欠陥を通る流れは、分子が壁にぶつかりながら進む Knudsen 型と考えると、分圧に比例し、分子量の平方根に反比例します。水素は平方根の差で通るのに、漏れは分圧そのものに比例するので、圧力を上げるほど漏れの割合が増えます。',
+ '計算例として、99.99% の水素を精製する膜で、欠陥の量を純ガスの H₂/N₂ 選択比 10⁵ と仮定すると、製品に入る N₂ は約 2.3 ppb でした。選択比が 10 倍の 10⁶ なら約 0.23 ppb です。',
+ '圧力を変えたときの不純物の増え方が、水素の平方根とは違う比例の形になれば、それは膜そのものではなく欠陥からの漏れだと見分けられます。'],
+ draw(c,w,h,t){
+  const b=box(w,h,.12,.08,.04,.18);const A=axes(c,b,{x0:2,x1:8,y0:-12,y1:-6,xt:'log₁₀ 選択比（H₂/N₂、純ガス）',yt:'log₁₀ 製品中の N₂ モル分率',yoff:46},SC);
+  if(!memo.sv){memo.sv=[];for(let e=2;e<=8;e+=.1)memo.sv.push([e,Math.log10(module({...BASE,S:10**e}).purityImp)]);}
+  const pr=2+6*clamp(t/5,0,1);line(c,memo.sv.filter(p=>p[0]<=pr),A.X,A.Y,S.pk,3);
+  for(const [e,l] of [[5,'約 2.3 ppb'],[6,'約 0.23 ppb']]){const v=Math.log10(module({...BASE,S:10**e}).purityImp);if(pr>=e){c.beginPath();c.arc(A.X(e),A.Y(v),6,0,7);c.fillStyle=S.ink;c.fill();txt(c,l,A.X(e)+8,A.Y(v)-8,13,S.ink,'left',700);}}
+ }},
+{t:'回収率を上げすぎると純度が落ちる',
+ eq:'<ul><li data-l="0">面積を増やす → 回収率は上がる</li><li data-l="1">供給側に不純物が濃縮 → 漏れが増える</li><li data-l="2">例：0.01 m² で 76%・2.3 ppb、0.0125 m² で 95%・3.8 ppb、0.02 m² で約 100%・5 ppm</li></ul>',
+ lines:['膜面積を増やすと、より多くの水素が通るので回収率は上がります。',
+ 'ところが、水素が抜けた分だけ、供給側に残るガスには不純物が濃くなっていきます。不純物の分圧が上がれば、欠陥からの漏れも増えます。',
+ 'この計算例では、面積 0.01 m² で回収率 76%、製品の N₂ は 2.3 ppb。0.0125 m² にすると回収率 95%、3.8 ppb。0.02 m² まで広げると、水素はほぼすべて通りますが、供給側の出口付近は不純物ばかりになり、製品の N₂ は約 5 ppm まで悪くなりました。',
+ '高純度の水素を得たいなら、回収率を欲張らず、不純物が濃くなったガスを出口から適度に捨てる必要があります。'],
+ draw(c,w,h,t){
+  if(!memo.as)memo.as=areaSweep(BASE);
+  const b=box(w,h,.11,.08,.1,.18);const A=axes(c,b,{x0:1e-3,x1:1,y0:0,y1:1,xlog:1,xt:'膜面積（m²）',yt:'H₂ 回収率'},SC);
+  const pr=10**(-3+3*clamp(t/6,0,1));line(c,memo.as.filter(p=>p[0]<=pr).map(p=>[p[0],p[1]]),A.X,A.Y,S.sky,3);
+  const Yr=v=>b.y+b.h-(Math.log10(Math.max(v,1e-12))+12)/8*b.h;
+  c.save();c.strokeStyle=S.pk;c.lineWidth=3;c.beginPath();let f=true;memo.as.filter(p=>p[0]<=pr).forEach(p=>{const x=A.X(p[0]),y=Yr(p[2]);f?c.moveTo(x,y):c.lineTo(x,y);f=false;});c.stroke();c.restore();
+  for(const v of [-12,-9,-6]){txt(c,'10'+sup(v),b.x+b.w+6,Yr(10**v)+4,12,S.pk);}
+  txt(c,'回収率',A.X(.0013),A.Y(.12),13,S.sky,'left',700);txt(c,'製品中の N₂（右目盛）',A.X(.05),Yr(1e-6)-10,13,S.pk,'left',700);
+ }},
+{t:'水素化物、脆化、被毒',
+ eq:'<ul><li data-l="0">純 Pd は水素化物の相変化で格子が膨らみ、繰り返すと割れる</li><li data-l="1">Ag 23〜25 mol% で転移を抑え、臨界温度は約 20 ℃［1］</li><li data-l="2">CO・H₂S などは表面の解離を妨げる（一般的な説明）</li></ul>',
+ lines:['純パラジウムは、低い温度で水素を多く吸うと、格子の大きさが違う水素化物の相に変わります。この変化を繰り返すと膜がゆがみ、割れてしまいます。',
+ 'そこで実用の膜には銀を加えたパラジウム銀合金が使われます。Suzuki と Yukawa のまとめでは、銀を 23〜25 mol% 加えると転移が抑えられ、臨界温度は約 20 ℃まで下がるとされています。',
+ 'また、一酸化炭素や硫化水素などが表面に強く吸着すると、最初の段階の解離が妨げられて流束が落ちます。これは一般的な説明で、程度は条件によって大きく変わります。'],
+ draw(c,w,h,t){
+  const ph=Math.floor(t/3)%2;const x0=w*.15,x1=w*.45,y0=h*.2,y1=h*.75;
+  for(let k=0;k<2;k++){const ox=k?w*.45:0,swell=k===0&&ph?6:0;c.fillStyle=k===0?'#6d8096':'#8a9bb0';for(let i=0;i<5;i++)for(let j=0;j<6;j++){c.beginPath();c.arc(x0+ox+(i+.5)*(x1-x0)/5+(ph&&k===0?(i-2)*swell:0),y0+(j+.5)*(y1-y0)/6,10+(k===0&&ph?3:0),0,7);c.fill();}
+   txt(c,k?'Pd-Ag：転移を抑える':(ph?'純 Pd：水素化物で膨らむ':'純 Pd'),x0+ox+(x1-x0)/2,y1+28,15,k?S.sky:S.pk,'center',700);}
+ }},
+{t:'まとめと出典',
+ eq:'<ul><li data-l="0">解離・溶解・拡散 → Sieverts 則、平方根の推進力</li><li data-l="1">回収率の上限は P<sub>p</sub>/P<sub>f</sub> で決まる</li><li data-l="2">純度は欠陥の漏れで決まり、高圧・高回収率で悪化</li><li data-l="3">Pd-Ag で脆化を避ける</li></ul><p class="src">出典と仮定はページ下にまとめています。</p>',
+ lines:['Pd 膜は、水素が原子として溶けて拡散するので、推進力は分圧の平方根の差になります。',
+ '供給側の水素分圧が透過側の圧力まで下がると止まるので、回収率の上限は圧力比で決まります。',
+ '純度は膜そのものではなく欠陥からの漏れで決まり、高い圧力や、回収率の上げすぎで悪くなります。',
+ '脆化を避けるために Pd-Ag 合金が使われます。次回は、すべてのガスが溶けて拡散する高分子膜を、溶解拡散モデルと選択性の上限から扱います。'],
+ draw(c,w,h,t){txt(c,'水素は √p で通り、不純物は p で漏れる',w/2,h*.42,Math.min(24,w*.028),S.ink,'center',700);txt(c,'↓ シミュレーションと出典はページの下',w/2,h*.62+6*Math.sin(t*3),18,S.sky,'center',700);}}
+];
+/* ---------- プレーヤー ---------- */
+const strip=s=>s.replace(/<[^>]+>/g,'');
+const dur=s=>Math.max(3,strip(s).length/6.5+.8);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const offs=[];let total=0;SCENES.forEach(sc=>{offs.push(total);sc.d=sc.lines.map(dur);sc.D=sc.d.reduce((a,b)=>a+b,0);total+=sc.D;});
+let si=0,li=0,le=0,stime=0,playing=false,speed=1,voice=false,tok=0,last=performance.now(),jaVoice=null;
+const cv=$('cv');
+function loadVoice(){try{const v=speechSynthesis.getVoices();jaVoice=v.find(x=>/^ja/i.test(x.lang))||null;}catch(e){}}
+try{loadVoice();speechSynthesis.onvoiceschanged=loadVoice;}catch(e){}
+function speak(){if(!voice||!playing)return;try{speechSynthesis.cancel();const my=++tok,u=new SpeechSynthesisUtterance(strip(SCENES[si].lines[li]));u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=speed;u.onend=()=>{if(my===tok&&playing&&voice)advance();};speechSynthesis.speak(u);}catch(e){voice=false;$('voice').setAttribute('aria-pressed','false');}}
+function showLine(){const sc=SCENES[si];$('subt').innerHTML=sc.lines[li];$('eqp').querySelectorAll('li[data-l]').forEach(e=>e.classList.toggle('on',+e.dataset.l<=li));}
+function setScene(i,l=0,keepPlay=true){si=clamp(i,0,SCENES.length-1);const sc=SCENES[si];li=clamp(l,0,sc.lines.length-1);le=0;stime=sc.d.slice(0,li).reduce((a,b)=>a+b,0);
+  $('sn').textContent='シーン '+(si+1)+' / '+SCENES.length;$('st').textContent=sc.t;$('eqp').innerHTML=sc.eq;
+  document.querySelectorAll('#chips button').forEach((b,k)=>{b.classList.toggle('cur',k===si);if(k===si)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  showLine();speak();}
+function advance(){const sc=SCENES[si];if(li<sc.lines.length-1){stime=sc.d.slice(0,li+1).reduce((a,b)=>a+b,0);li++;le=0;showLine();speak();}else if(si<SCENES.length-1){setScene(si+1);}else{setPlay(false);}}
+function setPlay(p){playing=p;$('play').textContent=p?'一時停止':'再生';if(!p){tok++;try{speechSynthesis.cancel();}catch(e){}}else speak();}
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function frame(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){le+=dt*speed;stime+=dt*speed;const d=SCENES[si].d[li];if(!voice&&le>=d)advance();else if(voice&&le>d*3+6)advance();}
+  const {c,w,h}=fit(cv);c.fillStyle=S.bg;c.fillRect(0,0,w,h);
+  try{SCENES[si].draw(c,w,h,RM?9:stime,li);}catch(e){txt(c,'描画エラー：'+e.message,20,30,14,S.pk);}
+  const pos=offs[si]+SCENES[si].d.slice(0,li).reduce((a,b)=>a+b,0)+Math.min(le,SCENES[si].d[li]);
+  $('bari').style.width=(100*pos/total).toFixed(2)+'%';$('tm').textContent=mmss(pos)+' / '+mmss(total);
+  requestAnimationFrame(frame);
+}
+$('chips').innerHTML=SCENES.map((s,i)=>'<button type="button">'+(i+1)+' '+s.t.replace(/[<>&]/g,'')+'</button>').join('');
+document.querySelectorAll('#chips button').forEach((b,i)=>b.addEventListener('click',()=>setScene(i)));
+$('play').addEventListener('click',()=>{if(!playing&&si===SCENES.length-1&&li===SCENES[si].lines.length-1&&le>=SCENES[si].d[li])setScene(0);setPlay(!playing);});
+$('prev').addEventListener('click',()=>setScene(li>0?si:si-1));
+$('next').addEventListener('click',()=>setScene(si+1));
+$('spd').addEventListener('change',e=>{speed=+e.target.value;if(playing&&voice)speak();});
+$('voice').addEventListener('click',e=>{voice=!voice;e.currentTarget.setAttribute('aria-pressed',String(voice));if(!voice){tok++;try{speechSynthesis.cancel();}catch(x){}}else{loadVoice();le=0;speak();}});
+$('bar').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),T=clamp((e.clientX-r.left)/r.width,0,1)*total;let i=0;while(i<SCENES.length-1&&offs[i+1]<=T)i++;let acc=offs[i],l=0;while(l<SCENES[i].lines.length-1&&acc+SCENES[i].d[l]<=T){acc+=SCENES[i].d[l];l++;}setScene(i,l);});
+const scriptText=()=>SCENES.map((s,i)=>'【シーン'+(i+1)+'　'+s.t+'】\n'+s.lines.map(strip).join('\n')).join('\n\n');
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget,tx=scriptText();try{await navigator.clipboard.writeText(tx);b.textContent='コピーしました';setTimeout(()=>b.textContent='台本をコピー',2000);}catch(x){const t=$('scriptbox');t.value=tx;t.style.display='block';t.select();b.textContent='下の欄から選択してコピー';}});
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();$('play').click();}else if(e.key==='ArrowRight')setScene(si+1);else if(e.key==='ArrowLeft')setScene(si-1);});
+setScene(0);requestAnimationFrame(frame);
+
+/* ---------- シミュレーション ---------- */
+const DEFS={hp:{xh:.9999,fl:5,mi:28,pf:1000,pp:150,tt:400,th:25,ar:-2,ss:5},mix:{xh:.75,fl:5,mi:28,pf:1000,pp:150,tt:400,th:25,ar:Math.log10(.05),ss:5}};
+let feed='hp',cur=null;
+const ids=Object.keys(DEFS.hp);
+const val=id=>+$(id).value;
+function setVals(v){ids.forEach(id=>{if(v[id]!==undefined)$(id).value=v[id];});}
+function pal(){const e=document.createElement('span');document.body.appendChild(e);const g=n=>{e.style.color='var('+n+')';return getComputedStyle(e).color;};const o={ink:g('--ink'),mut:g('--mut'),grid:g('--line'),ac:g('--ac'),pk:g('--pk'),wa:g('--wa')};e.remove();return o;}
+let P=pal();
+function opts(){return {Fslm:val('fl'),xH2:val('xh'),Pf:val('pf')*1000,Pp:val('pp')*1000,T:val('tt')+273.15,L:val('th')*1e-6,A:10**val('ar'),S:10**val('ss'),M:val('mi')};}
+function compute(){
+  const o=opts();
+  $('xho').textContent=o.xH2>=.999?(o.xH2*100).toFixed(4)+' %（不純物 '+fY(1-o.xH2)+'）':(o.xH2*100).toFixed(1)+' %';$('flo').textContent=o.Fslm+' L/min';$('mio').textContent=o.M+(o.M===28?'（N₂・CO 相当）':o.M===16?'（CH₄ 相当）':o.M===44?'（CO₂ 相当）':'');
+  $('pfo').textContent=(o.Pf/1e6).toFixed(2)+' MPa';$('ppo').textContent=(o.Pp/1e6).toFixed(3)+' MPa';$('tto').textContent=val('tt')+' ℃';$('tho').textContent=val('th')+' µm';$('aro').textContent=o.A.toPrecision(2)+' m²';$('sso').textContent=fE(o.S,1);
+  const w=[];if(o.Pp>=o.Pf*o.xH2){$('warn').textContent='透過側の圧力が供給側の H₂ 分圧以上なので、水素は通りません。';cur=null;return;}
+  const r=module(o);cur={o,r,sw:areaSweep(o)};
+  $('r_rec').textContent=(r.rec*100).toFixed(1)+' %';$('r_imp').textContent=r.purityImp<1e-15?'< 0.001 ppt':fY(r.purityImp);$('r_xr').textContent=(r.xr*100).toFixed(r.xr>.99?3:1)+' %';
+  $('r_xm').textContent=(100*r.xrMin).toFixed(1)+' %';$('r_j').textContent=r.Jin.toPrecision(2)+' mol/(m²·s)';$('r_phi').textContent=fE(r.phi)+'';
+  if(r.xr<r.xrMin*1.05)w.push('供給側の H₂ が下限近くまで下がっています。出口付近では不純物が濃く、漏れが増えています。');
+  if(o.T<573.15)w.push('300 ℃未満では、純 Pd は水素化物の相変化で傷みやすい温度域です（Pd-Ag 合金でも透過係数の温度依存が変わります）。');
+  $('warn').textContent=w.join(' ');draw();
+}
+function draw(){
+  if(!cur)return;const {o,r,sw}=cur;
+  const logAx=(c,b,lo,hi,col)=>{const Y=v=>b.y+b.h-(Math.log10(Math.max(v,10**lo))-lo)/(hi-lo)*b.h;for(let e=lo;e<=hi;e+=3)txt(c,'10'+sup(e),b.x+b.w+6,Y(10**e)+4,11,col);return Y;};
+  {const {c,w,h}=fit($('pm'));c.clearRect(0,0,w,h);const b={x:64,y:12,w:w-120,h:h-56};
+   const A=axes(c,b,{x0:0,x1:1,y0:0,y1:1.02,xt:'膜面積の方向（入口 → 出口）',yt:'供給側の H₂',yoff:52},P);
+   line(c,r.prof.map(p=>[p[0],p[1]]),A.X,A.Y,P.ac,2.5);line(c,[[0,r.xrMin],[1,r.xrMin]],A.X,A.Y,P.wa,1.2,[4,4]);
+   const Y=logAx(c,b,-12,0,P.pk);c.save();c.strokeStyle=P.pk;c.lineWidth=2;c.beginPath();let f=true;r.prof.forEach(p=>{if(p[0]===0)return;const x=A.X(p[0]),y=Y(p[3]);f?c.moveTo(x,y):c.lineTo(x,y);f=false;});c.stroke();c.restore();}
+  {const {c,w,h}=fit($('pa'));c.clearRect(0,0,w,h);const b={x:64,y:12,w:w-120,h:h-56};
+   const A=axes(c,b,{x0:1e-3,x1:1,y0:0,y1:1.02,xlog:1,xt:'膜面積（m²）',yt:'H₂ 回収率',yoff:52},P);
+   line(c,sw.map(p=>[p[0],p[1]]),A.X,A.Y,P.ac,2.5);const Y=logAx(c,b,-12,0,P.pk);
+   c.save();c.strokeStyle=P.pk;c.lineWidth=2;c.beginPath();sw.forEach((p,i)=>{const x=A.X(p[0]),y=Y(p[2]);i?c.lineTo(x,y):c.moveTo(x,y);});c.stroke();c.restore();
+   line(c,[[o.A,0],[o.A,1.02]],A.X,A.Y,P.mut,1.2,[4,4]);}
+  {const {c,w,h}=fit($('pj'));c.clearRect(0,0,w,h);const b={x:64,y:12,w:w-82,h:h-56};const ph=r.phi,L=o.L,smax=Math.sqrt(3e6);
+   const jmax=ph/L*(smax-Math.sqrt(o.Pp));const A=axes(c,b,{x0:0,x1:smax,y0:0,y1:jmax*1.05,xt:'√p_f,H₂（Pa⁰·⁵）',yt:'J（mol/(m²·s)）',yoff:52},P);
+   const pts=[];for(let s=Math.sqrt(o.Pp);s<=smax;s+=smax/200)pts.push([s,ph/L*(s-Math.sqrt(o.Pp))]);line(c,pts,A.X,A.Y,P.ac,2.5);
+   const sf=Math.sqrt(o.Pf*o.xH2);c.beginPath();c.arc(A.X(sf),A.Y(ph/L*(sf-Math.sqrt(o.Pp))),5,0,7);c.fillStyle=P.pk;c.fill();}
+}
+let pend=0;const sched=()=>{if(!pend){pend=1;setTimeout(()=>{pend=0;compute();},40);}};
+ids.forEach(id=>$(id).addEventListener('input',sched));
+function applyFeed(f,reset){feed=f;document.querySelectorAll('#feed button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));if(reset)setVals(DEFS[f]);}
+document.querySelectorAll('#feed button').forEach(b=>b.addEventListener('click',()=>{applyFeed(b.dataset.f,true);compute();}));
+$('rst').addEventListener('click',()=>{setVals(DEFS[feed]);compute();});
+const ro=new ResizeObserver(()=>draw());ro.observe($('pm'));
+const redraw=()=>{P=pal();draw();};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function start(d){d=d||{};applyFeed(d.feed||'hp',true);if(d.vals)setVals(d.vals);compute();}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({feed,vals:Object.fromEntries(ids.map(id=>[id,val(id)]))}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}
+</script>
+</body>
+</html>

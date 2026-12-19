@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ガス精製の原理 第6回 高分子膜</title>
+<meta name="claude:search" content="ガス精製を原理から理解する解説動画の第6回。すべてのガスが溶けて拡散する高分子膜を、溶解拡散モデル（透過係数＝拡散係数×溶解度）、Barrer と GPU、Robeson の上限、圧力比の壁、十字流モジュールでの純度と回収率の引き換えの順に、自動再生のシーンと字幕で説明する。後半には空気からの窒素製造と混合ガスからの水素回収を計算するシミュレーションがあり、選択比・圧力比・膜面積を変えると純度と回収率が変わる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F7FA,#0a2540);--sf:light-dark(#FFFFFF,#0f2f50);--ink:light-dark(#0a2540,#EAF2FA);--mut:light-dark(#4A5F75,#9fb9d4);--line:light-dark(#D2DCE6,#21486f);
+--ac:light-dark(#0b5fa5,#8fd3ff);--pk:light-dark(#c8264f,#ff5c8a);--acs:light-dark(#E3EFFA,#123a60);--was:light-dark(#FFF2D6,#3a3216);--wa:light-dark(#7a5200,#ffd36e);
+--fd:"Hanken Grotesk","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--fb:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--fb);overflow-x:clip}
+a{color:var(--ac)}
+h1,h2,h3{font-family:var(--fd);line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);font-weight:700}
+h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:20px 0 8px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.top{background:#0a2540;color:#EAF2FA;padding-block:22px 6px}
+.top p{margin:6px 0 0;color:#9fb9d4;max-width:72ch}
+.top .ep{font:500 15px var(--fd);color:#8fd3ff}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font-size:14px;padding:5px 12px;border:1px solid #21486f;border-radius:999px;color:#8fd3ff;text-decoration:none}
+/* player */
+.stage{background:#0a2540;color:#EAF2FA;padding-block:12px 22px}
+.player{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px}
+@media(max-width:860px){.player{grid-template-columns:minmax(0,1fr)}}
+.screen{position:relative;background:#071c33;border-radius:12px;overflow:hidden;aspect-ratio:16/10}
+#cv{width:100%;height:100%;display:block}
+.side{background:#0f2f50;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.side .sn{font:500 14px var(--fd);color:#8fd3ff}
+.side h2{color:#fff;font-size:clamp(20px,2.3vw,26px);margin:0}
+.eq{font:15px/1.6 var(--fb);color:#EAF2FA}
+.eq .f{display:block;background:#0a2540;border-left:3px solid #8fd3ff;padding:8px 10px;margin:6px 0;border-radius:4px;font-family:var(--fm);font-size:14.5px;overflow-x:auto;white-space:nowrap}
+.eq ul{margin:6px 0;padding-left:1.2em}
+.eq li{margin:3px 0;opacity:.35;transition:opacity .4s}
+.eq li.on{opacity:1}
+.eq .src{font-size:13px;color:#9fb9d4}
+.eq .src a{color:#8fd3ff}
+.sub{margin-top:12px;background:#071c33;border-radius:10px;padding:12px 16px;min-height:5.4em;font-size:clamp(16px,1.9vw,19px);line-height:1.65;color:#fff}
+.sub .who{color:#8fd3ff;font:500 13px var(--fd);display:block;margin-bottom:2px}
+.bar{height:6px;background:#173f66;border-radius:3px;margin-top:10px;cursor:pointer;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:#ff5c8a;border-radius:3px;width:0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ctrl button,.ctrl select{min-height:44px;padding:0 14px;font:500 15px var(--fb);border:1px solid #21486f;background:#0f2f50;color:#EAF2FA;border-radius:8px;cursor:pointer}
+.ctrl button.pri{background:#8fd3ff;color:#0a2540;border-color:#8fd3ff;font-weight:700;min-width:96px}
+.ctrl button[aria-pressed=true]{background:#ff5c8a;border-color:#ff5c8a;color:#fff}
+.ctrl .tm{font:14px var(--fm);color:#9fb9d4;margin-left:auto}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.chips button{flex:none;min-height:40px;padding:0 12px;font:13px var(--fb);border:1px solid #21486f;background:transparent;color:#9fb9d4;border-radius:999px;cursor:pointer}
+.chips button.cur{background:#123a60;color:#fff;border-color:#8fd3ff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd36e;outline-offset:2px}
+/* doc */
+main{padding-block:28px 40px}
+section.blk{margin-bottom:36px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:16px}
+.simg{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.simg{grid-template-columns:minmax(0,1fr)}}
+.ctl{margin:8px 0 12px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.ctl output{font-family:var(--fm);color:var(--ac);white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--ac);margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.seg button,.bt{min-height:44px;font:500 14px var(--fb);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer;padding:0 10px}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--sf);border-color:var(--ac)}
+fieldset{border:0;margin:0 0 4px;padding:0}
+legend{font:700 15px var(--fd);margin:6px 0 2px;padding:0}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.ro div{background:var(--acs);border-radius:8px;padding:8px 12px}
+.ro b{display:block;font:500 clamp(18px,2.2vw,24px) var(--fm)}
+.ro span{font-size:13px;color:var(--mut)}
+.pl{width:100%;display:block;height:300px;background:var(--sf);border:1px solid var(--line);border-radius:10px}
+.pl.s{height:230px}
+.cap{font-size:14px;color:var(--mut);margin:6px 0 14px}
+.warn{background:var(--was);color:var(--wa);border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0}
+.warn:empty{display:none}
+.tl{display:flex;align-items:center;gap:10px;margin:6px 0}
+.tl input{flex:1}
+.mdl p{max-width:80ch}
+.fx{font-family:var(--fm);background:var(--acs);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap;font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+ol.src li{margin:6px 0}
+.tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:999px;background:var(--was);color:var(--wa);margin-left:4px}
+.foot{font-size:13px;color:var(--mut)}
+#scriptbox{width:100%;height:160px;font:13px var(--fb);display:none;margin-top:8px;border-radius:8px;border:1px solid #21486f;background:#071c33;color:#EAF2FA;padding:8px}
+@media(prefers-reduced-motion:reduce){.eq li{transition:none}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w">
+<div class="ep">ガス精製の原理　第6回 / 全8回</div>
+<h1>高分子膜：溶けて拡散する速さの差</h1>
+<p>高分子膜はすべてのガスを少しずつ通し、その速さの違いで分けます。選択性には上限があり、さらに圧力比という別の壁もあるので、膜は大量の粗精製が得意で、ppm 以下の精製は苦手です。その理由を式とモジュール計算で確かめます。</p>
+<div class="links"><a href="#sim">シミュレーション</a><a href="#model">モデルと式</a><a href="#assume">仮定した値</a><a href="#check">確かめきれなかった点</a><a href="#src">出典</a></div><div class="links" aria-label="シリーズの回"><a href="https://claude.ai/artifact/Sxj4CMGnEX28yeR971cT7a">第1回 吸着と破過曲線</a><a href="https://claude.ai/artifact/5Cbrruxa21m9J1j1rq1ToR">第2回 PSA と TSA</a><a href="https://claude.ai/artifact/2kgpsrCeLEuF6wLkqz9cmx">第3回 ゲッター</a><a href="https://claude.ai/artifact/Qv1KsuwGT3UZ6aQmy7FB7P">第4回 触媒精製</a><a href="https://claude.ai/artifact/M9qUfM5vkJWhkPiWGMyi74">第5回 Pd 膜</a><a aria-current="page" style="background:#8fd3ff;color:#0a2540;border-color:#8fd3ff">第6回 高分子膜</a><a href="https://claude.ai/artifact/Cv8XYz5UPVAobFuWQEXaxZ">第7回 深冷分離</a><a href="https://claude.ai/artifact/QJf6aFEZ2sE5CKJHvxW6Ph">第8回 出口純度の評価</a><a href="https://claude.ai/artifact/FotRXAeLyLwMMswJsBu2Wy">ガス精製まとめ</a><a href="https://claude.ai/artifact/Es9hySQsyDCrtSZY128p8D">ドリル</a></div>
+</div></div>
+
+<div class="stage"><div class="w">
+<div class="player">
+<div class="screen"><canvas id="cv" aria-label="シーンのアニメーション"></canvas></div>
+<div class="side">
+<div class="sn" id="sn">シーン 1</div>
+<h2 id="st">問い</h2>
+<div class="eq" id="eqp"></div>
+</div>
+</div>
+<div class="sub" id="sub" aria-live="polite"><span class="who">ナレーション</span><span id="subt">再生ボタンを押すと始まります。</span></div>
+<div class="bar" id="bar" title="クリックでその位置へ"><i id="bari"></i></div>
+<div class="ctrl">
+<button id="prev" aria-label="前のシーン">前へ</button>
+<button id="play" class="pri">再生</button>
+<button id="next" aria-label="次のシーン">次へ</button>
+<select id="spd" aria-label="再生速度"><option value="0.75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option></select>
+<button id="voice" aria-pressed="false" title="ブラウザの音声合成で読み上げます">音声読み上げ</button>
+<button id="copy">台本をコピー</button>
+<span class="tm" id="tm">0:00 / 0:00</span>
+</div>
+<div class="chips" id="chips"></div>
+<textarea id="scriptbox" readonly aria-label="台本"></textarea>
+</div></div>
+
+<main class="w">
+<section class="blk" id="sim">
+<h2>シミュレーション：十字流の膜モジュール</h2>
+<p class="cap">2 成分のガスを、供給側は押し出し流れ、透過したガスはその場で抜ける（十字流）として膜面積の方向に積分します。透過速度（GPU）と選択比は<b>仮定</b>で、特定の製品の性能ではありません。</p>
+<div class="simg">
+<div class="card">
+<div class="seg" id="app" style="grid-template-columns:minmax(0,1fr)"><button aria-pressed="true" data-a="n2">空気から N₂（非透過側が製品）</button><button aria-pressed="false" data-a="h2">H₂ 50% の混合ガスから H₂（透過側が製品）</button></div>
+<div class="ctl"><label for="x0">供給中の速い成分<output id="x0o"></output></label><input type="range" id="x0" min="0.01" max="0.9" step="0.01"></div>
+<div class="ctl"><label for="al">選択比 α（速い/遅い）<output id="alo"></output></label><input type="range" id="al" min="1.5" max="200" step="0.5"></div>
+<div class="ctl"><label for="qa">速い成分の透過速度<output id="qao"></output></label><input type="range" id="qa" min="1" max="1000" step="1"></div>
+<div class="ctl"><label for="ph">供給側の圧力（絶対）<output id="pho"></output></label><input type="range" id="ph" min="150" max="5000" step="10"></div>
+<div class="ctl"><label for="pl">透過側の圧力（絶対）<output id="plo"></output></label><input type="range" id="pl" min="10" max="1000" step="5"></div>
+<div class="ctl"><label for="fl">供給流量（標準状態）<output id="flo"></output></label><input type="range" id="fl" min="1" max="100" step="1"></div>
+<div class="ctl"><label for="ar">膜面積<output id="aro"></output></label><input type="range" id="ar" min="-3" max="1.3" step="0.01"></div>
+<button class="bt" id="rst">初期値に戻す</button>
+</div>
+<div>
+<div class="ro">
+<div><b id="r_p">–</b><span>製品の純度</span></div>
+<div><b id="r_r">–</b><span>製品成分の回収率</span></div>
+<div><b id="r_th">–</b><span>透過した割合（ステージカット）</span></div>
+<div><b id="r_phi">–</b><span>圧力比 Φ = P<sub>h</sub>/P<sub>l</sub></span></div>
+<div><b id="r_y0">–</b><span>入口で透過するガスの速い成分</span></div>
+<div><b id="r_lim">–</b><span>入口での上限：α だけ／Φ だけで決まる値</span></div>
+</div>
+<canvas class="pl s" id="pm" aria-label="膜面積方向の組成"></canvas>
+<p class="cap">膜面積の方向の、供給側の速い成分の割合 x（青）と、その場所で透過するガスの割合 y（桃色）。</p>
+<canvas class="pl s" id="pt" aria-label="純度と回収率の引き換え"></canvas>
+<p class="cap">膜面積を変えたときの、製品の純度と回収率。点は今の面積。</p>
+<canvas class="pl s" id="pw" aria-label="圧力比と選択比"></canvas>
+<p class="cap">入口で透過するガスの組成と圧力比。線は α = 2, 5, 10, 50, ∞。点線は Φx（圧力比だけで決まる上限）。</p>
+</div>
+</div>
+</section>
+
+<section class="blk mdl" id="model">
+<h2>モデルと式</h2>
+<div class="card">
+<h3>溶解拡散モデル</h3>
+<span class="fx">P = D·S、　α<sub>AB</sub> = P<sub>A</sub>/P<sub>B</sub> = (D<sub>A</sub>/D<sub>B</sub>)·(S<sub>A</sub>/S<sub>B</sub>)</span>
+<p>ガスは膜の表面に溶け、膜の中を拡散し、反対側で出ていきます。D は分子の大きさ、S は凝縮しやすさで主に決まります。膜の性能は透過係数 P（Barrer）か、膜厚で割った透過速度（GPU）で表します。</p>
+<span class="fx">1 Barrer = 10⁻¹⁰ cm³(STP)·cm/(cm²·s·cmHg) ≈ 3.35×10⁻¹⁶ mol·m/(m²·s·Pa)、　1 GPU = 10⁻⁶ cm³(STP)/(cm²·s·cmHg) ≈ 3.35×10⁻¹⁰ mol/(m²·s·Pa)</span>
+<h3>Robeson の上限</h3>
+<span class="fx">P<sub>A</sub> = k·α<sub>AB</sub><sup>n</sup>（2008 年版：H₂/N₂ k = 97,650 Barrer、n = −1.4841；O₂/N₂ k = 1,396,000 Barrer、n = −5.666）［1］</span>
+<h3>局所の透過組成（2 成分）</h3>
+<span class="fx">y/(1−y) = α·(x − y/Φ) / [(1 − x) − (1 − y)/Φ]、　Φ = P<sub>h</sub>/P<sub>l</sub></span>
+<p>Φ → ∞ では y/(1−y) = α·x/(1−x)（選択比で決まる）、α → ∞ では y = Φx（圧力比で決まる）。y について 2 次方程式を解き、0〜1 の根を使います。</p>
+<span class="fx">J<sub>A</sub> = Q<sub>A</sub>(P<sub>h</sub>x − P<sub>l</sub>y)、　J<sub>B</sub> = (Q<sub>A</sub>/α)(P<sub>h</sub>(1−x) − P<sub>l</sub>(1−y))</span>
+<p>十字流：透過したガスはその場で抜けて混ざらないとします。1 刻みで供給の 1% 以上が抜けないよう刻み幅を変えて積分します。空気は O₂ 21%・N₂ 79% の 2 成分とし、Ar は N₂ に含めています。</p>
+</div>
+</section>
+
+<section class="blk" id="assume">
+<h2>仮定した値</h2>
+<div class="card scroll">
+<table>
+<thead><tr><th>計算例</th><th>値</th><th>根拠</th></tr></thead>
+<tbody>
+<tr><td>空気から N₂</td><td>O₂/N₂ α = 6、O₂ 50 GPU、800 kPa／101.3 kPa、毎分 10 L</td><td><b>仮定値</b>（説明用）</td></tr>
+<tr><td>H₂ 回収</td><td>H₂/N₂ α = 50、H₂ 100 GPU、3 MPa／0.3 MPa、H₂ 50%、毎分 10 L</td><td><b>仮定値</b>（説明用）</td></tr>
+<tr><td>流れ方</td><td>十字流・等温・圧力損失なし</td><td>モデルの仮定。向流にすると同じ面積で性能は上がる</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="blk" id="check">
+<h2>確かめきれなかった点</h2>
+<div class="card">
+<ul>
+<li>Robeson の上限線の係数（k、n）は、このページを作る時点で論文本文を読めておらず、以前のまとめに載せた値をそのまま使っています［1］。</li>
+<li>溶解拡散モデルの総説［2］は書誌情報のみ確認し、本文は読んでいません。式は標準的な形です。</li>
+<li>局所の透過組成の式は、物質収支から導いた標準形で、文献の式との照合はしていません。α → ∞ と Φ → ∞ の極限で期待どおりの値になることを確かめました。</li>
+<li>可塑化（CO₂ などで膜が膨潤して選択性が落ちる現象）や、混合ガスでの競争収着は入れていません。</li>
+</ul>
+</div>
+</section>
+
+<section class="blk" id="src">
+<h2>出典</h2>
+<div class="card">
+<ol class="src">
+<li>L. M. Robeson, “The upper bound revisited”, <i>J. Membr. Sci.</i> 320, 390–400 (2008). <a href="https://doi.org/10.1016/j.memsci.2008.04.030">doi</a></li>
+<li>J. G. Wijmans, R. W. Baker, “The solution-diffusion model: a review”, <i>J. Membr. Sci.</i> 107 (1995). <a href="https://doi.org/10.1016/0376-7388(95)00102-I">doi</a></li>
+<li>マンチェスター大学の解説ページ “Gas separation membranes”（応用例と Robeson プロットの考え方）. <a href="https://personalpages.manchester.ac.uk/staff/Peter.Budd/GAS%20SEPARATION.htm">ページ</a></li>
+</ol>
+<p class="foot">数値は 2026年12月19日に照合しました。社内の情報は含みません。</p>
+</div>
+</section>
+</main>
+<script>
+{
+const R=8.314462618;
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* ---------- 吸着層の計算 ---------- */
+function iso(p,P){const Kp=P.K*p;return [P.qm*Kp/(1+Kp),P.qm*P.K/((1+Kp)*(1+Kp))];}
+/* ---------- 書式 ---------- */
+function fT(s){if(!isFinite(s))return '–';if(s<120)return s.toFixed(0)+' 秒';const m=s/60;if(m<120)return (m<10?m.toFixed(1):m.toFixed(0))+' 分';const h=m/60;if(h<48)return (h<10?h.toFixed(1):h.toFixed(0))+' 時間';const d=h/24;if(d<730)return (d<10?d.toFixed(1):d.toFixed(0))+' 日';return (d/365.25).toFixed(1)+' 年';}
+function fY(y){if(y>=0.01)return (y*100).toPrecision(3)+' %';if(y>=1e-6)return +(y*1e6).toPrecision(3)+' ppm';if(y>=1e-9)return +(y*1e9).toPrecision(3)+' ppb';return +(y*1e12).toPrecision(3)+' ppt';}
+function fE(x,d=2){if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;if(e>=-2&&e<=3)return (+x.toPrecision(d+1)).toString();return m.toFixed(d)+'×10'+sup(e);}
+function sup(e){const map={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(e).split('').map(c=>map[c]).join('');}
+/* ---------- キャンバス ---------- */
+function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(10,r.width),h=Math.max(10,r.height);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h};}
+function ticks(a,b,log){
+  if(log){const t=[];for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.floor(Math.log10(b)+1e-9);e++)t.push(10**e);
+    if(t.length>7){const st=Math.ceil(t.length/6);return t.filter((v,i)=>i%st===0);}return t;}
+  const span=b-a,raw=span/5,mag=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*mag).find(x=>span/x<=6);
+  const t=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9*st;v+=st)t.push(+v.toPrecision(10));return t;
+}
+function tickLab(v,log){if(log){const e=Math.round(Math.log10(v));return (e>=-2&&e<=3)?String(+v.toPrecision(3)):'10'+sup(e);}return String(+v.toPrecision(6));}
+/* 軸を描いて座標変換を返す。col={ink,mut,grid} */
+function axes(c,b,o,col){
+  const xl=o.xlog,yl=o.ylog;
+  const fx=v=>xl?Math.log10(v):v, fy=v=>yl?Math.log10(v):v;
+  const X=v=>b.x+(fx(v)-fx(o.x0))/(fx(o.x1)-fx(o.x0))*b.w, Y=v=>b.y+b.h-(fy(v)-fy(o.y0))/(fy(o.y1)-fy(o.y0))*b.h;
+  c.save();c.lineWidth=1;c.font='12px "Zen Kaku Gothic New",sans-serif';
+  c.strokeStyle=col.grid;c.fillStyle=col.mut;
+  c.textAlign='center';c.textBaseline='top';
+  for(const v of ticks(o.x0,o.x1,xl)){const x=X(v);c.beginPath();c.moveTo(x,b.y);c.lineTo(x,b.y+b.h);c.stroke();c.fillText(tickLab(v,xl),x,b.y+b.h+4);}
+  c.textAlign='right';c.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,yl)){const y=Y(v);c.beginPath();c.moveTo(b.x,y);c.lineTo(b.x+b.w,y);c.stroke();c.fillText(tickLab(v,yl),b.x-5,y);}
+  c.strokeStyle=col.ink;c.globalAlpha=.6;c.strokeRect(b.x,b.y,b.w,b.h);c.globalAlpha=1;
+  c.fillStyle=col.mut;c.textAlign='center';c.textBaseline='bottom';if(o.xt)c.fillText(o.xt,b.x+b.w/2,b.y+b.h+34);
+  if(o.yt){c.save();c.translate(b.x-(o.yoff||44),b.y+b.h/2);c.rotate(-Math.PI/2);c.textBaseline='top';c.fillText(o.yt,0,0);c.restore();}
+  c.restore();
+  return {X,Y,clipOn:()=>{c.save();c.beginPath();c.rect(b.x,b.y,b.w,b.h);c.clip();},clipOff:()=>c.restore()};
+}
+function line(c,pts,X,Y,color,w=2,dash){c.save();c.strokeStyle=color;c.lineWidth=w;if(dash)c.setLineDash(dash);c.beginPath();let first=true;for(const [x,y] of pts){if(!isFinite(y)||!isFinite(x))continue;const px=X(x),py=Y(y);if(!isFinite(py)||!isFinite(px)){first=true;continue;}if(first){c.moveTo(px,py);first=false;}else c.lineTo(px,py);}c.stroke();c.restore();}
+function txt(c,s,x,y,size,color,align='left',weight=500,base='alphabetic'){c.save();c.font=weight+' '+size+'px "Hanken Grotesk","Zen Kaku Gothic New",sans-serif';c.fillStyle=color;c.textAlign=align;c.textBaseline=base;c.fillText(s,x,y);c.restore();}
+function arrow(c,x1,y1,x2,y2,color,w=2){c.save();c.strokeStyle=color;c.fillStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const a=Math.atan2(y2-y1,x2-x1),L=9;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-L*Math.cos(a-.4),y2-L*Math.sin(a-.4));c.lineTo(x2-L*Math.cos(a+.4),y2-L*Math.sin(a+.4));c.closePath();c.fill();c.restore();}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+const hash=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s);};
+function mix(a,b,t){const p=x=>[parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)];const A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(t,0,1))).join(',')+')';}
+/* ---------- 高分子膜（2 成分・十字流）のモデル ---------- */
+const GPU=3.348e-10; /* mol/(m²·s·Pa)、1 GPU = 10⁻⁶ cm³(STP)/(cm²·s·cmHg) */
+function localY(x,a,Phi){const r=1/Phi;if(Math.abs(a-1)<1e-9)return x;const A=r*(1-a),B=1-x-r+a*r+a*x,C=-a*x;const d=Math.sqrt(Math.max(0,B*B-4*A*C));const y1=(-B+d)/(2*A),y2=(-B-d)/(2*A);const ok=v=>v>=0&&v<=1+1e-12;return ok(y1)?Math.min(1,y1):Math.min(1,y2);}
+function xflow(o,maxIt=20000){
+  /* o: Fslm, x0（速い成分の割合）, Ph, Pl (Pa), QA (GPU), a（選択比）, A (m²) */
+  const QA=o.QA*GPU,QB=QA/o.a,Phi=o.Ph/o.Pl;let nA=o.Fslm/22.414/60*o.x0,nB=o.Fslm/22.414/60*(1-o.x0);const nA0=nA,nB0=nB;let pA=0,pB=0,a=0,it=0;const prof=[];
+  while(a<o.A&&it<maxIt){it++;const x=nA/(nA+nB),y=localY(x,o.a,Phi);const JA=Math.max(0,QA*(o.Ph*x-o.Pl*y)),JB=Math.max(0,QB*(o.Ph*(1-x)-o.Pl*(1-y)));
+    let h=o.A/400;const J=JA+JB;if(J*h>.01*(nA+nB))h=.01*(nA+nB)/J;if(JA*h>.02*nA&&nA>0)h=Math.min(h,.02*nA/JA);h=Math.max(h,o.A*1e-7);h=Math.min(h,o.A-a);
+    const dA=Math.min(nA,JA*h),dB=Math.min(nB,JB*h);nA-=dA;nB-=dB;pA+=dA;pB+=dB;a+=h;
+    if(!prof.length||a/o.A-prof[prof.length-1][0]>=.005||a>=o.A)prof.push([a/o.A,x,y]);}
+  const xr=nA/(nA+nB);return {xr,recSlow:nB/nB0,recFast:pA/nA0,yp:pA/(pA+pB||1),theta:(pA+pB)/(nA0+nB0),prof,Phi};
+}
+/* ---------- 舞台 ---------- */
+const S={bg:'#071c33',ink:'#EAF2FA',mut:'#9fb9d4',grid:'#173f66',sky:'#8fd3ff',pk:'#ff5c8a',gd:'#ffd36e',pn:'#0f2f50',bead:'#2b5d8a'};
+const SC={ink:S.ink,mut:S.mut,grid:S.grid};
+const box=(w,h,l=.1,t=.1,r=.04,b=.16)=>({x:w*l+18,y:h*t,w:w*(1-l-r)-18,h:h*(1-t-b)});
+const AIR={Fslm:10,x0:.21,Ph:8e5,Pl:1.013e5,QA:50,a:6,A:1};
+const H2M={Fslm:10,x0:.5,Ph:3e6,Pl:3e5,QA:100,a:50,A:.1};
+const memo={};
+function tradeoff(o,slow,n=60){const out=[];for(let i=0;i<=n;i++){const A=10**(-3+4.3*i/n);const r=xflow({...o,A});out.push(slow?[r.recSlow,1-r.xr,A]:[r.recFast,r.yp,A]);}return out;}
+/* ---------- シーン ---------- */
+const SCENES=[
+{t:'問い：すべて通す膜でどう分けるか',
+ eq:'<ul><li data-l="0">空気から N₂、混合ガスから H₂</li><li data-l="1">高分子膜はどのガスも少しずつ通す</li><li data-l="2">差は「通る速さ」だけ</li></ul>',
+ lines:['空気から窒素を作る装置や、混合ガスから水素を回収する装置には、高分子の膜がよく使われます。',
+ 'Pd 膜と違って、高分子膜はどのガスも少しずつ通します。酸素も窒素も、水素も二酸化炭素も、膜に溶けて拡散していきます。',
+ '分けられるのは、ガスによって通る速さが違うからです。この回では、その速さの差がどこから来るのか、そしてどこまで分けられるのかを考えます。'],
+ draw(c,w,h,t){
+  const mx=w*.5;c.fillStyle='#3d5a78';c.fillRect(mx-8,h*.1,16,h*.75);txt(c,'高分子膜',mx,h*.93,14,S.mut,'center',700);
+  for(let i=0;i<46;i++){const fast=i%2===0,ph=(t*(fast?.14:.05)+hash(i))%1,y=h*(.14+.68*hash(i+5));const x=w*.05+ph*w*.9;c.beginPath();c.arc(x,y,fast?3:4.5,0,7);c.fillStyle=fast?S.gd:S.sky;c.fill();}
+  txt(c,'速い成分（黄）は多く、遅い成分（青）は少し通る',w/2,h*.06,14,S.mut,'center');
+ }},
+{t:'溶解拡散モデル',
+ eq:'<span class="f">P = D × S</span><span class="f">α = (D<sub>A</sub>/D<sub>B</sub>) × (S<sub>A</sub>/S<sub>B</sub>)</span><ul><li data-l="1">D：分子が小さいほど大きい（H₂・He）</li><li data-l="2">S：凝縮しやすいほど大きい（CO₂）</li><li data-l="3">2 つの比の積が選択比［2］</li></ul>',
+ lines:['高分子膜を通る量は、膜にどれだけ溶けるかと、膜の中をどれだけ速く動くかの積で決まります。これを溶解拡散モデルと呼び、透過係数は P = D × S と書けます。',
+ '拡散係数 D は分子の大きさで決まり、水素やヘリウムのような小さな分子ほど大きくなります。高分子の鎖のすき間を、小さい分子ほどすり抜けやすいからです。',
+ '溶解度 S は、ガスの凝縮しやすさでおおむね決まります。二酸化炭素のように液体になりやすいガスほど、膜によく溶けます。',
+ '二つのガスの選択比は、拡散の比と溶解の比の積です。どちらで差をつけるかで、膜の材料の選び方が変わります。'],
+ draw(c,w,h,t){
+  const x0=w*.25,x1=w*.75,y0=h*.18,y1=h*.78;c.fillStyle='#183a5c';c.fillRect(x0,y0,x1-x0,y1-y0);
+  for(let i=0;i<14;i++){c.strokeStyle='#3d5a78';c.lineWidth=5;c.beginPath();for(let k=0;k<=40;k++){const x=x0+(x1-x0)*k/40,y=y0+(i+.5)*(y1-y0)/14+6*Math.sin(k*.6+i+t*.5);k?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();}
+  const f=(t*.12)%1,g=(t*.05)%1;c.beginPath();c.arc(x0+(x1-x0)*f,h*.4,5,0,7);c.fillStyle=S.gd;c.fill();c.beginPath();c.arc(x0+(x1-x0)*g,h*.6,9,0,7);c.fillStyle=S.sky;c.fill();
+  txt(c,'小さい分子：速く拡散',x1+8,h*.4,13,S.gd);txt(c,'大きい分子：ゆっくり',x1+8,h*.6,13,S.sky);
+ }},
+{t:'選択性と透過性の上限',
+ eq:'<span class="f">P<sub>A</sub> = k·α<sup>n</sup>（Robeson の上限）［1］</span><ul><li data-l="1">選択性を上げると透過性が下がる</li><li data-l="2">H₂/N₂：α = 100 で P<sub>H₂</sub> ≈ 105 Barrer、α = 50 で約 294</li><li data-l="3">O₂/N₂：α = 6 で P<sub>O₂</sub> ≈ 54 Barrer</li></ul><p class="src">係数は 2008 年版の値（論文本文は未確認）</p>',
+ lines:['多くの高分子膜のデータを、横軸に透過係数、縦軸に選択比をとって並べると、右上に越えられない線が現れます。Robeson が 1991 年に示し、2008 年に改訂した上限線です。',
+ 'よく通す膜ほど選別が甘く、厳しく選別する膜ほど通りにくい。高分子の鎖のすき間が広がれば、どの分子も通りやすくなるからです。',
+ '上限線の式に 2008 年版の係数を入れると、水素と窒素で選択比 100 を求めれば、水素の透過係数は約 105 Barrer が上限です。選択比 50 なら約 294 Barrer まで上がります。',
+ '酸素と窒素では、選択比 6 で酸素の透過係数は約 54 Barrer。酸素と窒素は大きさも凝縮しやすさも近いので、選択比を大きくするのは難しいのです。'],
+ draw(c,w,h,t){
+  const b=box(w,h,.11,.08,.04,.18);const A=axes(c,b,{x0:1,x1:1e5,y0:1,y1:1000,xlog:1,ylog:1,xt:'速い成分の透過係数（Barrer）',yt:'選択比 α'},SC);
+  const ub=(k,n,col,l)=>{const p=[];for(let e=0;e<=5;e+=.05){const P=10**e,a=(P/k)**(1/n);p.push([P,a]);}A.clipOn();line(c,p,A.X,A.Y,col,3);A.clipOff();txt(c,l,A.X(3e3),A.Y((3e3/k)**(1/n))-10,13,col,'left',700);};
+  ub(97650,-1.4841,S.gd,'H₂/N₂ 上限');ub(1396000,-5.666,S.sky,'O₂/N₂ 上限');
+  const pts=[[105,100,S.gd],[294,50,S.gd],[54.4,6,S.sky]];pts.forEach(([P,a,col],i)=>{if(t>1.5+i){c.beginPath();c.arc(A.X(P),A.Y(a),6,0,7);c.fillStyle=S.pk;c.fill();txt(c,'α '+a+' → '+P.toFixed(0),A.X(P)+8,A.Y(a)+16,12,S.pk);}});
+ }},
+{t:'圧力比の壁',
+ eq:'<span class="f">y/(1−y) = α(x − y/Φ) / [(1−x) − (1−y)/Φ]</span><ul><li data-l="1">透過側の分圧は供給側の分圧を越えられない：y ≦ Φx</li><li data-l="2">空気、α = 6、Φ = 8：y ≈ 0.54（Φ → ∞ でも 0.61）</li><li data-l="3">Φ = 2 だと α → ∞ でも y ≦ 0.42</li></ul>',
+ lines:['膜を通る力は、膜の両側の分圧の差です。だから、透過側でのその成分の分圧は、供給側の分圧を越えられません。圧力比を Φ とすると、透過するガスの組成は y ≦ Φx に縛られます。',
+ 'どんなに選択比の高い膜でも、圧力比が小さければ、この壁で止まります。逆に圧力比を無限に大きくすると、選択比だけで組成が決まります。',
+ '空気で計算してみます。選択比 6、圧力比 8 なら、入口で透過するガスの酸素は約 54%。圧力比を無限大にしても約 61% にしかなりません。',
+ '圧力比が 2 しかなければ、選択比が無限大の理想の膜でも、酸素は 42% までです。膜の性能を活かすには、選択比と圧力比の両方が要ります。'],
+ draw(c,w,h,t){
+  const b=box(w,h,.11,.08,.04,.18);const A=axes(c,b,{x0:1,x1:100,y0:.2,y1:1,xlog:1,xt:'圧力比 Φ',yt:'入口で透過するガスの O₂（x = 0.21）'},SC);
+  const cols=[S.mut,S.sky,S.gd,S.pk,S.ink];[2,5,10,50,1e6].forEach((a,i)=>{if(t<i*.8)return;const p=[];for(let e=0;e<=2;e+=.02){const P=10**e;p.push([P,localY(.21,a,P)]);}line(c,p,A.X,A.Y,cols[i],2.5);txt(c,a>1e5?'α = ∞':'α = '+a,A.X(90),A.Y(localY(.21,a,90))-6,12,cols[i],'right',700);});
+  A.clipOn();line(c,[[1,.21],[1/.21,1]],A.X,A.Y,S.mut,1.2,[4,4]);A.clipOff();
+  c.beginPath();c.arc(A.X(8),A.Y(localY(.21,6,8)),6,0,7);c.fillStyle=S.ink;c.fill();
+ }},
+{t:'モジュールでの引き換え',
+ eq:'<ul><li data-l="0">面積を増やす → 非透過側の N₂ は濃く、量は減る</li><li data-l="1">95% N₂：回収率 約 59%</li><li data-l="1">99%：約 33%、99.9%：約 14%</li><li data-l="2">α = 10 なら 99% で約 47%、99.9% で約 25%</li></ul><p class="src">α = 6、O₂ 50 GPU、800/101.3 kPa、毎分 10 L、十字流（仮定値）</p>',
+ lines:['空気から窒素を作る場合、酸素が先に膜を通って抜けるので、膜に残って出てくる非透過側のガスが製品になります。膜面積を増やすほど、残ったガスの窒素は濃くなりますが、その量は減っていきます。',
+ '仮定した膜で計算すると、窒素 95% なら供給した窒素の約 59% を回収できますが、99% では約 33%、99.9% では約 14% まで落ちました。純度を一桁上げるごとに、回収率が大きく下がります。',
+ '選択比を 10 に上げても、99% で約 47%、99.9% で約 25% です。膜は純度 95〜99% 程度の大量製造は得意ですが、ppm 以下まで不純物を下げるのは苦手だということが分かります。'],
+ draw(c,w,h,t){
+  if(!memo.t6)memo.t6=tradeoff({...AIR},true);if(!memo.t10)memo.t10=tradeoff({...AIR,a:10},true);
+  const b=box(w,h,.11,.08,.04,.18);const A=axes(c,b,{x0:0,x1:1,y0:.79,y1:1,xt:'N₂ 回収率',yt:'製品の N₂ 純度'},SC);
+  const pr=clamp(t/5,0,1);
+  for(const [d,col,l] of [[memo.t6,S.sky,'α = 6'],[memo.t10,S.pk,'α = 10']]){const n=Math.floor(d.length*pr);line(c,d.slice(0,n).map(p=>[p[0],p[1]]),A.X,A.Y,col,3);}
+  txt(c,'α = 6',A.X(.25),A.Y(.985),13,S.sky,'left',700);txt(c,'α = 10',A.X(.45),A.Y(.995)-4,13,S.pk,'left',700);
+  for(const v of [.95,.99,.999]){line(c,[[0,v],[1,v]],A.X,A.Y,S.mut,1,[3,4]);txt(c,(v*100)+'%',A.X(.98),A.Y(v)-4,12,S.mut,'right');}
+ }},
+{t:'水素の回収',
+ eq:'<ul><li data-l="0">速い H₂ が透過側の製品</li><li data-l="1">0.1 m²：H₂ 95.4%、回収率 72%</li><li data-l="1">0.2 m²：H₂ 92%、回収率 91%</li><li data-l="2">回収率を上げると純度が下がる</li></ul><p class="src">α = 50、H₂ 100 GPU、3/0.3 MPa、H₂ 50%、毎分 10 L（仮定値）</p>',
+ lines:['水素の回収では、速く通る水素が透過側の製品になります。',
+ '選択比 50、圧力比 10 と仮定すると、面積 0.1 m² で純度 95.4% の水素を 72% 回収でき、面積を 0.2 m² に倍にすると回収率は 91% に上がる代わりに、純度は 92% に下がりました。',
+ '残りのガスに占める水素が減るほど、透過するガスにも窒素が増えるからです。膜で大まかに水素を集め、そのあとで PSA や Pd 膜で仕上げる、という組み合わせがよく考えられます。'],
+ draw(c,w,h,t){
+  if(!memo.th)memo.th=tradeoff({...H2M},false);
+  const b=box(w,h,.11,.08,.04,.18);const A=axes(c,b,{x0:0,x1:1,y0:.6,y1:1,xt:'H₂ 回収率',yt:'製品の H₂ 純度'},SC);
+  const pr=clamp(t/5,0,1),n=Math.floor(memo.th.length*pr);line(c,memo.th.slice(0,n).map(p=>[p[0],p[1]]),A.X,A.Y,S.gd,3);
+  for(const Aa of [.1,.2]){const r=xflow({...H2M,A:Aa});if(pr>.6){c.beginPath();c.arc(A.X(r.recFast),A.Y(r.yp),6,0,7);c.fillStyle=S.pk;c.fill();txt(c,Aa+' m²',A.X(r.recFast)-8,A.Y(r.yp)-10,13,S.pk,'right',700);}}
+ }},
+{t:'まとめと出典',
+ eq:'<ul><li data-l="0">P = D × S、選択比は拡散と溶解の比の積</li><li data-l="1">選択性と透過性には上限がある</li><li data-l="2">圧力比が y ≦ Φx の壁を作る</li><li data-l="3">膜は大量の粗精製、仕上げは別の方法で</li></ul><p class="src">出典と仮定はページ下にまとめています。</p>',
+ lines:['高分子膜はどのガスも溶かして通し、その速さの差で分けます。速さは溶ける量と拡散の速さの積で、選択比はそれぞれの比の積です。',
+ '選択性と透過性には上限があり、よく通す膜ほど選別が甘くなります。',
+ 'さらに圧力比が、透過するガスの組成に壁を作ります。',
+ 'だから膜は、大量のガスを 95〜99% 程度まで分けるのが得意で、ppm 以下の仕上げは吸着やゲッター、Pd 膜の出番です。次回は、沸点の差で分ける深冷分離を扱います。'],
+ draw(c,w,h,t){txt(c,'選択比と圧力比、両方が要る',w/2,h*.42,Math.min(26,w*.03),S.ink,'center',700);txt(c,'↓ シミュレーションと出典はページの下',w/2,h*.62+6*Math.sin(t*3),18,S.sky,'center',700);}}
+];
+/* ---------- プレーヤー ---------- */
+const strip=s=>s.replace(/<[^>]+>/g,'');
+const dur=s=>Math.max(3,strip(s).length/6.5+.8);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const offs=[];let total=0;SCENES.forEach(sc=>{offs.push(total);sc.d=sc.lines.map(dur);sc.D=sc.d.reduce((a,b)=>a+b,0);total+=sc.D;});
+let si=0,li=0,le=0,stime=0,playing=false,speed=1,voice=false,tok=0,last=performance.now(),jaVoice=null;
+const cv=$('cv');
+function loadVoice(){try{const v=speechSynthesis.getVoices();jaVoice=v.find(x=>/^ja/i.test(x.lang))||null;}catch(e){}}
+try{loadVoice();speechSynthesis.onvoiceschanged=loadVoice;}catch(e){}
+function speak(){if(!voice||!playing)return;try{speechSynthesis.cancel();const my=++tok,u=new SpeechSynthesisUtterance(strip(SCENES[si].lines[li]));u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=speed;u.onend=()=>{if(my===tok&&playing&&voice)advance();};speechSynthesis.speak(u);}catch(e){voice=false;$('voice').setAttribute('aria-pressed','false');}}
+function showLine(){const sc=SCENES[si];$('subt').innerHTML=sc.lines[li];$('eqp').querySelectorAll('li[data-l]').forEach(e=>e.classList.toggle('on',+e.dataset.l<=li));}
+function setScene(i,l=0,keepPlay=true){si=clamp(i,0,SCENES.length-1);const sc=SCENES[si];li=clamp(l,0,sc.lines.length-1);le=0;stime=sc.d.slice(0,li).reduce((a,b)=>a+b,0);
+  $('sn').textContent='シーン '+(si+1)+' / '+SCENES.length;$('st').textContent=sc.t;$('eqp').innerHTML=sc.eq;
+  document.querySelectorAll('#chips button').forEach((b,k)=>{b.classList.toggle('cur',k===si);if(k===si)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  showLine();speak();}
+function advance(){const sc=SCENES[si];if(li<sc.lines.length-1){stime=sc.d.slice(0,li+1).reduce((a,b)=>a+b,0);li++;le=0;showLine();speak();}else if(si<SCENES.length-1){setScene(si+1);}else{setPlay(false);}}
+function setPlay(p){playing=p;$('play').textContent=p?'一時停止':'再生';if(!p){tok++;try{speechSynthesis.cancel();}catch(e){}}else speak();}
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function frame(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){le+=dt*speed;stime+=dt*speed;const d=SCENES[si].d[li];if(!voice&&le>=d)advance();else if(voice&&le>d*3+6)advance();}
+  const {c,w,h}=fit(cv);c.fillStyle=S.bg;c.fillRect(0,0,w,h);
+  try{SCENES[si].draw(c,w,h,RM?9:stime,li);}catch(e){txt(c,'描画エラー：'+e.message,20,30,14,S.pk);}
+  const pos=offs[si]+SCENES[si].d.slice(0,li).reduce((a,b)=>a+b,0)+Math.min(le,SCENES[si].d[li]);
+  $('bari').style.width=(100*pos/total).toFixed(2)+'%';$('tm').textContent=mmss(pos)+' / '+mmss(total);
+  requestAnimationFrame(frame);
+}
+$('chips').innerHTML=SCENES.map((s,i)=>'<button type="button">'+(i+1)+' '+s.t.replace(/[<>&]/g,'')+'</button>').join('');
+document.querySelectorAll('#chips button').forEach((b,i)=>b.addEventListener('click',()=>setScene(i)));
+$('play').addEventListener('click',()=>{if(!playing&&si===SCENES.length-1&&li===SCENES[si].lines.length-1&&le>=SCENES[si].d[li])setScene(0);setPlay(!playing);});
+$('prev').addEventListener('click',()=>setScene(li>0?si:si-1));
+$('next').addEventListener('click',()=>setScene(si+1));
+$('spd').addEventListener('change',e=>{speed=+e.target.value;if(playing&&voice)speak();});
+$('voice').addEventListener('click',e=>{voice=!voice;e.currentTarget.setAttribute('aria-pressed',String(voice));if(!voice){tok++;try{speechSynthesis.cancel();}catch(x){}}else{loadVoice();le=0;speak();}});
+$('bar').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),T=clamp((e.clientX-r.left)/r.width,0,1)*total;let i=0;while(i<SCENES.length-1&&offs[i+1]<=T)i++;let acc=offs[i],l=0;while(l<SCENES[i].lines.length-1&&acc+SCENES[i].d[l]<=T){acc+=SCENES[i].d[l];l++;}setScene(i,l);});
+const scriptText=()=>SCENES.map((s,i)=>'【シーン'+(i+1)+'　'+s.t+'】\n'+s.lines.map(strip).join('\n')).join('\n\n');
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget,tx=scriptText();try{await navigator.clipboard.writeText(tx);b.textContent='コピーしました';setTimeout(()=>b.textContent='台本をコピー',2000);}catch(x){const t=$('scriptbox');t.value=tx;t.style.display='block';t.select();b.textContent='下の欄から選択してコピー';}});
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();$('play').click();}else if(e.key==='ArrowRight')setScene(si+1);else if(e.key==='ArrowLeft')setScene(si-1);});
+setScene(0);requestAnimationFrame(frame);
+
+/* ---------- シミュレーション ---------- */
+const DEFS={n2:{x0:.21,al:6,qa:50,ph:800,pl:101.3,fl:10,ar:0},h2:{x0:.5,al:50,qa:100,ph:3000,pl:300,fl:10,ar:-1}};
+let app='n2',cur=null;
+const ids=Object.keys(DEFS.n2);
+const val=id=>+$(id).value;
+function setVals(v){ids.forEach(id=>{if(v[id]!==undefined)$(id).value=v[id];});}
+function pal(){const e=document.createElement('span');document.body.appendChild(e);const g=n=>{e.style.color='var('+n+')';return getComputedStyle(e).color;};const o={ink:g('--ink'),mut:g('--mut'),grid:g('--line'),ac:g('--ac'),pk:g('--pk'),wa:g('--wa')};e.remove();return o;}
+let P=pal();
+function opts(){return {Fslm:val('fl'),x0:val('x0'),Ph:val('ph')*1000,Pl:val('pl')*1000,QA:val('qa'),a:val('al'),A:10**val('ar')};}
+function compute(){
+  const o=opts(),slow=app==='n2',fast=slow?'O₂':'H₂',sl=slow?'N₂':'N₂';
+  $('x0o').textContent=(o.x0*100).toFixed(0)+' % '+fast;$('alo').textContent=o.a.toFixed(1);$('qao').textContent=o.QA+' GPU';$('pho').textContent=val('ph')+' kPa';$('plo').textContent=val('pl')+' kPa';$('flo').textContent=o.Fslm+' L/min';$('aro').textContent=o.A.toPrecision(2)+' m²';
+  if(o.Pl>=o.Ph){$('r_p').textContent='–';return;}
+  const r=xflow(o);cur={o,r,slow,tr:tradeoff(o,slow)};
+  const Phi=o.Ph/o.Pl;
+  $('r_p').textContent=slow?((1-r.xr)*100).toFixed(2)+' % '+sl:(r.yp*100).toFixed(2)+' % '+fast;
+  $('r_r').textContent=((slow?r.recSlow:r.recFast)*100).toFixed(1)+' %';$('r_th').textContent=(r.theta*100).toFixed(1)+' %';$('r_phi').textContent=Phi.toFixed(1);
+  $('r_y0').textContent=(localY(o.x0,o.a,Phi)*100).toFixed(1)+' %';$('r_lim').textContent=(localY(o.x0,o.a,1e9)*100).toFixed(1)+' % ／ '+Math.min(100,Phi*o.x0*100).toFixed(1)+' %';
+  draw();
+}
+function draw(){
+  if(!cur)return;const {o,r,slow,tr}=cur;
+  {const {c,w,h}=fit($('pm'));c.clearRect(0,0,w,h);const b={x:64,y:12,w:w-82,h:h-56};const A=axes(c,b,{x0:0,x1:1,y0:0,y1:1,xt:'膜面積の方向（入口 → 出口）',yt:'速い成分の割合',yoff:52},P);
+   line(c,r.prof.map(p=>[p[0],p[1]]),A.X,A.Y,P.ac,2.5);line(c,r.prof.map(p=>[p[0],p[2]]),A.X,A.Y,P.pk,2.5);}
+  {const {c,w,h}=fit($('pt'));c.clearRect(0,0,w,h);const b={x:64,y:12,w:w-82,h:h-56};
+   const ys=tr.map(p=>p[1]),lo=Math.max(0,Math.min(...ys)-.02);const A=axes(c,b,{x0:0,x1:1,y0:lo,y1:1,xt:'回収率',yt:'純度',yoff:52},P);
+   line(c,tr.map(p=>[p[0],p[1]]),A.X,A.Y,P.ac,2.5);const rr2=slow?[r.recSlow,1-r.xr]:[r.recFast,r.yp];c.beginPath();c.arc(A.X(rr2[0]),A.Y(rr2[1]),6,0,7);c.fillStyle=P.pk;c.fill();}
+  {const {c,w,h}=fit($('pw'));c.clearRect(0,0,w,h);const b={x:64,y:12,w:w-82,h:h-56};const x=o.x0,Phi=o.Ph/o.Pl;
+   const A=axes(c,b,{x0:1,x1:200,y0:x,y1:1,xlog:1,xt:'圧力比 Φ',yt:'入口で透過するガス y',yoff:52},P);
+   A.clipOn();[2,5,10,50,1e7].forEach(a=>{const p=[];for(let e=0;e<=Math.log10(200);e+=.02){const F=10**e;p.push([F,localY(x,a,F)]);}line(c,p,A.X,A.Y,a===1e7?P.ink:P.mut,1.5);});
+   line(c,[[1,x],[1/x,1]],A.X,A.Y,P.wa,1.2,[4,4]);const p2=[];for(let e=0;e<=Math.log10(200);e+=.02){const F=10**e;p2.push([F,localY(x,o.a,F)]);}line(c,p2,A.X,A.Y,P.ac,2.5);
+   c.beginPath();c.arc(A.X(Phi),A.Y(localY(x,o.a,Phi)),6,0,7);c.fillStyle=P.pk;c.fill();A.clipOff();}
+}
+let pend=0;const sched=()=>{if(!pend){pend=1;setTimeout(()=>{pend=0;compute();},40);}};
+ids.forEach(id=>$(id).addEventListener('input',sched));
+function applyApp(a,reset){app=a;document.querySelectorAll('#app button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.a===a)));if(reset)setVals(DEFS[a]);}
+document.querySelectorAll('#app button').forEach(b=>b.addEventListener('click',()=>{applyApp(b.dataset.a,true);compute();}));
+$('rst').addEventListener('click',()=>{setVals(DEFS[app]);compute();});
+const ro=new ResizeObserver(()=>draw());ro.observe($('pm'));
+const redraw=()=>{P=pal();draw();};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function start(d){d=d||{};applyApp(d.app||'n2',true);if(d.vals)setVals(d.vals);compute();}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({app,vals:Object.fromEntries(ids.map(id=>[id,val(id)]))}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}
+</script>
+</body>
+</html>

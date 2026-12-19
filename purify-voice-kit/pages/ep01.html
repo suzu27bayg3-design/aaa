@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ガス精製の原理 第1回 吸着と破過曲線</title>
+<meta name="claude:search" content="ガス精製を原理から理解する解説動画の第1回。分子が表面に付く熱力学、ラングミュア式とヘンリー域、吸着熱とvan't Hoffプロット、粒内拡散のLDF近似、固定層の物質収支から破過曲線と物質移動帯、自己先鋭化、再生（TSA・PSA）までを、自動再生のシーンと字幕で順に説明する。後半には流量・温度・濃度・粒径を変えて破過曲線と塔内分布が変わる対話型シミュレーションがあり、式・仮定値・出典を同じページに載せている。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F7FA,#0a2540);--sf:light-dark(#FFFFFF,#0f2f50);--ink:light-dark(#0a2540,#EAF2FA);--mut:light-dark(#4A5F75,#9fb9d4);--line:light-dark(#D2DCE6,#21486f);
+--ac:light-dark(#0b5fa5,#8fd3ff);--pk:light-dark(#c8264f,#ff5c8a);--acs:light-dark(#E3EFFA,#123a60);--was:light-dark(#FFF2D6,#3a3216);--wa:light-dark(#7a5200,#ffd36e);
+--fd:"Hanken Grotesk","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--fb:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--fb);overflow-x:clip}
+a{color:var(--ac)}
+h1,h2,h3{font-family:var(--fd);line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);font-weight:700}
+h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:20px 0 8px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.top{background:#0a2540;color:#EAF2FA;padding-block:22px 6px}
+.top p{margin:6px 0 0;color:#9fb9d4;max-width:72ch}
+.top .ep{font:500 15px var(--fd);color:#8fd3ff}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font-size:14px;padding:5px 12px;border:1px solid #21486f;border-radius:999px;color:#8fd3ff;text-decoration:none}
+/* player */
+.stage{background:#0a2540;color:#EAF2FA;padding-block:12px 22px}
+.player{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px}
+@media(max-width:860px){.player{grid-template-columns:minmax(0,1fr)}}
+.screen{position:relative;background:#071c33;border-radius:12px;overflow:hidden;aspect-ratio:16/10}
+#cv{width:100%;height:100%;display:block}
+.side{background:#0f2f50;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.side .sn{font:500 14px var(--fd);color:#8fd3ff}
+.side h2{color:#fff;font-size:clamp(20px,2.3vw,26px);margin:0}
+.eq{font:15px/1.6 var(--fb);color:#EAF2FA}
+.eq .f{display:block;background:#0a2540;border-left:3px solid #8fd3ff;padding:8px 10px;margin:6px 0;border-radius:4px;font-family:var(--fm);font-size:14.5px;overflow-x:auto;white-space:nowrap}
+.eq ul{margin:6px 0;padding-left:1.2em}
+.eq li{margin:3px 0;opacity:.35;transition:opacity .4s}
+.eq li.on{opacity:1}
+.eq .src{font-size:13px;color:#9fb9d4}
+.eq .src a{color:#8fd3ff}
+.sub{margin-top:12px;background:#071c33;border-radius:10px;padding:12px 16px;min-height:5.4em;font-size:clamp(16px,1.9vw,19px);line-height:1.65;color:#fff}
+.sub .who{color:#8fd3ff;font:500 13px var(--fd);display:block;margin-bottom:2px}
+.bar{height:6px;background:#173f66;border-radius:3px;margin-top:10px;cursor:pointer;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:#ff5c8a;border-radius:3px;width:0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ctrl button,.ctrl select{min-height:44px;padding:0 14px;font:500 15px var(--fb);border:1px solid #21486f;background:#0f2f50;color:#EAF2FA;border-radius:8px;cursor:pointer}
+.ctrl button.pri{background:#8fd3ff;color:#0a2540;border-color:#8fd3ff;font-weight:700;min-width:96px}
+.ctrl button[aria-pressed=true]{background:#ff5c8a;border-color:#ff5c8a;color:#fff}
+.ctrl .tm{font:14px var(--fm);color:#9fb9d4;margin-left:auto}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.chips button{flex:none;min-height:40px;padding:0 12px;font:13px var(--fb);border:1px solid #21486f;background:transparent;color:#9fb9d4;border-radius:999px;cursor:pointer}
+.chips button.cur{background:#123a60;color:#fff;border-color:#8fd3ff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd36e;outline-offset:2px}
+/* doc */
+main{padding-block:28px 40px}
+section.blk{margin-bottom:36px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:16px}
+.simg{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.simg{grid-template-columns:minmax(0,1fr)}}
+.ctl{margin:8px 0 12px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.ctl output{font-family:var(--fm);color:var(--ac);white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--ac);margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.seg button,.bt{min-height:44px;font:500 14px var(--fb);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer;padding:0 10px}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--sf);border-color:var(--ac)}
+fieldset{border:0;margin:0 0 4px;padding:0}
+legend{font:700 15px var(--fd);margin:6px 0 2px;padding:0}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.ro div{background:var(--acs);border-radius:8px;padding:8px 12px}
+.ro b{display:block;font:500 clamp(18px,2.2vw,24px) var(--fm)}
+.ro span{font-size:13px;color:var(--mut)}
+.pl{width:100%;display:block;height:300px;background:var(--sf);border:1px solid var(--line);border-radius:10px}
+.pl.s{height:230px}
+.cap{font-size:14px;color:var(--mut);margin:6px 0 14px}
+.warn{background:var(--was);color:var(--wa);border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0}
+.warn:empty{display:none}
+.tl{display:flex;align-items:center;gap:10px;margin:6px 0}
+.tl input{flex:1}
+.mdl p{max-width:80ch}
+.fx{font-family:var(--fm);background:var(--acs);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap;font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+ol.src li{margin:6px 0}
+.tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:999px;background:var(--was);color:var(--wa);margin-left:4px}
+.foot{font-size:13px;color:var(--mut)}
+#scriptbox{width:100%;height:160px;font:13px var(--fb);display:none;margin-top:8px;border-radius:8px;border:1px solid #21486f;background:#071c33;color:#EAF2FA;padding:8px}
+@media(prefers-reduced-motion:reduce){.eq li{transition:none}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w">
+<div class="ep">ガス精製の原理　第1回 / 全8回</div>
+<h1>吸着と破過曲線</h1>
+<p>分子が表面に付く理由から始めて、精製器の寿命を決める破過曲線を自分で予測できるところまで、原理と式を積み上げます。再生ボタンで自動で進み、下のシミュレーションで条件を変えて確かめられます。</p>
+<div class="links"><a href="#sim">シミュレーション</a><a href="#model">モデルと式</a><a href="#assume">仮定した値</a><a href="#check">確かめきれなかった点</a><a href="#src">出典</a></div><div class="links" aria-label="シリーズの回"><a aria-current="page" style="background:#8fd3ff;color:#0a2540;border-color:#8fd3ff">第1回 吸着と破過曲線</a><a href="https://claude.ai/artifact/5Cbrruxa21m9J1j1rq1ToR">第2回 PSA と TSA</a><a href="https://claude.ai/artifact/2kgpsrCeLEuF6wLkqz9cmx">第3回 ゲッター</a><a href="https://claude.ai/artifact/Qv1KsuwGT3UZ6aQmy7FB7P">第4回 触媒精製</a><a href="https://claude.ai/artifact/M9qUfM5vkJWhkPiWGMyi74">第5回 Pd 膜</a><a href="https://claude.ai/artifact/AcyeAwocL6bb4NRFqdjm4b">第6回 高分子膜</a><a href="https://claude.ai/artifact/Cv8XYz5UPVAobFuWQEXaxZ">第7回 深冷分離</a><a href="https://claude.ai/artifact/QJf6aFEZ2sE5CKJHvxW6Ph">第8回 出口純度の評価</a><a href="https://claude.ai/artifact/FotRXAeLyLwMMswJsBu2Wy">ガス精製まとめ</a><a href="https://claude.ai/artifact/Es9hySQsyDCrtSZY128p8D">ドリル</a></div>
+</div></div>
+
+<div class="stage"><div class="w">
+<div class="player">
+<div class="screen"><canvas id="cv" aria-label="シーンのアニメーション"></canvas></div>
+<div class="side">
+<div class="sn" id="sn">シーン 1</div>
+<h2 id="st">問い</h2>
+<div class="eq" id="eqp"></div>
+</div>
+</div>
+<div class="sub" id="sub" aria-live="polite"><span class="who">ナレーション</span><span id="subt">再生ボタンを押すと始まります。</span></div>
+<div class="bar" id="bar" title="クリックでその位置へ"><i id="bari"></i></div>
+<div class="ctrl">
+<button id="prev" aria-label="前のシーン">前へ</button>
+<button id="play" class="pri">再生</button>
+<button id="next" aria-label="次のシーン">次へ</button>
+<select id="spd" aria-label="再生速度"><option value="0.75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option></select>
+<button id="voice" aria-pressed="false" title="ブラウザの音声合成で読み上げます">音声読み上げ</button>
+<button id="copy">台本をコピー</button>
+<span class="tm" id="tm">0:00 / 0:00</span>
+</div>
+<div class="chips" id="chips"></div>
+<textarea id="scriptbox" readonly aria-label="台本"></textarea>
+</div></div>
+
+<main class="w">
+<section class="blk" id="sim">
+<h2>シミュレーション：固定層の破過</h2>
+<p class="cap">等温の固定層に一定濃度のガスを流したときの出口濃度と塔内分布を、ラングミュア等温線と LDF モデルで計算します。値を動かすとすぐに計算し直します。初期値は仮定を含む計算例です（<a href="#assume">仮定した値</a>）。</p>
+<div class="simg">
+<div class="card">
+<fieldset><legend>吸着系</legend>
+<div class="seg" id="preset"><button aria-pressed="true" data-p="co2">CO₂ / 13X（文献値の組合せ）</button><button aria-pressed="false" data-p="strong">強い吸着（仮定値）</button></div>
+<div class="ctl"><label for="qm">飽和吸着量 q<sub>m</sub><output id="qmo"></output></label><input type="range" id="qm" min="0.5" max="15" step="0.1"></div>
+<div class="ctl"><label for="kl">ラングミュア定数 K（基準温度）<output id="klo"></output></label><input type="range" id="kl" min="-7" max="3" step="0.05"></div>
+<div class="ctl"><label for="qh">吸着熱 Q<output id="qho"></output></label><input type="range" id="qh" min="10" max="80" step="0.5"></div>
+</fieldset>
+<fieldset><legend>運転条件</legend>
+<div class="ctl"><label for="y0">入口濃度<output id="y0o"></output></label><input type="range" id="y0" min="-8" max="-0.7" step="0.05"></div>
+<div class="ctl"><label for="fl">流量（標準状態）<output id="flo"></output></label><input type="range" id="fl" min="-1" max="1.3" step="0.02"></div>
+<div class="ctl"><label for="tc">温度<output id="tco"></output></label><input type="range" id="tc" min="-30" max="150" step="1"></div>
+<div class="ctl"><label for="pr">全圧（絶対）<output id="pro"></output></label><input type="range" id="pr" min="100" max="1000" step="5"></div>
+</fieldset>
+<fieldset><legend>吸着層</legend>
+<div class="ctl"><label for="ld">層の長さ<output id="ldo"></output></label><input type="range" id="ld" min="5" max="60" step="1"></div>
+<div class="ctl"><label for="dd">層の内径<output id="ddo"></output></label><input type="range" id="dd" min="1" max="10" step="0.1"></div>
+<div class="ctl"><label for="dp">粒径 d<sub>p</sub><output id="dpo"></output></label><input type="range" id="dp" min="0.3" max="5" step="0.1"></div>
+<div class="ctl"><label for="de">粒内の有効拡散係数 D<sub>e</sub><output id="deo"></output></label><input type="range" id="de" min="-11" max="-7" step="0.05"></div>
+</fieldset>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt" id="rst">初期値に戻す</button><button class="bt" id="logy" aria-pressed="false">出口を対数目盛</button></div>
+</div>
+<div>
+<div class="ro">
+<div><b id="r_ts">–</b><span>量論時間 t<sub>s</sub></span></div>
+<div><b id="r_tb">–</b><span>5% 破過 t<sub>b</sub></span></div>
+<div><b id="r_lub">–</b><span>LUB（使い残し）</span></div>
+<div><b id="r_k">–</b><span>LDF 係数 k</span></div>
+<div><b id="r_th">–</b><span>入口と平衡な θ</span></div>
+<div><b id="r_u">–</b><span>空塔速度 u</span></div>
+</div>
+<div class="warn" id="warn"></div>
+<canvas class="pl" id="pb" aria-label="破過曲線"></canvas>
+<p class="cap">出口濃度 c/c₀ の時間変化。点線は量論時間 t<sub>s</sub>、桃色は 5% 破過。対数目盛では c/c₀ = 10⁻⁵（入口 10 ppm に対し 100 ppt）の線も引きます。</p>
+<div class="tl"><button class="bt" id="anim" style="min-width:90px">再生</button><input type="range" id="tt" min="0" max="1000" value="400" aria-label="塔内分布の時刻"><output id="tto" style="font-family:var(--fm);white-space:nowrap"></output></div>
+<canvas class="pl s" id="pz" aria-label="塔内分布"></canvas>
+<p class="cap">選んだ時刻の塔内分布。青はガス中濃度 c/c₀、桃色は吸着量 q/q₀（q₀ は入口濃度と平衡な吸着量）。</p>
+<canvas class="pl s" id="pi" aria-label="等温線"></canvas>
+<div class="ctl" style="max-width:420px"><label for="tr">再生温度（TSA の比較）<output id="tro"></output></label><input type="range" id="tr" min="25" max="350" step="5"></div>
+<p class="cap">運転温度と再生温度の等温線（両対数）。丸は入口分圧での平衡点。同じ分圧で温度だけを上げたときに残る量との差が、TSA の作業容量の目安です。</p>
+</div>
+</div>
+</section>
+
+<section class="blk mdl" id="model">
+<h2>モデルと式</h2>
+<div class="card">
+<h3>固定層の物質収支（希薄・等温・押し出し流れ）</h3>
+<span class="fx">ε ∂c/∂t + u ∂c/∂z + ρ<sub>b</sub> ∂q/∂t = 0</span>
+<p>c：ガス中の不純物濃度（mol/m³）、u：空塔速度、ρ<sub>b</sub>：充填密度（kg/m³）、q：吸着量（mol/kg）。不純物が微量なので流速は一定とします。軸方向の拡散（混合）は入れていません。</p>
+<h3>粒内の物質移動：LDF 近似</h3>
+<span class="fx">∂q/∂t = k (q*(c) − q)、　k = 15 D<sub>e</sub> / R<sub>p</sub>²</span>
+<p>R<sub>p</sub> は粒の半径。15 D<sub>e</sub>/R<sub>p</sub>² は球内拡散を一次の式で近似したときの係数（Glueckauf の近似）で、Roy・Moharir の破過モデルでも同じ形を使っています［3］。強く吸着する成分では、粒内の有効拡散係数に等温線の傾きが効くので、D<sub>e</sub> は物質ごとに測るか文献から選ぶ必要があります。</p>
+<h3>等温線：ラングミュア式と温度依存</h3>
+<span class="fx">q* = q<sub>m</sub> K p / (1 + K p)、　K(T) = K<sub>ref</sub> · exp[ (Q/R)(1/T − 1/T<sub>ref</sub>) ]</span>
+<h3>量論時間と使い残し長さ</h3>
+<span class="fx">t<sub>s</sub> = q₀ m / (F y₀) = m q<sub>m</sub> K P / [ F (1 + K y₀ P) ]、　LUB = L (1 − t<sub>b</sub>/t<sub>s</sub>)</span>
+<p>F はモル流量、y₀ は入口モル分率、P は全圧。ヘンリー域（K y₀ P ≪ 1）では t<sub>s</sub> は入口濃度によらず一定になります。</p>
+<h3>濃度波の速さ</h3>
+<span class="fx">v<sub>c</sub> = (u/ε) / [ 1 + (ρ<sub>b</sub>/ε) dq*/dc ]</span>
+<p>局所平衡を仮定して物質収支から導いた式です。dq*/dc が低濃度ほど大きい（有利な等温線）と前線が自ら切り立ち、一定の形で進みます［5］。</p>
+<h3>数値解法</h3>
+<p>ガス中の蓄積項 ε∂c/∂t は吸着剤の蓄積に比べて桁違いに小さいので省き、塔を 200 区画に分けます。各時刻で入口から出口へ、区画内の吸着量を固定して c の分布を指数関数で正確に解き、区画の吸着量は出入りの差から増やします（質量保存）。この方法を、蓄積項も含めた陽解法（400 区画）と比べ、5〜95% 破過の時刻の差が 1〜2% 以内であることを確かめました。物質移動が時間刻みより速い条件では局所平衡に近い計算になり、その場合は上に注意を出します。</p>
+<h3>粒の取り込み：拡散の厳密解と LDF</h3>
+<span class="fx">F(t) = 1 − (6/π²) Σ<sub>n≥1</sub> (1/n²) exp(−n²π² D t / R²)　vs　F<sub>LDF</sub>(t) = 1 − exp(−15 D t / R²)</span>
+<p>シーン 6 のグラフで使った式です。左は表面濃度一定の球への拡散の級数解（標準形）で、右は LDF 近似です。</p>
+</div>
+</section>
+
+<section class="blk" id="assume">
+<h2>仮定した値</h2>
+<div class="card scroll">
+<table>
+<thead><tr><th>項目</th><th>値</th><th>根拠</th></tr></thead>
+<tbody>
+<tr><td>CO₂/13X の q<sub>m</sub></td><td>5.332 mol/kg</td><td>Jedli ら（298 K のラングミュア当てはめ）［2］</td></tr>
+<tr><td>CO₂/13X の K（303 K）</td><td>6.80×10⁻⁵ Pa⁻¹</td><td>Sun らのヘンリー定数 0.3626 mmol/(g·kPa)［1］を q<sub>m</sub> で割った値。<b>2 つの文献の組合せは仮定</b></td></tr>
+<tr><td>CO₂/13X の吸着熱 Q</td><td>31.49 kJ/mol</td><td>Sun ら（van't Hoff）［1］</td></tr>
+<tr><td>強い吸着の q<sub>m</sub>・K・Q</td><td>5 mol/kg・30 Pa⁻¹（25 ℃）・60 kJ/mol</td><td><b>仮定値</b>。ppm 域でも飽和に近い、ゼオライト上の H₂O のような強く有利な等温線の例として置いた</td></tr>
+<tr><td>充填密度 ρ<sub>b</sub></td><td>640 kg/m³</td><td>Sun らの 13X の充填密度（0.64 g/mL 以上）［1］</td></tr>
+<tr><td>空隙率 ε</td><td>0.4</td><td><b>仮定値</b>（球の充填の一般的な目安）。結果にはほとんど効かない</td></tr>
+<tr><td>粒内有効拡散係数 D<sub>e</sub></td><td>3.3×10⁻⁹ m²/s</td><td><b>仮定値</b>。粒径 2 mm で k ≈ 0.05 s⁻¹ になるように置いた</td></tr>
+<tr><td>層の寸法・流量</td><td>内径 2.5 cm、長さ 20 cm、1 L/min（0 ℃・1 atm 換算）</td><td>計算例として置いた小型精製器の大きさ</td></tr>
+<tr><td>温度分布</td><td>等温</td><td>ppm 域では吸着熱による温度上昇は小さい。% 域では成り立たない（Gabelman は 1% でも最大 50 ℃上がりうるとしている［4］）</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="blk" id="check">
+<h2>確かめきれなかった点</h2>
+<div class="card">
+<ul>
+<li>CO₂/13X の<b>ppm 域の等温線の傾き</b>：低圧側の吸着量は試料と測定法で大きく違いうる量で、NIST が 2026 年に 13X の低圧 CO₂ 基準等温線の共同試験を報告しています［6］。本ページの数値（t<sub>s</sub> ≈ 64 分など）は Sun らのヘンリー定数を使った計算例で、実機の寿命はメーカーの容量値で確かめてください。</li>
+<li>Jedli らの論文はラングミュア定数 k の温度変化が小さく（吸着熱にすると数 kJ/mol 相当）、温度依存には使っていません［2］。</li>
+<li>Glueckauf の原論文（1955）と、球内拡散の級数解の出典（Crank など）は本文を読んでいません。式は標準的な形です。</li>
+<li>対数目盛のすそ（c/c₀ ≈ 10⁻⁵）は、軸方向の拡散や偏流を入れていないモデルの値です。実際の層では、すそはもっと早く来ることが多いと考えられます（定量は未確認）。</li>
+<li>Skarstrom の 2 塔方式の説明は特許の明細と請求の範囲（OCR 文）によるもので、現在の装置構成を示すものではありません［7］。</li>
+</ul>
+</div>
+</section>
+
+<section class="blk" id="src">
+<h2>出典</h2>
+<div class="card">
+<ol class="src">
+<li>Y. Sun, J. Tang, G. Li, Y. Hua, H. Li, S. Hu, “Experimental Investigation of Adsorption and CO₂/CH₄ Separation Properties of 13X and JLOX-500 Zeolites during the Purification of Liquefied Natural Gas”, <i>ACS Omega</i> 7, 18542–18551 (2022). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9178775">PMC9178775</a>（<a href="https://doi.org/10.1021/acsomega.2c01211">doi</a>）</li>
+<li>H. Jedli ほか, “Adsorption of CO₂, CH₄ and H₂ onto zeolite 13X: Kinetic and equilibrium studies”, <i>Heliyon</i> 10, e40672 (2024). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11652862/">PMC11652862</a></li>
+<li>S. Roy, A. S. Moharir, “Modeling the Generic Breakthrough Curve for Adsorption Process”. <a href="https://arxiv.org/abs/1907.00195">arXiv:1907.00195</a></li>
+<li>A. Gabelman, “Adsorption Basics: Part 1”, <i>Chem. Eng. Prog.</i>, July 2017（AIChE）. <a href="https://www.aiche.org/sites/default/files/docs/pages/adsorption_basics_part_1.pdf">PDF</a></li>
+<li>P. Scovazzo, “Reformulating the Length of Unused Bed (LUB) Scale-Up Method for Improved Application and Teaching”, <i>Chem. Eng. Educ.</i> 57(3), 133–140 (2023). <a href="https://journals.flvc.org/cee/article/view/132798/138259">記事</a></li>
+<li>H. G. Nguyen ほか, “A Reference Low-Pressure CO₂ Adsorption Isotherm for Zeolite 13X: Results of an Interlaboratory Study”, <i>Adsorption</i> 32 (2026). <a href="https://www.nist.gov/publications/reference-low-pressure-co2-adsorption-isotherm-zeolite-13x-results-interlaboratory">NIST</a></li>
+<li>C. W. Skarstrom, “Method and apparatus for fractionating gaseous mixtures by adsorption”, <a href="https://patents.google.com/patent/US2944627">US 2,944,627</a>（1960）</li>
+<li>I. Langmuir, “The adsorption of gases on plane surfaces of glass, mica and platinum”, <i>J. Am. Chem. Soc.</i> 40 (1918). <a href="https://doi.org/10.1021/ja02242a004">doi</a></li>
+</ol>
+<p class="foot">数値は 2026年12月19日に上記の資料で照合しました。社内の情報は含みません。</p>
+</div>
+</section>
+</main>
+<script>
+{
+const R=8.314462618;
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* ---------- 吸着層の計算 ---------- */
+function iso(p,P){const Kp=P.K*p;return [P.qm*Kp/(1+Kp),P.qm*P.K/((1+Kp)*(1+Kp))];}
+function prep(o){
+  const A=Math.PI*(o.D/2)**2, Fmol=o.Fslm/22.414/60, us=Fmol*R*o.T/o.P/A, C=o.P/(R*o.T);
+  const K=o.Kref*Math.exp(o.Q/R*(1/o.T-1/o.Tref));
+  return {A,Fmol,us,C,K,qm:o.qm};
+}
+function solve(o,N0,fac=2.4,nSnap=160){
+  const s=prep(o), p0=o.y0*o.P, q0=iso(p0,s)[0], m=o.rhob*s.A*o.L, ts=m*q0/(s.Fmol*o.y0);
+  const Ntu=o.k*ts, N=N0||(Ntu>400?600:200), maxSteps=Math.round(4e6/N);
+  const tEnd=fac*ts; let dt=Math.min(tEnd/3000,0.2/o.k), n=Math.ceil(tEnd/dt);
+  if(n>maxSteps){n=maxSteps;dt=tEnd/n;}
+  const dz=o.L/N, q=new Float64Array(N), yv=new Float64Array(N), coef=o.rhob*o.k/(s.us*s.C);
+  const out=[[0,0]], snaps=[{t:0,y:new Float32Array(N),q:new Float32Array(N)}];
+  const every=Math.max(1,Math.floor(n/500)), sEvery=Math.max(1,Math.floor(n/nSnap));
+  const qm=s.qm,KP=s.K*o.P,flux=s.us*s.C*dt/(o.rhob*dz),y0=o.y0;
+  for(let it=1;it<=n;it++){
+    let y=y0;
+    for(let i=0;i<N;i++){
+      const Kp=KP*y,den=1+Kp,qs=qm*Kp/den,sy=qm*KP/(den*den),qi=q[i];
+      let yo;
+      const a=sy*coef*dz;
+      if(a<1e-9)yo=y-coef*dz*(qs-qi);
+      else{const yeq=y+(qi-qs)/sy;yo=yeq+(y-yeq)*Math.exp(-a);}
+      if(yo<0)yo=0;
+      const dqc=(y-yo)*flux,lim=qs-qi;
+      if((lim>=0&&dqc>lim)||(lim<0&&dqc<lim)){q[i]=qs;yo=y-lim/flux;}else q[i]=qi+dqc;
+      yv[i]=yo;y=yo;
+    }
+    if(it%every===0||it===n)out.push([it*dt,y/o.y0]);
+    if(it%sEvery===0){const S={t:it*dt,y:new Float32Array(N),q:new Float32Array(N)};for(let i=0;i<N;i++){S.y[i]=yv[i]/o.y0;S.q[i]=q[i]/q0;}snaps.push(S);}
+  }
+  const tAt=f=>{for(let i=1;i<out.length;i++)if(out[i][1]>=f){const a=out[i-1],b=out[i];return a[0]+(b[0]-a[0])*(f-a[1])/(b[1]-a[1]||1);}return NaN;};
+  return {ts,tb:tAt(0.05),tAt,out,snaps,q0,m,dt,n,s,coarse:o.k*dt>0.3||Ntu>2*N,Ntu,N,tEnd};
+}
+/* ---------- 書式 ---------- */
+function fT(s){if(!isFinite(s))return '–';if(s<120)return s.toFixed(0)+' 秒';const m=s/60;if(m<120)return (m<10?m.toFixed(1):m.toFixed(0))+' 分';const h=m/60;if(h<48)return (h<10?h.toFixed(1):h.toFixed(0))+' 時間';const d=h/24;if(d<730)return (d<10?d.toFixed(1):d.toFixed(0))+' 日';return (d/365.25).toFixed(1)+' 年';}
+function fY(y){if(y>=0.01)return (y*100).toPrecision(3)+' %';if(y>=1e-6)return +(y*1e6).toPrecision(3)+' ppm';if(y>=1e-9)return +(y*1e9).toPrecision(3)+' ppb';return +(y*1e12).toPrecision(3)+' ppt';}
+function fE(x,d=2){if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;if(e>=-2&&e<=3)return (+x.toPrecision(d+1)).toString();return m.toFixed(d)+'×10'+sup(e);}
+function sup(e){const map={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(e).split('').map(c=>map[c]).join('');}
+/* ---------- キャンバス ---------- */
+function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(10,r.width),h=Math.max(10,r.height);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h};}
+function ticks(a,b,log){
+  if(log){const t=[];for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.floor(Math.log10(b)+1e-9);e++)t.push(10**e);
+    if(t.length>7){const st=Math.ceil(t.length/6);return t.filter((v,i)=>i%st===0);}return t;}
+  const span=b-a,raw=span/5,mag=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*mag).find(x=>span/x<=6);
+  const t=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9*st;v+=st)t.push(+v.toPrecision(10));return t;
+}
+function tickLab(v,log){if(log){const e=Math.round(Math.log10(v));return (e>=-2&&e<=3)?String(+v.toPrecision(3)):'10'+sup(e);}return String(+v.toPrecision(6));}
+/* 軸を描いて座標変換を返す。col={ink,mut,grid} */
+function axes(c,b,o,col){
+  const xl=o.xlog,yl=o.ylog;
+  const fx=v=>xl?Math.log10(v):v, fy=v=>yl?Math.log10(v):v;
+  const X=v=>b.x+(fx(v)-fx(o.x0))/(fx(o.x1)-fx(o.x0))*b.w, Y=v=>b.y+b.h-(fy(v)-fy(o.y0))/(fy(o.y1)-fy(o.y0))*b.h;
+  c.save();c.lineWidth=1;c.font='12px "Zen Kaku Gothic New",sans-serif';
+  c.strokeStyle=col.grid;c.fillStyle=col.mut;
+  c.textAlign='center';c.textBaseline='top';
+  for(const v of ticks(o.x0,o.x1,xl)){const x=X(v);c.beginPath();c.moveTo(x,b.y);c.lineTo(x,b.y+b.h);c.stroke();c.fillText(tickLab(v,xl),x,b.y+b.h+4);}
+  c.textAlign='right';c.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,yl)){const y=Y(v);c.beginPath();c.moveTo(b.x,y);c.lineTo(b.x+b.w,y);c.stroke();c.fillText(tickLab(v,yl),b.x-5,y);}
+  c.strokeStyle=col.ink;c.globalAlpha=.6;c.strokeRect(b.x,b.y,b.w,b.h);c.globalAlpha=1;
+  c.fillStyle=col.mut;c.textAlign='center';c.textBaseline='bottom';if(o.xt)c.fillText(o.xt,b.x+b.w/2,b.y+b.h+34);
+  if(o.yt){c.save();c.translate(b.x-(o.yoff||44),b.y+b.h/2);c.rotate(-Math.PI/2);c.textBaseline='top';c.fillText(o.yt,0,0);c.restore();}
+  c.restore();
+  return {X,Y,clipOn:()=>{c.save();c.beginPath();c.rect(b.x,b.y,b.w,b.h);c.clip();},clipOff:()=>c.restore()};
+}
+function line(c,pts,X,Y,color,w=2,dash){c.save();c.strokeStyle=color;c.lineWidth=w;if(dash)c.setLineDash(dash);c.beginPath();let first=true;for(const [x,y] of pts){if(!isFinite(y)||!isFinite(x))continue;const px=X(x),py=Y(y);if(!isFinite(py)||!isFinite(px)){first=true;continue;}if(first){c.moveTo(px,py);first=false;}else c.lineTo(px,py);}c.stroke();c.restore();}
+function txt(c,s,x,y,size,color,align='left',weight=500,base='alphabetic'){c.save();c.font=weight+' '+size+'px "Hanken Grotesk","Zen Kaku Gothic New",sans-serif';c.fillStyle=color;c.textAlign=align;c.textBaseline=base;c.fillText(s,x,y);c.restore();}
+function arrow(c,x1,y1,x2,y2,color,w=2){c.save();c.strokeStyle=color;c.fillStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const a=Math.atan2(y2-y1,x2-x1),L=9;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-L*Math.cos(a-.4),y2-L*Math.sin(a-.4));c.lineTo(x2-L*Math.cos(a+.4),y2-L*Math.sin(a+.4));c.closePath();c.fill();c.restore();}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+const hash=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s);};
+function mix(a,b,t){const p=x=>[parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)];const A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(t,0,1))).join(',')+')';}
+/* ---------- 計算例の条件 ---------- */
+const PRE={co2:{qm:5.332,Kref:3.626e-4/5.332,Tref:303.15,Q:31490},strong:{qm:5,Kref:30,Tref:298.15,Q:60000}};
+const BASE={T:298.15,P:101325,D:0.025,L:0.2,Fslm:1,rhob:640,eps:0.4,dp:2e-3,De:3.3e-9,y0:1e-5};
+const mk=(pre,over={})=>{const o={...BASE,...PRE[pre],...over};o.k=15*o.De/((o.dp/2)**2);return o;};
+const memo={};
+const run=(key,f)=>memo[key]||(memo[key]=f());
+const ex=()=>run('base',()=>solve(mk('co2'),200));
+const ex20=()=>run('b20',()=>solve(mk('co2',{y0:0.2}),200));
+const exF=F=>run('F'+F,()=>solve(mk('co2',{Fslm:F}),200));
+/* ---------- 舞台の色 ---------- */
+const S={bg:'#071c33',ink:'#EAF2FA',mut:'#9fb9d4',grid:'#173f66',sky:'#8fd3ff',pk:'#ff5c8a',gd:'#ffd36e',pn:'#0f2f50',bead:'#2b5d8a'};
+const SC={ink:S.ink,mut:S.mut,grid:S.grid};
+const box=(w,h,l=.1,t=.1,r=.04,b=.16)=>({x:w*l+18,y:h*t,w:w*(1-l-r)-18,h:h*(1-t-b)});
+/* 共通：吸着塔の絵 */
+function column(c,x,y,w,h,fill){
+  c.save();rr(c,x,y,w,h,h/2.2);c.fillStyle='#0d2a48';c.fill();c.lineWidth=2;c.strokeStyle='#3d6f9c';c.stroke();c.clip();
+  const n=Math.floor(w/(h/4.2)),m=4,r=h/9.5;
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){const cx=x+(i+.5)*w/n+(j%2?w/n/4:-w/n/4),cy=y+(j+.5)*h/m;c.beginPath();c.arc(cx,cy,r,0,7);c.fillStyle=fill?fill((i+.5)/n):S.bead;c.fill();}
+  c.restore();
+}
+/* ---------- シーン ---------- */
+const SCENES=[
+{t:'問い：筒の中で何が起きているか',
+ eq:'<span class="f">入口 ppm　→　吸着層　→　出口 ppb〜ppt</span><ul><li data-l="1">なぜ取れるのか（平衡）</li><li data-l="2">どれだけの速さで取れるのか（物質移動）</li><li data-l="2">いつまで取れるのか（破過）</li><li data-l="3">どうすれば元に戻せるのか（再生）</li></ul>',
+ lines:['精製器の筒には、小さな粒の吸着剤がぎっしり詰まっています。',
+ '入口からは ppm 程度の不純物を含むガスが入り、出口では ppb、条件がよければ ppt まで下がります。',
+ 'では、なぜ取れるのか。どれだけの速さで取れて、いつまで取れるのか。',
+ 'この回では、分子が表面に付く理由から出発して、破過曲線という一本のグラフを自分で予測し、寿命と再生を考えられるところまで進みます。'],
+ draw(c,w,h,t){
+  const x=w*.12,y=h*.38,cw=w*.76,ch=h*.24;
+  column(c,x,y,cw,ch);
+  for(let i=0;i<70;i++){const imp=i%7===0, ph=(t*.09+hash(i))%1, yy=y+ch*(.12+.76*hash(i+50));let xx=x-w*.08+ph*(cw+w*.16);
+    if(imp){const xc=x+cw*(.05+.35*hash(i+99));if(xx>xc){xx=xc;}c.globalAlpha=xx===xc?.55:1;}
+    c.beginPath();c.arc(xx,yy,imp?4.5:2.6,0,7);c.fillStyle=imp?S.pk:S.ink;c.fill();c.globalAlpha=1;}
+  txt(c,'入口',x-w*.02,y-14,16,S.mut,'left');txt(c,'不純物 ppm',x-w*.02,y+ch+26,15,S.pk,'left');
+  txt(c,'出口',x+cw+w*.02,y-14,16,S.mut,'right');txt(c,'ppb〜ppt',x+cw+w*.02,y+ch+26,15,S.sky,'right');
+  txt(c,'吸着剤の粒',x+cw/2,y+ch+26,15,S.mut,'center');
+  txt(c,'桃色の点＝不純物　白い点＝主成分',w/2,h*.88,14,S.mut,'center');
+ }},
+{t:'吸着の熱力学',
+ eq:'<span class="f">ΔG° = ΔH° − TΔS°</span><span class="f">K = exp(−ΔG°/RT)</span><ul><li data-l="0">表面に引かれて谷に落ちる：ΔH &lt; 0（発熱）</li><li data-l="1">物理吸着の谷は 10〜70 kJ/mol［4］</li><li data-l="2">動きを失う：ΔS &lt; 0</li><li data-l="4">高温ほど −TΔS が効いて脱着側へ</li></ul><p class="src">棒グラフの数値は説明用</p>',
+ lines:['気体分子が固体の表面に近づくと、ファンデルワールス力や静電的な力で引きつけられ、エネルギーの谷に落ちます。',
+ '谷の深さが吸着熱で、物理吸着ではおよそ 10〜70 kJ/mol。共有結合の 200〜500 kJ/mol よりずっと浅い谷です。',
+ 'その代わり、表面に捕まった分子は自由に飛び回れなくなるので、エントロピーは下がります。',
+ '平衡がどちらに寄るかは ΔG° = ΔH° − TΔS° で決まり、平衡定数は K = exp(−ΔG°/RT) です。',
+ '温度を上げると −TΔS° の項が大きくなり、平衡は脱着側へ動きます。低温で付き、高温で離れる。これが加熱で再生する TSA の原理です。'],
+ draw(c,w,h,t){
+  /* 左：ポテンシャル曲線 */
+  const b={x:w*.07,y:h*.14,w:w*.42,h:h*.66};
+  c.strokeStyle=S.grid;c.strokeRect(b.x,b.y,b.w,b.h);
+  const E=z=>{const s=.22;return 4*((s/z)**12-(s/z)**6);};
+  const X=z=>b.x+(z-.18)/(1.2-.18)*b.w, Y=e=>b.y+b.h*(.22+(-e)*-.55+.0)+0;
+  const Yp=e=>b.y+b.h*.3-e*b.h*.55;
+  const pts=[];for(let z=.2;z<=1.2;z+=.005)pts.push([z,Math.min(E(z),.9)]);
+  line(c,pts,X,Yp,S.sky,2.5);
+  c.fillStyle='#3d6f9c';c.fillRect(b.x,b.y,6,b.h);
+  txt(c,'表面',b.x+10,b.y+18,13,S.mut);
+  const zm=.22*2**(1/6),em=-1;
+  c.setLineDash([4,4]);c.strokeStyle=S.mut;c.beginPath();c.moveTo(X(zm),Yp(0));c.lineTo(X(1.15),Yp(0));c.stroke();c.setLineDash([]);
+  arrow(c,X(zm)+30,Yp(0)+2,X(zm)+30,Yp(em)-2,S.gd,2);
+  txt(c,'吸着熱 Q',X(zm)+38,Yp(em/2)+5,14,S.gd);
+  const ph=t*1.6, osc=.03*Math.sin(ph*3), zz=zm+osc;
+  c.beginPath();c.arc(X(zz),Yp(E(zz))-9,8,0,7);c.fillStyle=S.pk;c.fill();
+  const esc=(t*.25)%1, ze=zm+esc*.9;c.globalAlpha=1-esc;c.beginPath();c.arc(X(ze),Yp(Math.min(E(ze),.9))-9-esc*30,7,0,7);c.fillStyle=S.ink;c.fill();c.globalAlpha=1;
+  txt(c,'表面からの距離 →',b.x+b.w/2,b.y+b.h+22,13,S.mut,'center');txt(c,'エネルギー',b.x+12,b.y+b.h-10,13,S.mut);
+  /* 右：ΔG の棒 */
+  const T=250+250*(.5-.5*Math.cos(t*.5)), dH=-31, dS=-.09, TdS=-T*dS, dG=dH+TdS;
+  const bx=w*.58,by=h*.47,sc=h*.0075,bw=w*.08;
+  txt(c,'T = '+T.toFixed(0)+' K',w*.76,h*.13,18,S.ink,'center',700);
+  c.strokeStyle=S.mut;c.beginPath();c.moveTo(bx-10,by);c.lineTo(w*.97,by);c.stroke();
+  const bar=(i,v,col,lab)=>{const x=bx+i*(bw+w*.03);c.fillStyle=col;c.fillRect(x,v<0?by:by-v*sc,bw,Math.abs(v)*sc);txt(c,lab,x+bw/2,h*.86,13,S.mut,'center');txt(c,v.toFixed(0),x+bw/2,v<0?by+Math.abs(v)*sc+16:by-v*sc-6,13,S.ink,'center');};
+  bar(0,dH,S.sky,'ΔH°');bar(1,TdS,S.gd,'−TΔS°');bar(2,dG,dG<0?S.pk:'#7d8fa3','ΔG°');
+  txt(c,dG<0?'付く側':'離れる側',bx+2*(bw+w*.03)+bw/2,h*.92,14,dG<0?S.pk:S.mut,'center',700);
+  txt(c,'kJ/mol（説明用）',w*.97,h*.2,12,S.mut,'right');
+ }},
+{t:'ラングミュア式',
+ eq:'<span class="f">吸着速度 k<sub>a</sub>·p·(1−θ) ＝ 脱着速度 k<sub>d</sub>·θ</span><span class="f">θ = q/q<sub>m</sub> = Kp / (1 + Kp)</span><span class="f">K = k<sub>a</sub>/k<sub>d</sub> = K₀·exp(Q/RT)</span><ul><li data-l="1">付く速さ ∝ 分圧 × 空席</li><li data-l="2">離れる速さ ∝ 埋まった席</li><li data-l="5">前提：均一な表面・1席1分子・相互作用なし［8］</li></ul>',
+ lines:['表面に吸着できる席が並んでいると考え、埋まっている席の割合を被覆率 θ とします。',
+ '分子が空いた席にぶつかって付く速さは、分圧 p と空席の割合 1−θ に比例します。',
+ '付いた分子が熱で離れる速さは、埋まった割合 θ に比例します。',
+ '二つが釣り合ったところが平衡で、θ = Kp/(1+Kp)。これがラングミュアの式です。',
+ 'K は付く速さと離れる速さの比で、吸着熱 Q を使うと K = K₀·exp(Q/RT) と書けます。温度が上がると K は指数関数的に小さくなります。',
+ '前提は、表面が均一で、一つの席に一分子、吸着した分子どうしが影響し合わないこと。実際の吸着剤はこの前提から外れますが、考え方の骨組みになります。'],
+ draw(c,w,h,t){
+  const Kp=.05+5.95*(.5-.5*Math.cos(t*.35)), th=Kp/(1+Kp);
+  const gx=w*.06,gy=h*.3,nx=10,ny=6,cs=Math.min(w*.4/nx,h*.5/ny);
+  txt(c,'吸着席（'+nx*ny+' 個）',gx,gy-14,14,S.mut);
+  const step=Math.floor(t*2.5);
+  for(let i=0;i<nx*ny;i++){const occ=((hash(i)+step*.6180339)%1)<th;const x=gx+(i%nx)*cs,y=gy+Math.floor(i/nx)*cs;
+    c.strokeStyle=S.grid;c.strokeRect(x+2,y+2,cs-4,cs-4);if(occ){c.beginPath();c.arc(x+cs/2,y+cs/2,cs*.32,0,7);c.fillStyle=S.pk;c.fill();}}
+  for(let i=0;i<6;i++){const ph=(t*.8+i/6)%1,x=gx+cs*(1+i*1.6),y=gy-20-60*(1-ph);c.globalAlpha=ph;c.beginPath();c.arc(x,y,4,0,7);c.fillStyle=S.ink;c.fill();c.globalAlpha=1;}
+  txt(c,'Kp = '+Kp.toFixed(2)+'　θ = '+th.toFixed(2),gx,gy+ny*cs+28,17,S.ink,'left',700);
+  const b={x:w*.6,y:h*.14,w:w*.36,h:h*.62};
+  const A=axes(c,b,{x0:0,x1:6,y0:0,y1:1,xt:'Kp',yt:'被覆率 θ',yoff:40},SC);
+  const pts=[];for(let x=0;x<=6;x+=.05)pts.push([x,x/(1+x)]);
+  line(c,pts,A.X,A.Y,S.sky,2.5);line(c,[[0,0],[1,1]],A.X,A.Y,S.gd,1.5,[5,4]);
+  txt(c,'θ ≈ Kp',A.X(.75),A.Y(.85),13,S.gd);
+  c.beginPath();c.arc(A.X(Kp),A.Y(th),7,0,7);c.fillStyle=S.pk;c.fill();
+ }},
+{t:'微量域はヘンリー域',
+ eq:'<span class="f">Kp ≪ 1 のとき　q ≈ q<sub>m</sub>·K·p ＝ H·p</span><ul><li data-l="1">ppm・ppb の不純物はほぼこの領域</li><li data-l="2">13X 上の CO₂（25 ℃）：Kp = 1 は約 12 kPa</li><li data-l="3">入口濃度 1/10 → 保持量も 1/10</li></ul><p class="src">K は Sun らのヘンリー定数［1］と Jedli らの q<sub>m</sub>［2］から（組合せは仮定）</p>',
+ lines:['ラングミュアの式で Kp が 1 よりずっと小さいとき、分母はほぼ 1 になり、q ≈ q<sub>m</sub>Kp。吸着量は分圧に比例します。この範囲をヘンリー域と呼びます。',
+ 'ppm や ppb の不純物は、ほとんどの場合この範囲にいます。両対数のグラフでは傾き 1 の直線になる部分です。',
+ '例として 13X 上の CO₂ を、文献のヘンリー定数と飽和吸着量から見積もると、25 ℃で Kp が 1 になるのは分圧約 12 kPa、大気圧の約 12% です。10 ppm はその 1 万分の 1 以下です。',
+ 'ヘンリー域では、入口濃度が 1/10 になると、吸着剤が保持できる量も 1/10 になります。高い濃度で測った容量を、微量域にそのまま当てはめてはいけない理由がここにあります。'],
+ draw(c,w,h,t){
+  const P=mk('co2'),s=prep(P);
+  const b=box(w,h,.1,.08,.04,.18);
+  const A=axes(c,b,{x0:1e-4,x1:1e6,y0:1e-8,y1:20,xlog:1,ylog:1,xt:'CO₂ 分圧 p（Pa）',yt:'吸着量 q（mol/kg）'},SC);
+  const zones=[[1.013e-4,'1 ppb'],[0.1013,'1 ppm'],[1013,'1 %']];
+  for(const [p,l] of zones){c.strokeStyle=S.gd;c.setLineDash([3,4]);c.beginPath();c.moveTo(A.X(p),b.y);c.lineTo(A.X(p),b.y+b.h);c.stroke();c.setLineDash([]);txt(c,l,A.X(p)+4,b.y+16,13,S.gd);}
+  txt(c,'（全圧 1 atm のとき）',b.x+b.w-4,b.y+b.h-8,12,S.mut,'right');
+  const pts=[];for(let e=-4;e<=6;e+=.05){const p=10**e;pts.push([p,iso(p,s)[0]]);}
+  line(c,pts,A.X,A.Y,S.sky,2.5);
+  const hp=[];for(let e=-4;e<=6;e+=.1){const p=10**e;hp.push([p,s.qm*s.K*p]);}
+  line(c,hp,A.X,A.Y,S.pk,1.5,[6,4]);
+  const pk=1/s.K;c.beginPath();c.arc(A.X(pk),A.Y(iso(pk,s)[0]),6,0,7);c.fillStyle=S.ink;c.fill();txt(c,'Kp = 1（約 12 kPa）',A.X(pk)-8,A.Y(iso(pk,s)[0])-12,13,S.ink,'right');
+  txt(c,'q = H·p（傾き 1）',A.X(3),A.Y(s.qm*s.K*3)-14,13,S.pk,'left');
+  const e=-4+10*((t*.06)%1),p=10**e;c.beginPath();c.arc(A.X(p),A.Y(iso(p,s)[0]),6,0,7);c.fillStyle=S.pk;c.fill();
+ }},
+{t:'温度と吸着熱（van\'t Hoff）',
+ eq:'<span class="f">H(T) = H₀·exp(Q/RT)　→　ln H = ln H₀ + (Q/R)·(1/T)</span><ul><li data-l="1">13X・CO₂：0.3626 / 0.1756 / 0.0857 mmol/(g·kPa)（30 / 50 / 70 ℃）［1］</li><li data-l="3">傾き ≈ 3,750 K → Q ≈ 31 kJ/mol（論文 31.49）</li><li data-l="4">25 → 150 ℃で H は約 2% に</li></ul>',
+ lines:['温度を上げると、等温線は全体に下がります。どれだけ下がるかを決めるのが吸着熱です。',
+ 'Sun らは 13X 上の CO₂ のヘンリー定数を 30、50、70 ℃で測り、それぞれ 0.3626、0.1756、0.0857 mmol/(g·kPa) と報告しています。',
+ '横軸に 1/T、縦軸に ln H をとると点は直線に並び、その傾きは Q/R です。',
+ '3 点から傾きを求めると約 3,750 K、吸着熱にして約 31 kJ/mol。論文の値 31.49 kJ/mol とよく合います。',
+ 'この値では、20 ℃上げるとヘンリー定数はおよそ半分になり、150 ℃では 25 ℃の約 2% まで下がります。加熱すると吸着剤が不純物を手放す理由が、この一本の直線に入っています。'],
+ draw(c,w,h,t){
+  const T=[303.15,323.15,343.15],H=[.3626,.1756,.0857],cols=[S.pk,S.gd,S.sky];
+  const b1={x:w*.09,y:h*.12,w:w*.36,h:h*.64};
+  const A=axes(c,b1,{x0:0,x1:2,y0:0,y1:.8,xt:'CO₂ 分圧（kPa）',yt:'q（mmol/g）',yoff:40},SC);
+  T.forEach((tt,i)=>{line(c,[[0,0],[2,H[i]*2]],A.X,A.Y,cols[i],2.5);txt(c,(tt-273.15).toFixed(0)+' ℃',A.X(2)-4,A.Y(H[i]*2)-8,13,cols[i],'right');});
+  const b2={x:w*.6,y:h*.12,w:w*.36,h:h*.64};
+  const B=axes(c,b2,{x0:2.85,x1:3.35,y0:-2.8,y1:-.8,xt:'1000/T（1/K）',yt:'ln H',yoff:36},SC);
+  const x=T.map(v=>1000/v),y=H.map(Math.log),mx=(x[0]+x[1]+x[2])/3,my=(y[0]+y[1]+y[2])/3;
+  let sxy=0,sxx=0;for(let i=0;i<3;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)**2;}const sl=sxy/sxx;
+  const pr=clamp((t-2)/5,0,1);line(c,[[2.85,my+sl*(2.85-mx)],[2.85+.5*pr,my+sl*(2.85+.5*pr-mx)]],B.X,B.Y,S.ink,1.5,[6,4]);
+  x.forEach((v,i)=>{c.beginPath();c.arc(B.X(v),B.Y(y[i]),7,0,7);c.fillStyle=cols[i];c.fill();});
+  if(pr>=1){txt(c,'傾き '+(sl*1000).toFixed(0)+' K',B.X(2.9),B.Y(-1.05),15,S.ink,'left',700);txt(c,'Q = '+(sl*1000*R/1000).toFixed(1)+' kJ/mol',B.X(2.9),B.Y(-1.3),15,S.pk,'left',700);}
+ }},
+{t:'粒の中の拡散と LDF 近似',
+ eq:'<span class="f">∂q/∂t = k (q* − q)</span><span class="f">k = 15 D<sub>e</sub> / R<sub>p</sub>²</span><ul><li data-l="0">平衡は「どれだけ」、速度は「どれだけ早く」</li><li data-l="2">一次の近似で塔全体を計算できる［3］</li><li data-l="3">粒径 1/2 → k は 4 倍</li></ul>',
+ lines:['平衡は最終的にどれだけ付くかを決めますが、分子が粒の細孔を拡散して奥まで届くには時間がかかります。',
+ '球の中の拡散はフィックの第二法則で書けますが、塔全体の計算に使うには重すぎます。',
+ 'そこで LDF、線形推進力のモデルを使います。いまの吸着量 q が平衡値 q* に向かって一次で近づく、という式です。',
+ '係数は Glueckauf の近似で k = 15D<sub>e</sub>/R<sub>p</sub>²。粒径を半分にすると k は 4 倍になり、取り込みが 4 倍速くなります。',
+ '右のグラフは、球内拡散の厳密解と LDF の取り込み曲線を重ねたものです。立ち上がりの形は少しずれますが、全体の時間の目盛りはよく合っています。'],
+ draw(c,w,h,t){
+  const tau=.005+.3*((t*.06)%1);
+  const cx=w*.25,cy=h*.47,Rr=Math.min(w*.18,h*.32);
+  const prof=r=>{let s=0;for(let n=1;n<=60;n++){const e=Math.exp(-n*n*Math.PI*Math.PI*tau);if(r<1e-3)s+=2*(n%2?-1:1)*e;else s+=2/(Math.PI*r)*(n%2?-1:1)/n*Math.sin(n*Math.PI*r)*e;}return clamp(1+s,0,1);};
+  for(let i=40;i>=1;i--){const r=i/40;c.beginPath();c.arc(cx,cy,Rr*r,0,7);c.fillStyle=mix('#0d2a48','#ff5c8a',prof(r-.0125));c.fill();}
+  c.strokeStyle=S.sky;c.lineWidth=2;c.beginPath();c.arc(cx,cy,Rr,0,7);c.stroke();
+  txt(c,'粒の断面（桃色＝吸着した不純物）',cx,cy+Rr+26,13,S.mut,'center');
+  txt(c,'Dt/R² = '+tau.toFixed(3),cx,cy-Rr-14,15,S.ink,'center',700);
+  const b={x:w*.58,y:h*.12,w:w*.38,h:h*.64};
+  const A=axes(c,b,{x0:0,x1:.3,y0:0,y1:1,xt:'無次元時間 Dt/R²',yt:'取り込み率 F',yoff:40},SC);
+  const ex=[],ld=[];for(let x=0;x<=.3;x+=.002){let s=0;for(let n=1;n<=80;n++)s+=Math.exp(-n*n*Math.PI*Math.PI*x)/(n*n);ex.push([x,1-6/(Math.PI*Math.PI)*s]);ld.push([x,1-Math.exp(-15*x)]);}
+  line(c,ex,A.X,A.Y,S.sky,2.5);line(c,ld,A.X,A.Y,S.pk,2.5,[7,4]);
+  txt(c,'球内拡散（厳密解）',A.X(.12),A.Y(.62),13,S.sky);txt(c,'LDF 近似',A.X(.12),A.Y(.52),13,S.pk);
+  c.strokeStyle=S.gd;c.beginPath();c.moveTo(A.X(tau),b.y);c.lineTo(A.X(tau),b.y+b.h);c.stroke();
+ }},
+{t:'固定層の物質収支',
+ eq:'<span class="f">ε ∂c/∂t + u ∂c/∂z + ρ<sub>b</sub> ∂q/∂t = 0</span><span class="f">∂q/∂t = k (q*(c) − q)</span><ul><li data-l="1">入る量 − 出る量 ＝ ガスに溜まる量 ＋ 粒に付く量</li><li data-l="3">等温線＋LDF＋収支で、塔の中が計算できる［3］</li><li data-l="4">飽和部・物質移動帯（MTZ）・未使用部［4］</li></ul>',
+ lines:['いよいよ塔全体です。塔を薄い輪切りにして、出入りする不純物の量を数えます。',
+ '輪切りに入る量と出る量の差が、ガスの中に溜まる分と、吸着剤に付く分の和になります。',
+ '式にすると ε∂c/∂t + u∂c/∂z + ρ<sub>b</sub>∂q/∂t = 0。u は空塔速度、ρ<sub>b</sub> は充填密度です。',
+ 'これに LDF の式と等温線を組み合わせれば、塔の中の濃度分布と出口濃度が、時間とともにどう変わるかを計算できます。',
+ '塔の中には入口側から、飽和した部分、濃度が変わっていく物質移動帯、まだ新しい部分が並びます。物質移動帯が出口に届いた時が破過です。'],
+ draw(c,w,h,t){
+  const r=ex(),k=Math.min(r.snaps.length-1,Math.floor(((t*.07)%1)*r.snaps.length)),S0=r.snaps[k],N=S0.q.length;
+  const x=w*.08,y=h*.1,cw=w*.84,ch=h*.17;
+  column(c,x,y,cw,ch,f=>mix('#2b5d8a','#ff5c8a',S0.q[Math.min(N-1,Math.floor(f*N))]));
+  txt(c,'入口',x,y-8,13,S.mut);txt(c,'出口',x+cw,y-8,13,S.mut,'right');
+  txt(c,'経過 '+fT(S0.t),w/2,y-8,15,S.ink,'center',700);
+  const b1={x:x,y:h*.34,w:cw,h:h*.2};
+  const A=axes(c,b1,{x0:0,x1:1,y0:0,y1:1.05,yt:'c/c₀',yoff:32},SC);
+  const py=[],pq=[];for(let i=0;i<N;i++){py.push([(i+1)/N,S0.y[i]]);pq.push([(i+.5)/N,S0.q[i]]);}
+  line(c,pq,A.X,A.Y,S.pk,2);line(c,py,A.X,A.Y,S.sky,2.5);
+  txt(c,'塔内の位置 z/L →',x+cw,h*.34+h*.2+16,12,S.mut,'right');
+  const b2={x:x,y:h*.66,w:cw,h:h*.2};
+  const B=axes(c,b2,{x0:0,x1:r.tEnd/60,y0:0,y1:1.05,yt:'出口 c/c₀',xt:'時間（分）',yoff:32},SC);
+  line(c,r.out.filter(p=>p[0]<=S0.t).map(p=>[p[0]/60,p[1]]),B.X,B.Y,S.sky,2.5);
+ }},
+{t:'量論時間と使い残し（LUB）',
+ eq:'<span class="f">t<sub>s</sub> = q₀·m / (F·y₀)</span><span class="f">LUB = L (1 − t<sub>b</sub>/t<sub>s</sub>)</span><ul><li data-l="0">物質移動が無限に速ければ垂直な壁</li><li data-l="1">5% 破過を t<sub>b</sub> とする例［4］</li><li data-l="3">例：t<sub>s</sub> ≈ 64 分、t<sub>b</sub> ≈ 53 分、LUB ≈ 16%</li></ul><p class="src">13X 63 g、25 ℃、1 atm、CO₂ 10 ppm、1 L/min（仮定を含む計算例）</p>',
+ lines:['もし物質移動が無限に速ければ、前線は垂直な壁になり、出口濃度はある時刻に一気に上がります。この時刻が量論時間 t<sub>s</sub> = q₀m/(F y₀) です。',
+ '実際の曲線は傾いています。出口が入口の 5% になった時刻を破過時間 t<sub>b</sub> とすると、使い残した層の長さは LUB = L(1 − t<sub>b</sub>/t<sub>s</sub>) です。',
+ '計算例として、内径 2.5 cm、長さ 20 cm の 13X 層、およそ 63 g に、25 ℃・大気圧で CO₂ を 10 ppm 含む窒素を毎分 1 L 流した場合を解きました。',
+ '量論時間は約 64 分、5% 破過は約 53 分で、層の約 16% が使われずに残る計算です。',
+ '曲線より上側の面積が、吸着剤が取り込んだ量にあたります。t<sub>s</sub> を中心に、手前の欠けと後ろの余りがほぼ釣り合うことも確かめてください。'],
+ draw(c,w,h,t){
+  const r=ex(),b=box(w,h,.09,.1,.04,.18);
+  const A=axes(c,b,{x0:0,x1:r.tEnd/60,y0:0,y1:1.08,xt:'時間（分）',yt:'出口 c/c₀'},SC);
+  const pr=clamp(t/6,0,1),tm=r.tEnd*pr;
+  A.clipOn();c.beginPath();c.moveTo(A.X(0),A.Y(1));for(const p of r.out){if(p[0]>tm)break;c.lineTo(A.X(p[0]/60),A.Y(p[1]));}c.lineTo(A.X(Math.min(tm,r.tEnd)/60),A.Y(1));c.closePath();c.fillStyle='rgba(143,211,255,.18)';c.fill();A.clipOff();
+  line(c,r.out.filter(p=>p[0]<=tm).map(p=>[p[0]/60,p[1]]),A.X,A.Y,S.sky,3);
+  line(c,[[0,0],[r.ts/60,0],[r.ts/60,1],[r.tEnd/60,1]],A.X,A.Y,S.gd,1.5,[6,4]);
+  if(pr>.5){c.strokeStyle=S.pk;c.beginPath();c.moveTo(A.X(r.tb/60),A.Y(0));c.lineTo(A.X(r.tb/60),A.Y(.05));c.stroke();c.beginPath();c.arc(A.X(r.tb/60),A.Y(.05),5,0,7);c.fillStyle=S.pk;c.fill();
+   txt(c,'t_b ≈ '+(r.tb/60).toFixed(0)+' 分',A.X(r.tb/60)-8,A.Y(.12),14,S.pk,'right',700);
+   txt(c,'t_s ≈ '+(r.ts/60).toFixed(0)+' 分',A.X(r.ts/60)+8,A.Y(.5),14,S.gd,'left',700);
+   txt(c,'LUB ≈ '+(100*(1-r.tb/r.ts)).toFixed(0)+' %',A.X(r.tEnd/60)-10,A.Y(.25),18,S.ink,'right',700);}
+  txt(c,'水色の面積 ＝ 取り込んだ量',A.X(r.ts/60*1.25),A.Y(.85),13,S.mut);
+ }},
+{t:'前線の形：自己先鋭化と広がり',
+ eq:'<span class="f">v<sub>c</sub> = (u/ε) / [1 + (ρ<sub>b</sub>/ε)·dq*/dc]</span><ul><li data-l="1">有利な等温線：低濃度ほど遅い → 前線が切り立つ［5］</li><li data-l="2">ヘンリー域：どの濃度も同じ速さ → 物質移動で広がる</li><li data-l="3">同じ 13X・CO₂：20% は LUB ≈ 4%、10 ppm は ≈ 16%</li></ul><p class="src">20% の計算は等温を仮定した形の比較（実際は吸着熱で温まる）</p>',
+ lines:['濃度 c の点が塔の中を進む速さは、物質収支から v<sub>c</sub> = (u/ε)/[1 + (ρ<sub>b</sub>/ε)dq*/dc]。等温線の傾きが大きい濃度ほど、ゆっくり進みます。',
+ 'ラングミュア型の等温線は低濃度ほど傾きが大きいので、低い濃度は遅く、高い濃度は速く進みます。後ろから高い濃度が追いつくので、前線は自ら切り立ち、一定の形を保って進みます。これが自己先鋭化です。',
+ 'ところがヘンリー域では傾きが一定なので、どの濃度も同じ速さで進み、前線を切り立てる力が働きません。前線の幅は物質移動の遅れだけで決まり、進むほど広がっていきます。',
+ '同じ 13X と CO₂ でも、入口 20% では前線は鋭く、10 ppm では緩やかです。左右はその計算で、LUB は 20% で約 4%、10 ppm で約 16% になりました。',
+ '微量の精製は、物理吸着にとっては前線が切り立たない、不利な側の運転だということです。'],
+ draw(c,w,h,t){
+  const ra=ex20(),rb=ex();
+  const f=.15+.8*((t*.08)%1);
+  const pan=(r,x0,lab,col)=>{const b={x:x0,y:h*.16,w:w*.38,h:h*.6};const A=axes(c,b,{x0:0,x1:1,y0:0,y1:1.05,xt:'塔内の位置 z/L',yt:'c/c₀',yoff:34},SC);
+   const tt=f*r.ts;let k=0;while(k<r.snaps.length-1&&r.snaps[k+1].t<=tt)k++;const s0=r.snaps[k],N=s0.y.length,p=[];for(let i=0;i<N;i++)p.push([(i+1)/N,s0.y[i]]);
+   for(const g of [.3,.6,.9]){if(g>f)break;let j=0;while(j<r.snaps.length-1&&r.snaps[j+1].t<=g*r.ts)j++;const q=[];for(let i=0;i<N;i++)q.push([(i+1)/N,r.snaps[j].y[i]]);line(c,q,A.X,A.Y,col,1.2,[4,4]);}
+   line(c,p,A.X,A.Y,col,3);txt(c,lab,b.x+b.w/2,b.y-10,16,col,'center',700);
+   txt(c,'LUB ≈ '+(100*(1-r.tb/r.ts)).toFixed(0)+' %',b.x+b.w-6,b.y+20,14,S.ink,'right');};
+  pan(ra,w*.08,'入口 20%（有利な側）',S.pk);pan(rb,w*.57,'入口 10 ppm（ヘンリー域）',S.sky);
+  txt(c,'t/t_s = '+f.toFixed(2)+'（点線は 0.3, 0.6, 0.9）',w/2,h*.95,14,S.mut,'center');
+ }},
+{t:'入口濃度と寿命',
+ eq:'<span class="f">t<sub>s</sub> = m·q<sub>m</sub>·K·P / [F (1 + K·y₀·P)]</span><ul><li data-l="1">ヘンリー域：t<sub>s</sub> は入口濃度によらない</li><li data-l="2">飽和域：t<sub>s</sub> ∝ 1/y₀</li><li data-l="3">「入口 10 倍で寿命 1/10」は飽和しているときだけ</li></ul>',
+ lines:['量論時間の式に、ラングミュア式の q₀ を入れると、t<sub>s</sub> = m q<sub>m</sub> K P / [F(1 + K y₀ P)] になります。',
+ 'ヘンリー域では分母がほぼ F なので、t<sub>s</sub> は入口濃度によりません。この例では、入口が 1 ppm でも 100 ppm でも、量論時間は約 64 分で同じです。',
+ '濃度が上がって等温線が飽和に近づくと、q₀ は q<sub>m</sub> で頭打ちになり、t<sub>s</sub> は入口濃度に反比例します。',
+ 'よく使う「入口が 10 倍なら寿命は 1/10」という見積もりが成り立つのは、ppm 域でもすでに飽和している強い吸着、つまり化学吸着やゲッターに近い場合です。弱い物理吸着のヘンリー域では、この読み方は外れます。'],
+ draw(c,w,h,t){
+  const b=box(w,h,.1,.08,.04,.18);
+  const A=axes(c,b,{x0:1e-9,x1:.3,y0:1e-2,y1:1e6,xlog:1,ylog:1,xt:'入口モル分率 y₀',yt:'量論時間 t_s（時間）'},SC);
+  const cur=(pre,col,lab)=>{const o=mk(pre),s=prep(o),m=o.rhob*s.A*o.L,pts=[];for(let e=-9;e<=Math.log10(.3);e+=.05){const y=10**e;pts.push([y,m*s.qm*s.K*o.P/(s.Fmol*(1+s.K*y*o.P))/3600]);}line(c,pts,A.X,A.Y,col,3);const p=pts[Math.floor(pts.length*.08)];txt(c,lab,A.X(p[0]),A.Y(p[1])-12,14,col);};
+  cur('co2',S.sky,'CO₂ / 13X（ヘンリー域で平ら）');cur('strong',S.pk,'強い吸着（仮定値）：ほぼ 1/y₀');
+  for(const [y,l] of [[1e-6,'1 ppm'],[1e-4,'100 ppm']]){c.strokeStyle=S.gd;c.setLineDash([3,4]);c.beginPath();c.moveTo(A.X(y),b.y);c.lineTo(A.X(y),b.y+b.h);c.stroke();c.setLineDash([]);txt(c,l,A.X(y)+4,b.y+b.h-8,12,S.gd);}
+  const e=-9+8.4*((t*.07)%1),y=10**e;const o=mk('co2'),s=prep(o),m=o.rhob*s.A*o.L;c.beginPath();c.arc(A.X(y),A.Y(m*s.qm*s.K*o.P/(s.Fmol*(1+s.K*y*o.P))/3600),6,0,7);c.fillStyle=S.ink;c.fill();
+ }},
+{t:'流量と粒径',
+ eq:'<span class="f">接触時間 ∝ L/u、　k ∝ 1/d<sub>p</sub>²</span><ul><li data-l="1">0.5 / 1 / 2 L/min：t<sub>s</sub> 128 / 64 / 32 分、LUB 13 / 16 / 23%</li><li data-l="2">小さい粒ほど速いが圧力損失が増える［4］</li><li data-l="3">ガスの空塔速度の目安 0.15〜0.6 m/s［4］</li></ul>',
+ lines:['流量を上げると、ガスが粒と接している時間が短くなり、物質移動帯が伸びます。',
+ 'この例で流量を毎分 0.5、1、2 L と変えると、量論時間は流量に反比例して約 128、64、32 分になり、使い残しは約 13、16、23% と増えていきます。',
+ '粒を小さくすると、k は粒径の 2 乗に反比例して大きくなり、前線は鋭くなります。ただし圧力損失が増えるので、実際は許される圧損の範囲で一番小さい粒を選びます。',
+ '大型の吸着塔でのガスの空塔速度は 0.15〜0.6 m/s が目安とされます。この計算例の小型カートリッジは約 0.04 m/s で、ずっと遅い条件です。'],
+ draw(c,w,h,t){
+  const b=box(w,h,.09,.08,.04,.18),cols=[S.gd,S.sky,S.pk],Fs=[.5,1,2];
+  const rs=Fs.map(exF);const xm=150;
+  const A=axes(c,b,{x0:0,x1:xm,y0:0,y1:1.05,xt:'時間（分）',yt:'出口 c/c₀'},SC);
+  const pr=clamp(t/7,0,1)*xm*60;
+  rs.forEach((r,i)=>{line(c,r.out.filter(p=>p[0]<=pr).map(p=>[p[0]/60,p[1]]),A.X,A.Y,cols[i],3);if(pr>r.ts*1.2)txt(c,Fs[i]+' L/min　LUB '+(100*(1-r.tb/r.ts)).toFixed(0)+'%',A.X(Math.min(xm*.98,r.ts/60*1.05)),A.Y(.55-.12*i),14,cols[i],'right',700);});
+ }},
+{t:'再生：TSA と PSA',
+ eq:'<span class="f">Δq = q*(p<sub>H</sub>, T<sub>ads</sub>) − q*(p<sub>L</sub>, T<sub>reg</sub>)</span><ul><li data-l="1">PSA：分圧を下げる／TSA：温度を上げる</li><li data-l="2">毎サイクル使えるのは作業容量 Δq</li><li data-l="3">強く付く成分は PSA で外しにくい</li><li data-l="4">Skarstrom：2 塔、高圧で吸着、低圧で製品の一部を逆流パージ［7］</li></ul>',
+ lines:['一度飽和した吸着剤も、等温線の上で別の点に移せば、付いていた分子を手放します。',
+ '圧力を下げて分圧を下げるのが PSA、温度を上げて等温線そのものを下げるのが TSA です。',
+ '毎サイクル使えるのは、吸着しているときの点と、再生したあとの点の差、作業容量 Δq だけです。',
+ 'ヘンリー定数が大きく強く付く成分ほど、圧力を下げても離れにくいので、PSA では外しにくく、加熱する TSA を組み合わせます。',
+ 'Skarstrom の方式は 2 塔を交互に使い、高い圧力で吸着、低い圧力で製品の一部を逆向きに流して再生します。サイクルを短くして吸着熱を塔に残すのが要点です。サイクルの設計は次の回で詳しく扱います。'],
+ draw(c,w,h,t){
+  const b={x:w*.09,y:h*.1,w:w*.5,h:h*.68};
+  const A=axes(c,b,{x0:.1,x1:1e5,y0:1e-5,y1:10,xlog:1,ylog:1,xt:'分圧（Pa）',yt:'q（mol/kg）'},SC);
+  const s1=prep(mk('co2')),s2=prep(mk('co2',{T:423.15}));
+  const cv=(s,col)=>{const p=[];for(let e=-1;e<=5;e+=.05){const x=10**e;p.push([x,iso(x,s)[0]]);}line(c,p,A.X,A.Y,col,2.5);};
+  cv(s1,S.sky);cv(s2,S.pk);txt(c,'25 ℃',A.X(3e4),A.Y(iso(3e4,s1)[0])-10,13,S.sky);txt(c,'150 ℃',A.X(3e4),A.Y(iso(3e4,s2)[0])+18,13,S.pk);
+  const pH=1000,pL=100,ph=Math.floor(t/3)%2;
+  const Pa=[pH,iso(pH,s1)[0]],Pp=[pL,iso(pL,s1)[0]],Pt=[pH,iso(pH,s2)[0]];
+  const dot=(p,l,col)=>{c.beginPath();c.arc(A.X(p[0]),A.Y(p[1]),6,0,7);c.fillStyle=col;c.fill();txt(c,l,A.X(p[0])+9,A.Y(p[1])-8,13,col,'left',700);};
+  dot(Pa,'吸着',S.ink);
+  if(ph===0){arrow(c,A.X(Pa[0])-6,A.Y(Pa[1])+4,A.X(Pp[0])+6,A.Y(Pp[1])-4,S.gd);dot(Pp,'PSA 再生',S.gd);}else{arrow(c,A.X(Pa[0]),A.Y(Pa[1])+8,A.X(Pt[0]),A.Y(Pt[1])-8,S.pk);dot(Pt,'TSA 再生',S.pk);}
+  /* 2 塔 */
+  const x0=w*.68,y0=h*.18,cw=w*.1,chh=h*.5;
+  for(let i=0;i<2;i++){const on=(Math.floor(t/3)+i)%2===0;rr(c,x0+i*cw*1.6,y0,cw,chh,10);c.fillStyle=on?'#123a60':'#0d2a48';c.fill();c.strokeStyle=on?S.sky:S.pk;c.lineWidth=2;c.stroke();
+   txt(c,on?'吸着（高圧）':'再生（低圧）',x0+i*cw*1.6+cw/2,y0+chh+22,13,on?S.sky:S.pk,'center',700);
+   if(on)arrow(c,x0+i*cw*1.6+cw/2,y0+chh-8,x0+i*cw*1.6+cw/2,y0+12,S.sky);else arrow(c,x0+i*cw*1.6+cw/2,y0+12,x0+i*cw*1.6+cw/2,y0+chh-8,S.pk);}
+  txt(c,'製品の一部で逆流パージ',x0+cw*1.3,y0-12,13,S.mut,'center');
+ }},
+{t:'実務へ：ppt 仕様と破過のすそ',
+ eq:'<span class="f">出口 100 ppt ÷ 入口 10 ppm ＝ c/c₀ 10⁻⁵</span><ul><li data-l="1">モデル上、10⁻⁵ は約 39 分、5% は約 53 分</li><li data-l="2">H₂O が先に席を奪う（競争吸着）→ 乾燥を上流に</li><li data-l="3">分析計の検出下限が仕様より高いと破過を見逃す</li></ul><p class="src">すその値は軸方向の拡散・偏流なしのモデルの値</p>',
+ lines:['精製器の仕様が「出口 100 ppt 未満」で入口が 10 ppm なら、問題になるのは c/c₀ = 10⁻⁵ という、破過曲線のほんのすその部分です。',
+ '出口を対数目盛で描くと、この計算例では 10⁻⁵ を越えるのが約 39 分、5% 破過は約 53 分です。仕様で見た寿命は、5% 破過で見た寿命より 3 割近く短くなります。実際の層では偏りや混合があるので、すそはもっと早く来ると考えておくべきです。',
+ 'さらに実際のガスには水分が混ざります。H₂O は 13X に強く付くので、CO₂ の席を先に奪い、CO₂ の容量を下げます。乾燥を上流に置くのが基本です。',
+ 'そして破過は、出口を測って初めて分かります。分析計の検出下限が出口仕様より高ければ、すその立ち上がりを見逃したまま使い続けることになります。評価の組み立ては第 8 回で扱います。'],
+ draw(c,w,h,t){
+  const r=ex(),b=box(w,h,.1,.08,.04,.18);
+  const A=axes(c,b,{x0:20,x1:90,y0:1e-7,y1:1.5,ylog:1,xt:'時間（分）',yt:'出口 c/c₀（対数）'},SC);
+  const pr=clamp(t/6,0,1);
+  line(c,r.out.filter(p=>p[1]>1e-9&&p[0]/60<=20+70*pr).map(p=>[p[0]/60,p[1]]),A.X,A.Y,S.sky,3);
+  for(const [v,l,col] of [[1e-5,'10⁻⁵（100 ppt）',S.pk],[.05,'5%',S.gd]]){c.strokeStyle=col;c.setLineDash([5,4]);c.beginPath();c.moveTo(b.x,A.Y(v));c.lineTo(b.x+b.w,A.Y(v));c.stroke();c.setLineDash([]);txt(c,l,b.x+6,A.Y(v)-6,13,col);}
+  if(pr>=1){const t5=r.tAt(1e-5)/60,tb=r.tb/60;for(const [x,col] of [[t5,S.pk],[tb,S.gd]]){c.beginPath();c.arc(A.X(x),A.Y(x===t5?1e-5:.05),6,0,7);c.fillStyle=col;c.fill();txt(c,x.toFixed(0)+' 分',A.X(x)+8,A.Y(x===t5?1e-5:.05)+18,14,col,'left',700);}}
+ }},
+{t:'まとめ',
+ eq:'<ul><li data-l="0">平衡：ΔG と K、ラングミュア、ヘンリー域</li><li data-l="1">温度：吸着熱が K の温度変化を決める</li><li data-l="2">速度：LDF、k = 15D<sub>e</sub>/R<sub>p</sub>²</li><li data-l="3">収支：破過曲線、t<sub>s</sub>、LUB、前線の形</li><li data-l="4">寿命と再生：濃度依存、TSA・PSA、ppt のすそ</li></ul>',
+ lines:['吸着は、表面に付いて安定になる発熱と、動きを失うエントロピーの損との釣り合いで決まり、微量の不純物はヘンリー域で吸着量が分圧に比例します。',
+ '吸着熱は、温度を変えたときに吸着量がどれだけ変わるかを決め、TSA の効き方の目安になります。',
+ '粒の中の拡散は LDF で近似でき、粒径の 2 乗が速さを決めます。',
+ '等温線と速度と物質収支を組み合わせると破過曲線が計算でき、量論時間、使い残し、前線の形が読めます。',
+ '最後に、ヘンリー域では寿命が入口濃度によらないこと、ppt 仕様ではすそが寿命を決めることを覚えておいてください。次回は PSA と TSA のサイクルを、作業容量とパージから組み立てます。'],
+ draw(c,w,h,t){
+  const items=['等温線','温度・吸着熱','粒内の速度','物質収支','破過曲線','寿命と再生'];
+  const n=items.length,bw=w*.13,gap=(w*.9-n*bw)/(n-1),y=h*.42,on=Math.floor(t/2.2);
+  items.forEach((s,i)=>{const x=w*.05+i*(bw+gap);rr(c,x,y,bw,h*.16,10);c.fillStyle=i<=on?'#123a60':'#0d2a48';c.fill();c.strokeStyle=i<=on?S.sky:S.grid;c.lineWidth=2;c.stroke();txt(c,s,x+bw/2,y+h*.08+5,Math.max(11,Math.min(15,w*.018)),i<=on?S.ink:S.mut,'center',700);if(i<n-1)arrow(c,x+bw+3,y+h*.08,x+bw+gap-3,y+h*.08,i<on?S.sky:S.grid);});
+  txt(c,'原理から一本の曲線へ',w/2,h*.25,22,S.ink,'center',700);
+ }},
+{t:'出典',
+ eq:'<p class="src">下の「出典」に、読んで数値を照合した資料をリンク付きで載せています。</p><ul><li class="on">Sun ら 2022（13X・CO₂ のヘンリー定数と吸着熱）</li><li class="on">Jedli ら 2024（13X・CO₂ の飽和吸着量）</li><li class="on">Roy・Moharir（破過モデルと LDF）</li><li class="on">Gabelman 2017（MTZ・LUB・速度の目安）</li><li class="on">Scovazzo 2023（LUB と前線の自己先鋭化）</li><li class="on">Skarstrom 特許（2 塔 PSA）</li></ul>',
+ lines:['この回で使った数値と式の出典は、ページ下の出典の欄にリンク付きで載せています。仮定した値と、確かめきれなかった点もまとめてあります。',
+ 'シミュレーションでは、入口濃度、流量、温度、粒径などを変えて、破過曲線と塔の中の分布がどう変わるかを自分で確かめてください。'],
+ draw(c,w,h,t){
+  txt(c,'出典とシミュレーションはページの下へ',w/2,h*.4,Math.min(26,w*.032),S.ink,'center',700);
+  txt(c,'↓',w/2,h*.6+8*Math.sin(t*3),40,S.sky,'center',700);
+ }}
+];
+/* ---------- プレーヤー ---------- */
+const strip=s=>s.replace(/<[^>]+>/g,'');
+const dur=s=>Math.max(3,strip(s).length/6.5+.8);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const offs=[];let total=0;SCENES.forEach(sc=>{offs.push(total);sc.d=sc.lines.map(dur);sc.D=sc.d.reduce((a,b)=>a+b,0);total+=sc.D;});
+let si=0,li=0,le=0,stime=0,playing=false,speed=1,voice=false,tok=0,last=performance.now(),jaVoice=null;
+const cv=$('cv');
+function loadVoice(){try{const v=speechSynthesis.getVoices();jaVoice=v.find(x=>/^ja/i.test(x.lang))||null;}catch(e){}}
+try{loadVoice();speechSynthesis.onvoiceschanged=loadVoice;}catch(e){}
+function speak(){if(!voice||!playing)return;try{speechSynthesis.cancel();const my=++tok,u=new SpeechSynthesisUtterance(strip(SCENES[si].lines[li]));u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=speed;u.onend=()=>{if(my===tok&&playing&&voice)advance();};speechSynthesis.speak(u);}catch(e){voice=false;$('voice').setAttribute('aria-pressed','false');}}
+function showLine(){const sc=SCENES[si];$('subt').innerHTML=sc.lines[li];$('eqp').querySelectorAll('li[data-l]').forEach(e=>e.classList.toggle('on',+e.dataset.l<=li));}
+function setScene(i,l=0,keepPlay=true){si=clamp(i,0,SCENES.length-1);const sc=SCENES[si];li=clamp(l,0,sc.lines.length-1);le=0;stime=sc.d.slice(0,li).reduce((a,b)=>a+b,0);
+  $('sn').textContent='シーン '+(si+1)+' / '+SCENES.length;$('st').textContent=sc.t;$('eqp').innerHTML=sc.eq;
+  document.querySelectorAll('#chips button').forEach((b,k)=>{b.classList.toggle('cur',k===si);if(k===si)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  showLine();speak();}
+function advance(){const sc=SCENES[si];if(li<sc.lines.length-1){stime=sc.d.slice(0,li+1).reduce((a,b)=>a+b,0);li++;le=0;showLine();speak();}else if(si<SCENES.length-1){setScene(si+1);}else{setPlay(false);}}
+function setPlay(p){playing=p;$('play').textContent=p?'一時停止':'再生';if(!p){tok++;try{speechSynthesis.cancel();}catch(e){}}else speak();}
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function frame(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){le+=dt*speed;stime+=dt*speed;const d=SCENES[si].d[li];if(!voice&&le>=d)advance();else if(voice&&le>d*3+6)advance();}
+  const {c,w,h}=fit(cv);c.fillStyle=S.bg;c.fillRect(0,0,w,h);
+  try{SCENES[si].draw(c,w,h,RM?9:stime,li);}catch(e){txt(c,'描画エラー：'+e.message,20,30,14,S.pk);}
+  const pos=offs[si]+SCENES[si].d.slice(0,li).reduce((a,b)=>a+b,0)+Math.min(le,SCENES[si].d[li]);
+  $('bari').style.width=(100*pos/total).toFixed(2)+'%';$('tm').textContent=mmss(pos)+' / '+mmss(total);
+  requestAnimationFrame(frame);
+}
+$('chips').innerHTML=SCENES.map((s,i)=>'<button type="button">'+(i+1)+' '+s.t.replace(/[<>&]/g,'')+'</button>').join('');
+document.querySelectorAll('#chips button').forEach((b,i)=>b.addEventListener('click',()=>setScene(i)));
+$('play').addEventListener('click',()=>{if(!playing&&si===SCENES.length-1&&li===SCENES[si].lines.length-1&&le>=SCENES[si].d[li])setScene(0);setPlay(!playing);});
+$('prev').addEventListener('click',()=>setScene(li>0?si:si-1));
+$('next').addEventListener('click',()=>setScene(si+1));
+$('spd').addEventListener('change',e=>{speed=+e.target.value;if(playing&&voice)speak();});
+$('voice').addEventListener('click',e=>{voice=!voice;e.currentTarget.setAttribute('aria-pressed',String(voice));if(!voice){tok++;try{speechSynthesis.cancel();}catch(x){}}else{loadVoice();le=0;speak();}});
+$('bar').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),T=clamp((e.clientX-r.left)/r.width,0,1)*total;let i=0;while(i<SCENES.length-1&&offs[i+1]<=T)i++;let acc=offs[i],l=0;while(l<SCENES[i].lines.length-1&&acc+SCENES[i].d[l]<=T){acc+=SCENES[i].d[l];l++;}setScene(i,l);});
+const scriptText=()=>SCENES.map((s,i)=>'【シーン'+(i+1)+'　'+s.t+'】\n'+s.lines.map(strip).join('\n')).join('\n\n');
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget,tx=scriptText();try{await navigator.clipboard.writeText(tx);b.textContent='コピーしました';setTimeout(()=>b.textContent='台本をコピー',2000);}catch(x){const t=$('scriptbox');t.value=tx;t.style.display='block';t.select();b.textContent='下の欄から選択してコピー';}});
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();$('play').click();}else if(e.key==='ArrowRight')setScene(si+1);else if(e.key==='ArrowLeft')setScene(si-1);});
+setScene(0);requestAnimationFrame(frame);
+
+/* ---------- シミュレーション ---------- */
+const DEF={qm:5.332,kl:Math.log10(PRE.co2.Kref),qh:31.49,y0:-5,fl:0,tc:25,pr:101.325,ld:20,dd:2.5,dp:2,de:Math.log10(3.3e-9),tr:150};
+const DEFS={qm:5,kl:Math.log10(30),qh:60};
+let preset='co2',logy=false,res=null,ttv=400,animOn=false;
+const ids=Object.keys(DEF);
+const val=id=>+$(id).value;
+function setVals(v){ids.forEach(id=>{if(v[id]!==undefined)$(id).value=v[id];});}
+function pal(){const e=document.createElement('span');document.body.appendChild(e);const g=n=>{e.style.color='var('+n+')';return getComputedStyle(e).color;};const o={ink:g('--ink'),mut:g('--mut'),grid:g('--line'),ac:g('--ac'),pk:g('--pk'),wa:g('--wa')};e.remove();return o;}
+let P=pal();
+function opts(){const Tref=preset==='co2'?PRE.co2.Tref:PRE.strong.Tref;const o={T:val('tc')+273.15,P:val('pr')*1000,D:val('dd')/100,L:val('ld')/100,Fslm:10**val('fl'),rhob:640,eps:.4,dp:val('dp')/1000,De:10**val('de'),y0:10**val('y0'),qm:val('qm'),Kref:10**val('kl'),Tref,Q:val('qh')*1000};o.k=15*o.De/((o.dp/2)**2);return o;}
+function labels(o){
+  $('qmo').textContent=o.qm.toFixed(2)+' mol/kg';$('klo').textContent=fE(o.Kref)+' Pa⁻¹（'+(o.Tref-273.15).toFixed(0)+' ℃）';$('qho').textContent=(o.Q/1000).toFixed(1)+' kJ/mol';
+  $('y0o').textContent=fY(o.y0);$('flo').textContent=o.Fslm.toPrecision(3)+' L/min';$('tco').textContent=val('tc')+' ℃';$('pro').textContent=val('pr').toFixed(0)+' kPa';
+  $('ldo').textContent=val('ld')+' cm';$('ddo').textContent=val('dd').toFixed(1)+' cm';$('dpo').textContent=val('dp').toFixed(1)+' mm';$('deo').textContent=fE(o.De)+' m²/s';$('tro').textContent=val('tr')+' ℃';
+}
+function unit(tEnd){if(tEnd<600)return [1,'秒'];if(tEnd<36000)return [60,'分'];if(tEnd<3*86400)return [3600,'時間'];if(tEnd<1.5*365.25*86400)return [86400,'日'];return [365.25*86400,'年'];}
+function compute(){
+  const o=opts();labels(o);res=solve(o);res.o=o;
+  const s=res.s,th=s.K*o.y0*o.P/(1+s.K*o.y0*o.P);
+  $('r_ts').textContent=fT(res.ts);$('r_tb').textContent=fT(res.tb);$('r_lub').textContent=isFinite(res.tb)?(res.tb>=res.ts?'≈ 0 %':(100*(1-res.tb/res.ts)).toFixed(1)+' %'):'–';
+  $('r_k').textContent=o.k.toPrecision(2)+' s⁻¹';$('r_th').textContent=th<1e-3?fE(th,1):th.toFixed(3);$('r_u').textContent=s.us.toPrecision(2)+' m/s';
+  const w=[];if(res.coarse)w.push('物質移動が速く、前線の幅が計算の区画（層長の 1/'+res.N+'）や時間刻みより狭くなっています。局所平衡に近い計算で、破過曲線の幅と LUB は実際より大きめに出ます（LUB は上限の目安）。');
+  if(o.y0>.01)w.push('入口が 1% を超えると吸着熱で層が温まり、等温の仮定が崩れます（形の比較用と考えてください）。');
+  $('warn').textContent=w.join(' ');
+  drawSim();
+}
+let pend=0;const sched=()=>{if(!pend){pend=1;requestAnimationFrame(()=>{pend=0;compute();});}};
+function drawSim(){if(!res)return;drawB();drawZ();drawI();}
+function drawB(){
+  const {c,w,h}=fit($('pb'));c.clearRect(0,0,w,h);const r=res,[u,un]=unit(r.tEnd);
+  const b={x:64,y:14,w:w-82,h:h-62};
+  const A=axes(c,b,{x0:0,x1:r.tEnd/u,y0:logy?1e-7:0,y1:logy?1.5:1.05,ylog:logy,xt:'時間（'+un+'）',yt:'出口 c/c₀',yoff:52},P);
+  A.clipOn();
+  line(c,r.out.filter(p=>!logy||p[1]>1e-9).map(p=>[p[0]/u,p[1]]),A.X,A.Y,P.ac,2.5);
+  line(c,[[r.ts/u,logy?1e-7:0],[r.ts/u,logy?1.5:1.05]],A.X,A.Y,P.wa,1.5,[5,4]);
+  if(logy)line(c,[[0,1e-5],[r.tEnd/u,1e-5]],A.X,A.Y,P.pk,1.2,[3,4]);
+  if(isFinite(r.tb)){c.beginPath();c.arc(A.X(r.tb/u),A.Y(.05),5,0,7);c.fillStyle=P.pk;c.fill();}
+  const tc=ttv/1000*r.tEnd;line(c,[[tc/u,logy?1e-7:0],[tc/u,logy?1.5:1.05]],A.X,A.Y,P.mut,1);
+  A.clipOff();
+}
+function drawZ(){
+  const {c,w,h}=fit($('pz'));c.clearRect(0,0,w,h);const r=res,tt=ttv/1000*r.tEnd;
+  let k=0;while(k<r.snaps.length-1&&r.snaps[k+1].t<=tt)k++;const s0=r.snaps[k],N=s0.y.length;
+  $('tto').textContent=fT(s0.t);
+  const b={x:64,y:12,w:w-82,h:h-56};
+  const A=axes(c,b,{x0:0,x1:1,y0:0,y1:1.05,xt:'塔内の位置 z/L（左が入口）',yt:'c/c₀, q/q₀',yoff:52},P);
+  const py=[],pq=[];for(let i=0;i<N;i++){py.push([(i+1)/N,s0.y[i]]);pq.push([(i+.5)/N,s0.q[i]]);}
+  line(c,pq,A.X,A.Y,P.pk,2.5);line(c,py,A.X,A.Y,P.ac,2.5);
+}
+function drawI(){
+  const {c,w,h}=fit($('pi'));c.clearRect(0,0,w,h);const o=res.o,s1=prep(o),s2=prep({...o,T:val('tr')+273.15}),p0=o.y0*o.P;
+  const x0=Math.min(1e-3,p0/100),x1=Math.max(o.P*1.5,p0*100);
+  const q=(p,s)=>iso(p,s)[0];
+  const ymax=o.qm*2,ymin=Math.max(1e-12,Math.min(q(x0,s2),q(x0,s1))*.5);
+  const b={x:64,y:12,w:w-82,h:h-56};
+  const A=axes(c,b,{x0,x1,y0:ymin,y1:ymax,xlog:1,ylog:1,xt:'分圧 p（Pa）',yt:'q*（mol/kg）',yoff:52},P);
+  A.clipOn();
+  for(const [s,col] of [[s1,P.ac],[s2,P.pk]]){const pts=[];const a=Math.log10(x0),bb=Math.log10(x1);for(let e=a;e<=bb+1e-9;e+=(bb-a)/200)pts.push([10**e,q(10**e,s)]);line(c,pts,A.X,A.Y,col,2.5);c.beginPath();c.arc(A.X(p0),A.Y(q(p0,s)),5,0,7);c.fillStyle=col;c.fill();}
+  A.clipOff();
+  const qa=q(p0,s1),qr=q(p0,s2);
+  txt(c,'運転 '+(o.T-273.15).toFixed(0)+' ℃：q = '+fE(qa)+' mol/kg',b.x+8,b.y+18,13,P.ac);
+  txt(c,'再生 '+val('tr')+' ℃：q = '+fE(qr)+'（残り '+(100*qr/qa).toPrecision(2)+' %）',b.x+8,b.y+36,13,P.pk);
+}
+function applyPreset(p,setDefaults){preset=p;document.querySelectorAll('#preset button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===p)));if(setDefaults)setVals(p==='co2'?{qm:DEF.qm,kl:DEF.kl,qh:DEF.qh}:DEFS);}
+document.querySelectorAll('#preset button').forEach(b=>b.addEventListener('click',()=>{applyPreset(b.dataset.p,true);sched();}));
+ids.forEach(id=>$(id).addEventListener('input',()=>{if(id==='tr'){labels(opts());drawI();}else sched();}));
+$('rst').addEventListener('click',()=>{applyPreset('co2',false);setVals(DEF);logy=false;$('logy').setAttribute('aria-pressed','false');sched();});
+$('logy').addEventListener('click',e=>{logy=!logy;e.currentTarget.setAttribute('aria-pressed',String(logy));drawB();});
+$('tt').addEventListener('input',e=>{ttv=+e.target.value;drawB();drawZ();});
+$('anim').addEventListener('click',e=>{animOn=!animOn;e.currentTarget.textContent=animOn?'停止':'再生';if(animOn){if(ttv>=1000)ttv=0;let lt=performance.now();const st=n=>{if(!animOn)return;ttv=Math.min(1000,ttv+(n-lt)/8);lt=n;$('tt').value=ttv;drawB();drawZ();if(ttv>=1000){animOn=false;$('anim').textContent='再生';return;}requestAnimationFrame(st);};requestAnimationFrame(st);}});
+const ro=new ResizeObserver(()=>drawSim());ro.observe($('pb'));
+const redraw=()=>{P=pal();drawSim();};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function start(d){d=d||{};setVals(DEF);if(d.preset)applyPreset(d.preset,false);if(d.vals)setVals(d.vals);if(d.logy){logy=true;$('logy').setAttribute('aria-pressed','true');}compute();}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({preset,logy,vals:Object.fromEntries(ids.map(id=>[id,val(id)]))}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}
+</script>
+</body>
+</html>

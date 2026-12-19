@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ガス精製の原理 第3回 ゲッター</title>
+<meta name="claude:search" content="ガス精製を原理から理解する解説動画の第3回。Zr 系の非蒸発型ゲッターが O₂・N₂・H₂O・CO などを反応で固体に閉じ込める仕組みを、エリンガム図と平衡分圧、H₂O の分解、表面の飽和と内部への拡散、希ガスとメタンのふるまい、水素の可逆な Sieverts 平衡、脆化、活性化の順に自動再生のシーンと字幕で説明する。JANAF 表の値を使ったエリンガム計算、温度で寿命が変わるゲッター層のモデル計算、Sieverts 式による水素平衡圧の計算を、条件を変えて試せる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F7FA,#0a2540);--sf:light-dark(#FFFFFF,#0f2f50);--ink:light-dark(#0a2540,#EAF2FA);--mut:light-dark(#4A5F75,#9fb9d4);--line:light-dark(#D2DCE6,#21486f);
+--ac:light-dark(#0b5fa5,#8fd3ff);--pk:light-dark(#c8264f,#ff5c8a);--acs:light-dark(#E3EFFA,#123a60);--was:light-dark(#FFF2D6,#3a3216);--wa:light-dark(#7a5200,#ffd36e);
+--fd:"Hanken Grotesk","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;--fb:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--fb);overflow-x:clip}
+a{color:var(--ac)}
+h1,h2,h3{font-family:var(--fd);line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);font-weight:700}
+h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 12px}
+h3{font-size:18px;margin:20px 0 8px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.top{background:#0a2540;color:#EAF2FA;padding-block:22px 6px}
+.top p{margin:6px 0 0;color:#9fb9d4;max-width:72ch}
+.top .ep{font:500 15px var(--fd);color:#8fd3ff}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font-size:14px;padding:5px 12px;border:1px solid #21486f;border-radius:999px;color:#8fd3ff;text-decoration:none}
+/* player */
+.stage{background:#0a2540;color:#EAF2FA;padding-block:12px 22px}
+.player{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px}
+@media(max-width:860px){.player{grid-template-columns:minmax(0,1fr)}}
+.screen{position:relative;background:#071c33;border-radius:12px;overflow:hidden;aspect-ratio:16/10}
+#cv{width:100%;height:100%;display:block}
+.side{background:#0f2f50;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.side .sn{font:500 14px var(--fd);color:#8fd3ff}
+.side h2{color:#fff;font-size:clamp(20px,2.3vw,26px);margin:0}
+.eq{font:15px/1.6 var(--fb);color:#EAF2FA}
+.eq .f{display:block;background:#0a2540;border-left:3px solid #8fd3ff;padding:8px 10px;margin:6px 0;border-radius:4px;font-family:var(--fm);font-size:14.5px;overflow-x:auto;white-space:nowrap}
+.eq ul{margin:6px 0;padding-left:1.2em}
+.eq li{margin:3px 0;opacity:.35;transition:opacity .4s}
+.eq li.on{opacity:1}
+.eq .src{font-size:13px;color:#9fb9d4}
+.eq .src a{color:#8fd3ff}
+.sub{margin-top:12px;background:#071c33;border-radius:10px;padding:12px 16px;min-height:5.4em;font-size:clamp(16px,1.9vw,19px);line-height:1.65;color:#fff}
+.sub .who{color:#8fd3ff;font:500 13px var(--fd);display:block;margin-bottom:2px}
+.bar{height:6px;background:#173f66;border-radius:3px;margin-top:10px;cursor:pointer;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:#ff5c8a;border-radius:3px;width:0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ctrl button,.ctrl select{min-height:44px;padding:0 14px;font:500 15px var(--fb);border:1px solid #21486f;background:#0f2f50;color:#EAF2FA;border-radius:8px;cursor:pointer}
+.ctrl button.pri{background:#8fd3ff;color:#0a2540;border-color:#8fd3ff;font-weight:700;min-width:96px}
+.ctrl button[aria-pressed=true]{background:#ff5c8a;border-color:#ff5c8a;color:#fff}
+.ctrl .tm{font:14px var(--fm);color:#9fb9d4;margin-left:auto}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.chips button{flex:none;min-height:40px;padding:0 12px;font:13px var(--fb);border:1px solid #21486f;background:transparent;color:#9fb9d4;border-radius:999px;cursor:pointer}
+.chips button.cur{background:#123a60;color:#fff;border-color:#8fd3ff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd36e;outline-offset:2px}
+/* doc */
+main{padding-block:28px 40px}
+section.blk{margin-bottom:36px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:16px}
+.simg{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.simg{grid-template-columns:minmax(0,1fr)}}
+.ctl{margin:8px 0 12px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.ctl output{font-family:var(--fm);color:var(--ac);white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--ac);margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.seg button,.bt{min-height:44px;font:500 14px var(--fb);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer;padding:0 10px}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--sf);border-color:var(--ac)}
+fieldset{border:0;margin:0 0 4px;padding:0}
+legend{font:700 15px var(--fd);margin:6px 0 2px;padding:0}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.ro div{background:var(--acs);border-radius:8px;padding:8px 12px}
+.ro b{display:block;font:500 clamp(18px,2.2vw,24px) var(--fm)}
+.ro span{font-size:13px;color:var(--mut)}
+.pl{width:100%;display:block;height:300px;background:var(--sf);border:1px solid var(--line);border-radius:10px}
+.pl.s{height:230px}
+.cap{font-size:14px;color:var(--mut);margin:6px 0 14px}
+.warn{background:var(--was);color:var(--wa);border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0}
+.warn:empty{display:none}
+.tl{display:flex;align-items:center;gap:10px;margin:6px 0}
+.tl input{flex:1}
+.mdl p{max-width:80ch}
+.fx{font-family:var(--fm);background:var(--acs);padding:8px 12px;border-radius:6px;display:block;margin:8px 0;overflow-x:auto;white-space:nowrap;font-size:14.5px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+ol.src li{margin:6px 0}
+.tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:999px;background:var(--was);color:var(--wa);margin-left:4px}
+.foot{font-size:13px;color:var(--mut)}
+#scriptbox{width:100%;height:160px;font:13px var(--fb);display:none;margin-top:8px;border-radius:8px;border:1px solid #21486f;background:#071c33;color:#EAF2FA;padding:8px}
+@media(prefers-reduced-motion:reduce){.eq li{transition:none}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w">
+<div class="ep">ガス精製の原理　第3回 / 全8回</div>
+<h1>ゲッター：反応で固体に閉じ込める</h1>
+<p>希ガスの精製で ppb〜ppt を狙うときに使う Zr 系ゲッターを、熱力学（どこまで取れるか）と速度（いつまで取れるか）に分けて考えます。なぜ加熱するのか、なぜ水素だけは別扱いなのかを、数値で確かめます。</p>
+<div class="links"><a href="#sim">シミュレーション</a><a href="#model">モデルと式</a><a href="#assume">仮定した値</a><a href="#check">確かめきれなかった点</a><a href="#src">出典</a></div><div class="links" aria-label="シリーズの回"><a href="https://claude.ai/artifact/Sxj4CMGnEX28yeR971cT7a">第1回 吸着と破過曲線</a><a href="https://claude.ai/artifact/5Cbrruxa21m9J1j1rq1ToR">第2回 PSA と TSA</a><a aria-current="page" style="background:#8fd3ff;color:#0a2540;border-color:#8fd3ff">第3回 ゲッター</a><a href="https://claude.ai/artifact/Qv1KsuwGT3UZ6aQmy7FB7P">第4回 触媒精製</a><a href="https://claude.ai/artifact/M9qUfM5vkJWhkPiWGMyi74">第5回 Pd 膜</a><a href="https://claude.ai/artifact/AcyeAwocL6bb4NRFqdjm4b">第6回 高分子膜</a><a href="https://claude.ai/artifact/Cv8XYz5UPVAobFuWQEXaxZ">第7回 深冷分離</a><a href="https://claude.ai/artifact/QJf6aFEZ2sE5CKJHvxW6Ph">第8回 出口純度の評価</a><a href="https://claude.ai/artifact/FotRXAeLyLwMMswJsBu2Wy">ガス精製まとめ</a><a href="https://claude.ai/artifact/Es9hySQsyDCrtSZY128p8D">ドリル</a></div>
+</div></div>
+
+<div class="stage"><div class="w">
+<div class="player">
+<div class="screen"><canvas id="cv" aria-label="シーンのアニメーション"></canvas></div>
+<div class="side">
+<div class="sn" id="sn">シーン 1</div>
+<h2 id="st">問い</h2>
+<div class="eq" id="eqp"></div>
+</div>
+</div>
+<div class="sub" id="sub" aria-live="polite"><span class="who">ナレーション</span><span id="subt">再生ボタンを押すと始まります。</span></div>
+<div class="bar" id="bar" title="クリックでその位置へ"><i id="bari"></i></div>
+<div class="ctrl">
+<button id="prev" aria-label="前のシーン">前へ</button>
+<button id="play" class="pri">再生</button>
+<button id="next" aria-label="次のシーン">次へ</button>
+<select id="spd" aria-label="再生速度"><option value="0.75">0.75倍</option><option value="1" selected>1倍</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option></select>
+<button id="voice" aria-pressed="false" title="ブラウザの音声合成で読み上げます">音声読み上げ</button>
+<button id="copy">台本をコピー</button>
+<span class="tm" id="tm">0:00 / 0:00</span>
+</div>
+<div class="chips" id="chips"></div>
+<textarea id="scriptbox" readonly aria-label="台本"></textarea>
+</div></div>
+
+<main class="w">
+<section class="blk" id="sim">
+<h2>シミュレーション 1：エリンガム図と平衡分圧</h2>
+<p class="cap">NIST-JANAF 表の生成ギブズエネルギー（298〜1000 K の表の値を温度で線形補間）から、O₂ または N₂ 1 mol あたりの ΔG° と、平衡で残る分圧を計算します。</p>
+<div class="simg">
+<div class="card">
+<div class="ctl"><label for="et">温度<output id="eto"></output></label><input type="range" id="et" min="298" max="1000" step="1"></div>
+<div class="ro" style="grid-template-columns:minmax(0,1fr)">
+<div><b id="e1">–</b><span>ZrO₂ 上の平衡 p<sub>O₂</sub>（bar）</span></div>
+<div><b id="e2">–</b><span>TiO₂ 上の平衡 p<sub>O₂</sub>（bar）</span></div>
+<div><b id="e3">–</b><span>ZrN 上の平衡 p<sub>N₂</sub>（bar）</span></div>
+<div><b id="e4">–</b><span>Zr + 2H₂O → ZrO₂ + 2H₂ の平衡 p<sub>H₂O</sub>/p<sub>H₂</sub></span></div>
+</div>
+<p class="cap">10⁻⁴⁰ bar のような値は「分子が 1 個も残らない」ほど小さく、濃度としての意味はありません。熱力学は限界にならない、ということを示す数字です。</p>
+</div>
+<div><canvas class="pl" id="pe" aria-label="エリンガム図"></canvas>
+<p class="cap">縦軸は O₂（ZrN は N₂）1 mol あたりの ΔG°。下にある線ほど、相手を深く取り込める。2H₂ + O₂ → 2H₂O の線より下の金属は、水蒸気から酸素を奪える。</p></div>
+</div>
+
+<h2 style="margin-top:28px">シミュレーション 2：温度とゲッター層の寿命（モデル計算）</h2>
+<p class="cap">表面の席がふさがると取り込みが止まり、加熱すると吸着した原子が内部へ拡散して表面が空く、という 2 段のモデルで、ゲッター層の出口濃度を計算します。<b>速度と容量の値はすべて仮定で、特定の製品の性能ではありません</b>。温度による寿命の変わり方を見るためのものです。</p>
+<div class="simg">
+<div class="card">
+<div class="ctl"><label for="gt">運転温度<output id="gto"></output></label><input type="range" id="gt" min="20" max="500" step="5"></div>
+<div class="ctl"><label for="gy">入口の不純物（N₂ など）<output id="gyo"></output></label><input type="range" id="gy" min="-9" max="-4" step="0.05"></div>
+<div class="ctl"><label for="gf">流量（標準状態）<output id="gfo"></output></label><input type="range" id="gf" min="-1" max="1.3" step="0.02"></div>
+<div class="ctl"><label for="ge">内部拡散の活性化エネルギー（仮定）<output id="geo"></output></label><input type="range" id="ge" min="60" max="200" step="5"></div>
+<div class="ctl"><label for="gs">表面の席の量（仮定）<output id="gso"></output></label><input type="range" id="gs" min="-3" max="-0.5" step="0.05"></div>
+<button class="bt" id="grst">初期値に戻す</button>
+</div>
+<div>
+<div class="ro">
+<div><b id="g_tb">–</b><span>出口が入口の 1% になるまで</span></div>
+<div><b id="g_ts">–</b><span>表面だけの容量で持つ時間</span></div>
+<div><b id="g_tf">–</b><span>内部まで使い切る時間</span></div>
+<div><b id="g_kd">–</b><span>内部への移動の時定数</span></div>
+</div>
+<div class="warn" id="gwarn"></div>
+<canvas class="pl s" id="pg" aria-label="ゲッター層の出口濃度"></canvas>
+<p class="cap">出口濃度 c/c₀ の時間変化（横軸は対数）。点線は表面だけで持つ時間と、内部まで使い切る時間。</p>
+<canvas class="pl s" id="pgz" aria-label="ゲッター層の中の分布"></canvas>
+<p class="cap">1% 破過の時点の層の中。桃色は表面の席のふさがり具合、青は内部の容量の使用率。</p>
+</div>
+</div>
+
+<h2 style="margin-top:28px">シミュレーション 3：水素の平衡圧（Sieverts の式）</h2>
+<p class="cap">log p<sub>H₂</sub> = A + 2 log q<sub>H</sub> − B/T（p：Torr、q：Torr·L/g）。A・B は Manini・Maccallini の表の値です［1］。全圧 1 atm の精製器なら、平衡圧を全圧で割った値が、出口に残りうる水素のモル分率の下限になります。</p>
+<div class="simg">
+<div class="card">
+<div class="seg" id="alloy" style="grid-template-columns:repeat(3,1fr)"><button aria-pressed="true" data-a="0">St 707</button><button aria-pressed="false" data-a="1">St 172</button><button aria-pressed="false" data-a="2">ZAO 1</button></div>
+<div class="ctl"><label for="ht">温度<output id="hto"></output></label><input type="range" id="ht" min="20" max="500" step="5"></div>
+<div class="ctl"><label for="hq">水素の吸蔵量 q<sub>H</sub><output id="hqo"></output></label><input type="range" id="hq" min="-2" max="1.5" step="0.02"></div>
+<div class="ro" style="grid-template-columns:minmax(0,1fr)">
+<div><b id="h1">–</b><span>H₂ 平衡圧</span></div>
+<div><b id="h2">–</b><span>全圧 1 atm でのモル分率</span></div>
+</div>
+<div class="warn" id="hwarn"></div>
+</div>
+<div><canvas class="pl" id="phs" aria-label="水素の平衡圧"></canvas>
+<p class="cap">吸蔵量と平衡圧（両対数）。線は 25・200・300・400 ℃と選んだ温度。縦の点線は脆化を避ける目安の上限（St 系 10 Torr·L/g、ZAO 1 は約 3 倍）［1］。横の点線は 1 atm で 1 ppb にあたる分圧。</p></div>
+</div>
+</section>
+
+<section class="blk mdl" id="model">
+<h2>モデルと式</h2>
+<div class="card">
+<h3>平衡分圧（エリンガム）</h3>
+<span class="fx">M + O₂ ⇄ MO₂：ΔG° = −RT ln K = RT ln p<sub>O₂,eq</sub>（p は bar、標準状態 0.1 MPa）</span>
+<p>ΔG° は JANAF 表の生成ギブズエネルギー ΔfG°（O₂ 1 mol あたりに換算）を使います。2H₂ + O₂ → 2H₂O は 2ΔfG°(H₂O, g)、2Zr + N₂ → 2ZrN は 2ΔfG°(ZrN)。</p>
+<span class="fx">Zr + 2H₂O → ZrO₂ + 2H₂：ΔG° = ΔfG°(ZrO₂) − 2ΔfG°(H₂O)、　p<sub>H₂O</sub>/p<sub>H₂</sub> = exp(ΔG°/2RT)</span>
+<h3>ゲッター層のモデル（仮定を含む）</h3>
+<span class="fx">気相 → 表面：r<sub>1</sub> = k<sub>m</sub>·c·(1 − q<sub>s</sub>/q<sub>s,max</sub>)、　表面 → 内部：r<sub>2</sub> = k<sub>d</sub>(T)·q<sub>s</sub>·(1 − q<sub>b</sub>/q<sub>b,max</sub>)</span>
+<span class="fx">k<sub>d</sub>(T) = k<sub>d,ref</sub>·exp[ −(E<sub>d</sub>/R)(1/T − 1/T<sub>ref</sub>) ]</span>
+<p>不純物は表面で解離して結合し（不可逆）、内部へは高温でだけ拡散する、という Manini・Maccallini の説明［1］を、一次の速度式で表した簡単なモデルです。実際の内部拡散は時間の平方根で進みます［1］が、ここでは一次の式で近似しています。層は 100 区画、ガス中の蓄積は省き、第1回と同じく区画ごとの出入りの差で吸着量を増やします。</p>
+<h3>水素：Sieverts の式</h3>
+<span class="fx">log<sub>10</sub> p<sub>H₂</sub>[Torr] = A + 2 log<sub>10</sub> q<sub>H</sub>[Torr·L/g] − B/T</span>
+<p>H₂ ⇄ 2H（合金中）の平衡なので、圧力は吸蔵量の 2 乗に比例します。1 Torr·L/g は 25 ℃で約 5.4×10⁻⁵ mol/g（0.054 mol/kg）にあたります。</p>
+</div>
+</section>
+
+<section class="blk" id="assume">
+<h2>仮定した値</h2>
+<div class="card scroll">
+<table>
+<thead><tr><th>項目</th><th>値</th><th>根拠</th></tr></thead>
+<tbody>
+<tr><td>ゲッター層</td><td>内径 2.5 cm、長さ 10 cm、充填密度 2000 kg/m³（約 100 g）</td><td><b>仮定値</b>（計算例の大きさ）</td></tr>
+<tr><td>表面の席の量 q<sub>s,max</sub></td><td>0.02 mol/kg</td><td><b>仮定値</b></td></tr>
+<tr><td>内部の容量 q<sub>b,max</sub></td><td>1 mol/kg</td><td><b>仮定値</b></td></tr>
+<tr><td>表面→内部の速度 k<sub>d</sub></td><td>400 ℃で 10⁻³ s⁻¹、活性化エネルギー 120 kJ/mol</td><td><b>仮定値</b>。温度で桁違いに変わる様子を見るための値</td></tr>
+<tr><td>気相→表面 k<sub>m</sub></td><td>初期条件で移動単位数 40 になる値</td><td><b>仮定値</b>（新しい層なら出口はほぼゼロになる速さ）</td></tr>
+<tr><td>運転条件の初期値</td><td>Ar 中の N₂ 1 ppm、毎分 1 L、400 ℃</td><td>計算例</td></tr>
+<tr><td>Torr·L/g の換算温度</td><td>25 ℃</td><td>モル数への換算に使った温度</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="blk" id="check">
+<h2>確かめきれなかった点</h2>
+<div class="card">
+<ul>
+<li>ゲッター層モデルの速度と容量は仮定です。実際のゲッター精製器の容量・寿命・出口濃度はメーカーの仕様で確かめてください。</li>
+<li>Ni 系精製器との比較に使う NiO の生成ギブズエネルギーは JANAF 表に載っておらず、数値の比較はしていません。</li>
+<li>Manini・Maccallini の文献では、脆化の目安が 1500 Pa·L/g と 25 hPa·L/g の 2 通りに書かれています［1］。このページでは 1500 Pa·L/g（約 10 Torr·L/g）を使いました。</li>
+<li>St 101 の Sieverts 定数は同じ文献に載っていません［1］。</li>
+<li>表の Sieverts 定数は真空ポンプの条件で求めたものです。大気圧のガス中で同じ式がどこまで成り立つかは確かめていません。</li>
+</ul>
+</div>
+</section>
+
+<section class="blk" id="src">
+<h2>出典</h2>
+<div class="card">
+<ol class="src">
+<li>P. Manini, E. Maccallini, “NEG pumps: Sorption mechanisms and applications”, CERN Accelerator School (2017). <a href="https://arxiv.org/abs/2006.01537">arXiv:2006.01537</a></li>
+<li>NIST-JANAF Thermochemical Tables：<a href="https://janaf.nist.gov/tables/O-052.html">ZrO₂（cr）</a>、<a href="https://janaf.nist.gov/tables/O-043.html">TiO₂ ルチル（cr）</a>、<a href="https://janaf.nist.gov/tables/N-021.html">ZrN（cr,l）</a>、<a href="https://janaf.nist.gov/tables/H-064.html">H₂O（g）</a></li>
+<li>DoITPoMS（ケンブリッジ大学）, <a href="https://www.doitpoms.ac.uk/tlplib/ellingham_diagrams/reading_po2.php">Ellingham diagrams：Reading pO₂</a></li>
+</ol>
+<p class="foot">数値は 2026年12月19日に上記の資料で照合しました。社内の情報は含みません。</p>
+</div>
+</section>
+</main>
+<script>
+{
+const R=8.314462618;
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* ---------- 吸着層の計算 ---------- */
+function iso(p,P){const Kp=P.K*p;return [P.qm*Kp/(1+Kp),P.qm*P.K/((1+Kp)*(1+Kp))];}
+/* ---------- 書式 ---------- */
+function fT(s){if(!isFinite(s))return '–';if(s<120)return s.toFixed(0)+' 秒';const m=s/60;if(m<120)return (m<10?m.toFixed(1):m.toFixed(0))+' 分';const h=m/60;if(h<48)return (h<10?h.toFixed(1):h.toFixed(0))+' 時間';const d=h/24;if(d<730)return (d<10?d.toFixed(1):d.toFixed(0))+' 日';return (d/365.25).toFixed(1)+' 年';}
+function fY(y){if(y>=0.01)return (y*100).toPrecision(3)+' %';if(y>=1e-6)return +(y*1e6).toPrecision(3)+' ppm';if(y>=1e-9)return +(y*1e9).toPrecision(3)+' ppb';return +(y*1e12).toPrecision(3)+' ppt';}
+function fE(x,d=2){if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;if(e>=-2&&e<=3)return (+x.toPrecision(d+1)).toString();return m.toFixed(d)+'×10'+sup(e);}
+function sup(e){const map={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(e).split('').map(c=>map[c]).join('');}
+/* ---------- キャンバス ---------- */
+function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(10,r.width),h=Math.max(10,r.height);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w,h};}
+function ticks(a,b,log){
+  if(log){const t=[];for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.floor(Math.log10(b)+1e-9);e++)t.push(10**e);
+    if(t.length>7){const st=Math.ceil(t.length/6);return t.filter((v,i)=>i%st===0);}return t;}
+  const span=b-a,raw=span/5,mag=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*mag).find(x=>span/x<=6);
+  const t=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9*st;v+=st)t.push(+v.toPrecision(10));return t;
+}
+function tickLab(v,log){if(log){const e=Math.round(Math.log10(v));return (e>=-2&&e<=3)?String(+v.toPrecision(3)):'10'+sup(e);}return String(+v.toPrecision(6));}
+/* 軸を描いて座標変換を返す。col={ink,mut,grid} */
+function axes(c,b,o,col){
+  const xl=o.xlog,yl=o.ylog;
+  const fx=v=>xl?Math.log10(v):v, fy=v=>yl?Math.log10(v):v;
+  const X=v=>b.x+(fx(v)-fx(o.x0))/(fx(o.x1)-fx(o.x0))*b.w, Y=v=>b.y+b.h-(fy(v)-fy(o.y0))/(fy(o.y1)-fy(o.y0))*b.h;
+  c.save();c.lineWidth=1;c.font='12px "Zen Kaku Gothic New",sans-serif';
+  c.strokeStyle=col.grid;c.fillStyle=col.mut;
+  c.textAlign='center';c.textBaseline='top';
+  for(const v of ticks(o.x0,o.x1,xl)){const x=X(v);c.beginPath();c.moveTo(x,b.y);c.lineTo(x,b.y+b.h);c.stroke();c.fillText(tickLab(v,xl),x,b.y+b.h+4);}
+  c.textAlign='right';c.textBaseline='middle';
+  for(const v of ticks(o.y0,o.y1,yl)){const y=Y(v);c.beginPath();c.moveTo(b.x,y);c.lineTo(b.x+b.w,y);c.stroke();c.fillText(tickLab(v,yl),b.x-5,y);}
+  c.strokeStyle=col.ink;c.globalAlpha=.6;c.strokeRect(b.x,b.y,b.w,b.h);c.globalAlpha=1;
+  c.fillStyle=col.mut;c.textAlign='center';c.textBaseline='bottom';if(o.xt)c.fillText(o.xt,b.x+b.w/2,b.y+b.h+34);
+  if(o.yt){c.save();c.translate(b.x-(o.yoff||44),b.y+b.h/2);c.rotate(-Math.PI/2);c.textBaseline='top';c.fillText(o.yt,0,0);c.restore();}
+  c.restore();
+  return {X,Y,clipOn:()=>{c.save();c.beginPath();c.rect(b.x,b.y,b.w,b.h);c.clip();},clipOff:()=>c.restore()};
+}
+function line(c,pts,X,Y,color,w=2,dash){c.save();c.strokeStyle=color;c.lineWidth=w;if(dash)c.setLineDash(dash);c.beginPath();let first=true;for(const [x,y] of pts){if(!isFinite(y)||!isFinite(x))continue;const px=X(x),py=Y(y);if(!isFinite(py)||!isFinite(px)){first=true;continue;}if(first){c.moveTo(px,py);first=false;}else c.lineTo(px,py);}c.stroke();c.restore();}
+function txt(c,s,x,y,size,color,align='left',weight=500,base='alphabetic'){c.save();c.font=weight+' '+size+'px "Hanken Grotesk","Zen Kaku Gothic New",sans-serif';c.fillStyle=color;c.textAlign=align;c.textBaseline=base;c.fillText(s,x,y);c.restore();}
+function arrow(c,x1,y1,x2,y2,color,w=2){c.save();c.strokeStyle=color;c.fillStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const a=Math.atan2(y2-y1,x2-x1),L=9;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-L*Math.cos(a-.4),y2-L*Math.sin(a-.4));c.lineTo(x2-L*Math.cos(a+.4),y2-L*Math.sin(a+.4));c.closePath();c.fill();c.restore();}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+const hash=i=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s);};
+function mix(a,b,t){const p=x=>[parseInt(x.slice(1,3),16),parseInt(x.slice(3,5),16),parseInt(x.slice(5,7),16)];const A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*clamp(t,0,1))).join(',')+')';}
+/* ---------- 熱力学データ（NIST-JANAF、kJ/mol） ---------- */
+const JT=[298.15,500,700,1000];
+const JD={ZrO2:[-1039.724,-1000.945,-963.289,-907.933],TiO2:[-889.406,-852.157,-815.868,-762.428],ZrN:[-336.697,-317.516,-298.942,-271.735],H2O:[-228.582,-219.051,-208.812,-192.590]};
+function jget(k,T){const a=JD[k];if(T<=JT[0])return a[0];for(let i=1;i<JT.length;i++)if(T<=JT[i]){const f=(T-JT[i-1])/(JT[i]-JT[i-1]);return a[i-1]+f*(a[i]-a[i-1]);}return a[a.length-1];}
+const ELL=[{k:'ZrO2',lab:'Zr + O₂ → ZrO₂',f:T=>jget('ZrO2',T)},{k:'TiO2',lab:'Ti + O₂ → TiO₂',f:T=>jget('TiO2',T)},{k:'ZrN',lab:'2Zr + N₂ → 2ZrN',f:T=>2*jget('ZrN',T)},{k:'H2O',lab:'2H₂ + O₂ → 2H₂O',f:T=>2*jget('H2O',T)}];
+const log10p=(dG,T)=>dG*1000/(R*T)/Math.LN10;
+/* ---------- Sieverts（Manini・Maccallini 表 1） ---------- */
+const ALLOY=[{n:'St 707',A:4.8,B:6116,lim:10},{n:'St 172',A:4.45,B:5730,lim:10},{n:'ZAO 1',A:3.64,B:7290,lim:30}];
+const sievPa=(al,q,T)=>10**(al.A+2*Math.log10(q)-al.B/T)*133.322;
+/* ---------- ゲッター層モデル（仮定値） ---------- */
+const GB={L:.1,D:.025,rhob:2000,qs:.02,qb:1,kdRef:1e-3,Tref:673.15,Ed:120e3,P:101325};
+const kmFix=(()=>{const A=Math.PI*(GB.D/2)**2,F=1/22.414/60,us=F*R*GB.Tref/GB.P/A;return 40*us/(GB.rhob*GB.L);})();
+function getter(o,N=100){
+  const A=Math.PI*(GB.D/2)**2,F=o.Fslm/22.414/60,C=GB.P/(R*o.T),us=F*R*o.T/GB.P/A,m=GB.rhob*A*GB.L,dz=GB.L/N;
+  const qsm=o.qs,kd=GB.kdRef*Math.exp(-(o.Ed/R)*(1/o.T-1/GB.Tref));
+  const tS=m*qsm/(F*o.y0),tF=m*(qsm+GB.qb)/(F*o.y0);
+  const qs=new Float64Array(N),qb=new Float64Array(N),flux0=us*C/(GB.rhob*dz),a0=GB.rhob*kmFix*dz/us;
+  const out=[];let t=0,dt=tS/150,y=0,steps=0,snap=null,tb=NaN;const tEnd=tF*2.2;
+  while(t<tEnd&&steps<40000){
+    y=o.y0;
+    for(let i=0;i<N;i++){const fr=1-qs[i]/qsm;let yo=y*Math.exp(-a0*fr);const up=(y-yo)*flux0*dt,room=qsm-qs[i];if(up>room){qs[i]=qsm;yo=y-room/(flux0*dt);}else qs[i]+=up;
+      const rate=kd*(1-qb[i]/GB.qb);if(rate>0){const tr=qs[i]*(1-Math.exp(-rate*dt)),rb=GB.qb-qb[i],x=Math.min(tr,rb);qs[i]-=x;qb[i]+=x;}y=yo;}
+    t+=dt;steps++;out.push([t,y/o.y0]);
+    if(!snap&&y/o.y0>=.01){tb=t;snap={qs:Float32Array.from(qs,v=>v/qsm),qb:Float32Array.from(qb,v=>v/GB.qb)};}
+    if(y/o.y0>.995&&t>tS)break;
+    if(steps%200===0)dt*=1.15;
+  }
+  if(!snap)snap={qs:Float32Array.from(qs,v=>v/qsm),qb:Float32Array.from(qb,v=>v/GB.qb)};
+  return {out,tb,tS,tF,kd,snap,steps};
+}
+/* ---------- 舞台 ---------- */
+const S={bg:'#071c33',ink:'#EAF2FA',mut:'#9fb9d4',grid:'#173f66',sky:'#8fd3ff',pk:'#ff5c8a',gd:'#ffd36e',pn:'#0f2f50',bead:'#2b5d8a'};
+const SC={ink:S.ink,mut:S.mut,grid:S.grid};
+const box=(w,h,l=.1,t=.1,r=.04,b=.16)=>({x:w*l+18,y:h*t,w:w*(1-l-r)-18,h:h*(1-t-b)});
+const ECOL=[S.sky,S.gd,S.pk,'#b9c7d6'];
+function ellPlot(c,b,col,Tc,showP){
+  const A=axes(c,b,{x0:298,x1:1000,y0:-1100,y1:-300,xt:'温度（K）',yt:'ΔG°（kJ / mol O₂ または N₂）',yoff:50},col);
+  ELL.forEach((e,i)=>{const p=[];for(let T=298.15;T<=1000;T+=5)p.push([T,e.f(T)]);line(c,p,A.X,A.Y,ECOL[i],2.5);txt(c,e.lab,A.X(1000)-4,A.Y(e.f(1000))-6,12,ECOL[i],'right',700);});
+  if(Tc){line(c,[[Tc,-1100],[Tc,-300]],A.X,A.Y,col.mut,1,[4,4]);}
+  return A;
+}
+const memo={};const gRun=(k,o)=>memo[k]||(memo[k]=getter(o));
+/* ---------- シーン ---------- */
+const SCENES=[
+{t:'問い：希ガスを ppt まで精製するには',
+ eq:'<ul><li data-l="0">物理吸着：微量域では保持量が分圧に比例して小さい</li><li data-l="1">反応して固体になれば、気相にはほとんど戻らない</li><li data-l="2">希ガスは反応しない → 主成分は素通り</li><li data-l="3">限界は熱力学か、速度か</li></ul>',
+ lines:['第1回と第2回で見たように、物理吸着は微量域では保持量が分圧に比例して小さくなり、温度を上げると離れてしまいます。',
+ 'もし不純物が金属と反応して、酸化物や窒化物という固体になってしまえば、もう気相にはほとんど戻ってきません。これがゲッターの考え方です。',
+ 'しかもアルゴンやヘリウムなどの希ガスは、化学反応をしないので素通りします。主成分を捕まえずに、不純物だけを固体に閉じ込められるわけです。',
+ 'この回では、ゲッターがどこまで取れるかを熱力学で、いつまで取れるかを速度で考え、最後に水素だけが違うふるまいをする理由を見ます。'],
+ draw(c,w,h,t){
+  const x=w*.12,y=h*.36,cw=w*.76,ch=h*.24;
+  c.save();rr(c,x,y,cw,ch,ch/2.2);c.fillStyle='#0d2a48';c.fill();c.lineWidth=2;c.strokeStyle='#3d6f9c';c.stroke();c.clip();
+  for(let i=0;i<16;i++)for(let j=0;j<3;j++){const cx=x+(i+.5)*cw/16,cy=y+(j+.5)*ch/3;c.beginPath();c.arc(cx,cy,ch/8,0,7);c.fillStyle='#5a6e80';c.fill();}c.restore();
+  for(let i=0;i<60;i++){const imp=i%6===0,ph=(t*.08+hash(i))%1,yy=y+ch*(.1+.8*hash(i+40));let xx=x-w*.08+ph*(cw+w*.16);
+   if(imp){const xc=x+cw*(.03+.2*hash(i+7));if(xx>xc)xx=xc;}c.beginPath();c.arc(xx,yy,imp?4.5:2.8,0,7);c.fillStyle=imp?S.pk:S.sky;c.globalAlpha=imp&&xx<x+cw*.25&&xx>x?.6:1;c.fill();c.globalAlpha=1;}
+  txt(c,'Ar・He など（反応しない）',w*.12,y-14,15,S.sky);txt(c,'O₂・N₂・H₂O・CO …',w*.12,y+ch+26,15,S.pk);
+  txt(c,'Zr 系合金の粒',x+cw/2,y+ch+26,14,S.mut,'center');
+ }},
+{t:'表面で何が起きるか',
+ eq:'<ul><li data-l="0">O₂・N₂・CO・CO₂・H₂O は表面で解離して結合［1］</li><li data-l="1">室温でも表面には付く</li><li data-l="2">内部への拡散は高温でだけ進む［1］</li><li data-l="3">H₂ は室温以下でも合金全体に溶け込む（可逆）［1］</li></ul>',
+ lines:['Zr 系の非蒸発型ゲッターの表面に O₂ や N₂、CO、H₂O が来ると、分子は表面で原子に分かれ、O・N・C の原子として金属と結合します。',
+ 'この表面での反応は室温でも起きます。だから冷たいゲッターでも、最初はよく取れます。',
+ 'ただし、O・N・C の原子が表面から合金の内部へ拡散していくには、高い温度が要ります。',
+ '一方、水素だけは原子になって、室温以下でも合金全体に溶け込んでいきます。そして条件によっては出てくる、つまり可逆です。これは後で詳しく見ます。'],
+ draw(c,w,h,t){
+  const sy=h*.55,x0=w*.08,x1=w*.92;
+  c.fillStyle='#3b4d60';c.fillRect(x0,sy,x1-x0,h*.35);
+  for(let i=0;i<22;i++)for(let j=0;j<4;j++){c.beginPath();c.arc(x0+(i+.5)*(x1-x0)/22,sy+18+j*h*.08,9,0,7);c.fillStyle='#5a6e80';c.fill();}
+  const ph=(t*.35)%1,cx=w*.35;
+  if(ph<.5){const yy=h*.15+ph*2*(sy-h*.15-14);c.beginPath();c.arc(cx-8,yy,7,0,7);c.arc(cx+8,yy,7,0,7);c.fillStyle=S.pk;c.fill();txt(c,'O₂',cx+20,yy,14,S.pk);}
+  else{const f=(ph-.5)*2;for(const s of [-1,1]){c.beginPath();c.arc(cx+s*(10+40*Math.min(1,f*2)),sy-6,7,0,7);c.fillStyle=S.pk;c.fill();}txt(c,'解離して O 原子として結合',cx,sy-22,14,S.pk,'center',700);}
+  const hx=w*.68,hp=(t*.3)%1;if(hp<.4){const yy=h*.15+hp/.4*(sy-h*.15);c.beginPath();c.arc(hx-6,yy,5,0,7);c.arc(hx+6,yy,5,0,7);c.fillStyle=S.gd;c.fill();txt(c,'H₂',hx+16,yy,14,S.gd);}
+  else{const f=(hp-.4)/.6;for(let k=0;k<2;k++){c.beginPath();c.arc(hx+(k?30:-30)*f,sy+10+f*h*.25*(k?.8:1),5,0,7);c.fillStyle=S.gd;c.fill();}txt(c,'H は内部まで溶け込む',hx,sy-22,14,S.gd,'center',700);}
+  txt(c,'合金の内部',w*.5,h*.95,13,S.mut,'center');
+ }},
+{t:'熱力学：エリンガム図',
+ eq:'<span class="f">ΔG° = RT ln p<sub>O₂,eq</sub>［3］</span><ul><li data-l="1">下にある線ほど深く取れる</li><li data-l="2">ZrO₂（700 K）：p<sub>O₂</sub> ≈ 10⁻⁷² bar［2］</li><li data-l="3">ZrN（700 K）：p<sub>N₂</sub> ≈ 10⁻⁴⁵ bar［2］</li></ul>',
+ lines:['金属と O₂ が反応して酸化物になるときのギブズエネルギー変化 ΔG° を、O₂ 1 mol あたりで温度に対して描いたものがエリンガム図です。平衡で残る酸素の分圧は ΔG° = RT ln p<sub>O₂</sub> から読めます。',
+ '線が下にあるほど ΔG° が負に大きく、平衡で残る酸素が少ない、つまり深く取れることを意味します。',
+ 'JANAF 表の値で計算すると、700 K の ZrO₂ の上で平衡にある酸素の分圧は約 10⁻⁷² bar です。',
+ '窒素でも、700 K の ZrN の上では約 10⁻⁴⁵ bar。どちらも分子が 1 個も残らないほど小さい値です。ゲッターの限界を決めるのは熱力学ではない、ということがこれで分かります。'],
+ draw(c,w,h,t){
+  const b=box(w,h,.12,.08,.04,.18);const T=298+702*(.5-.5*Math.cos(t*.4));
+  const A=ellPlot(c,b,SC,T);
+  ELL.forEach((e,i)=>{c.beginPath();c.arc(A.X(T),A.Y(e.f(T)),5,0,7);c.fillStyle=ECOL[i];c.fill();});
+  txt(c,'T = '+T.toFixed(0)+' K　ZrO₂ 上の p_O₂ ≈ 10^'+log10p(jget('ZrO2',T),T).toFixed(0)+' bar',b.x+10,b.y+b.h-12,14,S.ink,'left',700);
+ }},
+{t:'水蒸気も分解する',
+ eq:'<span class="f">Zr + 2H₂O → ZrO₂ + 2H₂</span><span class="f">ΔG°(700 K) = −963.3 − 2×(−208.8) ≈ −546 kJ</span><ul><li data-l="1">p<sub>H₂O</sub>/p<sub>H₂</sub> ≈ 4×10⁻²¹（700 K）</li><li data-l="2">O は固体に、H は H₂ として出るか合金に溶ける</li></ul>',
+ lines:['エリンガム図で、2H₂ + O₂ → 2H₂O の線は Zr や Ti の線よりずっと上にあります。つまり Zr は水蒸気から酸素を奪えます。',
+ '700 K で Zr + 2H₂O → ZrO₂ + 2H₂ の ΔG° を計算すると約 −546 kJ。平衡で残る水蒸気と水素の比は約 4×10⁻²¹ です。',
+ '水蒸気の酸素は固体に閉じ込められ、水素は気相に出るか、合金に溶け込みます。だから H₂O を取ったゲッターは、水素も抱えることになります。'],
+ draw(c,w,h,t){
+  const b=box(w,h,.12,.08,.04,.18);const A=ellPlot(c,b,SC,700);
+  const y1=jget('ZrO2',700),y2=2*jget('H2O',700);arrow(c,A.X(700)+20,A.Y(y2),A.X(700)+20,A.Y(y1),S.gd,2.5);
+  txt(c,'差 ≈ '+(y2-y1).toFixed(0)+' kJ',A.X(700)+28,A.Y((y1+y2)/2),15,S.gd,'left',700);
+ }},
+{t:'速度：なぜ温めるのか',
+ eq:'<ul><li data-l="0">表面の席がふさがると取り込みが止まる</li><li data-l="1">内部への拡散で表面が空く</li><li data-l="2">拡散は時間の平方根で進み［1］、D は温度で指数関数的に増える</li><li data-l="3">St 707：連続再活性化 280 ℃、St 101：400 ℃［1］</li></ul>',
+ lines:['熱力学では無限に取れるはずなのに、実際のゲッターはやがて取れなくなります。原因は表面です。表面の席が酸素や窒素の原子でふさがると、新しい分子はもう解離できません。',
+ 'ふさがった表面を空けるには、原子を合金の内部へ拡散させるしかありません。内部にはまだ大きな容量が残っています。',
+ '固体の中の拡散は時間の平方根で進み、拡散係数は温度に対して指数関数的に大きくなります。だからゲッターは加熱して使います。',
+ 'Manini と Maccallini の資料では、表面を空け続けるための連続運転の温度として、St 707 で 280 ℃、St 101 で 400 ℃が示されています。'],
+ draw(c,w,h,t){
+  const hot=Math.floor(t/4)%2===1,x0=w*.1,y0=h*.2,ww=w*.8,hh=h*.55;
+  c.fillStyle='#3b4d60';c.fillRect(x0,y0,ww,hh);
+  const f=((t%4)/4);
+  for(let i=0;i<30;i++){const x=x0+(i+.5)*ww/30;c.beginPath();c.arc(x,y0+6,5,0,7);c.fillStyle=S.pk;c.fill();}
+  if(hot){for(let i=0;i<60;i++){const x=x0+ww*hash(i),d=hh*.9*Math.sqrt(f)*hash(i+9);c.beginPath();c.arc(x,y0+12+d,4,0,7);c.fillStyle=S.pk;c.globalAlpha=.8;c.fill();c.globalAlpha=1;}}
+  txt(c,hot?'高温：原子が内部へ拡散し、表面が空く':'室温：表面がふさがって止まる',w/2,y0-14,17,hot?S.gd:S.sky,'center',700);
+  txt(c,'深さ ∝ √(D t)',x0+ww-6,y0+hh+20,14,S.mut,'right');
+ }},
+{t:'モデル計算：温度と寿命',
+ eq:'<ul><li data-l="0">表面 0.02 mol/kg・内部 1 mol/kg（仮定）</li><li data-l="1">室温：表面だけで約 1 か月</li><li data-l="2">230 ℃前後で急に変わり、400 ℃では年単位</li><li data-l="3">速度と容量は仮定値、傾向を見るための計算</li></ul><p class="src">約 100 g、Ar 中 N₂ 1 ppm、毎分 1 L</p>',
+ lines:['表面の席がふさがる速さと、内部へ移る速さの二段で、ゲッター層の出口濃度を計算してみます。表面の容量を 1 kg あたり 0.02 mol、内部を 1 mol と仮定しました。',
+ '約 100 g の層に、N₂ を 1 ppm 含むアルゴンを毎分 1 L 流すと、室温では内部へ移らないので、表面だけの容量でおよそ 1 か月で破過します。',
+ '400 ℃では表面が次々に空くので、内部の容量まで使えて、寿命は年単位に延びます。この仮定の値では、内部へ移る時定数が運転期間より短くなる 230 ℃前後で、寿命が急に変わります。',
+ 'ここで使った速度と容量は仮定の値で、特定の製品の性能ではありません。温度で寿命が桁違いに変わる、という傾向を見るための計算です。下のシミュレーションで温度を動かしてみてください。'],
+ draw(c,w,h,t){
+  const base={y0:1e-6,Fslm:1,Ed:GB.Ed,qs:GB.qs};
+  const rc=gRun('25',{...base,T:298.15}),rh=gRun('400',{...base,T:673.15}),r3=gRun('230',{...base,T:503.15});
+  const b=box(w,h,.11,.08,.04,.18),d=86400;
+  const A=axes(c,b,{x0:1,x1:3000,y0:0,y1:1.05,xlog:1,xt:'時間（日）',yt:'出口 c/c₀'},SC);
+  const pr=clamp(t/6,0,1),tm=10**(Math.log10(3000)*pr)*d;
+  A.clipOn();[[rc,S.sky,'25 ℃'],[r3,S.gd,'230 ℃'],[rh,S.pk,'400 ℃']].forEach(([r,col,l],i)=>{line(c,r.out.filter(p=>p[0]<=tm&&p[0]>=d).map(p=>[p[0]/d,p[1]]),A.X,A.Y,col,3);if(tm>r.tb*1.5)txt(c,l+'：'+fT(r.tb),A.X(Math.max(1.2,r.tb/d))+6,A.Y(.25+.18*i),14,col,'left',700);});A.clipOff();
+ }},
+{t:'取れないもの：希ガスとメタン',
+ eq:'<ul><li data-l="0">希ガス：反応できない → 捕まらない［1］</li><li data-l="1">CH₄：熱い表面で C–H が切れたときだけ［1］</li><li data-l="2">常温ではメタンはほぼ素通り</li></ul>',
+ lines:['希ガスは化学結合を作れないので、ゲッターには捕まりません。これが、希ガスの精製にゲッターが向いている理由そのものです。',
+ 'メタンは安定な分子で、熱い表面で C–H 結合が切れたときにだけ反応します。',
+ 'だから常温や低い温度のゲッターでは、メタンはほとんど素通りします。メタンを取りたいなら高温の部分が要ります。'],
+ draw(c,w,h,t){
+  const items=[['Ar・He・Kr・Xe','捕まらない',S.sky],['CH₄','高温でのみ',S.gd],['O₂・N₂・CO・CO₂・H₂O','不可逆に結合',S.pk],['H₂','可逆に溶ける',S.ink]];
+  items.forEach(([a,b2,col],i)=>{const y=h*(.18+i*.18);const on=Math.floor(t/1.8)>=i;txt(c,a,w*.1,y,18,on?col:S.grid,'left',700);txt(c,b2,w*.9,y,18,on?col:S.grid,'right',700);c.strokeStyle=S.grid;c.beginPath();c.moveTo(w*.1,y+14);c.lineTo(w*.9,y+14);c.stroke();});
+ }},
+{t:'水素は可逆：Sieverts の式',
+ eq:'<span class="f">log p<sub>H₂</sub> = A + 2 log q<sub>H</sub> − B/T</span><ul><li data-l="0">H₂ ⇄ 2H(合金中) の平衡</li><li data-l="1">St 707：A = 4.8、B = 6116 K（p：Torr、q：Torr·L/g）［1］</li><li data-l="2">q が 2 倍で平衡圧 4 倍、温度が上がると急に増える</li></ul>',
+ lines:['水素は合金の中で H 原子として溶けていて、気相の H₂ と平衡にあります。H₂ 1 分子が 2 個の H 原子になるので、平衡圧は溶けている量の 2 乗に比例します。これが Sieverts の式です。',
+ 'Manini と Maccallini の資料には、St 707 で A = 4.8、B = 6116 K という値が載っています。圧力は Torr、吸蔵量は 1 g あたりの Torr·L で表した値です。',
+ '吸蔵量が 2 倍になると平衡圧は 4 倍。そして B/T の項があるので、温度を上げると平衡圧は桁違いに増えます。'],
+ draw(c,w,h,t){
+  const b=box(w,h,.12,.08,.04,.18),al=ALLOY[0];
+  const A=axes(c,b,{x0:.01,x1:30,y0:1e-18,y1:10,xlog:1,ylog:1,xt:'吸蔵量 q_H（Torr·L/g）',yt:'H₂ 平衡圧（Pa）'},SC);
+  A.clipOn();const Ts=[298.15,473.15,573.15,673.15],cols=[S.sky,S.gd,'#b9c7d6',S.pk];
+  Ts.forEach((T,i)=>{if(t<i*1.5)return;const p=[];for(let e=-2;e<=1.5;e+=.05){const q=10**e;p.push([q,sievPa(al,q,T)]);}line(c,p,A.X,A.Y,cols[i],2.5);txt(c,(T-273.15).toFixed(0)+' ℃',A.X(.012),A.Y(sievPa(al,.012,T))-6,13,cols[i]);});A.clipOff();
+ }},
+{t:'熱いゲッターは水素を残す',
+ eq:'<ul><li data-l="0">q = 1 Torr·L/g：25 ℃ → 2.6×10⁻¹⁴ Pa</li><li data-l="1">400 ℃ → 6.9×10⁻³ Pa ＝ 1 atm 中 約 68 ppb</li><li data-l="2">q = 10 → 約 6.8 ppm</li><li data-l="3">→ O・N 用の高温部と、H₂ 用の低温部に分ける</li></ul>',
+ lines:['St 707 の式で、吸蔵量 1 Torr·L/g のときの平衡圧を計算します。25 ℃では 2.6×10⁻¹⁴ Pa で、まったく問題になりません。',
+ 'ところが 400 ℃では 6.9×10⁻³ Pa。全圧 1 気圧のガスの中では、モル分率にして約 68 ppb の水素が出口に残りうる計算です。',
+ '吸蔵量が脆化の目安の 10 Torr·L/g まで増えると、平衡圧は 100 倍、約 6.8 ppm になります。',
+ 'O や N を内部に送るには高温が良く、水素を低く抑えるには低温が良い。この矛盾が、高温部と低温部を分けた構成をとる理由です。'],
+ draw(c,w,h,t){
+  const al=ALLOY[0],T=298.15+375*(.5-.5*Math.cos(t*.5)),p1=sievPa(al,1,T),p10=sievPa(al,10,T);
+  txt(c,(T-273.15).toFixed(0)+' ℃',w/2,h*.16,28,S.ink,'center',700);
+  const bar=(i,p,lab,col)=>{const x=w*(.2+.35*i),v=clamp((Math.log10(p/101325*1e12)+3)/14,0,1);c.fillStyle=col;c.fillRect(x,h*.82-v*h*.5,w*.18,v*h*.5);txt(c,lab,x+w*.09,h*.9,14,col,'center',700);txt(c,fY(p/101325),x+w*.09,h*.82-v*h*.5-8,16,S.ink,'center',700);};
+  bar(0,p1,'q = 1 Torr·L/g',S.sky);bar(1,p10,'q = 10 Torr·L/g',S.pk);
+  txt(c,'全圧 1 atm での H₂ モル分率（対数の棒）',w/2,h*.25,13,S.mut,'center');
+ }},
+{t:'脆化と吸蔵量の上限',
+ eq:'<ul><li data-l="0">水素を入れすぎると合金が割れて粉になる</li><li data-l="1">St 101・707・172：1500 Pa·L/g（約 10 Torr·L/g）［1］</li><li data-l="2">ZAO 1：約 3 倍［1］</li><li data-l="3">例：Ar 中 H₂ 1 ppm・毎分 1 L・100 g → 1 年で約 4.4 Torr·L/g</li></ul>',
+ lines:['水素をたくさん溶かし込むと、合金の格子が膨らんで割れ、最後は粉になってしまいます。これを水素脆化と呼びます。',
+ 'St 101、St 707、St 172 では、安全な上限として 1500 Pa·L/g、約 10 Torr·L/g という値が示されています。ZAO 1 はその約 3 倍とされています。',
+ '例えば、水素を 1 ppm 含むアルゴンを毎分 1 L、100 g のゲッターに 1 年流すと、吸蔵量は約 4.4 Torr·L/g になります。上限の半分に近い量で、無視できません。',
+ '水素の多いガスをゲッターに流すときは、脆化の上限と、温度で決まる平衡圧の両方を見ておく必要があります。'],
+ draw(c,w,h,t){
+  const b=box(w,h,.1,.12,.04,.2);const A=axes(c,b,{x0:0,x1:5,y0:0,y1:12,xt:'運転年数',yt:'吸蔵量（Torr·L/g）'},SC);
+  const rate=4.363,pr=clamp(t/6,0,1)*5;line(c,[[0,0],[pr,rate*pr]],A.X,A.Y,S.sky,3);
+  line(c,[[0,10],[5,10]],A.X,A.Y,S.pk,2,[6,4]);txt(c,'脆化の目安 約 10 Torr·L/g',A.X(.1),A.Y(10)-8,14,S.pk,'left',700);
+  txt(c,'H₂ 1 ppm・毎分 1 L・100 g',A.X(2.6),A.Y(rate*2.6)+22,13,S.sky,'left');
+ }},
+{t:'活性化と取り扱い',
+ eq:'<ul><li data-l="0">活性化：St 707 500 ℃、St 101 800 ℃［1］</li><li data-l="1">再活性化：St 707 450 ℃、St 101 750 ℃［1］</li><li data-l="2">空気が入ると危険：St 707 200 ℃超、St 101 450 ℃超［1］</li><li data-l="3">大気開放は 50 ℃未満で［1］</li></ul>',
+ lines:['新しいゲッターの表面は、空気に触れてできた酸化物の膜で覆われています。使う前に加熱してこの膜を内部へ拡散させ、表面を出すのが活性化です。St 707 で 500 ℃、St 101 で 800 ℃が目安とされています。',
+ '使って表面がふさがったら、もう一度加熱して内部へ送る再活性化ができます。温度は St 707 で 450 ℃、St 101 で 750 ℃です。',
+ '注意すべきは、熱いゲッターに空気が入ることです。St 707 では 200 ℃、St 101 では 450 ℃を超えると、酸素と一気に反応するおそれがあるとされています。',
+ '大気に開放するのは 50 ℃未満に冷えてから、というのが資料の示す目安です。ゲッターは、熱力学的に強いことの裏返しとして、取り扱いに気を遣う材料です。'],
+ draw(c,w,h,t){
+  const b=box(w,h,.1,.1,.04,.2);const A=axes(c,b,{x0:0,x1:10,y0:0,y1:900,xt:'工程（説明用の時間軸）',yt:'温度（℃）'},SC);
+  const prof=[[0,25],[1,500],[3,500],[3.6,280],[7,280],[7.6,450],[8.6,450],[9.3,40],[10,40]];
+  const pr=clamp(t/7,0,1)*10;line(c,prof.filter(p=>p[0]<=pr),A.X,A.Y,S.sky,3);
+  line(c,[[0,200],[10,200]],A.X,A.Y,S.pk,1.5,[5,4]);txt(c,'St 707：これより上で空気は危険',A.X(4),A.Y(200)+18,13,S.pk);
+  [['活性化',2],['運転（280 ℃）',5.3],['再活性化',8.1]].forEach(([l,x])=>txt(c,l,A.X(x),A.Y(560),13,S.gd,'center',700));
+ }},
+{t:'まとめと出典',
+ eq:'<ul><li data-l="0">熱力学：10⁻⁴⁵〜10⁻⁷² bar、限界にならない</li><li data-l="1">速度：表面の飽和と内部拡散 → 加熱</li><li data-l="2">希ガスは素通り、CH₄ は高温でのみ</li><li data-l="3">H₂ は可逆：高温部と低温部、脆化の上限</li></ul><p class="src">出典と仮定はページ下にまとめています。</p>',
+ lines:['ゲッターは、熱力学的にはほぼ無限に深く不純物を取り込めます。限界を決めるのは熱力学ではありません。',
+ '限界を決めるのは表面の飽和と、内部への拡散の速さです。だから加熱して使い、温度で寿命が桁違いに変わります。',
+ '希ガスは捕まらず、メタンは高温でしか反応しません。',
+ '水素だけは可逆で、温度が上がると平衡圧が増えます。高温部と低温部を分ける理由と、脆化の上限を押さえておいてください。次回は、不純物を反応で取りやすい形に変える触媒精製を扱います。'],
+ draw(c,w,h,t){txt(c,'熱力学は深さ、速度は寿命',w/2,h*.42,Math.min(26,w*.03),S.ink,'center',700);txt(c,'↓ シミュレーションと出典はページの下',w/2,h*.62+6*Math.sin(t*3),18,S.sky,'center',700);}}
+];
+/* ---------- プレーヤー ---------- */
+const strip=s=>s.replace(/<[^>]+>/g,'');
+const dur=s=>Math.max(3,strip(s).length/6.5+.8);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const offs=[];let total=0;SCENES.forEach(sc=>{offs.push(total);sc.d=sc.lines.map(dur);sc.D=sc.d.reduce((a,b)=>a+b,0);total+=sc.D;});
+let si=0,li=0,le=0,stime=0,playing=false,speed=1,voice=false,tok=0,last=performance.now(),jaVoice=null;
+const cv=$('cv');
+function loadVoice(){try{const v=speechSynthesis.getVoices();jaVoice=v.find(x=>/^ja/i.test(x.lang))||null;}catch(e){}}
+try{loadVoice();speechSynthesis.onvoiceschanged=loadVoice;}catch(e){}
+function speak(){if(!voice||!playing)return;try{speechSynthesis.cancel();const my=++tok,u=new SpeechSynthesisUtterance(strip(SCENES[si].lines[li]));u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=speed;u.onend=()=>{if(my===tok&&playing&&voice)advance();};speechSynthesis.speak(u);}catch(e){voice=false;$('voice').setAttribute('aria-pressed','false');}}
+function showLine(){const sc=SCENES[si];$('subt').innerHTML=sc.lines[li];$('eqp').querySelectorAll('li[data-l]').forEach(e=>e.classList.toggle('on',+e.dataset.l<=li));}
+function setScene(i,l=0,keepPlay=true){si=clamp(i,0,SCENES.length-1);const sc=SCENES[si];li=clamp(l,0,sc.lines.length-1);le=0;stime=sc.d.slice(0,li).reduce((a,b)=>a+b,0);
+  $('sn').textContent='シーン '+(si+1)+' / '+SCENES.length;$('st').textContent=sc.t;$('eqp').innerHTML=sc.eq;
+  document.querySelectorAll('#chips button').forEach((b,k)=>{b.classList.toggle('cur',k===si);if(k===si)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+  showLine();speak();}
+function advance(){const sc=SCENES[si];if(li<sc.lines.length-1){stime=sc.d.slice(0,li+1).reduce((a,b)=>a+b,0);li++;le=0;showLine();speak();}else if(si<SCENES.length-1){setScene(si+1);}else{setPlay(false);}}
+function setPlay(p){playing=p;$('play').textContent=p?'一時停止':'再生';if(!p){tok++;try{speechSynthesis.cancel();}catch(e){}}else speak();}
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function frame(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){le+=dt*speed;stime+=dt*speed;const d=SCENES[si].d[li];if(!voice&&le>=d)advance();else if(voice&&le>d*3+6)advance();}
+  const {c,w,h}=fit(cv);c.fillStyle=S.bg;c.fillRect(0,0,w,h);
+  try{SCENES[si].draw(c,w,h,RM?9:stime,li);}catch(e){txt(c,'描画エラー：'+e.message,20,30,14,S.pk);}
+  const pos=offs[si]+SCENES[si].d.slice(0,li).reduce((a,b)=>a+b,0)+Math.min(le,SCENES[si].d[li]);
+  $('bari').style.width=(100*pos/total).toFixed(2)+'%';$('tm').textContent=mmss(pos)+' / '+mmss(total);
+  requestAnimationFrame(frame);
+}
+$('chips').innerHTML=SCENES.map((s,i)=>'<button type="button">'+(i+1)+' '+s.t.replace(/[<>&]/g,'')+'</button>').join('');
+document.querySelectorAll('#chips button').forEach((b,i)=>b.addEventListener('click',()=>setScene(i)));
+$('play').addEventListener('click',()=>{if(!playing&&si===SCENES.length-1&&li===SCENES[si].lines.length-1&&le>=SCENES[si].d[li])setScene(0);setPlay(!playing);});
+$('prev').addEventListener('click',()=>setScene(li>0?si:si-1));
+$('next').addEventListener('click',()=>setScene(si+1));
+$('spd').addEventListener('change',e=>{speed=+e.target.value;if(playing&&voice)speak();});
+$('voice').addEventListener('click',e=>{voice=!voice;e.currentTarget.setAttribute('aria-pressed',String(voice));if(!voice){tok++;try{speechSynthesis.cancel();}catch(x){}}else{loadVoice();le=0;speak();}});
+$('bar').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(),T=clamp((e.clientX-r.left)/r.width,0,1)*total;let i=0;while(i<SCENES.length-1&&offs[i+1]<=T)i++;let acc=offs[i],l=0;while(l<SCENES[i].lines.length-1&&acc+SCENES[i].d[l]<=T){acc+=SCENES[i].d[l];l++;}setScene(i,l);});
+const scriptText=()=>SCENES.map((s,i)=>'【シーン'+(i+1)+'　'+s.t+'】\n'+s.lines.map(strip).join('\n')).join('\n\n');
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget,tx=scriptText();try{await navigator.clipboard.writeText(tx);b.textContent='コピーしました';setTimeout(()=>b.textContent='台本をコピー',2000);}catch(x){const t=$('scriptbox');t.value=tx;t.style.display='block';t.select();b.textContent='下の欄から選択してコピー';}});
+addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();$('play').click();}else if(e.key==='ArrowRight')setScene(si+1);else if(e.key==='ArrowLeft')setScene(si-1);});
+setScene(0);requestAnimationFrame(frame);
+
+/* ---------- シミュレーション ---------- */
+const DEF={et:700,gt:400,gy:-6,gf:0,ge:120,gs:Math.log10(.02),ht:400,hq:0};
+let alloy=0,gres=null;
+const ids=Object.keys(DEF);
+const val=id=>+$(id).value;
+function setVals(v){ids.forEach(id=>{if(v[id]!==undefined)$(id).value=v[id];});}
+function pal(){const e=document.createElement('span');document.body.appendChild(e);const g=n=>{e.style.color='var('+n+')';return getComputedStyle(e).color;};const o={ink:g('--ink'),mut:g('--mut'),grid:g('--line'),ac:g('--ac'),pk:g('--pk'),wa:g('--wa')};e.remove();return o;}
+let P=pal();
+const pow10=x=>{const e=Math.floor(x),m=10**(x-e);return (m>=9.95?'1.0':m.toFixed(1))+'×10'+sup(m>=9.95?e+1:e);};
+function drawE(){
+  const T=val('et');$('eto').textContent=T+' K（'+(T-273.15).toFixed(0)+' ℃）';
+  $('e1').textContent=pow10(log10p(jget('ZrO2',T),T));$('e2').textContent=pow10(log10p(jget('TiO2',T),T));$('e3').textContent=pow10(log10p(2*jget('ZrN',T),T));
+  $('e4').textContent=pow10((jget('ZrO2',T)-2*jget('H2O',T))*1000/(2*R*T)/Math.LN10);
+  const {c,w,h}=fit($('pe'));c.clearRect(0,0,w,h);const b={x:72,y:14,w:w-90,h:h-62};
+  const col={...P},ECp=[P.ac,P.wa,P.pk,P.mut];
+  const A=axes(c,b,{x0:298,x1:1000,y0:-1100,y1:-300,xt:'温度（K）',yt:'ΔG°（kJ/mol）',yoff:58},col);
+  ELL.forEach((e,i)=>{const p=[];for(let t=298.15;t<=1000;t+=5)p.push([t,e.f(t)]);line(c,p,A.X,A.Y,ECp[i],2.5);txt(c,e.lab,A.X(990),A.Y(e.f(1000))-7,12,ECp[i],'right',700);c.beginPath();c.arc(A.X(T),A.Y(e.f(T)),4,0,7);c.fillStyle=ECp[i];c.fill();});
+  line(c,[[T,-1100],[T,-300]],A.X,A.Y,P.mut,1,[4,4]);
+}
+function gopts(){return {T:val('gt')+273.15,y0:10**val('gy'),Fslm:10**val('gf'),Ed:val('ge')*1000,qs:10**val('gs')};}
+function computeG(){
+  const o=gopts();$('gto').textContent=val('gt')+' ℃';$('gyo').textContent=fY(o.y0);$('gfo').textContent=o.Fslm.toPrecision(3)+' L/min';$('geo').textContent=val('ge')+' kJ/mol';$('gso').textContent=o.qs.toPrecision(2)+' mol/kg';
+  gres=getter(o);$('g_tb').textContent=fT(gres.tb);$('g_ts').textContent=fT(gres.tS);$('g_tf').textContent=fT(gres.tF);$('g_kd').textContent=fT(1/gres.kd);
+  const w=[];if(!isFinite(gres.tb))w.push('計算した時間内に 1% 破過に届きませんでした。');
+  if(o.T>673.15)w.push('この温度域はモデルの基準（400 ℃）より上で、外挿です。');
+  $('gwarn').textContent=w.join(' ');drawG();
+}
+function drawG(){
+  if(!gres)return;const r=gres;
+  {const {c,w,h}=fit($('pg'));c.clearRect(0,0,w,h);const b={x:64,y:12,w:w-82,h:h-56},u=86400;
+   const x0=Math.max(r.out[0][0],r.tS/300)/u,x1=r.out[r.out.length-1][0]/u;
+   const A=axes(c,b,{x0,x1:Math.max(x1,x0*10),y0:0,y1:1.05,xlog:1,xt:'時間（日）',yt:'出口 c/c₀',yoff:52},P);
+   A.clipOn();line(c,r.out.filter(p=>p[0]/u>=x0).map(p=>[p[0]/u,p[1]]),A.X,A.Y,P.ac,2.5);
+   for(const tt of [r.tS,r.tF])line(c,[[tt/u,0],[tt/u,1.05]],A.X,A.Y,P.wa,1.2,[5,4]);
+   if(isFinite(r.tb)){c.beginPath();c.arc(A.X(r.tb/u),A.Y(.01),5,0,7);c.fillStyle=P.pk;c.fill();}A.clipOff();}
+  {const {c,w,h}=fit($('pgz'));c.clearRect(0,0,w,h);const b={x:64,y:12,w:w-82,h:h-56},N=r.snap.qs.length;
+   const A=axes(c,b,{x0:0,x1:1,y0:0,y1:1.05,xt:'層の中の位置 z/L（左が入口）',yt:'使用率',yoff:52},P);
+   const a=[],bb=[];for(let i=0;i<N;i++){a.push([(i+.5)/N,r.snap.qs[i]]);bb.push([(i+.5)/N,r.snap.qb[i]]);}line(c,a,A.X,A.Y,P.pk,2.5);line(c,bb,A.X,A.Y,P.ac,2.5);}
+}
+function drawH(){
+  const al=ALLOY[alloy],T=val('ht')+273.15,q=10**val('hq'),p=sievPa(al,q,T);
+  $('hto').textContent=val('ht')+' ℃';$('hqo').textContent=q.toPrecision(3)+' Torr·L/g（'+(q*.05378).toPrecision(2)+' mol/kg）';
+  $('h1').textContent=fE(p)+' Pa';$('h2').textContent=p/101325<1e-15?'< 0.001 ppt':fY(p/101325);
+  $('hwarn').textContent=q>al.lim?'吸蔵量が脆化を避ける目安（'+al.lim+' Torr·L/g）を超えています。':'';
+  const {c,w,h}=fit($('phs'));c.clearRect(0,0,w,h);const b={x:72,y:14,w:w-90,h:h-62};
+  const A=axes(c,b,{x0:.01,x1:30,y0:1e-18,y1:100,xlog:1,ylog:1,xt:'吸蔵量 q_H（Torr·L/g）',yt:'H₂ 平衡圧（Pa）',yoff:58},P);
+  A.clipOn();
+  [[298.15,P.mut],[473.15,P.mut],[573.15,P.mut],[673.15,P.mut],[T,P.ac]].forEach(([TT,col],i)=>{const pts=[];for(let e=-2;e<=1.5;e+=.05){const qq=10**e;pts.push([qq,sievPa(al,qq,TT)]);}line(c,pts,A.X,A.Y,col,i===4?3:1.2,i===4?null:[4,4]);});
+  line(c,[[al.lim,1e-18],[al.lim,100]],A.X,A.Y,P.pk,1.5,[6,4]);line(c,[[.01,101325e-9],[30,101325e-9]],A.X,A.Y,P.wa,1.2,[3,4]);
+  c.beginPath();c.arc(A.X(q),A.Y(p),6,0,7);c.fillStyle=P.ac;c.fill();A.clipOff();
+  txt(c,'1 ppb（1 atm）',b.x+6,A.Y(101325e-9)-6,12,P.wa);
+}
+let pend=0;const sched=()=>{if(!pend){pend=1;setTimeout(()=>{pend=0;computeG();},40);}};
+$('et').addEventListener('input',drawE);
+['gt','gy','gf','ge','gs'].forEach(id=>$(id).addEventListener('input',sched));
+['ht','hq'].forEach(id=>$(id).addEventListener('input',drawH));
+document.querySelectorAll('#alloy button').forEach(b=>b.addEventListener('click',()=>{alloy=+b.dataset.a;document.querySelectorAll('#alloy button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawH();}));
+$('grst').addEventListener('click',()=>{setVals({gt:DEF.gt,gy:DEF.gy,gf:DEF.gf,ge:DEF.ge,gs:DEF.gs});computeG();});
+const drawAll=()=>{drawE();drawG();drawH();};
+const ro=new ResizeObserver(()=>drawAll());ro.observe($('pe'));
+const redraw=()=>{P=pal();drawAll();};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function start(d){d=d||{};setVals(DEF);if(d.vals)setVals(d.vals);if(d.alloy!==undefined){alloy=d.alloy;document.querySelectorAll('#alloy button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.a===alloy)));}drawE();drawH();computeG();}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({alloy,vals:Object.fromEntries(ids.map(id=>[id,val(id)]))}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}
+</script>
+</body>
+</html>
