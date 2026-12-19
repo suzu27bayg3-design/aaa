@@ -1,4 +1,4 @@
-"""台本2「得点の作られ方 BaseRunsで見る楽天の473点」本編(1920x1080, 約4分15秒)。
+"""台本2「得点の作られ方 BaseRunsで見る楽天の473点」本編(1920x1080, 約3分36秒)。
 使い方: python3 make_baseruns.py rakuten2026_baseruns.mp4
 数値は台本(NPB公式 チーム打撃成績から計算した BaseRuns の各項)。選手写真は使わない。
 """
@@ -159,7 +159,7 @@ def s_note(d, t, dur):
         text(d, (160, 280 + i * 100), '・' + s, 34, FG if i < 2 else MUTED, fade(t, .3 + i * .4, .4))
     narr(d, t, dur, '式の係数はMLB向け。パ・リーグの得点合計に合わせて0.952を掛けている。')
 
-SCENES = [(s_hook, 14), (s_q, 14), (s_idea, 24), (s_a, 20), (s_b, 28), (s_c, 15), (s_rate, 25), (s_scatter, 28),
-          (s_gap, 24), (s_whatif, 33), (s_sum, 20), (s_note, 10)]
+SCENES = [(s_hook, 12), (s_q, 12), (s_idea, 20), (s_a, 17), (s_b, 24), (s_c, 13), (s_rate, 21), (s_scatter, 24),
+          (s_gap, 20), (s_whatif, 28), (s_sum, 17), (s_note, 8)]
 if __name__ == '__main__':
     print('total', V.render(SCENES, OUT))

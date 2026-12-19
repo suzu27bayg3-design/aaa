@@ -1,4 +1,4 @@
-"""台本1「アウトの値段 楽天の盗塁と併殺打」本編(1920x1080, 約5分10秒)。
+"""台本1「アウトの値段 楽天の盗塁と併殺打」本編(1920x1080, 約4分24秒)。
 使い方: python3 make_outvalue.py ../out.json rakuten2026_outvalue.mp4
 数値は台本(得点期待値表はマルコフ連鎖による推定値)と NPB 公式記録(out.json)。選手写真は使わない。
 """
@@ -179,7 +179,7 @@ def s_end(d, t, dur):
     text(d, (W / 2, 735), '走者の進み方は仮定の値を含む(公開されたNPBの得点期待値表は未確認)', 28, MUTED, a, 'mm')
     narr(d, t, dur, '①盗塁は約7割成功して初めて得。②楽天の課題は走る回数ではなく成功率。③アウト1つの値段がわかれば、作戦の損得は自分で計算できる。')
 
-SCENES = [(s_hook, 12), (s_q, 16), (s_states, 24), (s_markov, 36), (s_check, 22), (s_table, 30), (s_steal, 28),
-          (s_bep, 27), (s_teams, 25), (s_balance, 20), (s_gdp, 32), (s_wins, 20), (s_end, 18)]
+SCENES = [(s_hook, 10), (s_q, 14), (s_states, 20), (s_markov, 31), (s_check, 19), (s_table, 26), (s_steal, 24),
+          (s_bep, 23), (s_teams, 21), (s_balance, 17), (s_gdp, 27), (s_wins, 17), (s_end, 15)]
 if __name__ == '__main__':
     print('total', V.render(SCENES, OUT))

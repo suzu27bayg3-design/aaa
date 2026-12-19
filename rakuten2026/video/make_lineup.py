@@ -1,4 +1,4 @@
-"""台本4「打順は何点動かすか マルコフ連鎖で楽天の打順を計算」本編(1920x1080, 約4分35秒)。
+"""台本4「打順は何点動かすか マルコフ連鎖で楽天の打順を計算」本編(1920x1080, 約3分55秒)。
 使い方: python3 make_lineup.py rakuten2026_lineup.mp4
 数値は台本(9! = 362,880通りをマルコフ連鎖で計算した結果)。選手写真は使わない。
 """
@@ -190,7 +190,7 @@ def s_note(d, t, dur):
         text(d, (140, 260 + i * 95), '・' + s, 32, FG if i < 3 else MUTED, fade(t, .3 + i * .3, .4))
     narr(d, t, dur, '守備位置、左右、走力、相手投手は計算に入っていない。')
 
-SCENES = [(s_hook, 14), (s_nine, 20), (s_markov, 36), (s_hist, 30), (s_year, 22), (s_bw, 28), (s_pa, 28), (s_top, 32),
-          (s_example, 22), (s_compare, 18), (s_sum, 15), (s_note, 10)]
+SCENES = [(s_hook, 12), (s_nine, 17), (s_markov, 31), (s_hist, 26), (s_year, 19), (s_bw, 24), (s_pa, 24), (s_top, 27),
+          (s_example, 19), (s_compare, 15), (s_sum, 13), (s_note, 8)]
 if __name__ == '__main__':
     print('total', V.render(SCENES, OUT))
